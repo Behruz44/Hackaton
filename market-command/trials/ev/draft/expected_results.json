@@ -1,0 +1,338 @@
+{
+ "demo": {
+  "A-C1": {
+   "status": "supported",
+   "checks": [
+    {
+     "rule": "pass_through_bound",
+     "passed": true,
+     "computed": 0.1,
+     "doc_id": "A-D1",
+     "reason": ""
+    }
+   ]
+  },
+  "A-C2": {
+   "status": "supported",
+   "checks": [
+    {
+     "rule": "series_change",
+     "passed": true,
+     "computed": 0.1,
+     "doc_id": "A-D2",
+     "reason": ""
+    }
+   ]
+  },
+  "B-C1": {
+   "status": "contradicted",
+   "checks": [
+    {
+     "rule": "series_change",
+     "passed": false,
+     "computed": -0.08,
+     "doc_id": "B-D1",
+     "reason": ""
+    }
+   ]
+  },
+  "B-C2": {
+   "status": "supported",
+   "checks": [
+    {
+     "rule": "series_change",
+     "passed": true,
+     "computed": 0.11287,
+     "doc_id": "B-D2",
+     "reason": ""
+    }
+   ]
+  },
+  "C-C1": {
+   "status": "insufficient_data",
+   "checks": [
+    {
+     "rule": "series_change",
+     "passed": null,
+     "computed": null,
+     "doc_id": "C-D1",
+     "reason": "в ряду нет значения на начало или конец периода утверждения"
+    }
+   ]
+  },
+  "C-C2": {
+   "status": "insufficient_data",
+   "checks": [
+    {
+     "rule": "market_context",
+     "passed": null,
+     "computed": null,
+     "doc_id": null,
+     "reason": "в открытых данных только средние по стране; региональный показатель не раскрыт",
+     "context": 0.019147
+    }
+   ]
+  }
+ },
+ "market_context": {
+  "Хлеб пшеничный из муки 1-го сорта": 0.019147,
+  "Мука пшеничная первого сорта": 0.032099,
+  "Пшеница": 0.137945
+ },
+ "tests": [
+  {
+   "id": "T01",
+   "expected": {
+    "status": "supported",
+    "computed": 0.1
+   },
+   "got_status": "supported",
+   "got_computed": 0.1,
+   "agree": true
+  },
+  {
+   "id": "T02",
+   "expected": {
+    "status": "supported",
+    "computed": 0.1
+   },
+   "got_status": "supported",
+   "got_computed": 0.1,
+   "agree": true
+  },
+  {
+   "id": "T03",
+   "expected": {
+    "status": "contradicted",
+    "computed": -0.08
+   },
+   "got_status": "contradicted",
+   "got_computed": -0.08,
+   "agree": true
+  },
+  {
+   "id": "T04",
+   "expected": {
+    "status": "supported",
+    "computed": 0.11287
+   },
+   "got_status": "supported",
+   "got_computed": 0.11287,
+   "agree": true
+  },
+  {
+   "id": "T05",
+   "expected": {
+    "status": "insufficient_data"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T06",
+   "expected": {
+    "status": "insufficient_data"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T07",
+   "expected": {
+    "status": "insufficient_data",
+    "defect": "dated_before_period_end"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T08",
+   "expected": {
+    "status": "contradicted",
+    "computed": 0.0504
+   },
+   "got_status": "contradicted",
+   "got_computed": 0.0504,
+   "agree": true
+  },
+  {
+   "id": "T09",
+   "expected": {
+    "status": "insufficient_data"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T10",
+   "expected": {
+    "status": "insufficient_data",
+    "defect": "sum_mismatch"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T11",
+   "expected": {
+    "status": "supported",
+    "computed": 0.1
+   },
+   "got_status": "supported",
+   "got_computed": 0.1,
+   "agree": true
+  },
+  {
+   "id": "T12",
+   "expected": {
+    "status": "insufficient_data",
+    "defect": "incomplete"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T13",
+   "expected": {
+    "status": "insufficient_data",
+    "defect": "wrong_company"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T14",
+   "expected": {
+    "status": "insufficient_data",
+    "defect": "duplicate"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T15",
+   "expected": {
+    "status": "partially_supported",
+    "computed": 0.1
+   },
+   "got_status": "partially_supported",
+   "got_computed": 0.1,
+   "agree": true
+  },
+  {
+   "id": "T16",
+   "expected": {
+    "status": "partially_supported",
+    "computed": 0.11287
+   },
+   "got_status": "partially_supported",
+   "got_computed": 0.11287,
+   "agree": true
+  },
+  {
+   "id": "T17",
+   "expected": {
+    "status": "contradicted",
+    "computed": 0.1
+   },
+   "got_status": "contradicted",
+   "got_computed": 0.1,
+   "agree": true
+  },
+  {
+   "id": "T18",
+   "expected": {
+    "status": "contradicted",
+    "computed": 0.1
+   },
+   "got_status": "contradicted",
+   "got_computed": 0.1,
+   "agree": true
+  },
+  {
+   "id": "T19",
+   "expected": {
+    "status": "insufficient_data"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T20",
+   "expected": {
+    "status": "supported",
+    "computed": -0.333333
+   },
+   "got_status": "supported",
+   "got_computed": -0.333333,
+   "agree": true
+  },
+  {
+   "id": "T21",
+   "expected": {
+    "status": "supported",
+    "computed": 0.019147
+   },
+   "got_status": "supported",
+   "got_computed": 0.019147,
+   "agree": true
+  },
+  {
+   "id": "T22",
+   "expected": {
+    "status": "contradicted",
+    "computed": 0.019147
+   },
+   "got_status": "contradicted",
+   "got_computed": 0.019147,
+   "agree": true
+  },
+  {
+   "id": "T23",
+   "expected": {
+    "status": "insufficient_data",
+    "defect": "unit"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  },
+  {
+   "id": "T24",
+   "expected": {
+    "status": "contradicted",
+    "computed": 0.11287
+   },
+   "got_status": "contradicted",
+   "got_computed": 0.11287,
+   "agree": true
+  },
+  {
+   "id": "T25",
+   "expected": {
+    "status": "insufficient_data",
+    "defect": "dated_before_period_end"
+   },
+   "got_status": "insufficient_data",
+   "got_computed": null,
+   "agree": true
+  }
+ ],
+ "trap_unweighted_B_D2": 0.180435,
+ "price_notices": {
+  "A-D3": 0.1,
+  "B-D3": 0.096,
+  "C-D2": 0.104
+ },
+ "banned_words_in_output": [],
+ "summary": "25/25 эталонов совпали с независимым пересчётом"
+}
