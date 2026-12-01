@@ -1,0 +1,764 @@
+[
+ {
+  "case": "неизвестный экран",
+  "method": "GET",
+  "target": "/?screen=nope",
+  "len": 13,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "неизвестная тема",
+  "method": "GET",
+  "target": "/?theme=x",
+  "len": 9,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "неизвестный язык",
+  "method": "GET",
+  "target": "/?lang=xx",
+  "len": 9,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "повтор параметра",
+  "method": "GET",
+  "target": "/?lang=ru&lang=ru",
+  "len": 17,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "параметр без '='",
+  "method": "GET",
+  "target": "/?abc",
+  "len": 5,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "пустое имя параметра",
+  "method": "GET",
+  "target": "/?=1",
+  "len": 4,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "битый UTF-8 в значении",
+  "method": "GET",
+  "target": "/?screen=workbench&w.c.text=%FF%FE&w.fn=claim",
+  "len": 45,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "битое %-кодирование",
+  "method": "GET",
+  "target": "/?screen=%ZZ",
+  "len": 12,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "25 параметров",
+  "method": "GET",
+  "target": "/?p0=1&p1=1&p2=1&p3=1&p4=1&p5=1&p6=1&p7=1&p8=1&p9=1&p10=1&p11=1&p12=1&p13=1&p14=1&p15=1&p16=1&p17=1&p18=1&p19=1&p20=1&p2…",
+  "len": 141,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "значение 201 знак",
+  "method": "GET",
+  "target": "/?screen=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "len": 210,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "неизвестная функция",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=rm",
+  "len": 26,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "неизвестная пара",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=inv&w.pair=../../etc",
+  "len": 44,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "окно вне списка",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=inv&w.pair=bread_flour1&w.end=2099-01",
+  "len": 61,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "длина окна вне списка",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=inv&w.len=7",
+  "len": 35,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "число не число",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=inv&w.volume=1&w.volume0=1e5&w.volume1=2",
+  "len": 64,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "число без отметки",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=inv&w.volume0=1&w.volume1=2",
+  "len": 51,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "отметка не 0/1",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=inv&w.volume=2",
+  "len": 38,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "NaN",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=inv&w.volume=1&w.volume0=NaN&w.volume1=1",
+  "len": 64,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "шаг демо 7",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=demo&w.step=7",
+  "len": 37,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "шаг демо вне demo",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=inv&w.step=2",
+  "len": 36,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "шаг дела 0",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=case&w.add=0",
+  "len": 36,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "шаг дела не существует",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=case&w.add=999999",
+  "len": 41,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "текст 501 знак",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=claim&w.c.text=%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0%B0%D0…",
+  "len": 3045,
+  "code": 400,
+  "want": [
+   400,
+   414
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "управляющий знак в тексте",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=claim&w.c.text=%D1%85%01",
+  "len": 48,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "U+2028 в тексте",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=claim&w.c.text=%E2%80%A8",
+  "len": 48,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "язык текста вне списка",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=claim&w.c.tl=en&w.c.text=x",
+  "len": 50,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "поле формы не существует",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=claim&w.c.evil=1",
+  "len": 40,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "пример не существует",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=claim&w.c.ex=nope",
+  "len": 41,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "журнал F6 путём",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=det&w.d.journal=..%2F..%2Fdata",
+  "len": 54,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "неизвестный параметр w.",
+  "method": "GET",
+  "target": "/?screen=workbench&w.zzz=1",
+  "len": 26,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "неизвестный параметр",
+  "method": "GET",
+  "target": "/?screen=workbench&evil=1",
+  "len": 25,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "месяцы обзора наоборот",
+  "method": "GET",
+  "target": "/?screen=workbench&w.fn=overview&w.from=2025-01&w.to=2024-01",
+  "len": 60,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "/health с параметром",
+  "method": "GET",
+  "target": "/health?x=1",
+  "len": 11,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "/case.json с параметром",
+  "method": "GET",
+  "target": "/case.json?x=1",
+  "len": 14,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "/case.html с параметром",
+  "method": "GET",
+  "target": "/case.html?a=b",
+  "len": 14,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "/origin чужой параметр",
+  "method": "GET",
+  "target": "/origin?file=/etc/passwd",
+  "len": 24,
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "/origin неизвестная запись",
+  "method": "GET",
+  "target": "/origin?set=..%2F..&id=x",
+  "len": 24,
+  "code": 400,
+  "want": [
+   400,
+   404
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Запрос отклонён: значение вне объявленного списка.</p>"
+ },
+ {
+  "case": "/view неизвестный экран",
+  "method": "GET",
+  "target": "/view/../../serve.py",
+  "len": 20,
+  "code": 404,
+  "want": [
+   404
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Такого экрана нет.</p>"
+ },
+ {
+  "case": "шрифт с ..",
+  "method": "GET",
+  "target": "/static/fonts/../serve.py",
+  "len": 25,
+  "code": 404,
+  "want": [
+   404
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Такого экрана нет.</p>"
+ },
+ {
+  "case": "шрифт закодированный ..",
+  "method": "GET",
+  "target": "/static/fonts/%2e%2e%2fserve.py",
+  "len": 31,
+  "code": 404,
+  "want": [
+   404
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Такого экрана нет.</p>"
+ },
+ {
+  "case": "шрифт не из списка",
+  "method": "GET",
+  "target": "/static/fonts/x.woff2",
+  "len": 21,
+  "code": 404,
+  "want": [
+   404
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Такого экрана нет.</p>"
+ },
+ {
+  "case": "файл пакета",
+  "method": "GET",
+  "target": "/mc_demo/serve.py",
+  "len": 17,
+  "code": 404,
+  "want": [
+   404
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Такого экрана нет.</p>"
+ },
+ {
+  "case": "неизвестный путь",
+  "method": "GET",
+  "target": "/etc/passwd",
+  "len": 11,
+  "code": 404,
+  "want": [
+   404
+  ],
+  "ok": true,
+  "body": "<p class=\"origin-note warn\">Такого экрана нет.</p>"
+ },
+ {
+  "case": "абсолютный URI в строке запроса",
+  "method": "GET",
+  "target": "http://evil.example/",
+  "len": 20,
+  "code": 200,
+  "want": [
+   400,
+   404
+  ],
+  "ok": false,
+  "body": "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"theme-color\" con"
+ },
+ {
+  "case": "адрес 4001 знак",
+  "method": "GET",
+  "target": "/?screen=workbench&x=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "len": 4011,
+  "code": 414,
+  "want": [
+   414
+  ],
+  "ok": true,
+  "body": "запрос слишком длинный"
+ },
+ {
+  "case": "адрес 70000 знаков",
+  "method": "GET",
+  "target": "/?aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+  "len": 70002,
+  "code": 414,
+  "want": [
+   414
+  ],
+  "ok": true,
+  "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error respon"
+ },
+ {
+  "case": "POST",
+  "method": "POST",
+  "target": "/",
+  "len": 1,
+  "code": 405,
+  "want": [
+   405
+  ],
+  "ok": true,
+  "body": ""
+ },
+ {
+  "case": "POST с телом",
+  "method": "POST",
+  "target": "/case.json",
+  "len": 10,
+  "code": 405,
+  "want": [
+   405
+  ],
+  "ok": true,
+  "body": ""
+ },
+ {
+  "case": "PUT",
+  "method": "PUT",
+  "target": "/",
+  "len": 1,
+  "code": 405,
+  "want": [
+   405
+  ],
+  "ok": true,
+  "body": ""
+ },
+ {
+  "case": "DELETE",
+  "method": "DELETE",
+  "target": "/case.json",
+  "len": 10,
+  "code": 405,
+  "want": [
+   405
+  ],
+  "ok": true,
+  "body": ""
+ },
+ {
+  "case": "PATCH",
+  "method": "PATCH",
+  "target": "/",
+  "len": 1,
+  "code": 405,
+  "want": [
+   405
+  ],
+  "ok": true,
+  "body": ""
+ },
+ {
+  "case": "OPTIONS",
+  "method": "OPTIONS",
+  "target": "/",
+  "len": 1,
+  "code": 405,
+  "want": [
+   405
+  ],
+  "ok": true,
+  "body": ""
+ },
+ {
+  "case": "HEAD",
+  "method": "HEAD",
+  "target": "/",
+  "len": 1,
+  "code": 405,
+  "want": [
+   405
+  ],
+  "ok": true,
+  "body": ""
+ },
+ {
+  "case": "TRACE",
+  "method": "TRACE",
+  "target": "/",
+  "len": 1,
+  "code": 501,
+  "want": [
+   405,
+   501
+  ],
+  "ok": true,
+  "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error respon"
+ },
+ {
+  "case": "CONNECT",
+  "method": "CONNECT",
+  "target": "127.0.0.1:1",
+  "len": 11,
+  "code": 501,
+  "want": [
+   400,
+   405,
+   501
+  ],
+  "ok": true,
+  "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error respon"
+ },
+ {
+  "case": "метод-мусор",
+  "method": "FOO",
+  "target": "/",
+  "len": 1,
+  "code": 501,
+  "want": [
+   405,
+   501
+  ],
+  "ok": true,
+  "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error respon"
+ },
+ {
+  "case": "чужой Host",
+  "raw": "GET / HTTP/1.1\r\nHost: evil.example\r\n\r\n",
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "HTTP/1.0 400 Bad Request\r\nServer: mc_demo \r\nDate: Tue, 01 Dec 2026 06:14:58 GMT\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 40\r\nCache-Control: no-"
+ },
+ {
+  "case": "Host с другим портом",
+  "raw": "GET / HTTP/1.1\r\nHost: 127.0.0.1:8773\r\n\r\n",
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "HTTP/1.0 400 Bad Request\r\nServer: mc_demo \r\nDate: Tue, 01 Dec 2026 06:14:58 GMT\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 40\r\nCache-Control: no-"
+ },
+ {
+  "case": "без Host (HTTP/1.0)",
+  "raw": "GET / HTTP/1.0\r\n\r\n",
+  "code": 400,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "HTTP/1.0 400 Bad Request\r\nServer: mc_demo \r\nDate: Tue, 01 Dec 2026 06:14:58 GMT\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 40\r\nCache-Control: no-"
+ },
+ {
+  "case": "мусорная строка запроса",
+  "raw": "\u0000ÿþ garbage\r\n\r\n",
+  "code": null,
+  "want": [
+   400
+  ],
+  "ok": false,
+  "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error respon"
+ },
+ {
+  "case": "HTTP/0.9",
+  "raw": "GET /\r\n\r\n",
+  "code": null,
+  "want": [
+   400
+  ],
+  "ok": true,
+  "body": "неверный заголовок Host"
+ },
+ {
+  "case": "версия HTTP/9.9",
+  "raw": "GET / HTTP/9.9\r\nHost: x\r\n\r\n",
+  "code": null,
+  "want": [
+   400,
+   505
+  ],
+  "ok": false,
+  "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error respon"
+ },
+ {
+  "case": "101 заголовок",
+  "raw": "GET /health HTTP/1.1\r\nHost: 127.0.0.1:8772\r\nX-0: y\r\nX-1: y\r\nX-2: y\r\nX-3: y\r\nX-4:",
+  "code": 431,
+  "want": [
+   400,
+   431
+  ],
+  "ok": true,
+  "body": "HTTP/1.0 431 Too many headers\r\nServer: mc_demo \r\nDate: Tue, 01 Dec 2026 06:14:58 GMT\r\nConnection: close\r\nContent-Type: text/html;charset=utf-8\r\nContent-Length: "
+ },
+ {
+  "case": "заголовок 70000 знаков",
+  "raw": "GET /health HTTP/1.1\r\nHost: 127.0.0.1:8772\r\nX: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "code": 431,
+  "want": [
+   400,
+   431
+  ],
+  "ok": true,
+  "body": "HTTP/1.0 431 Line too long\r\nServer: mc_demo \r\nDate: Tue, 01 Dec 2026 06:14:58 GMT\r\nConnection: close\r\nContent-Type: text/html;charset=utf-8\r\nContent-Length: 355"
+ }
+]

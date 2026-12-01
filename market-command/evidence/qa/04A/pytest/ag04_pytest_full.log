@@ -1,0 +1,849 @@
+# cmd: ['<WS>\\lab\\venv\\Scripts\\python.exe', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rfEs', '--junitxml=<WS>/lab/tmp/ag04/out/pytest_junit.xml']
+# cwd: lab\tmp\ag04\unpack\MARKET_COMMAND_mvp_674cacf298\market-command
+# start: 2026-12-01T06:16:15.129016+00:00
+# free_mem_start_gb: 3.16
+..............................................................F......... [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+..................F..................................................... [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+.................................................................F...... [ 17%]
+FF.........................................................sssssssssssss [ 20%]
+s.......................................................s..s............ [ 22%]
+.............................................F............F............. [ 25%]
+s....................................................................... [ 27%]
+...............F........................................................ [ 30%]
+................s.......................................FF.............. [ 32%]
+..............................FFF....................................... [ 35%]
+..............................F......................................... [ 37%]
+........................................................................ [ 40%]
+..........F............................................................. [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+...............F........................................................ [ 55%]
+........................................................................ [ 57%]
+F......s................................................................ [ 60%]
+...F.................................................................... [ 62%]
+................................................F....................... [ 65%]
+........................................................................ [ 68%]
+........s...............F..............F..................F............. [ 70%]
+.......F...........................................F.................... [ 73%]
+......................................................................F. [ 75%]
+........................................................FF.............. [ 78%]
+.s.............................FF....s.....s............................ [ 80%]
+........................................................................ [ 83%]
+..............................................sss....................... [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+...........................F............................................ [ 98%]
+......FF..........................................                       [100%]
+================================== FAILURES ===================================
+_____________ test_committed_evidence_is_reproduced_byte_for_byte _____________
+
+reports = {'exact': {'kind': 'blindspot_exact_error', 'format_version': '2', 'generator': {'module': 'mc_blindspot.controls', 'v...е обязано давать неверный вывод на каждой реализации; проверяется, что нарушение обнаружено и гарантия отозвана', ...}}
+
+    def test_committed_evidence_is_reproduced_byte_for_byte(reports):
+        assert (EVIDENCE / "exact_error.json").read_text(encoding="utf-8") == dumped(reports["exact"])
+>       assert (EVIDENCE / "negative_controls.json").read_text(encoding="utf-8") == dumped(reports["negative"])
+E       assert '{\n  "kind":...ке"\n  ]\n}\n' == '{\n  "kind":...ке"\n  ]\n}\n'
+E         
+E         Skipping 268174 identical leading characters in diff, use -v to show
+E         - 24062193888
+E         ?           ^
+E         + 240621938876
+E         ?           ^^
+E                     },...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+mc_blindspot\tests\test_controls.py:502: AssertionError
+___________ test_run_writes_valid_output_identical_across_processes ___________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_run_writes_valid_output_i0')
+
+    def test_run_writes_valid_output_identical_across_processes(tmp_path):
+        src = STREAMS / "w3.in.base.json"
+        outs = []
+        for seed in ("1", "2"):
+            dst = tmp_path / f"out_{seed}.json"
+            done = cli("mc_core.run", str(src), str(dst), hash_seed=seed)
+            assert done.returncode == 0, done.stderr
+            assert done.stdout.strip() == "non_identifiable data_unavailable"
+            outs.append(dst.read_bytes())
+        assert outs[0] == outs[1]                                    # два процесса, разные зёрна хеширования
+>       assert outs[0].decode("utf-8") == dump(run_case(vector("base")))
+E       assert '{\r\n  "sche...n  ]\r\n}\r\n' == '{\n  "schema...  }\n  ]\n}\n'
+E         
+E         - {
+E         + {
+E         ?  +
+E         -   "schema_version": "0.3.0",
+E         +   "schema_version": "0.3.0",
+E         ?                             +...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+mc_core\tests\test_cli.py:40: AssertionError
+______________ test_snapshot_records_hashes_terms_and_given_time ______________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_snapshot_records_hashes_t0')
+snap = Snap(directory=WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-...', 'unit': 'UZS/кг', 'published_at': '2026-10-06', 'source_file': 'synthetic_source.txt', 'source_locator': 'line:9'}])
+
+    def test_snapshot_records_hashes_terms_and_given_time(tmp_path, snap):
+        m = load(snap.manifest)
+        source = snap.directory / SOURCE_FILE
+        assert m["files"] == [{"path": SOURCE_FILE, "bytes": source.stat().st_size, "sha256": sha(source)}]
+        assert m["retrieved_at"] == T1                       # время взято из параметра
+        assert m["source"] == {"name": "synthetic_pipeline_check", "url": "https://example.invalid/synthetic"}
+        terms = tmp_path / "snapshot_1_terms.txt"
+>       assert m["license"] == {"file": terms.name, "sha256": sha(terms), "text": terms.read_text(encoding="utf-8")}
+E       AssertionError: assert {'file': 'sna...выдуман.\r\n'} == {'file': 'sna...к выдуман.\n'}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'text': 'Синтетика для проверки конвейера W1. Не образец формата источника и не данные о ценах.\r\nУсловий использования нет: источник выдуман.\r\n'} != {'text': 'Синтетика для проверки конвейера W1. Не образец формата источника и не данные о ценах.\nУсловий использования нет: источник выдуман.\n'}
+E         Use -v to get more diff
+
+mc_data\tests\test_pipeline.py:142: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+манифест записан: manifest.json; файлов 1; получено 2026-11-12T09:00:00Z
+________ test_snapshot_rejects_symlink_empty_directory_and_empty_terms ________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_snapshot_rejects_symlink_0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000018D77942050>
+
+    def test_snapshot_rejects_symlink_empty_directory_and_empty_terms(tmp_path, capsys):
+        terms = tmp_path / "terms.txt"
+        terms.write_text(NOTE, encoding="utf-8")
+        empty_terms = tmp_path / "empty.txt"
+        empty_terms.write_text("  \n", encoding="utf-8")
+        common = ["--source-name", "s", "--url", "https://example.invalid/", "--retrieved-at", T1]
+    
+        empty = tmp_path / "empty"
+        empty.mkdir()
+        assert cli(snapshot.main, empty, *common, "--license-file", terms) == 2
+    
+        linked = tmp_path / "linked"
+        linked.mkdir()
+        (linked / "a.txt").write_text("synthetic\n", encoding="utf-8")
+        assert cli(snapshot.main, linked, *common, "--license-file", empty_terms) == 2
+>       (linked / "link.txt").symlink_to(terms)
+
+mc_data\tests\test_pipeline.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_snapshot_rejects_symlink_0/linked/link.txt')
+target = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_snapshot_rejects_symlink_0/terms.txt')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] A required privilege is not held by the client: '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_snapshot_rejects_symlink_0\\terms.txt' -> '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_snapshot_rejects_symlink_0\\linked\\link.txt'
+
+C:\Python313\Lib\pathlib\_local.py:789: OSError
+---------------------------- Captured stderr call -----------------------------
+D_SNAPSHOT empty: в каталоге нет исходных файлов
+D_SNAPSHOT empty.txt: файл условий использования пуст
+______________ test_snapshot_refuses_file_name_that_is_not_utf8 _______________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_snapshot_refuses_file_nam0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000018D77940C50>
+
+    def test_snapshot_refuses_file_name_that_is_not_utf8(tmp_path, capsys):
+        directory = tmp_path / "raw"
+        directory.mkdir()
+        (directory / "a.txt").write_text("synthetic\n", encoding="utf-8")
+        try:
+>           with open(bytes(directory) + b"/bad\xff.txt", "wb") as f:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 131: invalid start byte
+
+mc_data\tests\test_pipeline.py:215: UnicodeDecodeError
+_____________ test_offline_proof_refuses_to_run_outside_isolation _____________
+
+    def test_offline_proof_refuses_to_run_outside_isolation():
+        if interfaces() == ["lo"]:
+            pytest.skip("тест запущен внутри изолированного сетевого пространства")
+        result = offline_run(None, None)
+>       assert result["result"] == "NOT RUN" and "lo" in result["interfaces"]
+E       AssertionError: assert ('NOT RUN' == 'NOT RUN'
+E         
+E           NOT RUN and 'lo' in ['ethernet_0', 'ethernet_1', 'ethernet_10', 'ethernet_11', 'ethernet_12', 'ethernet_13', ...])
+
+mc_demo\tests\test_demo.py:647: AssertionError
+___ test_changing_the_snapshot_in_a_temporary_copy_changes_the_demo_numbers ___
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_changing_the_snapshot_in_0')
+
+    def test_changing_the_snapshot_in_a_temporary_copy_changes_the_demo_numbers(tmp_path):
+        """Доказательство живого расчёта: во временной копии цена хлеба за последний месяц снимка заменена (плоский файл
+        и передача наблюдений, хеши пересчитаны той же функцией) — числа шагов 1–3 другие; исходный репозиторий не тронут."""
+        copy = tmp_path / "repo"
+        shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", "node_modules"))
+        old, new = "6403.2", "7403.2"
+        tidy = copy / "data/tidy/siat_1329_20261125.csv"
+        lines = tidy.read_text(encoding="utf-8").split("\n")
+        hit = [i for i, x in enumerate(lines) if x.startswith(PRODUCT + ",") and ",2026-10-01," in x]
+        assert len(hit) == 1 and f",{old}," in lines[hit[0]]
+        lines[hit[0]] = lines[hit[0]].replace(f",{old},", f",{new},")
+        tidy.write_text("\n".join(lines), encoding="utf-8")
+        build = copy / "evidence/w1/build_siat_1329.json"
+        doc = json.loads(build.read_text(encoding="utf-8"))
+        import hashlib
+        doc["outputs"]["tidy"]["sha256"] = "sha256:" + hashlib.sha256(tidy.read_bytes()).hexdigest()
+        build.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+        obs_path = copy / "handoffs/w1/siat_1329_observations.json"
+        obs = json.loads(obs_path.read_text(encoding="utf-8"))
+        changed = 0
+        for r in obs["records"]:
+            if r.get("type") == "observation" and r["entity"]["product"] == PRODUCT \
+                    and r["observed_period"]["start"] == "2026-10-01":
+                r["value"] = float(new)
+                r.pop("content_hash", None)
+                r["content_hash"] = content_hash(r)
+                changed += 1
+        assert changed == 1
+        obs_path.write_text(json.dumps(obs, ensure_ascii=False), encoding="utf-8")
+    
+>       original, modified = _run(ROOT), _run(copy)
+                             ^^^^^^^^^^
+
+mc_demo\tests\test_demo_mode.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('<WS>/lab/tmp/ag04/unpack/MARKET_COMMAND_mvp_674cacf298/market-command')
+
+    def _run(root: Path) -> dict:
+        r = subprocess.run([sys.executable, "-c", SCRIPT], cwd=root, capture_output=True, text=True, timeout=600,
+                           env={"PYTHONPATH": str(root), "PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"})
+>       assert r.returncode == 0, r.stderr[-2000:]
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 16, in <module>
+E             print(json.dumps(out, ensure_ascii=False, sort_keys=True))
+E             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "C:\Python313\Lib\encodings\cp1252.py", line 19, in encode
+E             return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+E                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         UnicodeEncodeError: 'charmap' codec can't encode characters in position 154-160: character maps to <undefined>
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...\nUnicodeEncodeError: \'charmap\' codec can\'t encode characters in position 154-160: character maps to <undefined>\n').returncode
+
+mc_demo\tests\test_demo_mode.py:156: AssertionError
+__________ test_only_regular_json_files_with_plain_names_are_listed ___________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_only_regular_json_files_w0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000018D746C9D30>
+
+    def test_only_regular_json_files_with_plain_names_are_listed(tmp_path, monkeypatch):
+        (tmp_path / "ok_name.json").write_text("{}", encoding="utf-8")
+        (tmp_path / "Bad.json").write_text("{}", encoding="utf-8")
+        (tmp_path / "with space.json").write_text("{}", encoding="utf-8")
+        (tmp_path / "digits1.json").write_text("{}", encoding="utf-8")
+        (tmp_path / "notes.txt").write_text("x", encoding="utf-8")
+        (tmp_path / "sub").mkdir()
+>       (tmp_path / "link.json").symlink_to(ROOT / "demo/journals/detector_supported.json")
+
+mc_demo\tests\test_workbench_det_journal.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_only_regular_json_files_w0/link.json')
+target = WindowsPath('<WS>/lab/tmp/ag04/unpack/MARKET_COMMAND_mvp_674cacf298/market-command/demo/journals/detector_supported.json')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+>       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] A required privilege is not held by the client: '<WS>\\lab\\tmp\\ag04\\unpack\\MARKET_COMMAND_mvp_674cacf298\\market-command\\demo\\journals\\detector_supported.json' -> '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_only_regular_json_files_w0\\link.json'
+
+C:\Python313\Lib\pathlib\_local.py:789: OSError
+___________________________ test_cli_writes_report ____________________________
+
+devset = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/devset0')
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_cli_writes_report0')
+
+    def test_cli_writes_report(devset, tmp_path):
+        out = tmp_path / "o"
+>       run_stub("mc_devsim.tests.stub_refuse", devset / "inputs", out)
+
+mc_devsim\tests\test_evaluate.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+module = 'mc_devsim.tests.stub_refuse'
+inputs = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/devset0/inputs')
+outputs = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_cli_writes_report0/o')
+extra = ()
+
+    def run_stub(module: str, inputs: Path, outputs: Path, *extra: str) -> None:
+        proc = subprocess.run([sys.executable, "-m", module, str(inputs), str(outputs), *extra],
+                              cwd=ROOT, capture_output=True, text=True)
+>       assert proc.returncode == 0, proc.stderr
+E       AssertionError: 
+E       assert 3221225794 == 0
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...ommand\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_cli_writes_report0\\o'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_devsim\tests\conftest.py:27: AssertionError
+____________________ test_tampered_input_is_case_mismatch _____________________
+
+devset = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/devset0')
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_tampered_input_is_case_mi0')
+
+    def test_tampered_input_is_case_mismatch(devset, tmp_path):
+        out = tmp_path / "o"
+>       run_stub("mc_devsim.tests.stub_refuse", devset / "inputs", out)
+
+mc_devsim\tests\test_evaluate.py:254: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+module = 'mc_devsim.tests.stub_refuse'
+inputs = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/devset0/inputs')
+outputs = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_tampered_input_is_case_mi0/o')
+extra = ()
+
+    def run_stub(module: str, inputs: Path, outputs: Path, *extra: str) -> None:
+        proc = subprocess.run([sys.executable, "-m", module, str(inputs), str(outputs), *extra],
+                              cwd=ROOT, capture_output=True, text=True)
+>       assert proc.returncode == 0, proc.stderr
+E       AssertionError: 
+E       assert 3221225794 == 0
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...lab\\tmp\\pytest-of-agent\\pytest-9\\test_tampered_input_is_case_mi0\\o'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_devsim\tests\conftest.py:27: AssertionError
+_____________________ test_coarser_grid_gives_same_table ______________________
+
+    def test_coarser_grid_gives_same_table():
+>       assert oracle.implied_sets(4, 4) == oracle.implied_sets()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mc_devsim\tests\test_oracle.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mc_devsim\oracle.py:113: in implied_sets
+    return _implied(grid_param, grid_shock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mc_devsim\oracle.py:79: in _implied
+    rows = dict(ex.map(_implied_one, jobs))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\process.py:837: in map
+    results = super().map(partial(_process_chunk, fn),
+C:\Python313\Lib\concurrent\futures\_base.py:608: in map
+    fs = [self.submit(fn, *args) for args in zip(*iterables)]
+          ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <concurrent.futures.process.ProcessPoolExecutor object at 0x0000018D7BAF4590>
+fn = functools.partial(<function _process_chunk at 0x0000018D00B574C0>, <function _implied_one at 0x0000018D752AB420>)
+args = (((('hyp_conduct_up', 4, 4),),),), kwargs = {}
+
+    def submit(self, fn, /, *args, **kwargs):
+        with self._shutdown_lock:
+            if self._broken:
+>               raise BrokenProcessPool(self._broken)
+E               concurrent.futures.process.BrokenProcessPool: A child process terminated abruptly, the process pool is not usable anymore
+
+C:\Python313\Lib\concurrent\futures\process.py:791: BrokenProcessPool
+___________________ test_cached_table_matches_recomputation ___________________
+
+    def test_cached_table_matches_recomputation():
+        import json
+        doc = json.loads(oracle.TABLE_FILE.read_text(encoding="utf-8"))
+        assert doc["header"] == oracle.table_header()
+>       assert oracle.implied_sets(recompute=True) == oracle.implied_sets()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mc_devsim\tests\test_oracle.py:228: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mc_devsim\oracle.py:113: in implied_sets
+    return _implied(grid_param, grid_shock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mc_devsim\oracle.py:79: in _implied
+    rows = dict(ex.map(_implied_one, jobs))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\concurrent\futures\process.py:837: in map
+    results = super().map(partial(_process_chunk, fn),
+C:\Python313\Lib\concurrent\futures\_base.py:608: in map
+    fs = [self.submit(fn, *args) for args in zip(*iterables)]
+          ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <concurrent.futures.process.ProcessPoolExecutor object at 0x0000018D7B8425D0>
+fn = functools.partial(<function _process_chunk at 0x0000018D00B574C0>, <function _implied_one at 0x0000018D752AB420>)
+args = (((('hyp_conduct_up', 6, 6),),),), kwargs = {}
+
+    def submit(self, fn, /, *args, **kwargs):
+        with self._shutdown_lock:
+            if self._broken:
+>               raise BrokenProcessPool(self._broken)
+E               concurrent.futures.process.BrokenProcessPool: A child process terminated abruptly, the process pool is not usable anymore
+
+C:\Python313\Lib\concurrent\futures\process.py:791: BrokenProcessPool
+___________________ test_statuses_error_files_and_isolation ___________________
+
+fake = (WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_statuse...s/<USER>/work/hackaton_marketcommand/lab/tmp/pytest-of-agent/pytest-9/test_statuses_error_files_and_0'))
+
+    def test_statuses_error_files_and_isolation(fake):
+        core, ind, tmp = fake
+        out, log = tmp / "out", tmp / "log.json"
+        assert runner.main(["--core-dir", str(core), "--inputs", str(ind), "--outputs", str(out), "--log", str(log),
+                            "--workers", "2", "--timeout", "2", "--allow-network"]) == 0
+        lg = json.loads(log.read_text(encoding="utf-8"))
+        st = {r["scenario"]: r["status"] for r in lg["per_scenario"]}
+>       assert st == {"a_ok": "ok", "b_fail": "error", "c_sleep": "timeout", "d_silent": "error", "e_state": "ok", "f_state": "ok"}
+E       AssertionError: assert {'a_ok': 'err... 'error', ...} == {'a_ok': 'ok'... 'error', ...}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'e_state': 'error'} != {'e_state': 'ok'}
+E         {'f_state': 'error'} != {'f_state': 'ok'}
+E         {'c_sleep': 'error'} != {'c_sleep': 'timeout'}
+E         {'a_ok': 'error'} != {'a_ok': 'ok'}
+E         Use -v to get more diff
+
+mc_devsim\tests\test_runner.py:57: AssertionError
+---------------------------- Captured stdout call -----------------------------
+сценариев 6: {'ok': 0, 'error': 6, 'timeout': 0}; 0.1 с; код ядра не изменился: True
+_________________________ test_frozen_core_unchanged __________________________
+
+    def test_frozen_core_unchanged():
+        out = subprocess.run([sys.executable, "scripts/seal.py", "verify", "core_freeze_1_0"], cwd=ROOT,
+                             capture_output=True, text=True)
+>       assert out.returncode == 0 and "без изменений" in out.stdout, out.stdout + out.stderr
+E       AssertionError: 
+E       assert (3221225794 == 0)
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe', 'scripts/seal.py', 'verify', 'core_freeze_1_0'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_mvp\tests\test_blindspot_live.py:456: AssertionError
+_________________________ test_frozen_core_untouched __________________________
+
+    def test_frozen_core_untouched():
+        import subprocess, sys
+        r = subprocess.run([sys.executable, "scripts/seal.py", "verify", "core_freeze_1_0"], cwd=ROOT, capture_output=True, text=True)
+>       assert r.returncode == 0 and "без изменений" in r.stdout
+E       AssertionError: assert (3221225794 == 0)
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe', 'scripts/seal.py', 'verify', 'core_freeze_1_0'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_mvp\tests\test_claims_live.py:205: AssertionError
+______________ test_recorded_numbers_equal_a_live_recomputation _______________
+
+    def test_recorded_numbers_equal_a_live_recomputation():
+>       live = mod.build()
+               ^^^^^^^^^^^
+
+mc_mvp\tests\test_demo_script_numbers.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\demo_script_numbers.py:107: in build
+    "git_head": _head(),
+                ^^^^^^^
+scripts\demo_script_numbers.py:37: in _head
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', 'rev-parse', 'HEAD'],)
+kwargs = {'cwd': WindowsPath('<WS>/lab/tmp/ag04/unpack/MARKET_COMMAND_mvp_674cacf298/market-command'), 'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 3221225794.
+
+C:\Python313\Lib\subprocess.py:577: CalledProcessError
+__________________________ test_command_line_replay ___________________________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_command_line_replay0')
+
+    def test_command_line_replay(tmp_path):
+        fn, req = "blindspot_live.check", CASES["blindspot_live.check"]
+        rec = journal.record(fn, req, call(fn, req), tmp_path, AT)
+        ok = subprocess.run([sys.executable, "-m", "mc_mvp.journal", "replay", str(tmp_path / rec["file"])],
+                            cwd=ROOT, capture_output=True, text=True)
+>       assert ok.returncode == 0 and "строка 1 blindspot_live.check: match" in ok.stdout
+E       AssertionError: assert (3221225794 == 0)
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...of-agent\\pytest-9\\test_command_line_replay0\\journal-2026-12-01.jsonl'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_mvp\tests\test_journal.py:183: AssertionError
+_______________________ test_bad_tidy_paths_are_refused _______________________
+
+tidy = (WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_bad_tid...9979990701, 102.92682687054089, 104.02997290844178, 104.85148324302993, 103.87982163147224, 103.71337816810775, ...])})
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_bad_tidy_paths_are_refuse0')
+
+    def test_bad_tidy_paths_are_refused(tidy, tmp_path):
+        path, _ = tidy
+>       for bad in _bad_paths(tmp_path, path):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mc_mvp\tests\test_screening_live_tidy.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_bad_tidy_paths_are_refuse0')
+good = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_bad_tidy_paths_are_refuse0/trial.csv')
+
+    def _bad_paths(tmp_path: Path, good: Path) -> list:
+        (tmp_path / "dir.csv").mkdir()
+        txt = tmp_path / "trial.txt"
+        txt.write_text(good.read_text(encoding="utf-8"), encoding="utf-8")
+        link = tmp_path / "link.csv"
+>       os.symlink(good, link)
+E       OSError: [WinError 1314] A required privilege is not held by the client: '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_bad_tidy_paths_are_refuse0\\trial.csv' -> '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_bad_tidy_paths_are_refuse0\\link.csv'
+
+mc_mvp\tests\test_screening_live_tidy.py:149: OSError
+______ test_module_run_writes_a_valid_handoff_and_repeats_byte_for_byte _______
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_module_run_writes_a_valid0')
+
+    def test_module_run_writes_a_valid_handoff_and_repeats_byte_for_byte(tmp_path):
+        source = scoped_input(tmp_path)
+        first, second = tmp_path / "a.json", tmp_path / "nested" / "b.json"
+        proc = cli(str(source), str(first))
+>       assert proc.returncode == 0, proc.stderr
+E       AssertionError: 
+E       assert 3221225794 == 0
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...tmp\\pytest-of-agent\\pytest-9\\test_module_run_writes_a_valid0\\a.json'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_proof\tests\test_cli.py:28: AssertionError
+______________________ test_reassembly_is_byte_identical ______________________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_reassembly_is_byte_identi0')
+
+    def test_reassembly_is_byte_identical(tmp_path):
+        a, b = tmp_path / "a.json", tmp_path / "b.json"
+        for out in (a, b):
+            run = cli(W6_IN, "-o", str(out), "--stop-condition", "data_unavailable")
+>           assert run.returncode == 0, run.stderr
+E           AssertionError: 
+E           assert 3221225794 == 0
+E            +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...ssembly_is_byte_identi0\\a.json', '--stop-condition', 'data_unavailable'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_report\tests\test_assemble.py:80: AssertionError
+_______________ test_conflict_from_command_line_writes_no_file ________________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_conflict_from_command_lin0')
+
+    def test_conflict_from_command_line_writes_no_file(tmp_path):
+        other = load("streams/w4.out.json")
+        record(other, "calc_price_change_a")["as_of"] = "2026-11-12T10:10:00Z"
+        reseal(record(other, "calc_price_change_a"))
+        changed = tmp_path / "w4.changed.json"
+        changed.write_text(json.dumps(other, ensure_ascii=False), encoding="utf-8")
+        out = tmp_path / "bundle.json"
+        run = cli(str(STREAMS / "w3.out.base.json"), str(changed), "-o", str(out))
+>       assert run.returncode == 1
+E       AssertionError: assert 3221225794 == 1
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...pytest-of-agent\\pytest-9\\test_conflict_from_command_lin0\\bundle.json'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_report\tests\test_assemble.py:183: AssertionError
+_____ test_real_bundle_passes_validator_and_is_reproduced_by_command_line _____
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_real_bundle_passes_valida0')
+
+    @needs_real
+    def test_real_bundle_passes_validator_and_is_reproduced_by_command_line(tmp_path):
+        committed = ROOT / deliver.REAL_BUNDLE
+        bundle = json.loads(committed.read_text(encoding="utf-8"))
+        assert [str(i) for i in validate(bundle)] == []
+        out = tmp_path / "bundle_real.json"
+        run = subprocess.run([sys.executable, "-m", "mc_report.assemble", *deliver.REAL_INPUTS, "-o", str(out)],
+                             cwd=ROOT, capture_output=True, text=True)
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: 
+E       assert 3221225794 == 0
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...t-of-agent\\pytest-9\\test_real_bundle_passes_valida0\\bundle_real.json'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_report\tests\test_real_assembly.py:40: AssertionError
+____________________ test_command_line_writes_three_files _____________________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_command_line_writes_three0')
+
+    def test_command_line_writes_three_files(tmp_path):
+        out = tmp_path / "report"
+        run = subprocess.run([sys.executable, "-m", "mc_report.report", str(ROOT / "handoffs/w6/bundle.json"), "-o", str(out)],
+                             cwd=ROOT, capture_output=True, text=True)
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: 
+E       assert 3221225794 == 0
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...tmp\\pytest-of-agent\\pytest-9\\test_command_line_writes_three0\\report'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_report\tests\test_report.py:70: AssertionError
+____________ test_invalid_bundle_from_command_line_writes_nothing _____________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_invalid_bundle_from_comma0')
+
+    def test_invalid_bundle_from_command_line_writes_nothing(tmp_path):
+        out = tmp_path / "report"
+        run = subprocess.run([sys.executable, "-m", "mc_report.report",
+                              str(ROOT / "fixtures/invalid/E_CALC_MISMATCH__declared_output_wrong.json"), "-o", str(out)],
+                             cwd=ROOT, capture_output=True, text=True)
+>       assert run.returncode == 1 and "ОТЧЁТ НЕ ЗАПИСАН" in run.stderr and not out.exists()
+E       AssertionError: assert (3221225794 == 1)
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...tmp\\pytest-of-agent\\pytest-9\\test_invalid_bundle_from_comma0\\report'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_report\tests\test_report.py:274: AssertionError
+___________________ test_command_line_pass_fail_and_missing ___________________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_command_line_pass_fail_an0')
+files = {'report.md': '# MARKET COMMAND: отчёт об исследовательском цикле · **СИНТЕТИКА**\n\n> **СИНТЕТИКА** Пакет помечен как... }\n  ],\n  "counts": {\n    "numbers": 92,\n    "numbers_without_source": 0,\n    "hidden_text_numbers": 5\n  }\n}\n'}
+
+    def test_command_line_pass_fail_and_missing(tmp_path, files):
+        bundle = tmp_path / "bundle.json"
+        bundle.write_text(json.dumps(BUNDLE, ensure_ascii=False), encoding="utf-8")
+        good = tmp_path / "good"
+        good.mkdir()
+        for name, text in files.items():
+            (good / name).write_text(text, encoding="utf-8")
+        out = tmp_path / "result.json"
+        ok = run(str(good), str(bundle), "--json", str(out))
+>       assert ok.returncode == 0 and ok.stdout.startswith("PASS")
+E       AssertionError: assert (3221225794 == 0)
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...pytest-of-agent\\pytest-9\\test_command_line_pass_fail_an0\\result.json'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_report\tests\test_trace_check.py:193: AssertionError
+________________________ test_cli_deterministic_bytes _________________________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_cli_deterministic_bytes0')
+
+    def test_cli_deterministic_bytes(tmp_path):
+        pairs = [synth.generate_pair(synth.WORLDS[w], 7, pair_id=w) for w in ("alt_magnitude", "null_trend")]
+        src = tmp_path / "in.json"
+        src.write_text(json.dumps(synth.make_input(pairs), ensure_ascii=False), encoding="utf-8")
+        outs = []
+        for name in ("a.json", "b.json"):
+            r = subprocess.run([sys.executable, "-m", "mc_screen.run", "--input", str(src), "--config",
+                                str(ROOT / "mc_screen" / "declared.json"), "-o", str(tmp_path / name)],
+                               cwd=ROOT, capture_output=True, text=True)
+>           assert r.returncode == 0, r.stderr
+E           AssertionError: 
+E           assert 3221225794 == 0
+E            +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...\\tmp\\pytest-of-agent\\pytest-9\\test_cli_deterministic_bytes0\\a.json'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_screen\tests\test_screen.py:287: AssertionError
+_________________________ test_cli_rejects_bad_input __________________________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_cli_rejects_bad_input0')
+
+    def test_cli_rejects_bad_input(tmp_path):
+        src = tmp_path / "in.json"
+        src.write_text('{"schema": "x"}', encoding="utf-8")
+        r = subprocess.run([sys.executable, "-m", "mc_screen.run", "--input", str(src), "--config",
+                            str(ROOT / "mc_screen" / "declared.json"), "-o", str(tmp_path / "o.json")],
+                           cwd=ROOT, capture_output=True, text=True)
+>       assert r.returncode == 2 and not (tmp_path / "o.json").exists()
+E       AssertionError: assert (3221225794 == 2)
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...ab\\tmp\\pytest-of-agent\\pytest-9\\test_cli_rejects_bad_input0\\o.json'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_screen\tests\test_screen.py:301: AssertionError
+__________________________ test_cli_ok_and_violation __________________________
+
+    def test_cli_ok_and_violation():
+        p = run("fixtures/valid/bundle_valid.json")
+>       assert p.returncode == 0 and p.stdout.strip() == "OK"
+E       AssertionError: assert (3221225794 == 0)
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe', '-m', 'mc_verify.check', 'fixtures/valid/bundle_valid.json'], returncode=3221225794, stdout='', stderr='').returncode
+
+mc_verify\tests\test_cli_and_evidence.py:18: AssertionError
+________________________________ test_cli_json ________________________________
+
+    def test_cli_json():
+        p = run("--json", "fixtures/invalid/E_HASH__source_reference_tampered.json")
+>       d = json.loads(p.stdout)
+            ^^^^^^^^^^^^^^^^^^^^
+
+mc_verify\tests\test_cli_and_evidence.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python313\Lib\json\__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python313\Lib\json\decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x0000018D70300440>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+C:\Python313\Lib\json\decoder.py:363: JSONDecodeError
+_____________________________ test_cli_exit_codes _____________________________
+
+    def test_cli_exit_codes():
+        def run(rel):
+            return subprocess.run([sys.executable, "-m", "mc_contracts.validate", str(FIX / rel)],
+                                  cwd=ROOT, capture_output=True, text=True)
+        ok, bad = run("valid/bundle_valid.json"), run("invalid/E_PIT__calculation_uses_future_observation.json")
+>       assert ok.returncode == 0 and ok.stdout.strip() == "OK"
+E       AssertionError: assert (3221225794 == 0)
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...MAND_mvp_674cacf298\\market-command\\fixtures\\valid\\bundle_valid.json'], returncode=3221225794, stdout='', stderr='').returncode
+
+tests\test_contracts.py:279: AssertionError
+____________ test_sealed_commitment_reveals_only_matching_content _____________
+
+tmp_path = WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_sealed_commitment_reveals0')
+
+    def test_sealed_commitment_reveals_only_matching_content(tmp_path):
+        (tmp_path / "set").mkdir()
+        (tmp_path / "set" / "truth.json").write_text('{"answer": "conduct_changed"}', encoding="utf-8")
+        private = tmp_path / "kit.private.json"
+        public = ROOT / "protocol" / "freeze" / "selftest_sealed.json"
+        try:
+>           assert seal("commit-sealed", "selftest_sealed", "--private-out", str(private), "--base", str(tmp_path), "set").returncode == 0
+E           AssertionError: assert 3221225794 == 0
+E            +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...\tmp\\pytest-of-agent\\pytest-9\\test_sealed_commitment_reveals0', 'set'], returncode=3221225794, stdout='', stderr='').returncode
+E            +    where CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe...\tmp\\pytest-of-agent\\pytest-9\\test_sealed_commitment_reveals0', 'set'], returncode=3221225794, stdout='', stderr='') = seal('commit-sealed', 'selftest_sealed', '--private-out', '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_sealed_commitment_reveals0\\kit.private.json', '--base', '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_sealed_commitment_reveals0', 'set')
+E            +      where '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_sealed_commitment_reveals0\\kit.private.json' = str(WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_sealed_commitment_reveals0/kit.private.json'))
+E            +      and   '<WS>\\lab\\tmp\\pytest-of-agent\\pytest-9\\test_sealed_commitment_reveals0' = str(WindowsPath('<WS>/lab/tmp/pytest-of-agent/pytest-9/test_sealed_commitment_reveals0'))
+
+tests\test_tools.py:25: AssertionError
+_________________ test_contracts_freeze_matches_working_tree __________________
+
+    def test_contracts_freeze_matches_working_tree():
+>       assert seal("verify", "contracts").returncode == 0
+E       AssertionError: assert 3221225794 == 0
+E        +  where 3221225794 = CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe', 'scripts/seal.py', 'verify', 'contracts'], returncode=3221225794, stdout='', stderr='').returncode
+E        +    where CompletedProcess(args=['<WS>\\lab\\venv\\Scripts\\python.exe', 'scripts/seal.py', 'verify', 'contracts'], returncode=3221225794, stdout='', stderr='') = seal('verify', 'contracts')
+
+tests\test_tools.py:36: AssertionError
+=========================== short test summary info ===========================
+FAILED mc_blindspot/tests/test_controls.py::test_committed_evidence_is_reproduced_byte_for_byte
+FAILED mc_core/tests/test_cli.py::test_run_writes_valid_output_identical_across_processes
+FAILED mc_data/tests/test_pipeline.py::test_snapshot_records_hashes_terms_and_given_time
+FAILED mc_data/tests/test_pipeline.py::test_snapshot_rejects_symlink_empty_directory_and_empty_terms
+FAILED mc_data/tests/test_pipeline.py::test_snapshot_refuses_file_name_that_is_not_utf8
+FAILED mc_demo/tests/test_demo.py::test_offline_proof_refuses_to_run_outside_isolation
+FAILED mc_demo/tests/test_demo_mode.py::test_changing_the_snapshot_in_a_temporary_copy_changes_the_demo_numbers
+FAILED mc_demo/tests/test_workbench_det_journal.py::test_only_regular_json_files_with_plain_names_are_listed
+FAILED mc_devsim/tests/test_evaluate.py::test_cli_writes_report - AssertionEr...
+FAILED mc_devsim/tests/test_evaluate.py::test_tampered_input_is_case_mismatch
+FAILED mc_devsim/tests/test_oracle.py::test_coarser_grid_gives_same_table - c...
+FAILED mc_devsim/tests/test_oracle.py::test_cached_table_matches_recomputation
+FAILED mc_devsim/tests/test_runner.py::test_statuses_error_files_and_isolation
+FAILED mc_mvp/tests/test_blindspot_live.py::test_frozen_core_unchanged - Asse...
+FAILED mc_mvp/tests/test_claims_live.py::test_frozen_core_untouched - Asserti...
+FAILED mc_mvp/tests/test_demo_script_numbers.py::test_recorded_numbers_equal_a_live_recomputation
+FAILED mc_mvp/tests/test_journal.py::test_command_line_replay - AssertionErro...
+FAILED mc_mvp/tests/test_screening_live_tidy.py::test_bad_tidy_paths_are_refused
+FAILED mc_proof/tests/test_cli.py::test_module_run_writes_a_valid_handoff_and_repeats_byte_for_byte
+FAILED mc_report/tests/test_assemble.py::test_reassembly_is_byte_identical - ...
+FAILED mc_report/tests/test_assemble.py::test_conflict_from_command_line_writes_no_file
+FAILED mc_report/tests/test_real_assembly.py::test_real_bundle_passes_validator_and_is_reproduced_by_command_line
+FAILED mc_report/tests/test_report.py::test_command_line_writes_three_files
+FAILED mc_report/tests/test_report.py::test_invalid_bundle_from_command_line_writes_nothing
+FAILED mc_report/tests/test_trace_check.py::test_command_line_pass_fail_and_missing
+FAILED mc_screen/tests/test_screen.py::test_cli_deterministic_bytes - Asserti...
+FAILED mc_screen/tests/test_screen.py::test_cli_rejects_bad_input - Assertion...
+FAILED mc_verify/tests/test_cli_and_evidence.py::test_cli_ok_and_violation - ...
+FAILED mc_verify/tests/test_cli_and_evidence.py::test_cli_json - json.decoder...
+FAILED tests/test_contracts.py::test_cli_exit_codes - AssertionError: assert ...
+FAILED tests/test_tools.py::test_sealed_commitment_reveals_only_matching_content
+FAILED tests/test_tools.py::test_contracts_freeze_matches_working_tree - Asse...
+SKIPPED [1] mc_data\tests\test_real_1329.py:80: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:93: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:134: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [4] mc_data\tests\test_real_1329.py:173: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:188: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:216: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:227: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:240: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:250: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:268: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_data\tests\test_real_1329.py:281: сырого файла набора 1329 нет в рабочем дереве: сверять не с чем
+SKIPPED [1] mc_demo\tests\test_build_id.py:90: распакованный пакет без .git: сборка берётся из BUILD.json
+SKIPPED [1] mc_demo\tests\test_build_id.py:121: нужен git-репозиторий: время берётся из коммита
+SKIPPED [1] mc_demo\tests\test_wave3.py:45: в репозитории есть файл сигналов потока скрининга: пример формата не показывается
+SKIPPED [1] mc_demo\tests\test_workbench_screen.py:161: модуль F3 уже в сборке
+SKIPPED [1] mc_mvp\tests\test_refresh.py:172: настоящий файл набора 1329 в этой копии не лежит (в git его нет)
+SKIPPED [1] mc_proof\tests\test_real_claims.py:78: MC_W1_1329 не задана или файла нет: проверка повторяемости по передаче W1 не выполнена
+SKIPPED [1] mc_verify\tests\test_blindspot_family.py:39: нет handoffs_real/w5/ (снимок чистой комнаты W7)
+SKIPPED [1] mc_verify\tests\test_cli_and_evidence.py:75: замечания W7 относятся к снимку handoffs_real/ чистой комнаты; в этом дереве его нет
+SKIPPED [1] mc_verify\tests\test_eval_recalc.py:27: нет сырых выходов ядра: задайте MC_VERIFY_CORE_OUTPUTS=<каталог> (в общем репозитории они не хранятся)
+SKIPPED [3] mc_verify\tests\test_real_index.py:17: нет sdmx_data_1329.json: снимок набора 1329 есть только в чистой комнате W7 (real_index/)
+32 failed, 2800 passed, 26 skipped in 1329.40s (0:22:09)
+
+# result: {"rc": 1, "wall_s": 1330.1, "peak_job_commit_mb": 426.2, "min_free_mem_gb": 1.82, "end": "2026-12-01T06:38:25.187970+00:00"}

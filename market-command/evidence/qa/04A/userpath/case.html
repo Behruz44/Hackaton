@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дело специалиста — MARKET COMMAND</title>
+<style>
+:root{--ink:#14110f;--paper:#fbf7ef;--accent:#c2410c;--band:#14110f;--line:#14110f;--soft:#efe6d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Georgia,'Times New Roman',serif}
+header{background:var(--band);color:#fbf7ef;padding:28px 40px 22px;border-bottom:8px solid var(--accent)}
+header h1{margin:0 0 6px;font:700 34px/1.1 'Arial Black',Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+header p{margin:2px 0;font:13px Arial,sans-serif;opacity:.85}
+main{padding:24px 40px 40px;max-width:1000px}
+h2{font:700 20px Arial,sans-serif;text-transform:uppercase;border-bottom:3px solid var(--line);padding-bottom:4px;margin:30px 0 12px}
+.notice{border:3px solid var(--accent);background:var(--soft);padding:12px 16px;font-weight:700;margin:18px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font:13px Arial,sans-serif}
+th,td{border:1.5px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.step{border:3px solid var(--line);margin:22px 0;padding:0 16px 14px;break-inside:avoid-page}
+.step h3{margin:0 -16px 10px;padding:8px 16px;background:var(--soft);border-bottom:3px solid var(--line);font:700 17px Arial,sans-serif}
+.chip{display:inline-block;padding:1px 9px;border:2px solid var(--line);font:700 12px Arial,sans-serif;text-transform:uppercase}
+.s-ok{background:#d9f2d0}.s-warn{background:#ffe7a8}.s-bad{background:#f6c3b8}.s-neutral{background:#fff}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1.5px solid var(--line);padding:8px;font:12px/1.4 Consolas,'Courier New',monospace;margin:6px 0}
+code{font:12px Consolas,'Courier New',monospace;word-break:break-all}
+ul{margin:6px 0;padding-left:22px}
+.small{font:12px Arial,sans-serif;color:#4a4036}
+@media print{header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.step{page-break-inside:avoid}body{font-size:12px}main{padding:0 12px}}
+</style></head><body>
+<header><h1>Дело специалиста</h1>
+<p>MARKET COMMAND · шагов: 1 · версия mc_mvp mvp-0.2.2 · ядро freeze-core-1.0</p>
+<p>bundle sha256: e7f96edf41d6d53daa837efc510d7f3041f92b33cf110cd5849dce2700924d13</p></header><main>
+<div class="notice">Не правовая квалификация; сигнал — не доказательство нарушения.</div>
+<p>Дело собрано из результатов функций MVP по шагам сессии. Вердикт и статистика относятся к числовым данным снимка; причины изменения цен и поведение отдельных продавцов не оцениваются.</p>
+<h2>Шаги сессии</h2><table><tr><th>№</th><th>Функция</th><th>Статус</th><th>Хеш результата</th></tr>
+<tr><td>1</td><td><a href="#step1">Проверка утверждения (F5)</a></td><td><span class="chip s-ok">checked</span></td><td><code>sha256:d33bb97ee53c822433b6946845a343a4bccf8644dfb7d9f2bc88a4edc2a002af</code></td></tr>
+</table>
+<section class="step" id="step1"><h3>1. Проверка утверждения (F5) · <span class="chip s-ok">checked</span></h3>
+<p class="small">функция <code>claims_live.check</code></p><p><b>Запрос</b></p><pre>{
+ &quot;direction&quot;: &quot;up&quot;,
+ &quot;magnitude&quot;: 5.0,
+ &quot;period_a&quot;: &quot;2025-03&quot;,
+ &quot;period_b&quot;: &quot;2024-03&quot;,
+ &quot;product&quot;: &quot;Хлеб пшеничный из муки 1-го сорта&quot;,
+ &quot;unit&quot;: &quot;percent&quot;
+}</pre>
+<p><b>Ключевые числа и поля результата</b></p><table><tr><th>что</th><th>значение</th><th>где в результате</th></tr>
+<tr><td>утверждение</td><td>Цена товара «Хлеб пшеничный из муки 1-го сорта» (Республика Узбекистан) в периоде 2025-03 выросла на 5 процент по сравнению с периодом 2024-03. Утверждение составлено по форме F5.</td><td><code>result.claim.text</code></td></tr>
+<tr><td>вердикт</td><td>refuted</td><td><code>result.verdict.status</code></td></tr>
+<tr><td>пересчёт</td><td>2.243046063</td><td><code>result.recomputed.value</code></td></tr>
+<tr><td>единица пересчёта</td><td>процент</td><td><code>result.recomputed.unit</code></td></tr>
+<tr><td>заявленное значение</td><td>5</td><td><code>result.claim.formal.value</code></td></tr>
+<tr><td>оператор</td><td>eq</td><td><code>result.claim.formal.operator</code></td></tr>
+<tr><td>допуск</td><td>0.05</td><td><code>result.claim.formal.tolerance</code></td></tr>
+<tr><td>данные покрывают область</td><td>да</td><td><code>result.coverage.complete</code></td></tr>
+</table>
+<p><b>Хеш</b> (content_hash вердикта): <code>sha256:d33bb97ee53c822433b6946845a343a4bccf8644dfb7d9f2bc88a4edc2a002af</code></p>
+<p><b>Происхождение</b></p><table><tr><th>поле</th><th>значение</th></tr><tr><td>версия mc_mvp</td><td>mvp-0.2.2</td></tr><tr><td>тег ядра</td><td>freeze-core-1.0</td></tr></table><table><tr><th>вход</th><th>путь</th><th>sha256</th><th>примечание</th></tr><tr><td>core_freeze</td><td>protocol/freeze/core_freeze_1_0.json</td><td><code>6f64892afc079f9528ddd3813c0dd80c2a3b5998835aee6371bdb874d2e03532</code></td><td></td></tr><tr><td>observations</td><td>handoffs/w1/siat_1329_observations.json</td><td><code>75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937</code></td><td></td></tr></table><p class="small">прочее происхождение:</p><pre>{
+ &quot;params&quot;: {
+  &quot;form&quot;: {
+   &quot;claim_id&quot;: &quot;clm_form_82159f872d72b379&quot;,
+   &quot;direction&quot;: &quot;up&quot;,
+   &quot;magnitude&quot;: 5.0,
+   &quot;period_a&quot;: [
+    &quot;2025-03&quot;,
+    &quot;2025-03&quot;
+   ],
+   &quot;period_b&quot;: [
+    &quot;2024-03&quot;,
+    &quot;2024-03&quot;
+   ],
+   &quot;product&quot;: &quot;Хлеб пшеничный из муки 1-го сорта&quot;,
+   &quot;qualifier&quot;: &quot;about&quot;,
+   &quot;region&quot;: &quot;Республика Узбекистан&quot;,
+   &quot;tolerance&quot;: 0.05,
+   &quot;unit&quot;: &quot;процент&quot;,
+   &quot;verdict_content_hash&quot;: &quot;sha256:d33bb97ee53c822433b6946845a343a4bccf8644dfb7d9f2bc88a4edc2a002af&quot;,
+   &quot;verdict_id&quot;: &quot;vrd_form_82159f872d72b379&quot;
+  },
+  &quot;proof_engine_version&quot;: &quot;0.2.0&quot;
+ }
+}</pre>
+<p><b>Ограничения шага</b></p><ul><li>реальные данные: подлинность источника проверена только как совпадение наблюдений с доверенной передачей; сырой файл источника и условия его использования движок не проверял</li><li>пересчёт относится к наблюдениям набора: retail_price_stores, Хлеб пшеничный из муки 1-го сорта, Республика Узбекистан, период 2025-03-01..2025-03-31 к периоду 2024-03-01..2024-03-31</li><li>область утверждения (formal.scope) записана человеком по тексту утверждения; движок текст не читает и не проверяет, что область записана верно</li><li>вердикт относится только к числовой величине; причины изменения и правовая квалификация не оцениваются</li><li>Вердикт относится только к числовой величине по данным снимка; это не правовая квалификация, причины изменения цен не оцениваются. Подлинность источника проверена как совпадение с передачей W1, сырой файл siat.stat.uz движок не открывал.</li></ul>
+</section>
+<h2>Общий блок ограничений</h2>
+<ul><li>реальные данные: подлинность источника проверена только как совпадение наблюдений с доверенной передачей; сырой файл источника и условия его использования движок не проверял</li><li>пересчёт относится к наблюдениям набора: retail_price_stores, Хлеб пшеничный из муки 1-го сорта, Республика Узбекистан, период 2025-03-01..2025-03-31 к периоду 2024-03-01..2024-03-31</li><li>область утверждения (formal.scope) записана человеком по тексту утверждения; движок текст не читает и не проверяет, что область записана верно</li><li>вердикт относится только к числовой величине; причины изменения и правовая квалификация не оцениваются</li><li>Вердикт относится только к числовой величине по данным снимка; это не правовая квалификация, причины изменения цен не оцениваются. Подлинность источника проверена как совпадение с передачей W1, сырой файл siat.stat.uz движок не открывал.</li></ul>
+<div class="notice">Не правовая квалификация; сигнал — не доказательство нарушения.</div>
+<p class="small">Числа на экране округлены до 10 значащих цифр; полные значения и результаты шагов — в JSON-пакете (sha256 e7f96edf41d6d53daa837efc510d7f3041f92b33cf110cd5849dce2700924d13).</p></main></body></html>
