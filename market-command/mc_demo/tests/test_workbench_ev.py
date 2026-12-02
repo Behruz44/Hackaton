@@ -111,12 +111,18 @@ def test_menu_item_between_claim_check_and_case() -> None:
     assert FUNCTION["ev"] == "EV"
 
 
-def test_menu_shows_ev_as_ready(jstate: State) -> None:
-    body = page(jstate, {"w.fn": "ev"})
-    item = re.search(r'<button[^>]*data-param="w.fn" data-v="ev"[^>]*>(.*?)</button>', body)
-    assert item is not None
-    assert "Проверить документы" in item.group(1)
-    assert 'class="dev"' not in item.group(1)
+def test_side_menu_has_ev_between_claim_check_and_case(jstate: State) -> None:
+    """Design shell: «Проверить документы» is between «Проверить утверждение» and «Дело», current on its page."""
+    code, _, body, _ = respond(jstate, "/?screen=workbench&w.fn=ev")
+    assert code == 200
+    menu = re.search(r'<nav class="menu".*?</nav>', body, re.DOTALL)
+    assert menu is not None
+    items = re.findall(r'<a class="mi" href="([^"]+)"( aria-current="page")?>.*?<span>(.*?)</span></a>', menu.group(0))
+    titles = [x[2] for x in items]
+    i = titles.index("Проверить документы")
+    assert titles[i - 1:i + 2] == ["Проверить утверждение", "Проверить документы", "Дело"]
+    assert items[i][1]
+    assert "w.fn=ev" in html.unescape(items[i][0])
 
 
 # ---------- journal and case file

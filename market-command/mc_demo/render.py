@@ -202,7 +202,7 @@ LABEL_MAX = 30      # подпись длиннее не ставится у л�
 
 def line_chart(  # noqa: PLR0913 - size is keyword-only, set per screen by the design
         ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], label: str, caption: str = "", *,
-        size: tuple[int, int] = (0, 0)) -> str:
+        size: tuple[int, int] = (0, 0), first: int = 0, legend: bool = True) -> str:
     """Линейный график. series: [(название, {период: Num})]; значение точки берётся из источника числа.
 
     Ось значений подписана наименьшим и наибольшим значением данных (оба — числа с источником), ось времени —
@@ -222,7 +222,7 @@ def line_chart(  # noqa: PLR0913 - size is keyword-only, set per screen by the d
     pad_l = max(PAD_L, 16 + round(longest * TICK_CHAR))
     # поле справа — по самой длинной подписи ряда у конца линии; без подписей — только запас под последнюю дату
     labelled = [t for t, pts in series if pts and not DIGITS & set(t) and len(t) <= LABEL_MAX] \
-        if len(series) <= DIRECT_LABELS else []
+        if len(series) <= DIRECT_LABELS and legend else []   # without a legend the panel heading names the series
     pad_r = max([24] + [24 + round(len(t) * LABEL_CHAR) for t in labelled])
     w, hgt = chart_w - pad_l - pad_r, chart_h - PAD_T - PAD_B
     step = w / max(len(periods) - 1, 1)
@@ -257,7 +257,7 @@ def line_chart(  # noqa: PLR0913 - size is keyword-only, set per screen by the d
     for k, (title, pts) in enumerate(series):
         line = [(xs[per], y(pts[per].sources[0].value)) for per in periods if per in pts]
         if len(line) > 1:
-            out.append(f'<polyline class="ln s{k}" pathLength="1" points="'
+            out.append(f'<polyline class="ln s{k + first}" pathLength="1" points="'
                        + " ".join(f"{a:.1f},{b:.1f}" for a, b in line) + '"/>')
         last = max((per for per in periods if per in pts), default=None)
         for per in periods:
@@ -265,7 +265,7 @@ def line_chart(  # noqa: PLR0913 - size is keyword-only, set per screen by the d
                 n = pts[per]
                 cx, cy = xs[per], y(n.sources[0].value)
                 if not dense or per == last:
-                    out.append(f'<circle class="dot s{k}" r="4" cx="{cx:.1f}" cy="{cy:.1f}"/>')
+                    out.append(f'<circle class="dot s{k + first}" r="4" cx="{cx:.1f}" cy="{cy:.1f}"/>')
                 out.append(f'<circle class="num pt" cx="{cx:.1f}" cy="{cy:.1f}" r="{5 if dense else 10}" tabindex="0" '
                            f'role="button" {attrs(n)}>'
                            f'<title>{"≈" if n.approx else ""}{n.shown}</title></circle>')
@@ -279,11 +279,12 @@ def line_chart(  # noqa: PLR0913 - size is keyword-only, set per screen by the d
             out.append(f'<line class="lead" x1="{lx + 6:.1f}" y1="{ly:.1f}" x2="{pad_l + w + 9:.1f}" y2="{yy:.1f}"/>')
         out.append(f'<text class="end" x="{pad_l + w + 12}" y="{yy + 5:.1f}">{html.escape(title)}</text>')
     out.append("</svg>")
-    legend = "".join(f'<span class="lg"><span class="sw s{k}"></span>{inline(ctx, name(title))}</span>'
-                     for k, (title, _) in enumerate(series))
+    keys = "".join(f'<span class="lg"><span class="sw s{k + first}"></span>{inline(ctx, name(title))}</span>'
+                   for k, (title, _) in enumerate(series))
     single = " single" if len(series) == 1 and ends else ""   # один ряд, подписанный у линии: рамка легенды не нужна
     note = f'<figcaption class="cap">{html.escape(caption)}</figcaption>' if caption else ""
-    return f'<figure class="fig"><div class="legend{single}">{legend}</div>{"".join(out)}{note}</figure>'
+    head = f'<div class="legend{single}">{keys}</div>' if legend else ""   # the design drops it on single-series panels
+    return f'<figure class="fig">{head}{"".join(out)}{note}</figure>'
 
 
 __all__ = ["Badge", "Code", "Ctx", "Date", "Ext", "Label", "Lit", "Masked", "Num", "Small", "Source", "Strong", "Text", "h",

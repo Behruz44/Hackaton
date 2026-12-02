@@ -34,7 +34,7 @@ def _href(ctx: Ctx, **params: str) -> str:
     return html.escape("/?" + urlencode({"lang": ctx.lang, **params}))
 
 
-def _months(last: str, n: int) -> list[str]:
+def months_back(last: str, n: int) -> list[str]:
     """The n months ending with ``last`` (YYYY-MM), oldest first."""
     y, m = int(last[:4]), int(last[5:7])
     out = []
@@ -44,7 +44,7 @@ def _months(last: str, n: int) -> list[str]:
     return list(reversed(out))
 
 
-def _prices(state: State, product: str) -> dict[str, dict]:
+def prices(state: State, product: str) -> dict[str, dict]:
     """Monthly country price rows of one product: {period: row}."""
     m = state.monitor
     if m is None:
@@ -52,7 +52,7 @@ def _prices(state: State, product: str) -> dict[str, dict]:
     return {r["period"]: r for r in m.prices if r["product"] == product and r["region"] == REGION}
 
 
-def _spark(lines: list[list[float | None]], cls: tuple[str, ...], *, base: bool) -> str:
+def spark(lines: list[list[float | None]], cls: tuple[str, ...], *, base: bool) -> str:
     """Sparkline of one or two series on a shared scale; with ``base`` each series starts from 1 (first month)."""
     vals = [v for line in lines for v in line if v is not None]
     if len(vals) < MIN_POINTS:
@@ -75,34 +75,47 @@ def _spark(lines: list[list[float | None]], cls: tuple[str, ...], *, base: bool)
     return "".join(out) + "</svg>"
 
 
-def _relative(rows: dict[str, dict], months: list[str]) -> list[float | None]:
+def relative(rows: dict[str, dict], months: list[str]) -> list[float | None]:
     """Values of the months relative to the first available one (decoration only: no digits are shown)."""
     vals = [rows[m]["value"].value if m in rows else None for m in months]
     first = next((v for v in vals if v), None)
     return [None if v is None or not first else v / first for v in vals]
 
 
-def _status(ctx: Ctx, status: str) -> str:
+def status_chip(ctx: Ctx, status: str) -> str:
+    """Price-transmission status as the design's small chip."""
     label = ctx.t(STATUS_KEY.get(status, "home_st_insufficient"))
     return f'<span class="st {html.escape(status)}">{html.escape(label)}</span>'
 
 
-def _pair_name(state: State, pid: str) -> tuple[str, str] | None:
+def pair_name(state: State, pid: str) -> tuple[str, str] | None:
+    """(product, input) names of a declared real pair."""
     pair = state.real.pairs.get(pid) if state.real is not None else None
     return (pair["product"], pair["input"]) if pair else None
+
+
+def signal_file(state: State):  # noqa: ANN201 - mc_demo.signals.SignalFile or None
+    """The first readable signal file that is not the format example, or None."""
+    return next((x for x in state.signals if not x.error and not x.example), None)
+
+
+def signals_by_pair(state: State) -> dict[str, tuple[int, dict]]:
+    """{pair_id: (index in the signal file, signal)} of the first signal file."""
+    f = signal_file(state)
+    return {s["pair_id"]: (i, s) for i, s in enumerate(f.doc["signals"])} if f is not None else {}
 
 
 def find_block(state: State, ctx: Ctx) -> str:
     """The main finding: the first signalled pair of the first signal file, its counts and its price chart."""
     t = ctx.t
-    f = next((x for x in state.signals if not x.error and not x.example), None)
+    f = signal_file(state)
     if f is None:
         return ""
     found = next(((i, s) for i, s in enumerate(f.doc["signals"]) if s.get("status") == "signal"), None)
     if found is None:
         return ""
     i, sig = found
-    names = _pair_name(state, sig["pair_id"])
+    names = pair_name(state, sig["pair_id"])
     if names is None:
         return ""
     product, source = names
@@ -116,7 +129,7 @@ def find_block(state: State, ctx: Ctx) -> str:
            f'href="{_href(ctx, screen="workbench", **{"w.fn": "inv", "w.pair": sig["pair_id"]})}">'
            f'{html.escape(t("home_find_go"))}{ARROW}</a>'
            f'<a class="btn" href="{_href(ctx, screen="signals")}">{html.escape(t("home_find_all"))}</a></div>')
-    text = (f'<div class="find-t"><p class="find-tag">{_status(ctx, "signal")}<span>'
+    text = (f'<div class="find-t"><p class="find-tag">{status_chip(ctx, "signal")}<span>'
             f'{inline(ctx, spans(*name(product), " ← ", *name(source)))}</span></p>'
             f'<h2 id="find-h">{html.escape(t("home_find_title"))}</h2>'
             f'{p(ctx, lead, cls="find-lead")}{p(ctx, t("home_find_note"), cls="find-note")}{act}</div>')
@@ -125,7 +138,7 @@ def find_block(state: State, ctx: Ctx) -> str:
 
 def _find_chart(state: State, ctx: Ctx, product: str, source: str) -> str:
     m = state.monitor
-    out_rows, in_rows = _prices(state, product), _prices(state, source)
+    out_rows, in_rows = prices(state, product), prices(state, source)
     if m is None or not out_rows or not in_rows:
         return ""
     t = ctx.t
@@ -147,25 +160,25 @@ def _find_chart(state: State, ctx: Ctx, product: str, source: str) -> str:
 def watch_block(state: State, ctx: Ctx) -> str:
     """Watched pairs: last year of both prices (sparkline), the price-transmission check, a link to the analysis."""
     t = ctx.t
-    f = next((x for x in state.signals if not x.error and not x.example), None)
+    f = signal_file(state)
     if f is None or state.monitor is None:
         return ""
     last = max(r["period"] for r in state.monitor.prices)
-    months = _months(last, 12)
+    months = months_back(last, 12)
     rows = []
     for s in f.doc["signals"]:
-        names = _pair_name(state, s["pair_id"])
+        names = pair_name(state, s["pair_id"])
         if names is None:
             continue
         product, source = names
-        spark = _spark([_relative(_prices(state, source), months), _relative(_prices(state, product), months)],
+        line = spark([relative(prices(state, source), months), relative(prices(state, product), months)],
                        ("sp-in", "sp-out"), base=True)
         go = (f'<a class="btn sm minimal" data-pair="{html.escape(s["pair_id"])}" '
               f'href="{_href(ctx, screen="workbench", **{"w.fn": "inv", "w.pair": s["pair_id"]})}">'
               f'{html.escape(t("home_go"))}{ARROW}</a>')
         rows.append(f'<tr class="sg-{html.escape(s["status"])}"><th scope="row"><b>{inline(ctx, name(product))}</b>'
                     f'<small>{inline(ctx, spans(t("home_vs"), " ", *name(source)))}</small></th>'
-                    f'<td class="sp-cell">{spark}</td><td>{_status(ctx, s["status"])}</td>'
+                    f'<td class="sp-cell">{line}</td><td>{status_chip(ctx, s["status"])}</td>'
                     f'<td class="go-cell">{go}</td></tr>')
     if not rows:
         return ""
@@ -189,18 +202,18 @@ def market_block(state: State, ctx: Ctx) -> str:
     if m is None or not m.index or m.kind != "statcom":
         return ""
     last = max(r["period"] for r in m.index)
-    two_years = _months(last, 24)
+    two_years = months_back(last, 24)
     ago = two_years[-13]
     rows = []
     for b in m.baskets:
         by = {r["period"]: r for r in m.index if r["basket"] == b}
         title = m.title(b).split(":")[0]
-        spark = _spark([[by[x]["value"].value if x in by else None for x in two_years]], ("sp-out",), base=False)
+        line = spark([[by[x]["value"].value if x in by else None for x in two_years]], ("sp-out",), base=False)
         cells = []
         for per in (ago, last):
             n = [index_number(ctx, m, by[per], title)] if per in by else spans(t("no_value"))
             cells.append(inline(ctx, [strong(*n)] if per == last and per in by else n))
-        rows.append(f'<tr><th scope="row">{inline(ctx, name(title))}</th><td class="sp-cell">{spark}</td>'
+        rows.append(f'<tr><th scope="row">{inline(ctx, name(title))}</th><td class="sp-cell">{line}</td>'
                     f'<td class="r">{cells[0]}</td><td class="r">{cells[1]}</td></tr>')
     head = (f'<thead><tr><th scope="col">{html.escape(t("home_col_basket"))}</th>'
             f'<th scope="col">{html.escape(t("home_col_two_years"))}</th>'

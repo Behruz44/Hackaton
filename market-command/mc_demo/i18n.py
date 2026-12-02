@@ -45,6 +45,76 @@ S = {
     "menu_journal": ("Журнал исследования", "Tadqiqot jurnali"),
     "menu_limits": ("Качество и границы", "Sifat va chegaralar"),
     "menu_status": ("Состояние и журнал запусков", "Holat va ishga tushirish jurnali"),
+    # «Почему изменилась цена» in the accepted design (RU from the snapshot)
+    "wb_panel": ("Параметры", "Parametrlar"),
+    "wb_head_inv": ("Почему изменилась цена", "Narx nega oʻzgardi"),
+    "wb_lead2_inv": (("Выберите товар и период. Система покажет, как изменились цены, и скажет, можно ли назвать "
+                      "причину — или каких данных для этого не хватает."),
+                     ("Tovar va davrni tanlang. Tizim narxlar qanday oʻzgarganini koʻrsatadi va sababni aytish "
+                      "mumkinmi yoki buning uchun qaysi maʼlumotlar yetishmayotganini aytadi.")),
+    "inv_q_prod": ("Выберите товар", "Tovarni tanlang"),
+    "inv_q_per": ("Выберите период", "Davrni tanlang"),
+    "inv_q_data": ("Есть свои данные? (можно пропустить)", "Oʻz maʼlumotlaringiz bormi? (oʻtkazib yuborish mumkin)"),
+    "inv_more": ("Другие товары", "Boshqa tovarlar"),
+    "inv_end": ("Конец периода", "Davr oxiri"),
+    "inv_ctx_pair": ("Пара", "Juftlik"),
+    "inv_ctx_window": ("Окно", "Oyna"),
+    "inv_ctx_data": ("Данные", "Maʼlumotlar"),
+    "inv_bridge_a": ("За годы наблюдений сырьё дешевело в",
+                     "Kuzatuv yillarida xomashyo arzonlashgan yillik solishtirishlar soni:"),
+    "inv_bridge_b": ("годовых сравнениях, а товар не подешевел в", "; ulardan tovar arzonlashmaganlari:"),
+    "inv_bridge_c": ("из них. Ответ ниже — только про выбранный период.",
+                     ". Quyidagi javob faqat tanlangan davr haqida."),
+    "inv_no_answer": ("Ответа пока нет", "Hozircha javob yoʻq"),
+    "inv_out": ("Цена товара", "Tovar narxi"),
+    "inv_in": ("Цена того, с чем сравниваем", "Solishtirilayotgan narx"),
+    "inv_up": ("выросла на", "oʻsdi:"),
+    "inv_changed": ("изменилась на", "oʻzgardi:"),
+    "inv_for_period": ("за период", "davr uchun"),
+    "inv_why": ("Почему так", "Nega shunday"),
+    "inv_why_noise_limited": ("Изменение слишком маленькое: его нельзя отличить от обычных колебаний цены.",
+                              "Oʻzgarish juda kichik: uni narxning odatiy tebranishlaridan ajratib boʻlmaydi."),
+    "inv_help": ("Что поможет получить ответ", "Javob olishga nima yordam beradi"),
+    "inv_or": ("или", "yoki"),
+    "inv_need_noisy": ("точнее измерить цену товара", "tovar narxini aniqroq oʻlchash"),
+    "inv_real_note": (("На настоящих данных система не выносит окончательный вывод о поведении продавцов: она "
+                       "показывает изменение цен, сигнал и список недостающих данных."),
+                      ("Haqiqiy maʼlumotlarda tizim sotuvchilarning xatti-harakati haqida yakuniy xulosa "
+                       "chiqarmaydi: u narxlar oʻzgarishini, signalni va yetishmayotgan maʼlumotlar roʻyxatini "
+                       "koʻrsatadi.")),
+    "inv_px_title": ("Как менялись цены за период", "Davr davomida narxlar qanday oʻzgardi"),
+    "inv_px_note": (("Средняя цена в магазинах по месяцам выбранного периода. Слева — товар, справа — то, с чем "
+                     "его сравниваем; у каждого графика своя шкала. Нажмите на точку — откроется, откуда число."),
+                    ("Tanlangan davr oylari boʻyicha doʻkonlardagi oʻrtacha narx. Chapda — tovar, oʻngda — u bilan"
+                     " solishtiriladigan narx; har bir grafikning oʻz shkalasi bor. Nuqtani bosing — son qayerdan "
+                     "olingani ochiladi.")),
+    "inv_xmap_title": ("Какие причины ещё возможны", "Yana qanday sabablar boʻlishi mumkin"),
+    "inv_xmap_a": ("Причин, которые данные пока не исключили", "Maʼlumotlar hali istisno qilmagan sabablar"),
+    "inv_xmap_diff": (("Если все они ведут к одному ответу — ответ есть. Если к разным, как здесь, — данных пока "
+                       "мало."),
+                      ("Agar ularning barchasi bitta javobga olib kelsa — javob bor. Agar turli javoblarga, bu "
+                       "yerdagidek, — maʼlumotlar hali kam.")),
+    "inv_xmap_same": ("Если все они ведут к одному ответу — ответ есть.",
+                      "Agar ularning barchasi bitta javobga olib kelsa — javob bor."),
+    "inv_xm_many": (("Оставшиеся объяснения дают разные ответы: по этим данным их не различить, поэтому вывода "
+                     "нет."),
+                    ("Qolgan tushuntirishlar turli javoblar beradi: bu maʼlumotlar boʻyicha ularni farqlab "
+                     "boʻlmaydi, shuning uchun xulosa yoʻq.")),
+    "inv_xm_one": ("Все оставшиеся объяснения ведут к одному ответу.",
+                   "Qolgan barcha tushuntirishlar bitta javobga olib keladi."),
+    "inv_xm_show": ("Показать причины по ответам:", "Sabablarni javoblar boʻyicha koʻrsatish:"),
+    "inv_xm_gone": ("Исключено измерениями", "Oʻlchovlar bilan istisno qilingan"),
+    "inv_expert": ("Как система пришла к ответу: расчёты, план проверки, запись и ограничения",
+                   "Tizim javobga qanday keldi: hisob-kitoblar, tekshirish rejasi, yozuv va cheklovlar"),
+    "inv_plan_note": (("Каких данных не хватает, чтобы различить оставшиеся объяснения, и во что это обойдётся в "
+                       "условных единицах модели."),
+                      ("Qolgan tushuntirishlarni farqlash uchun qaysi maʼlumotlar yetishmaydi va bu modelning "
+                       "shartli birliklarida qanchaga tushadi.")),
+    "inv_plan_conds": ("Условия, при которых ответ определился бы", "Javob aniqlanadigan shartlar"),
+    "inv_plan_c1": ("Недостающие данные", "Yetishmayotgan maʼlumotlar"),
+    "inv_plan_c2": ("Что с ними сейчас", "Ular bilan hozir nima"),
+    "inv_plan_c3": ("Стоимость недостающего", "Yetishmayotganining narxi"),
+    "inv_plan_c4": ("Бюджет", "Byudjet"),
     # home screen of the accepted design (RU from the snapshot)
     "home_lead": ("Главная находка, пары товаров под наблюдением и индекс цен по корзинам.",
                   "Asosiy topilma, kuzatuvdagi tovar juftliklari va savatlar boʻyicha narx indeksi."),

@@ -37,6 +37,7 @@ from mc_report.doc import Masked
 from mc_report.trace_check import PLAIN_NUMBER
 from mc_report.report import STATUS_KIND
 
+from . import inv_view
 from .cases import Rejected
 from .pipeline import _LOCK, Checked, _check
 from .render import (Code, Ctx, Date, Lit, Text, h, inline, kv, name, number, p, plaque, section, spans, strong,
@@ -91,6 +92,21 @@ def _pairs() -> dict[str, dict]:
 @lru_cache(maxsize=64)
 def _windows(pid: str, months: int) -> tuple[str, ...]:
     return tuple(inv.windows(pid, months))
+
+
+def investigation_pairs() -> dict[str, dict]:
+    """Public name of the F4 pair list (used by the screen layout in inv_view)."""
+    return _pairs()
+
+
+def window_months(pid: str, months: int) -> tuple[str, ...]:
+    """Public name of the window end months of a pair (used by the screen layout in inv_view)."""
+    return _windows(pid, months)
+
+
+def dictionary_keys() -> frozenset:
+    """Public name of the dictionary key set (used by the screen layout in inv_view)."""
+    return _keys()
 
 
 @lru_cache(maxsize=1)
@@ -970,23 +986,13 @@ def refusal_hero(ctx: Ctx, r: dict, kind: str = "refusal") -> str:
 
 
 def inv_result(state: State, ctx: Ctx, form: dict, res: dict) -> str:
+    """Result of «Почему изменилась цена» in the design: context, answer card, prices, possible causes, company
+    explanations (EV), then calculations, plan, record and limits folded under «Как система пришла к ответу»."""
     t = ctx.t
     r, key, doc = res["result"], "wbinv", res["docs"]["wbinv"]
-    parts = []
     pair = r.get("pair") or _pairs()[form["pair"]]
     w = r.get("window") or {}
-    months = live_number(ctx, key, doc, "window.months", "investigate.run") if w else None
-    head = kv(ctx, [
-        (t("wb_pair"), spans(name(pair["product"]), " ← ", name(pair["input"]), " ", code(form["pair"]))),
-        (t("wb_window"), spans(Date(w["start"]), " — ", Date(w["end"]), SEP, months, " ", t("wb_months"), SEP,
-                               t("wb_rule_yes") if w.get("declared_rule") else t("wb_rule_no")) if w else None),
-        (t("wb_have"), spans(", ".join(t("wb_data_" + k) for k in form["have"])) if form["have"]
-         else spans(t("wb_have_none"))),
-        (t("wb_entered"), spans(", ".join(t("wb_data_" + k) for k in r.get("entered") or []))
-         if r.get("entered") else None),
-    ], "inlinekv")
-    parts.append(f'<section class="panel wbhead"><p class="big"><span class="badge real">{html.escape(t("real_badge"))}'
-                 f'</span> {html.escape(t("wb_inv_lead"))}</p>{head}{claim_link(ctx, pair, w)}</section>')
+    parts = [inv_view.head_panel(state, ctx, form, res, claim_link(ctx, pair, w))]
     explained = explanations_block(ctx, res["docs"].get("wbexp"))
     if r["status"] != "ok":
         parts.insert(0, refusal_hero(ctx, r))
@@ -995,59 +1001,38 @@ def inv_result(state: State, ctx: Ctx, form: dict, res: dict) -> str:
         if r.get("observed_changes"):
             parts.append(observed_block(ctx, r, key, doc))
         return "".join(parts) + explained
-    v = ctx.v
-    vd = r["verdict"]
-    from .verdicts import hero, verdict_details
-    parts.insert(0, hero(ctx, vd, res["checked"]))
-    # что посчитано
-    rows = []
-    for mid in r["summary"]["executed"]:
-        m = v.typed(mid, "measurement")
-        if m is None:
-            continue
-        o0, o1 = m["result_observation_ids"]
-        change = r["summary"]["changes"][mid]
-        role = t("wb_signal") if change["proxy"] else t("wb_evidence")
-        rows.append([spans(strong(t("wb_var_" + m["variable"])) if ("wb_var_" + m["variable"]) in _keys() else
-                           v.ident(m["variable"]), " ", v.ident(mid)), value(ctx, o0), value(ctx, o1),
-                     value(ctx, change["calculation_id"]), v.codes(change["labels"]), spans(role)])
-    parts.append(section(ctx, t("wb_done_title"), p(ctx, t("wb_done_note"), cls="note") + table(
-        ctx, [t("wb_msr"), t("wb_t0"), t("wb_t1"), t("wb_change"), t("wb_outcome"), t("wb_role")], rows,
-        numeric=(1, 2, 3), cls="data"), numbered=True))
-    alive = live_number(ctx, key, doc, "summary.alive_hypotheses", "investigate.run")
-    parts.append(section(ctx, t("wb_alive_title"), p(ctx, t("wb_alive"), ": ", alive, ". ", t("wb_alive_note")),
-                         numbered=True))
-    parts.append(plan_block(ctx, r, key, doc))
+    parts.append(inv_view.answer_card(ctx, r, pair, res["checked"]))
+    parts.append(inv_view.prices_panel(state, ctx, r))
+    parts.append(inv_view.causes_panel(ctx, r, key, doc))
     parts.append(explained)
-    record = verdict_details(ctx, vd)
-    parts.append(f'<details class="record"><summary>{html.escape(t("real_record_title"))}</summary>{record}</details>')
-    parts.append(section(ctx, t("wb_limits"), ul(ctx, [name(x) for x in r["limits"]]), cls="reallimits"))
+    record = inv_view.record_details(ctx, r["verdict"])
+    expert = (inv_view.done_panel(ctx, r) + inv_view.plan_panel(ctx, r, key, doc)
+              + f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>'
+              f'{html.escape(t("real_record_title"))}</summary>{record}</details>'
+              + section(ctx, t("wb_limits"), ul(ctx, [name(x) for x in r["limits"]]), cls="reallimits"))
+    parts.append(f'<details class="expert more-inv"><summary><span class="pm" aria-hidden="true"></span>'
+                 f'{html.escape(t("inv_expert"))}</summary>{expert}</details>')
     return "".join(parts)
 
 
-def _explanation_row(ctx: Ctx, doc: dict, case: dict, ci: int, k: int) -> list:
-    """One company of the F4 block: its statements, claims with EV statuses and the company status."""
-    comp, base = case["companies"][k], f"cases.{ci}.companies.{k}"
-    said: list = []
-    for s in comp["statements"]:
-        said += [*([" "] if said else []), Code(s["statement_id"]), " ", Date(s["date"]), ": ", *text_of(s["text_ru"])]
-    claims: list = []
-    for c in comp["claims"]:
-        claims += [*(["; "] if claims else []), Code(c["claim_id"]), " — ", *_ev_text(ctx, c, "status_label")]
-    return [spans(Code(comp["company_id"]), " ", *name(comp["name_ru"])),
-            [Code(comp["explanation_type"])] if comp["explanation_type"] else spans("—"), said or spans("—"),
-            _num(ctx, "wbexp", doc, f"{base}.claims_count", ctx.t("wb_exp_claims")), claims or spans("—"),
-            _ev_text(ctx, comp, "status_label")]
-
-
-def _explanation_links(ctx: Ctx, case: dict) -> str:
-    """Links to the EV screen with this case and company chosen (plain GET links, whitelisted parameters)."""
-    links = []
-    for comp in case["companies"]:
-        href = wb_href(ctx, **{"w.fn": "ev", "w.e.case": case["name"], "w.e.co": comp["company_id"]})
-        links.append(f'<a class="go" data-go="ev" href="{href}">{html.escape(ctx.t("wb_exp_to_ev"))} '
-                     f'{inline(ctx, [Code(comp["company_id"])])}</a>')
-    return f'<p>{" ".join(links)}</p>'
+def _explanation_card(ctx: Ctx, case: dict, k: int) -> str:
+    """One company of the F4 block as a card: name, explanation type and company status, its statements, claims
+    with EV statuses and the link to «Проверить документы» with this case and company chosen."""
+    t, comp = ctx.t, case["companies"][k]
+    said = "".join(f'<p class="note">{inline(ctx, spans(Code(s["statement_id"]), " ", Date(s["date"])))}</p>'
+                   f'<p>{inline(ctx, text_of(s["text_ru"]))}</p>' for s in comp["statements"])
+    claims = "".join(f'<li>{inline(ctx, spans(Code(c["claim_id"]), " — ", *_ev_text(ctx, c, "status_label")))}</li>'
+                     for c in comp["claims"])
+    kind = inline(ctx, [Code(comp["explanation_type"])]) if comp["explanation_type"] else ""
+    href = wb_href(ctx, **{"w.fn": "ev", "w.e.case": case["name"], "w.e.co": comp["company_id"]})
+    go = (f'<p><a class="go" data-go="ev" href="{href}">{html.escape(t("wb_exp_to_ev"))} '
+          f'{inline(ctx, [Code(comp["company_id"])])}</a></p>')
+    head = (f'<div class="px-head"><div><small>{html.escape(t("wb_ev_company"))} {kind}</small>'
+            f'<b>{inline(ctx, spans(Code(comp["company_id"]), " ", *name(comp["name_ru"])))}</b></div></div>')
+    status = (f'<p><small class="kd">{html.escape(t("wb_ev_company_status"))}</small><br>'
+              f'<strong>{inline(ctx, _ev_text(ctx, comp, "status_label"))}</strong></p>')
+    return (f'<div class="px-fig">{head}{status}{said}<p class="sub">{html.escape(t("wb_exp_statuses"))}</p>'
+            f'<ul class="claims">{claims}</ul>{go}</div>')
 
 
 def explanations_block(ctx: Ctx, doc: dict | None) -> str:
@@ -1059,12 +1044,9 @@ def explanations_block(ctx: Ctx, doc: dict | None) -> str:
     for ci, case in enumerate(doc["cases"]):
         head = spans(t("wb_ev_case"), " ", *name(case["name"]), ": ",
                      _num(ctx, "wbexp", doc, f"cases.{ci}.claims_count", t("wb_exp_claims")), " ", t("wb_exp_claims"))
-        rows = [_explanation_row(ctx, doc, case, ci, k) for k in range(len(case["companies"]))]
-        header = [t("wb_ev_company"), t("wb_exp_type"), t("wb_exp_said"), t("wb_exp_claims"), t("wb_exp_statuses"),
-                  t("wb_ev_company_status")]
+        cards = "".join(_explanation_card(ctx, case, k) for k in range(len(case["companies"])))
         syn = plaque(ctx, "synthetic", *text_of(case["synthetic_note_ru"])) if case["synthetic"] else ""
-        out.append(syn + p(ctx, *head) + table(ctx, header, rows, numeric=(3,), cls="data")
-                   + _explanation_links(ctx, case))
+        out.append(syn + p(ctx, *head) + f'<div class="px-grid">{cards}</div>')
     return section(ctx, t("wb_exp_title"), p(ctx, t("wb_exp_note"), cls="note") + "".join(out)
                    + p(ctx, *text_of(doc["company_rule_ru"]), cls="note"))
 
@@ -1104,7 +1086,7 @@ def observed_block(ctx: Ctx, r: dict, key: str, doc: dict) -> str:
     body = (p(ctx, t("wb_obs_lead"), cls="note")
             + table(ctx, [t("wb_ent_data"), t("wb_ent_start"), t("wb_ent_end"), t("wb_ent_change"), t("wb_ent_outcome"),
                           t("wb_ent_zone")], rows, numeric=(1, 2, 3, 5), cls="data"))
-    return section(ctx, t("wb_obs_title"), body, numbered=True, cls="entered observed")
+    return section(ctx, t("wb_obs_title"), body, cls="entered observed")
 
 
 def entered_block(ctx: Ctx, r: dict, key: str, doc: dict) -> str:
@@ -1127,7 +1109,7 @@ def entered_block(ctx: Ctx, r: dict, key: str, doc: dict) -> str:
             + table(ctx, [t("wb_ent_data"), t("wb_ent_start"), t("wb_ent_end"), t("wb_ent_change"), t("wb_ent_outcome"),
                           t("wb_ent_zone")], rows, numeric=(1, 2, 3, 5), cls="data")
             + (p(ctx, name(r["entered_note"]), cls="note") if r.get("entered_note") else ""))
-    return section(ctx, t("wb_ent_title"), body, numbered=True, cls="entered")
+    return section(ctx, t("wb_ent_title"), body, cls="entered")
 
 
 @lru_cache(maxsize=1)
@@ -1830,7 +1812,8 @@ def case_link(ctx: Ctx, sid: int | None) -> str:
     if sid is None:
         return ""
     href = wb_href(ctx, **{"w.fn": "case", "w.add": str(sid)})
-    return (f'<p class="addcase"><a class="go" data-go="case-add" href="{href}">{html.escape(ctx.t("wb_case_add"))}'
+    return (f'<p class="addcase"><a class="go" data-go="case-add" href="{href}">{inv_view.PLUS}'
+            f'{html.escape(ctx.t("wb_case_add"))}'
             f'</a> <small class="kd">{html.escape(ctx.t("wb_case_add_note"))}</small></p>')
 
 
@@ -1990,7 +1973,7 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
     ctx = Ctx(lang, view)
     t = ctx.t
     if fn == "inv":
-        controls, main = inv_form(ctx, form), inv_result(state, ctx, form, res)
+        controls, main = inv_view.inv_form(state, ctx, form), inv_result(state, ctx, form, res)
     elif fn == "catalog":
         controls, main = p(ctx, t("wb_cat_note"), cls="note"), catalog_result(ctx, res)
     elif fn == "screen":
@@ -2011,11 +1994,28 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
     if state.selfcheck["result"] != "PASS" and fn != "status":
         banner = (f'<p class="origin-note plaque alarmline"><span class="badge alarm">{html.escape(t("wb_self_fail"))}'
                   f'</span> {html.escape(t("wb_self_fail_note"))}</p>')
-    lead = (f'<header class="wb-lead"><p class="eyebrow"><code>{FUNCTION[fn]}</code> {html.escape(t("wb_title"))}</p>'
-            f'<h2>{html.escape(t("wb_fn_" + fn))}</h2><p class="note">{html.escape(t("wb_lead_" + fn))}</p></header>')
-    side = (f'<aside class="controls panel wb">{h(ctx, 2, t("wb_title"))}{fn_menu(ctx, form, res["docs"]["wbreg"])}'
-            f'<div class="form">{controls}</div></aside>')
     if fn == "case" and isinstance(res["result"], dict):
         journal_case_build(state, res["result"], "build", {k: v for k, v in query.items() if k.startswith("w.")})
-    main = main + step_hash_line(ctx, res["docs"].get("wbstep")) + case_link(ctx, sid)   # вердикт первым (UX, п. 2)
-    return f'<div class="inv wbv">{side}<div class="steps">{banner}{lead}{main}</div></div>' + ctx.origins(record_origin)
+    return frame(ctx, fn, controls, banner + step_hash_line(ctx, res["docs"].get("wbstep")) + main,
+                 case_link(ctx, sid)) + ctx.origins(record_origin)
+
+
+FULL = ("case", "catalog", "status")   # design: these pages have no parameter panel; their note sits in the header
+
+
+def frame(ctx: Ctx, fn: str, controls: str, steps: str, add: str) -> str:
+    """Workbench page frame of the design: header (function code, title, lead, «Добавить в дело»), parameter panel
+    and the result steps. The side menu of the shell replaces the old function list."""
+    t, keys = ctx.t, _keys()
+    title = t("wb_head_" + fn) if ("wb_head_" + fn) in keys else t("wb_fn_" + fn)
+    lead = t("wb_lead2_" + fn) if ("wb_lead2_" + fn) in keys else t("wb_lead_" + fn)
+    full = fn in FULL
+    wide = f'<div class="wide">{controls}</div>' if full and controls else ""
+    actions = f'<div class="actions">{add}</div>' if add else ""
+    head = (f'<header class="wb-lead"><p class="eyebrow"><code>{FUNCTION[fn]}</code> {html.escape(t("wb_title"))}</p>'
+            f'<h2>{html.escape(title)}</h2><div class="lead-r"><p class="note">{html.escape(lead)}</p></div>'
+            f'{wide}{actions}</header>')
+    q3 = " q3" if fn == "inv" else ""
+    side = "" if full else (f'<aside class="controls panel wb"><h2>{html.escape(t("wb_panel"))}</h2>'
+                            f'<div class="form{q3}">{controls}</div></aside>')
+    return f'<div class="inv wbv{" full" if full else ""}">{head}{side}<div class="steps">{steps}</div></div>'
