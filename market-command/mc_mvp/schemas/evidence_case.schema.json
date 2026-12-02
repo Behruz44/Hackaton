@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mc_mvp.evidence_case/0.2",
+  "title": "Кейс EV (Evidence Verification), контракт v0.2.1",
+  "description": "Утверждения компаний, документы, ряды. Числа читаются только как Decimal (json.loads(parse_float=Decimal)). Доли и изменения — в долях (share, ratio); проценты только в тексте.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "case_id", "synthetic", "check_date", "companies", "statements", "documents", "claims"],
+  "properties": {
+    "schema": {"const": "mc_mvp.evidence_case/0.2"},
+    "case_id": {"$ref": "#/$defs/id"},
+    "synthetic": {"type": "boolean"},
+    "synthetic_note_ru": {"type": "string"},
+    "check_date": {"$ref": "#/$defs/date"},
+    "market_context": {"$ref": "#/$defs/market_context"},
+    "companies": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/company"}},
+    "statements": {"type": "array", "items": {"$ref": "#/$defs/statement"}},
+    "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
+    "claims": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/claim"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},
+    "month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"},
+    "date_or_month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"},
+    "text": {"type": "string", "minLength": 1},
+    "unit": {"type": "string", "minLength": 1, "maxLength": 32},
+    "period": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": {"from": {"$ref": "#/$defs/month"}, "to": {"$ref": "#/$defs/month"}}
+    },
+    "geography": {
+      "description": "РД-5 (§C.11.2): обязательна у утверждения, рыночного ряда и документа; сравнение по level и name.",
+      "type": "object", "additionalProperties": false, "required": ["level", "name"],
+      "properties": {"level": {"enum": ["country", "region", "city", "company"]}, "name": {"$ref": "#/$defs/text"}}
+    },
+    "issuer": {
+      "description": "РД-3: self — сама компания; counterparty — поставщик или покупатель; independent — третья сторона; official — государственный орган.",
+      "type": "object", "additionalProperties": false, "required": ["type", "name"],
+      "properties": {"type": {"enum": ["self", "counterparty", "independent", "official"]}, "name": {"$ref": "#/$defs/text"}}
+    },
+    "valued": {
+      "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+      "properties": {"value": {"type": ["number", "null"]}, "unit": {"$ref": "#/$defs/unit"}}
+    },
+    "market_context": {
+      "type": "object", "additionalProperties": false, "required": ["pair_id", "window", "source", "role", "geography"],
+      "properties": {
+        "pair_id": {"$ref": "#/$defs/id"},
+        "window": {
+          "type": "object", "additionalProperties": false, "required": ["start", "end"],
+          "properties": {"start": {"$ref": "#/$defs/month"}, "end": {"$ref": "#/$defs/month"}}
+        },
+        "source": {"$ref": "#/$defs/text"},
+        "role": {"const": "context_only"},
+        "geography": {"$ref": "#/$defs/geography"}
+      }
+    },
+    "company": {
+      "type": "object", "additionalProperties": false, "required": ["company_id", "name_ru", "synthetic"],
+      "properties": {
+        "company_id": {"$ref": "#/$defs/id"},
+        "name_ru": {"$ref": "#/$defs/text"},
+        "synthetic": {"type": "boolean"},
+        "explanation_type": {"type": "string"}
+      }
+    },
+    "statement": {
+      "type": "object", "additionalProperties": false, "required": ["statement_id", "company_id", "date"],
+      "properties": {
+        "statement_id": {"$ref": "#/$defs/id"},
+        "company_id": {"$ref": "#/$defs/id"},
+        "date": {"$ref": "#/$defs/date"},
+        "text_ru": {"type": "string"}
+      }
+    },
+    "integrity_block": {
+      "type": "object", "additionalProperties": false, "required": ["block_id", "declared_total", "lines"],
+      "properties": {
+        "block_id": {"$ref": "#/$defs/id"},
+        "label_ru": {"type": "string"},
+        "declared_total": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/valued"}]},
+        "lines": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "array", "items": {
+              "type": "object", "additionalProperties": false, "required": ["label_ru", "value", "unit"],
+              "properties": {
+                "label_ru": {"$ref": "#/$defs/text"},
+                "value": {"type": ["number", "null"]},
+                "unit": {"$ref": "#/$defs/unit"},
+                "date": {"$ref": "#/$defs/date_or_month"}
+              }
+            }}
+          ]
+        }
+      }
+    },
+    "series": {
+      "type": "object", "additionalProperties": false, "required": ["qty_unit", "price_unit", "rows"],
+      "properties": {
+        "qty_unit": {"type": ["string", "null"]},
+        "price_unit": {"type": ["string", "null"]},
+        "rows": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["month", "qty"],
+          "properties": {
+            "month": {"$ref": "#/$defs/month"},
+            "qty": {"type": ["number", "null"]},
+            "price": {"type": ["number", "null"]},
+            "supplier": {"type": "string"},
+            "row_id": {"type": "string"}
+          }
+        }}
+      }
+    },
+    "document": {
+      "type": "object", "additionalProperties": false,
+      "required": ["doc_id", "company_id", "kind", "date", "synthetic", "issuer", "geography", "integrity"],
+      "properties": {
+        "doc_id": {"$ref": "#/$defs/id"},
+        "company_id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["cost_breakdown", "invoice_series", "supply_contract", "delivery_log", "sales_report", "price_notice"]},
+        "title_ru": {"type": "string"},
+        "date": {"$ref": "#/$defs/date"},
+        "synthetic": {"type": "boolean"},
+        "issuer": {"$ref": "#/$defs/issuer"},
+        "geography": {"$ref": "#/$defs/geography"},
+        "period": {"$ref": "#/$defs/period"},
+        "share_basis": {"enum": ["unit_cost_at_period_start", "unit_cost_at_period_end", "price_at_period_start", "other"]},
+        "fields": {
+          "description": "Скаляры {value, unit}: cost_share.<статья> (share), cost_change.<статья>, supply_change.<что>, sales_change.<что> (ratio); для РД-4 — unit_cost_at_period_start и unit_price_at_period_start в одной денежной единице.",
+          "type": "object",
+          "propertyNames": {"pattern": "^((cost_share|cost_change|supply_change|sales_change)\\.[a-z0-9_]{1,40}|unit_cost_at_period_start|unit_price_at_period_start)$"},
+          "additionalProperties": {"$ref": "#/$defs/valued"}
+        },
+        "series": {"$ref": "#/$defs/series"},
+        "integrity": {"type": "array", "items": {"$ref": "#/$defs/integrity_block"}},
+        "price_before": {"type": "number"},
+        "price_after": {"type": "number"},
+        "price_unit": {"$ref": "#/$defs/unit"},
+        "effective_date": {"$ref": "#/$defs/date"}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "price_notice"}}},
+         "then": {"required": ["price_before", "price_after", "price_unit", "effective_date"]},
+         "else": {"required": ["period"]}},
+        {"if": {"properties": {"kind": {"enum": ["invoice_series", "delivery_log", "sales_report"]}}},
+         "then": {"required": ["series"]}}
+      ]
+    },
+    "metric": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "unit", "period", "operator", "value", "tolerance"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "unit": {"const": "ratio"},
+        "period": {"$ref": "#/$defs/period"},
+        "operator": {"enum": [">=", "<=", "="]},
+        "value": {"type": "number"},
+        "tolerance": {"type": "number", "minimum": 0},
+        "product": {"$ref": "#/$defs/text"},
+        "region": {"type": "string"}
+      }
+    },
+    "requirement": {
+      "type": "object", "additionalProperties": false, "required": ["rule", "doc_kinds"],
+      "properties": {
+        "rule": {"enum": ["value_match", "pass_through_bound", "series_change", "market_context"]},
+        "inputs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "doc_kinds": {"type": "array", "items": {"enum": ["cost_breakdown", "invoice_series", "supply_contract", "delivery_log", "sales_report", "price_notice"]}},
+        "doc_id": {"$ref": "#/$defs/id"},
+        "aggregation": {"enum": ["qty_weighted_price", "sum_qty"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"rule": {"const": "value_match"}}},
+         "then": {"required": ["inputs"], "properties": {"inputs": {"minItems": 1, "maxItems": 1}, "doc_kinds": {"minItems": 1}}}},
+        {"if": {"properties": {"rule": {"const": "pass_through_bound"}}},
+         "then": {"required": ["inputs"], "properties": {"inputs": {"minItems": 2}, "doc_kinds": {"minItems": 1}}}},
+        {"if": {"properties": {"rule": {"const": "series_change"}}},
+         "then": {"required": ["aggregation"], "properties": {"doc_kinds": {"minItems": 1}}}}
+      ]
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["claim_id", "company_id", "statement_id", "type", "text_ru", "metric", "required_evidence", "geography"],
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/id"},
+        "company_id": {"$ref": "#/$defs/id"},
+        "statement_id": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["cost_pass_through", "cost_level", "supply_volume", "demand_change", "market_price_change"]},
+        "scope": {"enum": ["full", "partial"]},
+        "text_ru": {"type": "string"},
+        "geography": {"$ref": "#/$defs/geography"},
+        "metric": {"$ref": "#/$defs/metric"},
+        "required_evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/requirement"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "cost_pass_through"}}},
+         "then": {"required": ["scope"], "properties": {"metric": {"properties": {"operator": {"const": ">="}}}}}},
+        {"if": {"properties": {"type": {"const": "market_price_change"}}},
+         "then": {"properties": {"metric": {"required": ["product"]}}}}
+      ]
+    }
+  }
+}
