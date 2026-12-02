@@ -131,15 +131,15 @@ Offline check on Linux (network namespace with loopback only):
 
 ## Tests and CI
 
-GitHub Actions runs on pull requests to `main` and on pushes to `main`
-(`.github/workflows/ci.yml`; every step runs from `market-command/`):
+GitHub Actions runs on every pull request (pull requests are stacked, each checked against its own base) and on
+pushes to `main` (`.github/workflows/ci.yml`; every step runs from `market-command/`):
 
 | Job | What it checks |
 |---|---|
 | `lint` | `ruff` on the whole codebase (baseline profile), a strict profile on new code, the full rule set on changed lines |
 | `types` | `mypy --strict` on new code |
 | `tests` | the full `pytest` suite |
-| `project` | `scripts/ci.py` (frozen core hashes, fixtures, handoff files, isolation); `mc_demo.check` (every number on every screen matches the computation, 0 violations required); `scripts/demo_script_numbers.py --check` |
+| `project` | `scripts/ci.py` (frozen core hashes, fixtures, handoff files, isolation, layer boundaries: `mc_core` and `mc_mvp` must not import `mc_ai`); `mc_demo.check` (every number on every screen matches the computation, 0 violations required); `scripts/demo_script_numbers.py --check` |
 | `security` | secret scan; publication guard (hashed term lists, raw data, forbidden directories, contacts, machine traces) |
 | `english` | no Cyrillic in commit messages, PR text, Python comments and docstrings, and Markdown on changed lines (interface strings in RU/UZ are allowed) |
 | `windows` | on pushes to `main` only: `run_demo.bat` serves `/health`, and the `mc_demo` tests pass with known platform exceptions listed in `tests/windows_known_failures.txt` |
