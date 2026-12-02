@@ -1,10 +1,10 @@
-"""Независимый эталонный расчёт для Evidence Verification (EV).
+"""Independent reference calculation for Evidence Verification (EV).
 
-Не код EV и не код MARKET COMMAND. Написан по тексту контракта EV v0.1 с правками из 01_EV_ARCHITECTURE_REVIEW.md
-(раздел «Принятое толкование»). Нужен как вторая реализация, а не как истина: эталоны в tests.json
-записаны вручную ДО запуска этого файла, а файл проверяет арифметику этих эталонов.
+Not EV code and not MARKET COMMAND code. Written from the text of EV contract v0.1 with the corrections of
+01_EV_ARCHITECTURE_REVIEW.md (section "Accepted interpretation"). It is a second implementation, not the truth: the
+reference values in tests.json were written by hand BEFORE this file was run, and the file checks their arithmetic.
 
-Запуск (только стандартная библиотека):
+Run (standard library only):
     python -I -X utf8 reference_calc.py <case.json> <tests.json> <siat_1329.csv> <out.json>
 """
 from __future__ import annotations
@@ -17,8 +17,8 @@ from decimal import Decimal, getcontext
 
 getcontext().prec = 28
 D = Decimal
-SUM_TOL = D("0.005")          # контракт: допуск суммы строк 0,5% (порог контракта не меняю)
-SHARE_TOL = D("0.0005")       # доля из строк против заявленной доли: округление до 3 знаков
+SUM_TOL = D("0.005")          # contract: tolerance of the line sum 0.5% (the contract threshold is not changed)
+SHARE_TOL = D("0.0005")       # share from the lines against the declared share: rounding to 3 digits
 NATIONAL = "Республика Узбекистан"
 BANNED = re.compile(r"нарушени|сговор|картел|виновн|qoidabuzar|til biriktir|kartel|aybdor", re.I)
 
@@ -33,15 +33,15 @@ def cmp(op: str, computed: D, value: D, tol: D) -> bool:
     raise ValueError(op)
 
 
-# ---------- целостность документа ----------
+# ---------- document integrity ----------
 
 def integrity(doc: dict, claim: dict) -> list[str]:
-    """Список дефектов; пустой список — документ пригоден."""
+    """List of defects; an empty list means the document is usable."""
     bad = []
     if doc.get("company_id") != claim["company_id"]:
         bad.append("wrong_company")
     period_to = claim["metric"]["period"]["to"]
-    # документ, датированный последним месяцем периода или раньше, не может содержать данные за весь этот месяц
+    # a document dated in the last month of the period or earlier cannot hold data for that whole month
     if doc.get("date", "")[:7] <= period_to:
         bad.append("dated_before_period_end")
     integ = doc.get("integrity")
@@ -81,7 +81,7 @@ def integrity(doc: dict, claim: dict) -> list[str]:
     return bad
 
 
-# ---------- правила ----------
+# ---------- rules ----------
 
 def series_value(doc: dict, month: str, how: str):
     rows = [r for r in doc.get("series", []) if r["month"] == month]
@@ -92,7 +92,7 @@ def series_value(doc: dict, month: str, how: str):
     if how == "qty_weighted_price":
         q = sum(D(str(r["qty_t"])) for r in rows)
         return sum(D(str(r["qty_t"])) * D(str(r["price_per_kg"])) for r in rows) / q
-    if how == "simple_mean_price":           # НЕВЕРНЫЙ способ, только для ловушки в тестах
+    if how == "simple_mean_price":           # WRONG method, only for the trap in the tests
         return sum(D(str(r["price_per_kg"])) for r in rows) / len(rows)
     raise ValueError(how)
 
@@ -171,7 +171,7 @@ def status(checks: list[dict]) -> str:
     return "insufficient_data"
 
 
-# ---------- реальные данные ----------
+# ---------- real data ----------
 
 def load_market(path: str) -> dict:
     out: dict = {}
@@ -187,7 +187,7 @@ def market_change(market: dict, product: str, period: dict):
     return None if a is None or b is None else b / a - 1
 
 
-# ---------- прогон ----------
+# ---------- run ----------
 
 def run_case(case: dict, market: dict) -> dict:
     docs = {d["doc_id"]: d for d in case["documents"]}
@@ -245,12 +245,12 @@ def main(case_path, tests_path, csv_path, out_path):
         n_ok += ok
         report["tests"].append({"id": t["id"], "expected": t["expected"], "got_status": got, "got_computed": fmt(comp),
                                 "agree": ok})
-    # ловушка: невзвешенное среднее цены по B-D2
+    # trap: unweighted mean price of B-D2
     docs = {d["doc_id"]: d for d in case["documents"]}
     a = series_value(docs["B-D2"], "2025-10", "simple_mean_price")
     b = series_value(docs["B-D2"], "2026-10", "simple_mean_price")
     report["trap_unweighted_B_D2"] = fmt(b / a - 1)
-    # синхронность цен (наблюдение, не статус)
+    # price synchronicity (an observation, not a status)
     report["price_notices"] = {d["doc_id"]: fmt(D(str(d["price_after"])) / D(str(d["price_before"])) - 1)
                                for d in case["documents"] if d["kind"] == "price_notice"}
     text = json.dumps(report, ensure_ascii=False)

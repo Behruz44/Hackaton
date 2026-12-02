@@ -49,8 +49,8 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
    of the kind a rule needs -> `no_document` (T16). This code is not yet in the ag01 result schema 0cfcc26, so
    `test_expected_codes_are_schema_codes[null_reason]` fails until ag01 adds it.
 3. **Contract (§C.12.2):** `period` plus `valid_from`/`valid_to`, `fields: {}`.
-4. **Geography:** the series is `market_context.geography = {country, "Республика Узбекистан"}`; documents and
-   claims of A, B and C-C1 are `{company, "<name>"}`; C-C2 is `{city, "Н"}`. Statements have no geography: the
+4. **Geography:** the series is `market_context.geography = {country, <Republic of Uzbekistan>}`; documents and
+   claims of A, B and C-C1 are `{company, "<name>"}`; C-C2 is `{city, <city N>}` (values in Russian in the cases). Statements have no geography: the
    contract does not require it.
 5. **Price notices** `A-N1`, `B-N1`, `C-N1` (`price_notice`) are added for the §C.7.2 observation (N03). They take
    no part in the rules.
@@ -97,6 +97,6 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
 | T20 | rewritten: August to August -0.333333, the company's own log -> `insufficient_data` (`issuer_self_only`) | `T_TABLE` |
 | T21, T22 | rewritten: status = F5 verdict translated by the RD-1 table (F5 is called in the test) | `test_T21_T22_...` |
 | T24 | kept: 18% against 11.287% -> `contradicted`; 5430 / 18.04% appear nowhere | `test_weighted_average_18_vs_11_3` |
-| N01, N02 | stricter: the §C.8.3 list without exceptions plus "вина" | `test_no_banned_words` (30 cases), `test_company_text_not_copied` |
-| N03 | observation "не доказательство координации" (`code: observation`) | `test_case_summary` |
+| N01, N02 | stricter: the §C.8.3 list without exceptions plus the Russian word for "guilt" | `test_no_banned_words` (30 cases), `test_company_text_not_copied` |
+| N03 | observation "not evidence of coordination" (Russian text in the output, `code: observation`) | `test_case_summary` |
 | N04, N05, N06 | kept | `test_N04...`, `test_N05...`, `test_N06...` |

@@ -1,142 +1,167 @@
-# QA 04-A — независимая проверка базового снимка на Windows
+# QA 04-A — independent check of the base snapshot on Windows
 
-Проверяющий: Agent 04 (Independent QA). Дата: 2026-12-01. Цель — найти дефекты, а не подтвердить готовность.
-Код продукта не менялся.
+Reviewer: Agent 04 (Independent QA). Date: 2026-12-01. Goal: find defects, not confirm readiness. Product code was not
+changed. Interface strings are quoted in English translation; the originals are in the evidence files.
 
-## Что проверялось
+## What was checked
 
-- Пакет `incoming/MARKET_COMMAND_mvp_674cacf298.zip`, SHA-256 `e62d8aeb49181a8f0bde0498ca5ba4427f4569c95d7529e04db9f24d4ff2b6cd` — совпал с ожидаемым.
-- Сборка: `674cacf298 (BUILD.json)`, mvp-0.2.2, ядро freeze-core-1.0, Python 3.13.7.
-- Своя чистая распаковка: `WS\lab\tmp\ag04\unpack\MARKET_COMMAND_mvp_674cacf298\`. В архиве нет имён с `..`, абсолютных путей и `:`.
-- `MANIFEST.sha256` до pytest: 2565/2565 OK, в архиве 2566 файлов (2565 + сам манифест). Повторная сверка после
-  `run_demo.bat`, `mc_demo.check` и пути пользователя — снова 2565/2565 OK
+- Package `incoming/MARKET_COMMAND_mvp_674cacf298.zip`, SHA-256
+  `e62d8aeb49181a8f0bde0498ca5ba4427f4569c95d7529e04db9f24d4ff2b6cd`, equal to the expected one.
+- Build: `674cacf298 (BUILD.json)`, mvp-0.2.2, core freeze-core-1.0, Python 3.13.7.
+- Own clean unpack: `WS\lab\tmp\ag04\unpack\MARKET_COMMAND_mvp_674cacf298\`. The archive has no names with `..`, no
+  absolute paths and no `:`.
+- `MANIFEST.sha256` before pytest: 2565/2565 OK; the archive holds 2566 files (2565 plus the manifest itself). A second
+  check after `run_demo.bat`, `mc_demo.check` and the user path: again 2565/2565 OK
   (`evidence/qa/04A/manifest_check_before.txt`).
-- Все тяжёлые шаги шли через `lab\tools\heavy.py`, по одному. Когда слот был занят, повтор по правилу: ждать 60 с и запускать снова.
-  Python проекта — `lab\venv` (кроме `run_demo.bat`, который создаёт свой `.venv`).
+- Every heavy step ran through `lab\tools\heavy.py`, one at a time. When the slot was busy, the rule was to wait 60 s
+  and start again. Project Python: `lab\venv` (except `run_demo.bat`, which creates its own `.venv`).
 
-## Итог по пунктам
+## Result per item
 
-| № | Пункт | Итог | Команда / доказательство |
+| # | Item | Result | Command / evidence |
 |---|---|---|---|
-| 1 | `run_demo.bat`: «Сборка» и «Самопроверка» на странице состояния | **PASS** | `heavy.py … -- python -I -X utf8 lab/tools/demo_probe.py <распаковка> lab/tmp/ag04/out/run_demo 8771`. Health через 6,6 с (включая создание `.venv` и офлайн-установку pip). Строки страницы: «Самопроверка пройдена», «Сборка 674cacf298 (BUILD.json)». Вывод сервера: `mc_demo: самопроверка PASS: заморозка — без изменений; данные 5/5; модули функций готовы 7/7; ядро freeze-core-1.0, mc_mvp mvp-0.2.2`. rc 0, 8,4 с. Лог `logs/ag04_run_demo.log`, снимки `run_demo/status_1280.png`, `run_demo/status_1920.png` |
-| 2 | `python -m mc_demo.check --sample 12` | **PASS** | `heavy.py … -- lab/venv/Scripts/python.exe -m mc_demo.check --sample 12` (cwd `market-command`). Последняя строка: `PASS: вариантов проверено 108, состояний экранов 139, чисел сверено 12577, нарушений 0`. rc 0, 74,2 с. Лог `logs/ag04_demo_check.log` |
-| 3 | Полный pytest | **FAIL** | `heavy.py … -- lab/venv/Scripts/python.exe -m pytest -q -p no:cacheprovider -rfEs --junitxml=…`. Последняя строка: `32 failed, 2800 passed, 26 skipped in 1329.40s (0:22:09)`, rc 1, минимум свободной памяти 1,82 ГБ. FAIL прогона: **12 — ограничения Windows (КТ-1), 20 — сбой запуска процессов (среда)**. См. раздел «Разбор падений pytest». Лог `pytest/ag04_pytest_full.log`, junit `pytest/pytest_junit.xml` |
-| 4 | Путь пользователя: каталог → мониторинг (пара `bread_flour1`) → разбор ситуации с объёмом и маржой → утверждение «Цена на хлеб выросла на 5% с марта 2024 по март 2025» со страницы пары → «Добавить в дело» → `/case.html`, `/case.json` | **PASS** (пройден автоматически, не вручную) | `heavy.py … -- python -I -X utf8 userpath.py <market-command> lab/venv/Scripts/python.exe <out> 8772 9333`. Шаги A1–A8 — PASS, подробности ниже. Лог `logs/ag04_userpath.log`, снимки `userpath/A01…A08_*.png` |
-| 5 | Текст «Цена на бананы выросла на 5% с марта 2024 по март 2025» со страницы пары хлеба даёт отказ, а не проверку хлеба | **PASS** | Ответ: «Отказ: ответ не выдан — поле product: выберите товар». В разборе: «товар не выбран: «бананы» — такого товара нет в каталоге снимка». Товар пары не подставлен. Снимок `userpath/B01_claim_bananas_from_bread_pair.png`, текст `userpath/B01_view.txt` |
-| 6 | Режим демонстрации, шаги 1–6 | **PASS** (с находкой M-1) | Шаги 1→6 пройдены кнопкой «Дальше» (`a[data-go=demo-next]`). Ошибок и отказов белого списка нет. На шаге 6 есть ссылки `/case.html` и `/case.json`. Снимки `userpath/C01…C06_*.png` |
-| 7 | В журнале есть записи DEMO | **PASS** | В `userpath/runs.jsonl` 6 записей DEMO, шаги 1–6. Все записи по функциям: F9 — 1, F1 — 3, F3 — 2, F4 — 10, F5 — 6, F7 — 11, DEMO — 6. Записи видны на экране F9 (`userpath/D01_status_journal.png`) |
-| 8 | F9: самопроверка при старте | **PASS** | Строка `самопроверка PASS` в выводе сервера. Первая строка журнала — `F9`, `event=server_start`, `selfcheck=PASS`, записана до первого запроса |
-| 9 | F9: самопроверка ловит подмену (на копии распаковки, без журнала) | **PASS** | `heavy.py … -- python -I -X utf8 tamper.py …`. (а) Один LF→CRLF в `data/tidy/siat_1329_20261125.csv` → `самопроверка FAIL: заморозка — изменено 1, нет 0; данные 4/5` и строка «ВНИМАНИЕ…». (б) Добавлена строка в `mc_core/__init__.py` → `самопроверка FAIL: заморозка — изменено 1`. В обоих случаях на F4 есть плашка-предупреждение. Файлы `tamper/tamper_results.json`, `logs/ag04_tamper.log` |
-| 10 | F9: журнал запусков | **PASS** | См. пункты 7–8. Отметки «в деле» и сборки дела пишутся как F7 |
-| 11 | F9: отказ на мусорном вводе (битые параметры, длинный адрес, не-GET) | **FAIL** (63 из 64 как ожидалось) | 64 случая, `userpath/F9_garbage_input.json`. Все отказы, кроме одного, пришли с ожидаемым кодом. 400: неизвестный экран, тема, язык; повтор параметра; параметр без `=`; пустое имя; битый UTF-8 и `%`; 25 параметров; значение длиннее 200 знаков; значения вне белого списка у пары, окна, длины, чисел, NaN, шага демо и шага дела; текст длиннее 500 знаков; управляющий знак и U+2028; неизвестные поля и параметры; `/health`, `/case.*` и `/origin` с параметрами; чужой Host и Host без порта. 404: `..` в пути шрифта и `/view`. 414: адрес 4001 и 70000 знаков. 405: POST, PUT, DELETE, PATCH, OPTIONS, HEAD. 501: TRACE, CONNECT, FOO. 431: 101 заголовок, заголовок 70000 знаков. 400/505 (ответ без строки статуса, по журналу сервера): мусорная строка запроса и HTTP/9.9. Расхождение одно — абсолютный адрес в строке запроса даёт 200 (находка L-1). После всего `/health` → 200 ok. Ответов 500 и строк «сбой при обработке» нет. Единственная трассировка в журнале сервера — `ConnectionResetError` в stdlib, когда скрипт снял Chrome; это не сбой продукта |
+| 1 | `run_demo.bat`: "Build" and "Self-check" on the status page | **PASS** | `heavy.py … -- python -I -X utf8 lab/tools/demo_probe.py <unpack> lab/tmp/ag04/out/run_demo 8771`. Health after 6.6 s (including the `.venv` creation and the offline pip install). Page lines: "Self-check passed", "Build 674cacf298 (BUILD.json)". Server output: self-check PASS, freeze unchanged, data 5/5, function modules ready 7/7, core freeze-core-1.0, mc_mvp mvp-0.2.2. rc 0, 8.4 s. Log `logs/ag04_run_demo.log`, screenshots `run_demo/status_1280.png`, `run_demo/status_1920.png` |
+| 2 | `python -m mc_demo.check --sample 12` | **PASS** | `heavy.py … -- lab/venv/Scripts/python.exe -m mc_demo.check --sample 12` (cwd `market-command`). Last line: PASS, 108 variants checked, 139 screen states, 12577 numbers matched, 0 violations. rc 0, 74.2 s. Log `logs/ag04_demo_check.log` |
+| 3 | Full pytest | **FAIL** | `heavy.py … -- lab/venv/Scripts/python.exe -m pytest -q -p no:cacheprovider -rfEs --junitxml=…`. Last line: `32 failed, 2800 passed, 26 skipped in 1329.40s (0:22:09)`, rc 1, lowest free memory 1.82 GB. Failures of the run: **12 Windows limitations (KT-1), 20 process start failures (environment)**. See "pytest failures". Log `pytest/ag04_pytest_full.log`, junit `pytest/pytest_junit.xml` |
+| 4 | User path: catalog → monitoring (pair `bread_flour1`) → situation analysis with volume and margin → claim "The price of bread rose by 5% from March 2024 to March 2025" from the pair page → "Add to case" → `/case.html`, `/case.json` | **PASS** (automated, not manual) | `heavy.py … -- python -I -X utf8 userpath.py <market-command> lab/venv/Scripts/python.exe <out> 8772 9333`. Steps A1–A8 PASS, details below. Log `logs/ag04_userpath.log`, screenshots `userpath/A01…A08_*.png` |
+| 5 | The text "The price of bananas rose by 5% from March 2024 to March 2025" from the bread pair page is refused, not checked as bread | **PASS** | Answer: refusal, no answer given, field product: choose a product. Analysis: product not chosen, "bananas" is not in the snapshot catalog. The pair's product was not substituted. Screenshot `userpath/B01_claim_bananas_from_bread_pair.png`, text `userpath/B01_view.txt` |
+| 6 | Demonstration mode, steps 1–6 | **PASS** (with finding M-1) | Steps 1→6 passed with the "Next" button (`a[data-go=demo-next]`). No errors and no whitelist refusals. Step 6 has the links `/case.html` and `/case.json`. Screenshots `userpath/C01…C06_*.png` |
+| 7 | The journal has DEMO entries | **PASS** | `userpath/runs.jsonl` has 6 DEMO entries, steps 1–6. All entries by function: F9 — 1, F1 — 3, F3 — 2, F4 — 10, F5 — 6, F7 — 11, DEMO — 6. Entries are visible on the F9 screen (`userpath/D01_status_journal.png`) |
+| 8 | F9: self-check at start | **PASS** | Line "self-check PASS" in the server output. First journal line: `F9`, `event=server_start`, `selfcheck=PASS`, written before the first request |
+| 9 | F9: the self-check catches tampering (on a copy of the unpack, without journal) | **PASS** | `heavy.py … -- python -I -X utf8 tamper.py …`. (a) One LF→CRLF in `data/tidy/siat_1329_20261125.csv` → self-check FAIL: freeze changed 1, missing 0; data 4/5, and a warning line. (b) A line added to `mc_core/__init__.py` → self-check FAIL: freeze changed 1. In both cases F4 shows the warning banner. Files `tamper/tamper_results.json`, `logs/ag04_tamper.log` |
+| 10 | F9: run journal | **PASS** | See items 7–8. "In case" marks and case builds are written as F7 |
+| 11 | F9: refusal on garbage input (broken parameters, long address, non-GET) | **FAIL** (63 of 64 as expected) | 64 cases, `userpath/F9_garbage_input.json`. All refusals but one came with the expected code. 400: unknown screen, theme, language; repeated parameter; parameter without `=`; empty name; broken UTF-8 and `%`; 25 parameters; value longer than 200 characters; values outside the whitelist for pair, window, length, numbers, NaN, demo step and case step; text longer than 500 characters; control character and U+2028; unknown fields and parameters; `/health`, `/case.*` and `/origin` with parameters; foreign Host and Host without port. 404: `..` in the font path and `/view`. 414: address of 4001 and 70000 characters. 405: POST, PUT, DELETE, PATCH, OPTIONS, HEAD. 501: TRACE, CONNECT, FOO. 431: 101 headers, a header of 70000 characters. 400/505 (answer without a status line, per the server journal): garbage request line and HTTP/9.9. The one difference: an absolute address in the request line gives 200 (finding L-1). After everything `/health` → 200 ok. No 500 answers and no "processing failure" lines. The only traceback in the server journal is a `ConnectionResetError` in the stdlib when the script closed Chrome; not a product failure |
 
-## Путь пользователя (пункт 4): как проверено и что это не доказывает
+## User path (item 4): how it was checked and what it does not prove
 
-**Путь пройден автоматически, не вручную.** Интерактивного браузера не было. Скрипт `evidence/qa/04A/userpath.py`
-запускает сервер (`python -m mc_demo.serve --port 8772 --journal <out>/runs.jsonl`) и headless Chrome
-(`--remote-debugging-port`, профиль в `lab\tmp\ag04`). Страницей он управляет через CDP, сценарий страницы при этом работает настоящий:
+**The path was run automatically, not by hand.** There was no interactive browser. The script
+`evidence/qa/04A/userpath.py` starts the server (`python -m mc_demo.serve --port 8772 --journal <out>/runs.jsonl`) and
+headless Chrome (`--remote-debugging-port`, profile in `lab\tmp\ag04`). It drives the page over CDP while the page's
+own script runs:
 
-- нажатие — `element.click()`, срабатывает обработчик `click` страницы;
-- ввод — фокус, затем `Input.insertText` и потеря фокуса, срабатывает обработчик `change` (`fetch /view/…`, `history.replaceState`);
-- ссылки `a.go` — полный переход по адресу.
+- click: `element.click()`, the page's `click` handler fires;
+- input: focus, then `Input.insertText` and blur, the page's `change` handler fires (`fetch /view/…`,
+  `history.replaceState`);
+- `a.go` links: full navigation to the address.
 
-Сервер и Chrome останавливаются в том же вызове `heavy.py`.
+The server and Chrome stop within the same `heavy.py` call.
 
-Шаги и результаты:
+Steps and results:
 
-- **A1.** Каталог F1 открыт.
-- **A2.** «Обзор всех пар» (F3): есть ссылка «Исследовать эту пару» для `bread_flour1`. Слово «мониторинг» из задания я понял как этот экран; верхнюю вкладку «Мониторинг» отдельно не проходил.
-- **A3.** Расследование F4: `w.pair=bread_flour1&w.len=12&w.end=2026-10`.
-- **A4.** Отметки «объём продаж» и «доля маржи», затем ввод 1200 → 1100 и 0,2 → 0,3. Адрес содержит все 6 параметров. На странице «Введено специалистом», изменения −8,33 % и +0,10 доли. Ядро отказывает: на несинтетических данных определённый вердикт запрещён.
-- **A5.** «Проверить утверждение по этой паре»: в ссылке товар пары, период A = 2026-10, период B = 2025-10.
-- **A6.** Ввод текста. Разбор: товар «Хлеб пшеничный из муки 1-го сорта», A = 2025-03, B = 2024-03, 5 %, «выросла». Текст сильнее значений ссылки. Вердикт `refuted` («Число расходится с пересчётом»), хеш шага `sha256:d33bb97e…`.
-- **A7.** «Добавить в дело» (`w.fn=case&w.add=9`): «Дело собрано, шагов в деле: 1».
-- **A8.** `/case.html` → 200 (10494 Б), `/case.json` → 200 (16273 Б): `status=ok`, один шаг `claims_live.check` с тем же хешем. Файлы `userpath/case.html`, `userpath/case.json`, снимок `A08_case_html.png`.
+- **A1.** Catalog F1 opened.
+- **A2.** "Overview of all pairs" (F3): there is an "Investigate this pair" link for `bread_flour1`. I read
+  "monitoring" in the task as this screen; the top "Monitoring" tab was not walked separately.
+- **A3.** Investigation F4: `w.pair=bread_flour1&w.len=12&w.end=2026-10`.
+- **A4.** Marks "sales volume" and "margin share", then input 1200 → 1100 and 0.2 → 0.3. The address holds all 6
+  parameters. The page shows "Entered by the specialist", changes −8.33% and +0.10 share. The core refuses: a definite
+  verdict on non-synthetic data is forbidden.
+- **A5.** "Check a claim on this pair": the link carries the pair's product, period A = 2026-10, period B = 2025-10.
+- **A6.** Text input. Parse: product "Wheat bread from first-grade flour", A = 2025-03, B = 2024-03, 5%, "rose". The
+  text overrides the link values. Verdict `refuted` ("the number differs from the recomputation"), step hash
+  `sha256:d33bb97e…`.
+- **A7.** "Add to case" (`w.fn=case&w.add=9`): "Case built, steps in case: 1".
+- **A8.** `/case.html` → 200 (10494 B), `/case.json` → 200 (16273 B): `status=ok`, one step `claims_live.check` with
+  the same hash. Files `userpath/case.html`, `userpath/case.json`, screenshot `A08_case_html.png`.
 
-**Чего автоматический путь не доказывает:**
+**What the automated path does not prove:**
 
-- удобство и понятность для человека;
-- работу мышью и клавиатурой в окне с интерфейсом (фокус, порядок Tab, скорость реакции);
-- поведение в других браузерах, на другом масштабе и с другими системными шрифтами;
-- что снимок headless совпадает с видом в обычном окне;
-- открытие `/case.html` из файла, сохранённого на диск.
+- usability and clarity for a person;
+- work with mouse and keyboard in a window with the interface (focus, Tab order, response time);
+- behaviour in other browsers, at another zoom and with other system fonts;
+- that the headless screenshot matches the look in a normal window;
+- opening `/case.html` from a file saved to disk.
 
-Все переходы шли с точными CSS-селекторами. Если элемент выглядит иначе, но селектор совпал, скрипт этого не заметит.
+All navigation used exact CSS selectors. If an element looks different but the selector matched, the script does not
+notice.
 
-## Разбор падений pytest (пункт 3)
+## pytest failures (item 3)
 
-Разбор 32 падений сделал ведущий (`WS\board\logs\S4_ag04_extra_failures.txt`). Я сверил его со своим junit выборочно.
+The 32 failures were analysed by the lead (`WS\board\logs\S4_ag04_extra_failures.txt`). I compared it with my junit
+on a sample.
 
-- **12 — ограничения Windows, те же, что в КТ-1** (`WS\board\KT-1.md`): CRLF при записи текста — 4, symlink WinError 1314 — 3,
-  имя файла не UTF-8 — 1, тест только для Linux — 1, требуют разбора — 3. По списку ведущего все 12 воспроизвелись.
-- **20 — сбой запуска дочерних процессов (среда):** 16 × код 3221225794 (0xC0000142, STATUS_DLL_INIT_FAILED), в том числе
-  `git rev-parse` с тем же кодом; 2 × `BrokenProcessPool`; 1 × пустой stdout CLI (`test_cli_json`). В это время системе
-  не хватало памяти: Claude Code останавливал фоновые задачи. Сам прогон дошёл до конца.
-- Сам проверил по `pytest/pytest_junit.xml`:
+- **12 Windows limitations, the same as in KT-1** (`WS\board\KT-1.md`): CRLF when writing text — 4, symlink WinError
+  1314 — 3, file name not UTF-8 — 1, Linux-only test — 1, need analysis — 3. Per the lead's list, all 12 reproduced.
+- **20 child process start failures (environment):** 16 × code 3221225794 (0xC0000142, STATUS_DLL_INIT_FAILED),
+  including `git rev-parse` with the same code; 2 × `BrokenProcessPool`; 1 × empty CLI stdout (`test_cli_json`). The
+  system was short of memory at the time: Claude Code was stopping background tasks. The run itself completed.
+- Checked myself in `pytest/pytest_junit.xml`:
   - `mc_mvp.tests.test_claims_live::test_frozen_core_untouched` — `3221225794`;
-  - `mc_mvp.tests.test_demo_script_numbers::test_recorded_numbers_equal_a_live_recomputation` — `git rev-parse HEAD` с кодом `3221225794`;
+  - `mc_mvp.tests.test_demo_script_numbers::test_recorded_numbers_equal_a_live_recomputation` — `git rev-parse HEAD`
+    with code `3221225794`;
   - `mc_devsim.tests.test_oracle::test_cached_table_matches_recomputation` — `BrokenProcessPool`;
-  - `mc_verify.tests.test_cli_and_evidence::test_cli_json` — `JSONDecodeError: Expecting value: line 1 column 1 (char 0)`.
+  - `mc_verify.tests.test_cli_and_evidence::test_cli_json` — `JSONDecodeError: Expecting value: line 1 column 1
+    (char 0)`.
 
-  Это совпадает с разбором ведущего.
-- Вывод: прогон — FAIL. Дефектов продукта среди 20 лишних падений не видно, но под нормальной нагрузкой я их не перепроверял:
-  новый тяжёлый прогон не разрешён.
+  This agrees with the lead's analysis.
+- Conclusion: the run is FAIL. No product defects are visible among the 20 extra failures, but I did not recheck them
+  under normal load: a new heavy run was not allowed.
 
-### Распаковка после pytest
+### The unpack after pytest
 
-`sha256sum -c MANIFEST.sha256`: не OK — **107 из 2565 файлов**:
+`sha256sum -c MANIFEST.sha256`: not OK — **107 of 2565 files**:
 
-- 105 в `market-command/fixtures/`;
-- 2 в `market-command/evidence/mvp/data/` (`catalog.json`, `cost_datasets.json`).
+- 105 in `market-command/fixtures/`;
+- 2 in `market-command/evidence/mvp/data/` (`catalog.json`, `cost_datasets.json`).
 
-Все 107 совпадают с исходником из zip после замены CRLF→LF. Других отличий нет. Файлы самопроверки
-(`data/tidy`, `handoffs/w1`, `handoffs/w3`, `mc_model/real_pairs.json`) не затронуты.
-Подробности — `evidence/qa/04A/manifest_check_after_pytest.txt`.
+All 107 equal the source in the zip after a CRLF→LF replacement. No other differences. The self-check files
+(`data/tidy`, `handoffs/w1`, `handoffs/w3`, `mc_model/real_pairs.json`) are untouched. Details:
+`evidence/qa/04A/manifest_check_after_pytest.txt`.
 
-## Находки
+## Findings
 
-Critical и High нет.
+No Critical and no High.
 
-- **M-1 (Medium). Дело демонстрации содержит шаги, которые не из этой демонстрации.**
-  - Что видно: на шаге 6 заголовок «Дело собрано из шагов этой демонстрации» и «5 шагов в пакете». Но шаг 1 пакета — утверждение о хлебе, которое пользователь отметил «в деле» до запуска демонстрации (тот же хеш `sha256:d33bb97e…`, запрос A = 2025-03, B = 2024-03). Из самой демонстрации только 4 шага: F3, F4, F4 с данными, F5.
-  - Причина: на шаге 6 из дела снимаются только отметки прошлого прогона демонстрации (`state.demo_marked`); отметки, которые пользователь поставил вручную, остаются.
-  - Где: `mc_demo/workbench.py:1674-1683`; текст заголовка — `mc_demo/i18n.py:842` (`dm_case`), вывод — `mc_demo/demo_mode.py:389`.
-  - Риск: на показе жюри в «дело демонстрации» попадают посторонние шаги, а заголовок и число шагов неверны.
-  - Доказательство: `userpath/case_after_demo.json`, `userpath/C06_demo_step6.png`.
-  - Воспроизведение: отметить любой шаг в деле, затем пройти демонстрацию 1→6.
-- **L-1 (Low). Абсолютный адрес в строке запроса принимается.**
-  - Что видно: `GET http://evil.example/ HTTP/1.1` с правильным `Host` → 200 и полная страница. Часть адреса до пути отбрасывается молча.
-  - Где: `mc_demo/serve.py:72` (`urlsplit(target)`, используется только `.path` и `.query`), проверка в `serve.py:127-136`.
-  - Риск: невелик, потому что `Host` проверяется в `serve.py:122-125`. Но строгий отказ на мусорном вводе нарушен.
-- **L-2 (Low, интерфейс). Обрезка таблиц при ширине 1280–1366.**
-  - Что видно: обрезаны столбец хешей в «Состояние и журнал» и «Дело» и правые столбцы таблицы «Наблюдённые цены в окне» F4 («Изм…», «проце…»).
-  - Доказательство: `run_demo/status_1280.png`, `userpath/A04_investigation_with_volume_margin.png`, `userpath/A07_case_after_add.png`.
+- **M-1 (Medium). The demonstration case holds steps that are not from this demonstration.**
+  - What is seen: step 6 has the heading "Case built from the steps of this demonstration" and "5 steps in the
+    package". But step 1 of the package is the bread claim that the user marked "in case" before the demonstration
+    (same hash `sha256:d33bb97e…`, request A = 2025-03, B = 2024-03). Only 4 steps come from the demonstration: F3,
+    F4, F4 with data, F5.
+  - Cause: on step 6 only the marks of the previous demonstration run (`state.demo_marked`) are removed from the case;
+    marks the user set by hand stay.
+  - Where: `mc_demo/workbench.py:1674-1683`; heading text `mc_demo/i18n.py:842` (`dm_case`), output
+    `mc_demo/demo_mode.py:389`.
+  - Risk: in the jury demonstration, unrelated steps get into the "demonstration case", and the heading and the step
+    count are wrong.
+  - Evidence: `userpath/case_after_demo.json`, `userpath/C06_demo_step6.png`.
+  - Reproduction: mark any step in the case, then walk the demonstration 1→6.
+- **L-1 (Low). An absolute address in the request line is accepted.**
+  - What is seen: `GET http://evil.example/ HTTP/1.1` with a correct `Host` → 200 and the full page. The part of the
+    address before the path is dropped silently.
+  - Where: `mc_demo/serve.py:72` (`urlsplit(target)`, only `.path` and `.query` are used), check in
+    `serve.py:127-136`.
+  - Risk: small, because `Host` is checked in `serve.py:122-125`. But strict refusal on garbage input is broken.
+- **L-2 (Low, interface). Tables are cut at a width of 1280–1366.**
+  - What is seen: the hash column in "Status and journal" and "Case" is cut, and so are the right columns of the
+    "Observed prices in the window" table of F4.
+  - Evidence: `run_demo/status_1280.png`, `userpath/A04_investigation_with_volume_margin.png`,
+    `userpath/A07_case_after_add.png`.
 - **Info**
-  - Отказ по бананам показывает внутреннее имя поля: «поле product: выберите товар».
-  - У шага с отказом тоже есть кнопка «Добавить в дело».
-  - В тексте утверждения F5 неверное согласование: «выросла на 5 процент».
-  - В F4 исход «flat up» для цены товара +1,91 % при мёртвой зоне 1 — смысл неясен.
-  - `run_demo.bat` открывает системный браузер (`start ""`) на рабочем столе общей машины.
-  - В деле хеш шага F3 записан без префикса `sha256:`, у остальных шагов префикс есть.
-  - При полном переходе по ссылке `a.go` тема сбрасывается с `light` на `auto`: `wb_href` её не передаёт.
+  - The banana refusal shows the internal field name ("field product: choose a product").
+  - A refused step also has the "Add to case" button.
+  - The F5 claim text has a grammatical agreement error in Russian (the noun "percent" after "5" is not inflected).
+  - In F4, the outcome "flat up" for a product price +1.91% with dead zone 1 has an unclear meaning.
+  - `run_demo.bat` opens the system browser (`start ""`) on the desktop of a shared machine.
+  - In the case, the hash of the F3 step is written without the `sha256:` prefix; the other steps have it.
+  - On full navigation by an `a.go` link the theme falls back from `light` to `auto`: `wb_href` does not pass it.
 
-## Что не проверено
+## Not checked
 
-- Ручной проход в обычном окне браузера (см. «Чего автоматический путь не доказывает»).
-- Вкладка «Мониторинг» верхнего меню. Узбекский язык. Тёмная тема.
-- Повтор полного pytest без нехватки памяти: новый тяжёлый прогон не разрешён.
-- Условия F9, для которых нужен закрытый набор W2 (он есть только у Директора).
-- `mc_demo.check` и pytest шли из `lab\venv`, а не из `.venv`, созданного `run_demo.bat`.
+- A manual walk in a normal browser window (see "What the automated path does not prove").
+- The "Monitoring" tab of the top menu. The Uzbek language. The dark theme.
+- A repeat of the full pytest without the memory shortage: a new heavy run was not allowed.
+- F9 conditions that need the closed W2 set (only the Director has it).
+- `mc_demo.check` and pytest ran from `lab\venv`, not from the `.venv` created by `run_demo.bat`.
 
-## Файлы доказательств (`market-command/evidence/qa/04A/`)
+## Evidence files (`market-command/evidence/qa/04A/`)
 
-- `manifest_check_before.txt`, `manifest_check_after_pytest.txt` — сверка манифеста до и после pytest.
-- `logs/` — логи `heavy.py`: `ag04_run_demo`, `ag04_demo_check`, `ag04_userpath`, `ag04_tamper`.
-- `pytest/` — `ag04_pytest_full.log`, `pytest_junit.xml`.
-- `run_demo/` — `status.html`, снимки страницы состояния, вывод bat-файла.
-- `userpath/` — снимки A/B/C/D, тексты экранов, `case.html`, `case.json`, `case_after_demo.json`, `runs.jsonl`,
+- `manifest_check_before.txt`, `manifest_check_after_pytest.txt`: manifest check before and after pytest.
+- `logs/`: `heavy.py` logs `ag04_run_demo`, `ag04_demo_check`, `ag04_userpath`, `ag04_tamper`.
+- `pytest/`: `ag04_pytest_full.log`, `pytest_junit.xml`.
+- `run_demo/`: `status.html`, screenshots of the status page, output of the bat file.
+- `userpath/`: A/B/C/D screenshots, screen texts, `case.html`, `case.json`, `case_after_demo.json`, `runs.jsonl`,
   `server.log`, `F9_garbage_input.json`, `results.json`.
-- `tamper/` — результаты проверки подмены.
-- `userpath.py`, `tamper.py`, `retry_heavy.sh` — скрипты проверяющего.
+- `tamper/`: results of the tampering check.
+- `userpath.py`, `tamper.py`, `retry_heavy.sh`: the reviewer's scripts.
 
-Абсолютные пути рабочего каталога заменены на `<WS>`, имя пользователя — на `<USER>`, имя машины — на `<HOST>`.
+Absolute paths of the working directory are replaced with `<WS>`, the user name with `<USER>`, the machine name with
+`<HOST>`.

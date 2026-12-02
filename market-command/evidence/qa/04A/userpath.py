@@ -384,10 +384,10 @@ def main():
 
 
 def f9_probes():
-    """Мусорный ввод: ожидается отказ (4xx/501), не 200 и не 500; сервер жив после всего."""
+    """Garbage input: a refusal is expected (4xx/501), neither 200 nor 500; the server is alive afterwards."""
     long_text = "%D0%B0" * 501
     cases = [
-        # (описание, метод, цель, ожидаемые коды, extra)
+        # (description, method, target, expected codes, extra)
         ("неизвестный экран", "GET", "/?screen=nope", {400}),
         ("неизвестная тема", "GET", "/?theme=x", {400}),
         ("неизвестный язык", "GET", "/?lang=xx", {400}),

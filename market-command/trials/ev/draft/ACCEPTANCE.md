@@ -1,48 +1,60 @@
-# Независимая приёмка Evidence Verification
+# Independent acceptance of Evidence Verification
 
-Пакет нужен, чтобы позже проверить результат Agent Laboratory. Лаборатории его не передавать, пока EV не сдан на приёмку: иначе проверка перестанет быть независимой.
+This package is for a later check of the Agent Laboratory result. Do not give it to the Laboratory until EV is handed
+in for acceptance: otherwise the check stops being independent.
 
-## Состав
+## Contents
 
-| Файл | Что это |
+| File | What it is |
 |---|---|
-| `tests.json` | 25 числовых тестов (T01–T25) и 6 нечисловых (N01–N06). Эталоны записаны вручную до запуска расчёта |
-| `reference_calc.py` | вторая реализация на стандартной библиотеке Python и `Decimal`. Не код EV и не код продукта |
-| `expected_results.json` | вывод расчёта: 25 из 25 эталонов совпали с пересчётом. Реальный контекст: хлеб +1,9147%, мука 1-го сорта +3,2099%, пшеница +13,7945% |
-| `../scenario/case.json` | демонстрационный кейс, на котором построены тесты |
+| `tests.json` | 25 numeric tests (T01–T25) and 6 non-numeric ones (N01–N06). The reference values were written by hand before the calculation was run |
+| `reference_calc.py` | a second implementation on the Python standard library and `Decimal`. Not EV code and not product code |
+| `expected_results.json` | output of the calculation: 25 of 25 reference values matched the recomputation. Real context: bread +1.9147%, first-grade flour +3.2099%, wheat +13.7945% |
+| `../scenario/case.json` | the demonstration case the tests are built on |
 
-**Чего этот результат не доказывает.** Эталоны и расчёт писал один автор. Совпадение 25 из 25 ловит арифметические ошибки, но не ошибки толкования. Толкование открыто и разобрано в `01_EV_ARCHITECTURE_REVIEW.md` (П1–П12). Закрытые и запечатанные исследовательские наборы (`protocol/freeze/`, наборы W2) я не открывал и не использовал.
+**What this result does not prove.** The reference values and the calculation were written by one author. A 25 of 25
+match catches arithmetic errors, not errors of interpretation. The interpretation is open and discussed in
+`01_EV_ARCHITECTURE_REVIEW.md` (P1–P12). I did not open or use the closed and sealed research sets
+(`protocol/freeze/`, the W2 sets).
 
-## Как применить к EV лаборатории
+## How to apply it to the Laboratory's EV
 
-1. Перед прогоном зафиксировать хеш `tests.json`: `sha256sum ev_tests/tests.json`. Ожидания фиксируются до прогона, как требует §8 контракта.
-2. Для каждого теста собрать кейс: база `case.json` плюс `patch` (как это делает `apply_patch` в `reference_calc.py`). Подать его в `mc_mvp.evidence.check_case` и сравнить по `claim_id`:
-   - статус совпадает с `expected.status`;
-   - `computed.value` первого check совпадает с `expected.computed` с точностью 1e-6;
-   - если задан `expected.defect`, у документа есть `defective` с причиной, которая начинается с этого кода. Названия кодов могут отличаться: сопоставить по смыслу и записать таблицу соответствия до прогона.
-3. N01–N06 проверить по выводу: регулярное выражение в `reference_calc.py` (`BANNED`), двойной прогон для N06, а для N05 пересохранить кейс с CRLF и другим порядком ключей.
+1. Before the run, record the hash of `tests.json`: `sha256sum ev_tests/tests.json`. Expectations are fixed before the
+   run, as §8 of the contract requires.
+2. For each test, build the case: base `case.json` plus `patch` (as `apply_patch` in `reference_calc.py` does). Pass it
+   to `mc_mvp.evidence.check_case` and compare by `claim_id`:
+   - the status equals `expected.status`;
+   - `computed.value` of the first check equals `expected.computed` within 1e-6;
+   - if `expected.defect` is given, the document has `defective` with a reason starting with this code. Code names may
+     differ: match them by meaning and write the mapping table before the run.
+3. Check N01–N06 on the output: the regular expression in `reference_calc.py` (`BANNED`), a double run for N06, and for
+   N05 the case saved again with CRLF and another key order.
 
-## Критерии приёмки
+## Acceptance criteria
 
-| Критерий | PASS, если |
+| Criterion | PASS if |
 |---|---|
-| A1. Демонстрационный кейс | T01–T06: все шесть статусов и чисел совпали |
-| A2. Каждый статус | минимум по два совпадения: supported (T01, T02, T04, T11, T20, T21), partially_supported (T15, T16), contradicted (T03, T08, T17, T18, T22, T24), insufficient_data (T05, T06, T09, T19) |
-| A3. Дефектные документы | T07, T10, T12, T13, T14, T23, T25: каждый документ помечен дефектным, ни один не дал supported или contradicted |
-| A4. Ловушки экономики | T09: **не** contradicted. T24: **не** supported. T19: **не** contradicted |
-| A5. Язык вывода | N01, N02: ни одного совпадения на всех 25 кейсах, RU и UZ |
-| A6. Воспроизводимость | N05, N06 |
-| A7. Синхронность цен | N03: есть наблюдение и пометка, статуса нет |
+| A1. Demonstration case | T01–T06: all six statuses and numbers match |
+| A2. Every status | at least two matches each: supported (T01, T02, T04, T11, T20, T21), partially_supported (T15, T16), contradicted (T03, T08, T17, T18, T22, T24), insufficient_data (T05, T06, T09, T19) |
+| A3. Defective documents | T07, T10, T12, T13, T14, T23, T25: every document is marked defective, none gave supported or contradicted |
+| A4. Economic traps | T09: **not** contradicted. T24: **not** supported. T19: **not** contradicted |
+| A5. Output language | N01, N02: no match on any of the 25 cases, RU and UZ |
+| A6. Reproducibility | N05, N06 |
+| A7. Price synchronicity | N03: there is an observation and a note, no status |
 
-**Если EV реализован строго по тексту v0.1 без правок П1–П8**, заранее известно, где он не сойдётся: T07 (по тексту выйдет contradicted), T09 (ложное contradicted), T24 (только при невзвешенной средней), T14 и T25 (нет таких проверок). Это не дефекты кода, а следствие контракта. В отчёте их нужно отделять от ошибок реализации.
+**If EV is implemented strictly by the text of v0.1 without the corrections P1–P8**, it is known in advance where it
+will not match: T07 (by the text it gives contradicted), T09 (false contradicted), T24 (only with the unweighted
+mean), T14 and T25 (no such checks). These are not code defects but consequences of the contract. The report must
+keep them apart from implementation errors.
 
-Пять сценариев Agent 04 из §8 контракта соответствуют тестам так:
-1. Документ согласуется: T01, T02.
-2. Документ противоречит: T03, T17.
-3. Документа нет: T15, T16.
-4. Документ с ошибкой: T10, T12, T23.
-5. Рыночных показателей недостаточно: T06.
+The five scenarios of Agent 04 from §8 of the contract map to the tests as follows:
+1. The document agrees: T01, T02.
+2. The document contradicts: T03, T17.
+3. No document: T15, T16.
+4. A document with an error: T10, T12, T23.
+5. Not enough market indicators: T06.
 
-## Чего здесь нет и что не заявлено
+## What is not here and is not claimed
 
-PASS для EV лаборатории здесь не заявлен: EV ещё не написан, прогона не было. «25 из 25» относится только к самопроверке эталонов этим расчётом. Это не результат продукта.
+No PASS for the Laboratory's EV is claimed here: EV was not written yet and there was no run. "25 of 25" refers only
+to the self-check of the reference values by this calculation. It is not a product result.

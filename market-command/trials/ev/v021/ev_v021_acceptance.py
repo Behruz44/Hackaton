@@ -165,7 +165,7 @@ def invariants(res: dict) -> None:
         assert d["not_used_reason"] is None or d["not_used_reason"] in codes["not_used_reason"], (cid, d)
 
 
-# ---------------------------------------------------------------- banned words (§C.8.3 + task: "вина")
+# ---------------------------------------------------------------- banned words (§C.8.3 + task: "guilt")
 # Regular expressions over Russian and Uzbek user-interface text, so they stay in those languages.
 
 ALWAYS = [r"\bнаруш", r"\bсговор", r"\bкартел", r"\bвиновн", r"\bвин(а|ы|е|у|ой)\b", r"\bзлоупотреб", r"\bмошенн",
@@ -454,8 +454,8 @@ ALL_CASES = ["base", "share_total_one", "no_price_doc", "a_c1_both_docs", "float
 
 @pytest.mark.parametrize("name", ALL_CASES)
 def test_no_banned_words(ev, name):
-    """§C.8.3: "нарушение", "сговор", "вина" and the whole list never appear; with insufficient_data neither do
-    "противоречит" and the like."""
+    """§C.8.3: the Russian words for "violation", "collusion", "guilt" and the whole list never appear; with
+    insufficient_data neither do "contradicts" and the like (patterns in BANNED, in Russian)."""
     s = ev.check_case(load(ev, name))
     assert not banned_hits(s, ALWAYS)
     for r in s["results"]:
