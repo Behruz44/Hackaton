@@ -40,7 +40,7 @@ HELPERS = """
   }
 """
 
-# Синтетический случай: смена значения в списке, блок «откуда», тема, сброс.
+# Synthetic case: change a list value, origin block, technical-IDs toggle (the design has no theme button), reset.
 ACTIONS = """
 (async function () {""" + HELPERS + """
   async function choose() {
@@ -60,10 +60,10 @@ ACTIONS = """
   document.querySelector('#view .num').click();
   out.origin_hidden_after_click = document.getElementById('origin').classList.contains('empty');
   out.origin_text_length = document.getElementById('origin-body').textContent.length;
-  var before = document.documentElement.getAttribute('data-theme');
-  document.getElementById('theme').click();
-  out.theme_changed = document.documentElement.getAttribute('data-theme') !== before;
-  document.getElementById('theme').click();
+  var before = document.body.classList.contains('ids');
+  document.getElementById('ids').click();
+  out.ids_changed = document.body.classList.contains('ids') !== before;
+  document.getElementById('ids').click();
   document.querySelector('[data-reset]').click();
   await settled();
   out.status_after_reset = status();
