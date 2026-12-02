@@ -1,29 +1,36 @@
-> **ВНУТРЕННИЙ ФАЙЛ ag05 (02.12.2026), не для показа и не для публикации.** Проверка вымышленных названий на совпадение с реальными компаниями Узбекистана. Настоящие названия найденных организаций в файл не пишутся: вместо них описание (вид деятельности, область), решение Директора 02.12.
+> **Check of the fictional names (2026-12-02).** The fictional names of the demo case were checked for matches with
+> real companies in Uzbekistan. The real names of the organisations found are not recorded here; a description
+> (line of business, region) is given instead. Names are given in English translation of the Russian originals,
+> with the Uzbek (Latin) form where it was searched.
 
-# Проверка названий демо-кейса
+# Name check for the demo case
 
-**Как проверяли.** 01.12.2026 подагент поиска сделал около 35 запросов на orginfo.uz (неофициальный агрегатор реестра, автоматический доступ работал) и общий веб-поиск. Каждое название искали в трёх формах: по-русски, на узбекском (латиница) и по-английски. Совпадением считали только точное или почти точное название.
+**How it was checked.** On 2026-12-01 a search assistant ran about 35 queries on orginfo.uz (an unofficial
+aggregator of the business register; automated access worked) and a general web search. Each name was searched in
+three forms: Russian, Uzbek (Latin script) and English. Only an exact or nearly exact name counted as a match.
 
-| Название | Роль в кейсе | Совпадение | Решение |
+| Name | Role in the case | Match | Decision |
 |---|---|---|---|
-| «Оранжевый зонт» | компания A | нет | оставить |
-| «Тихий ветер» | компания B | **да**: на orginfo.uz есть действующее ООО, чьё название — узбекский перевод «Тихого ветра»; розничная торговля продуктами, Ташкентская область | **заменено на «Медный компас»** |
-| «Синий маяк» | компания C | нет | оставить |
-| «Каменный брод» | мельница, контрагент A | нет | оставить |
-| «Белая долина» | поставщик B | нет, только похожие названия хозяйств, ни одно не связано с мукой | оставить |
-| «Три холма» | резервный поставщик B | по-русски нет. Узбекская форма совпадает с названием района Ташкента, оно есть в сотнях названий организаций, в том числе ликвидированного хлебного предприятия этого района | **заменено на «Полевой циркуль»** |
-| «Северный двор» | торговая сеть, контрагент C | нет | оставить |
-| «Прозрачный квадрат» | аудиторская организация, issuer A-D3 | нет | оставить |
+| "Orange Umbrella" | company A | no | keep |
+| "Quiet Wind" | company B | **yes**: orginfo.uz lists an active LLC whose name is the Uzbek translation of "Quiet Wind"; food retail, Tashkent region | **replaced with "Copper Compass"** |
+| "Blue Lighthouse" | company C | no | keep |
+| "Stone Ford" | mill, counterparty of A | no | keep |
+| "White Valley" | supplier of B | no; only similar names of farms, none related to flour | keep |
+| "Three Hills" | reserve supplier of B | not in Russian. The Uzbek form coincides with the name of a district of Tashkent, which appears in hundreds of organisation names, including a liquidated bakery of that district | **replaced with "Field Dividers"** |
+| "North Court" | retail chain, counterparty of C | no | keep |
+| "Clear Square" | audit firm, issuer of A-D3 | no | keep |
 
-**Новые названия.** По orginfo.uz и веб-поиску совпадений нет:
-- «Медный компас» (Mis kompas): нашлось только неточное совпадение с совместным предприятием, ликвидированным в 1996 году (вид деятельности в выдаче не указан);
-- «Полевой циркуль» (Dala sirkuli): нашлись только неточные совпадения с несколькими ликвидированными фермерскими хозяйствами.
+**New names.** No matches on orginfo.uz or in the web search:
+- "Copper Compass" (Mis kompas): only an inexact match with a joint venture liquidated in 1996 (line of business
+  not shown in the results);
+- "Field Dividers" (Dala sirkuli): only inexact matches with several liquidated farms.
 
-**Что не проверено:**
-- официальные реестры (my.gov.uz, soliq.uz, реестр Минюста);
-- реестр аудиторских организаций;
-- торговые марки без своего юридического лица (2ГИС, Яндекс Карты, Instagram);
-- результаты orginfo.uz дальше первой страницы;
-- узбекская кириллица (проверена только одна форма, для бывшего названия компании B).
+**Not checked:**
+- official registers (my.gov.uz, soliq.uz, the Ministry of Justice register);
+- the register of audit firms;
+- trademarks without their own legal entity (2GIS, Yandex Maps, Instagram);
+- orginfo.uz results beyond the first page;
+- Uzbek Cyrillic script (only one form was checked, for the former name of company B).
 
-Веб-поиск покрывает узбекские источники слабо. Отсутствие совпадения — слабое свидетельство. Перед публичным показом стоит один раз проверить названия по официальному реестру.
+Web search covers Uzbek sources poorly. The absence of a match is weak evidence. Before a public showing, the names
+should be checked once against the official register.
