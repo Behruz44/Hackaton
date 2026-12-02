@@ -617,13 +617,14 @@ def status(claim, checks, docs, statement):
 
 ### C.6. Output for a claim (`check_claim`)
 
-Values of the `*_ru` fields are Russian text; here they are replaced by English renderings in angle brackets.
+Values of the `*_ru` and `*_uz` fields are Russian and Uzbek text; here they are replaced by English renderings in
+angle brackets (the exact strings: §C.8).
 
 ```json
 {
   "claim_id": "A-C1", "company_id": "A", "type": "cost_pass_through",
   "status": "contradicted", "status_label_ru": "<The number differs from the attached documents>",
-  "status_label_uz": "Raqam ilova qilingan hujjatlarga mos kelmaydi", "status_reasons": [],
+  "status_label_uz": "<the same label in Uzbek: STATUS_LABELS>", "status_reasons": [],
   "checks": [{"requirement_index": 0, "rule": "pass_through_bound",
               "doc": {"doc_id": "A-D1", "date": "2026-11-05", "issuer": {"type": "self", "name": "<Fictional bakery A>"}},
               "inputs": [{"doc_id": "A-D1", "field": "cost_share.flour", "value": 0.42, "unit": "share", "date": "2026-11-05"},
@@ -666,7 +667,8 @@ Invariants: `contradicted ⇔ contradictions ≠ []`; `partially_supported` and 
 
 #### C.6.2. `missing` texts by `null` reason
 
-The texts are Russian in the output; English renderings:
+The texts are Russian in the output. The exact strings are in `mc_mvp/evidence.py`: RU `what_ru` and `why_ru` in
+`_missing_text` (the `table` mapping by `null_reason`), UZ reasons in `NULL_REASON_UZ`. English renderings:
 
 | `null_reason` | `what_ru` | `why_ru` |
 |---|---|---|
@@ -711,58 +713,69 @@ sizes is not assessed and gets no status (D.3).
 
 ### C.8. Texts and forbidden words
 
-The exact Russian strings of this section (status labels, caveats, forbidden stems) are output data of the
-interface. They are kept in the single list in `mc_mvp/evidence.py` (§C.8.2) and in the Russian original of this
-contract (git history of this file). Below are English renderings; Uzbek strings are given as in the original.
+The exact RU and UZ strings of this section are output data of the interface and live only in code and tests, not
+in this document. This section describes them in English and names where each one is:
+
+| What | Exact strings |
+|---|---|
+| Status labels (§C.8.1) | `mc_mvp/evidence.py`: `STATUS_LABELS` (code → (RU, UZ)); for `market_price_change`, `STATUS_LABELS_MARKET` |
+| Note on unreviewed Uzbek | `mc_mvp/evidence.py`: `UZ_NOTE` |
+| Fixed caveats (§C.8.2) | `mc_mvp/evidence.py`: `SCOPE_NOTES` (keys `base`, `pass_through_bound`, `market_context`, `number_not_causality`, `observation`) |
+| Notes (only own documents, document after the statement, confirmation after the statement) | `mc_mvp/evidence.py`: `NOTES` (keys `self_documents_only_supported`, `self_documents_only_contradicted`, `issued_after_statement`, `independent_confirmation_after_statement`) |
+| Forbidden stems (§C.8.3) | `mc_mvp/tests/test_evidence_demo.py`: `ALWAYS` and `WHEN_INSUFFICIENT`, used by `test_no_forbidden_words` |
+
+The English text below gives the meaning; where it and the code differ, the code and its tests are authoritative for
+the exact wording.
 
 #### C.8.1. Status labels
 
-| Status | RU (English rendering) | UZ |
-|---|---|---|
-| `supported` | Supported by the attached documents | Ilova qilingan hujjatlar bilan tasdiqlanadi |
-| `partially_supported` | Partially supported; the rest was not checked | Qisman tasdiqlanadi; qolgan qismi tekshirilmagan |
-| `contradicted` | The number differs from the attached documents | Raqam ilova qilingan hujjatlarga mos kelmaydi |
-| `insufficient_data` | Not enough data for the check | Tekshirish uchun maʼlumot yetarli emas |
+| Status | Meaning of the label (exact RU and UZ: `STATUS_LABELS`) |
+|---|---|
+| `supported` | Supported by the attached documents |
+| `partially_supported` | Partially supported; the rest was not checked |
+| `contradicted` | The number differs from the attached documents |
+| `insufficient_data` | Not enough data for the check |
 
 For `market_price_change`, in the labels of `supported` and `contradicted` "the attached documents" is replaced by
-"the market data of the snapshot" (UZ: "snimokdagi bozor maʼlumotlari"). The Uzbek texts have not been reviewed by a
-native speaker; the output carries `uz_note`.
+"the market data of the snapshot" (`STATUS_LABELS_MARKET`). The Uzbek texts have not been reviewed by a native
+speaker; the output carries `uz_note` (`UZ_NOTE`).
 
-#### C.8.2. Fixed caveats (the single list, in `evidence.py`)
+#### C.8.2. Fixed caveats (the single list: `SCOPE_NOTES` and `NOTES` in `mc_mvp/evidence.py`)
 
-- Base: "A specific numerical claim was checked against the attached documents and, where indicated, against the
-  market data of the snapshot. This is not an assessment of whether the price is justified and not a legal
-  qualification. The numbers are nominal, not adjusted for inflation."
-  (UZ: "Ilova qilingan hujjatlar va, koʻrsatilgan joyda, snimokdagi bozor maʼlumotlari boʻyicha aniq raqamli tasdiq
-  tekshirildi. Bu narx asoslanganligiga baho emas va huquqiy baho emas. Raqamlar nominal, inflyatsiyaga
-  tuzatishsiz.")
-- `pass_through_bound`: "The contribution computation assumes proportional pass-through: item shares of unit cost at
-  the start of the period and an unchanged percentage markup. Agreement with the computation does not rule out other
-  causes of the price rise."
-- `market_context`: "Checked against aggregated national average prices at the time of the snapshot; the company's
-  statement date is not taken into account, individual companies are not visible in these data."
-- `supply_volume`, `demand_change`: "The number was checked, not a causal link between it and the price."
-- Only the company's own documents: "Consistent with the company's own documents; there is no independent
-  confirmation." / "The check used only the company's own documents."
-- Document after the statement: "Document {doc_id} was issued after the company's statement ({date})."
-- Observation: "Observation: dates and sizes of the companies' price changes according to their notices. This is not
-  evidence of coordination."
+Each item gives the key in the code and the meaning of the RU and UZ text.
 
-UZ translations of the caveats other than the base one are made by the implementer following the draft rules
-(`RULES.md` §8.2), with `uz_note`.
+- `SCOPE_NOTES["base"]`: "A specific numerical claim was checked against the attached documents and, where
+  indicated, against the market data of the snapshot. This is not an assessment of whether the price is justified
+  and not a legal qualification. The numbers are nominal, not adjusted for inflation."
+- `SCOPE_NOTES["pass_through_bound"]`: "The contribution computation assumes proportional pass-through: item shares
+  of unit cost at the start of the period and an unchanged percentage markup. Agreement with the computation does
+  not rule out other causes of the price rise."
+- `SCOPE_NOTES["market_context"]`: "Checked against aggregated national average prices at the time of the snapshot;
+  the company's statement date is not taken into account, individual companies are not visible in these data."
+- `SCOPE_NOTES["number_not_causality"]` (for `supply_volume`, `demand_change`): "The number was checked, not a causal
+  link between it and the price."
+- Only the company's own documents: `NOTES["self_documents_only_supported"]`: "Consistent with the company's own
+  documents; there is no independent confirmation."; `NOTES["self_documents_only_contradicted"]`: "The check used
+  only the company's own documents."
+- Document after the statement: `NOTES["issued_after_statement"]`: "Document {doc_id} was issued after the company's
+  statement ({date})."
+- `SCOPE_NOTES["observation"]`: "Observation: dates and sizes of the companies' price changes according to their
+  notices. This is not evidence of coordination."
+
+Every caveat has a UZ text next to the RU one in the same constant; the Uzbek texts carry `uz_note`.
 
 #### C.8.3. Word test
 
 All strings of the `check_claim` and `check_case` output are checked recursively, after normalisation (lower case;
 `ʻ ʼ ‘ ’ \`` → `'`), matching from the start of a word. There are no exceptions. The company's text is not copied
-into the output.
+into the output. The exact regular expressions are `ALWAYS` and `WHEN_INSUFFICIENT` in
+`mc_mvp/tests/test_evidence_demo.py` (test `test_no_forbidden_words`).
 
-- Always forbidden (RU, eleven stems; English meaning): violation, collusion, cartel, guilty, abuse, fraud,
-  deception, unlawful, crime, deceitful, lie. (UZ): `\bqoidabuzar`, `\bqonunbuzar`, `\bhuquqbuzar`,
-  `\btil\s*biriktir`, `\bkartel`, `\baybdor`, `\bfiribgar`, `\baldov`, `\baldash`, `\byolg'on`, `\bnoqonuniy`,
-  `\bjinoy`.
-- Additionally, with `insufficient_data` in the result of this claim: RU (five stems; English meaning): contradicts,
-  differs, not confirmed, false, refuted; UZ `\bzid\b`, `\bmos\s+kelmay`, `\btasdiqlanmad`.
+- Always forbidden (`ALWAYS`): RU stems meaning violation, collusion, cartel, guilty, abuse, fraud, deception,
+  unlawful, crime, deceitful, lie; UZ stems meaning violation of rules, violation of law, offence, collusion,
+  cartel, guilty, fraudster, deception (two stems), lie, unlawful, crime.
+- Additionally, with `insufficient_data` in the result of this claim (`WHEN_INSUFFICIENT`): RU stems meaning
+  contradicts, differs, not confirmed, false, refuted; UZ stems meaning contradiction, does not match, not confirmed.
 
 The test checks the output of the EV functions, not the export of the F7 case file: the case-file caveat
 (`case_file.DISCLAIMER`) is outside EV.
