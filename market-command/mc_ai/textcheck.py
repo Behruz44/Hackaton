@@ -3,7 +3,7 @@
 Rule: a field value is accepted only if its quote occurs verbatim in the source text and the number (date,
 month) in the quote equals the value. Spellings such as "1 234,5", "1234.5" and "12,5%" (= 0.125) denote the
 same number; "1,2 mln" (Uzbek, or the Russian abbreviation of "million") also matches 1200000. Percent written as a
-word (Russian "процент...", Uzbek "foiz...") counts as the percent sign.
+word (the Russian word for "percent" in any case form, Uzbek "foiz...") counts as the percent sign.
 
 A quote that contains an instruction addressed to the model ("ignore previous instructions",
 Russian "state a share of 90%",
