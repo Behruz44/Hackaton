@@ -45,6 +45,11 @@ S = {
     "menu_journal": ("Журнал исследования", "Tadqiqot jurnali"),
     "menu_limits": ("Качество и границы", "Sifat va chegaralar"),
     "menu_status": ("Состояние и журнал запусков", "Holat va ishga tushirish jurnali"),
+    # page header leads of the analysis screens (RU from the snapshot)
+    "ph_monitor": (("Экспериментальный индекс цен по корзинам на открытых данных Статкомитета и цены товаров во "
+                    "времени. Это не официальный индекс потребительских цен."),
+                   ("Statistika qoʻmitasining ochiq maʼlumotlari boʻyicha savatlar narx indeksi (tajribaviy) va "
+                    "tovarlar narxlari vaqt boʻyicha. Bu rasmiy isteʼmol narxlari indeksi emas.")),
     # «Дело» in the accepted design (RU from the snapshot)
     "wb_head_case": ("Аналитическое дело", "Tahliliy ish hujjati"),
     "case_marked": ("Шагов в деле", "Ish hujjatidagi qadamlar"),

@@ -20,7 +20,7 @@ from mc_report.doc import CODE_OK, rich_digits
 from mc_report.report import PARAM_OK, View, is_number, role_of
 
 from .cases import CASES_DIR, ROOT, Rejected, load_cases
-from .i18n import LANGS, ROLES_UZ
+from .i18n import LANGS, ROLES_UZ, tr
 from .monitor import REAL_DIR, SAMPLE_DIR, Monitor, MonitorError
 from .pipeline import Checked, load_claims, load_static, run_variant
 from .real import REAL_ID, RealCases, RealError
@@ -298,8 +298,9 @@ def monitor_banner(ctx: Ctx, m: Monitor, fallback: str | None = None) -> str:
         raw = first.get("raw_ref") or {}
         head = f'<span class="badge real">{html.escape(t("real_badge"))}</span> ' + inline(ctx, spans(
             t("mon_publisher"), ", ", name(first["source"]["name"]), "; ", t("mon_snapshot"), " ",
-            ctx.v.date(first["retrieved_at"]), spans("; ", t("mon_raw"), " ", code(raw["sha256"])) if raw.get("sha256")
-            else None))
+            ctx.v.date(first["retrieved_at"])))
+        if raw.get("sha256"):   # design: the raw file hash joins the file hashes in the technical line
+            files = spans(t("mon_raw"), " ", code(raw["sha256"]), *files)
         cls = "real"
     elif m.kind == "statcom":
         head = html.escape(t("mon_statcom")) + " " + inline(ctx, name(m.snapshot or ""))
@@ -310,7 +311,7 @@ def monitor_banner(ctx: Ctx, m: Monitor, fallback: str | None = None) -> str:
         cls = "syn"
     extra = f'<span class="files">{inline(ctx, spans(" ", t("mon_fallback"), ": ", rich_digits(fallback, "monitor", "error")))}</span>' \
         if fallback else ""
-    return f'<p class="origin-note {cls}">{head}<span class="files">{inline(ctx, files)}</span>{extra}</p>'
+    return f'<p class="origin-note {cls}">{head}<span class="files techline">{inline(ctx, files)}</span>{extra}</p>'
 
 
 def cell_number(ctx: Ctx, m: Monitor, cell, facts: list):
@@ -432,7 +433,9 @@ def monitor_view(state: State, lang: str, query: dict) -> str:
                        badge_cls="syn" if badge else "real"))
 
     if m.audit is not None and "audit" in m.files:
-        out.append(section(ctx, t("aud_title"), p(ctx, t("aud_note"), cls="note") + audit_block(ctx, m)))
+        out.append(f'<details class="record audit"><summary><span class="pm" aria-hidden="true"></span>'
+                   f'{html.escape(t("aud_title"))}</summary>{p(ctx, t("aud_note"), cls="note")}{audit_block(ctx, m)}'
+                   f'</details>')
 
     if m.prices:
         product = query.get("product") or m.products[0]
@@ -945,6 +948,23 @@ def parse(state: State, query: dict[str, str]) -> tuple[str, object, dict, dict]
     return lang, case, selection, other
 
 
+PAGE_HEADER = ("monitor",)   # screens ported to the design: page header (title, lead) above the fragment
+
+
+def page_header(lang: str, screen: str) -> str:
+    """The design's page header: menu title and the one-line lead of the screen."""
+    t = tr(lang)
+    return (f'<header class="ph"><div class="ph-t"><h2>{html.escape(t("menu_" + screen))}</h2>'
+            f'<p>{html.escape(t("ph_" + screen))}</p></div></header>')
+
+
+def _screen_body(state: State, screen: str, lang: str, other: dict) -> str:
+    """Body of an analysis screen inside its fragment."""
+    if screen == "monitor":
+        return monitor_view(state, lang, other)
+    raise Rejected("экран: значение вне объявленного списка")
+
+
 def render(state: State, screen: str, query: dict[str, str]) -> str:
     """HTML-фрагмент экрана. Rejected — запрос вне белого списка."""
     if screen not in SCREENS:
@@ -955,6 +975,9 @@ def render(state: State, screen: str, query: dict[str, str]) -> str:
         home = importlib.import_module("mc_demo.home")
         return home.home_header(lang) + (f'<div class="frag" data-screen="home" data-lang="{lang}">'
                                          f'{home.home_view(state, lang)}</div>')
+    if screen in PAGE_HEADER:
+        body = _screen_body(state, screen, lang, other)
+        return page_header(lang, screen) + f'<div class="frag" data-screen="{screen}" data-lang="{lang}">{body}</div>'
     if screen == "workbench":
         from .workbench import workbench_view
         body = workbench_view(state, lang, other)
