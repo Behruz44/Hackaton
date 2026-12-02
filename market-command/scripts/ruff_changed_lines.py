@@ -23,6 +23,22 @@ import new_code
 BY_DESIGN = ("RUF001",)
 
 
+def per_file_ignores() -> str:
+    """Return an inline ruff setting with the per-file ignores of both profiles.
+
+    Test files get the test exemptions of ruff-strict.toml (asserts, magic numbers); files listed in ruff.toml
+    keep their documented exemptions. Without this, --isolated would apply rules to tests that the strict
+    profile deliberately does not.
+    """
+    merged: dict[str, set[str]] = {}
+    for name in ("ruff-strict.toml", "ruff.toml"):
+        conf = tomllib.loads((gitdiff.PROJECT / name).read_text(encoding="utf-8"))
+        for pattern, codes in conf.get("lint", {}).get("per-file-ignores", {}).items():
+            merged.setdefault(pattern, set()).update(codes)
+    body = ", ".join(f"{json.dumps(p)} = {json.dumps(sorted(c))}" for p, c in sorted(merged.items()))
+    return f"lint.per-file-ignores = {{{body}}}"
+
+
 def violations(base: str, ruff: str = "ruff") -> list[dict[str, Any]]:
     """Return ruff diagnostics that fall on added or modified lines of existing (non-new) Python files."""
     changed = {p: rows for p, rows in gitdiff.added_lines(base).items() if p.endswith(".py") and rows}
@@ -33,7 +49,7 @@ def violations(base: str, ruff: str = "ruff") -> list[dict[str, Any]]:
     config = tomllib.loads((gitdiff.PROJECT / "ruff.toml").read_text(encoding="utf-8"))
     select = ",".join(config["lint"]["select"])
     cmd = [ruff, "check", "--isolated", "--no-cache", "--output-format", "json",
-           "--select", select, "--ignore", ",".join(BY_DESIGN),
+           "--select", select, "--ignore", ",".join(BY_DESIGN), "--config", per_file_ignores(),
            "--line-length", str(config["line-length"]), "--target-version", config["target-version"], *sorted(targets)]
     proc = subprocess.run(cmd, cwd=gitdiff.PROJECT, capture_output=True, text=True, encoding="utf-8", check=False)  # noqa: S603
     if proc.returncode not in (0, 1):

@@ -40,13 +40,13 @@ class Finding:
         return f"{self.where}: Cyrillic in {self.kind}: {self.text[:100]}"
 
 
-def docstring_lines(source: str) -> set[int]:
-    """Return line numbers covered by module, class and function docstrings."""
+def docstring_lines(source: str) -> set[int] | None:
+    """Return line numbers covered by module, class and function docstrings; None if the source does not parse."""
     lines: set[int] = set()
     try:
         tree = ast.parse(source)
     except SyntaxError:
-        return lines
+        return None
     for node in ast.walk(tree):
         if isinstance(node, ast.Module | ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef) and node.body:
             first = node.body[0]
@@ -60,18 +60,27 @@ def python_findings(path: str, source: str, rows: set[int]) -> list[Finding]:
     """Return Cyrillic in comments and docstrings that touch the given lines."""
     found: list[Finding] = []
     text_lines = source.splitlines()
+    docs = docstring_lines(source)
     try:
         tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
     except (tokenize.TokenError, SyntaxError):
-        found.extend(Finding(f"{path}:{r}", "unparsable line", text_lines[r - 1].strip())
+        tokens = None
+    if tokens is None or docs is None:
+        # Cannot tell comments and docstrings from string literals: any Cyrillic on a changed line is reported.
+        found.extend(Finding(f"{path}:{r}", "unparsable file", text_lines[r - 1].strip())
                      for r in sorted(rows) if r <= len(text_lines) and CYRILLIC.search(text_lines[r - 1]))
         return found
     found.extend(Finding(f"{path}:{tok.start[0]}", "comment", tok.string.strip()) for tok in tokens
                  if tok.type == tokenize.COMMENT and tok.start[0] in rows and CYRILLIC.search(tok.string))
     found.extend(Finding(f"{path}:{row}", "docstring", text_lines[row - 1].strip())
-                 for row in sorted(docstring_lines(source) & rows)
+                 for row in sorted(docs & rows)
                  if row <= len(text_lines) and CYRILLIC.search(text_lines[row - 1]))
     return found
+
+
+def read_text(file: Path) -> str:
+    """Read a changed file as text: a byte-order mark is dropped, invalid UTF-8 never stops the check."""
+    return file.read_bytes().decode("utf-8-sig", errors="replace")
 
 
 def markdown_findings(path: str, source: str, rows: set[int]) -> list[Finding]:
@@ -107,9 +116,9 @@ def check(base: str, event_path: str | None = None) -> list[Finding]:
         if not rows or not file.is_file():
             continue
         if path.endswith(".py"):
-            found.extend(python_findings(path, file.read_text(encoding="utf-8"), rows))
+            found.extend(python_findings(path, read_text(file), rows))
         elif path.lower().endswith(".md"):
-            found.extend(markdown_findings(path, file.read_text(encoding="utf-8"), rows))
+            found.extend(markdown_findings(path, read_text(file), rows))
     return found
 
 

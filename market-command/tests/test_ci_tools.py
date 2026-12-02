@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import subprocess
 import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -29,6 +30,7 @@ def load(name: str) -> ModuleType:
 english = load("check_english")
 guard = load("guard")
 secrets = load("secrets_scan")
+changed = load("ruff_changed_lines")
 gitdiff = load("gitdiff")
 
 RU = "\u043f\u0440\u0438\u0432\u0435\u0442"  # a Cyrillic word, built from escapes so this file stays English-only
@@ -112,14 +114,26 @@ def test_contacts_and_machine_traces():
 
 # ---------------------------------------------------------------- secret-scan rules
 
+HEX = "Hex High Entropy String"
+CODE = "market-command/mc_x/settings.py"
+STORE = "market-command/evidence/w9/manifest.json"
+
+
 def test_digest_rules():
-    assert secrets.accepted_by_rule("Hex High Entropy String", '"sha256": "' + "ab" * 32 + '"')
-    assert secrets.accepted_by_rule("Hex High Entropy String", '"recorded": "' + "0f" * 8 + '"')
-    assert not secrets.accepted_by_rule("Hex High Entropy String", '"key": "' + "AB12" * 8 + '"')
-    assert secrets.accepted_by_rule("Secret Keyword", 'SECRET_SHA256 = "' + "c" * 64 + '"')
-    assert not secrets.accepted_by_rule("Secret Keyword", 'password = "' + "c" * 64 + '"')
-    assert not secrets.accepted_by_rule("Secret Keyword", "sec" + 'ret = "not-a-digest-value"')
-    assert not secrets.accepted_by_rule("AWS Access Key", "anything")
+    full, short = "ab" * 32, "0f" * 8
+    # digest stores (data files): any 16-64 hex digest
+    assert secrets.accepted_by_rule(HEX, f'"recorded": "{short}"', STORE)
+    assert not secrets.accepted_by_rule(HEX, f'"recorded": "{short}"', "market-command/evidence/w9/run.py")
+    # elsewhere: only a full digest next to a digest key (assignment, mapping or comparison)
+    assert secrets.accepted_by_rule(HEX, f'"sha256": "{full}"', CODE)
+    assert secrets.accepted_by_rule(HEX, f'assert x["sha256"] == "{full}"', CODE)
+    assert not secrets.accepted_by_rule(HEX, f'API_KEY = "{"3f9a" * 8}"', CODE)          # hex API key shape
+    assert not secrets.accepted_by_rule(HEX, f'token = "{full}"', CODE)
+    assert not secrets.accepted_by_rule(HEX, f'"sha256": "{short}"', CODE)                # truncated, not a digest
+    assert secrets.accepted_by_rule("Secret Keyword", 'SECRET_SHA256 = "' + "c" * 64 + '"', CODE)
+    assert not secrets.accepted_by_rule("Secret Keyword", 'password = "' + "c" * 64 + '"', CODE)
+    assert not secrets.accepted_by_rule("Secret Keyword", "sec" + 'ret = "not-a-digest-value"', CODE)
+    assert not secrets.accepted_by_rule("AWS Access Key", "anything", STORE)
 
 
 def test_allowlist_is_bound_to_the_exact_line(tmp_path):
@@ -137,3 +151,53 @@ def test_relative_paths():
     inside = str(gitdiff.PROJECT / "mc_demo" / "page.py")
     assert gitdiff.relative(inside) == "mc_demo/page.py"
     assert gitdiff.relative("mc_demo/page.py") == "mc_demo/page.py"
+
+
+# ---------------------------------------------------------------- diff parsing, English fallbacks, exemptions
+
+def _git(cwd, *args):
+    subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True)  # noqa: S603, S607
+
+
+def test_added_lines_survive_unusual_names_and_header_like_content(tmp_path, monkeypatch):
+    repo = tmp_path / "r"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "ci@example.invalid")
+    _git(repo, "config", "user.name", "ci")
+    _git(repo, "config", "core.autocrlf", "false")
+    spaced, cyr = "a b.md", RU + ".md"
+    for name in (spaced, cyr):
+        (repo / name).write_text("one\n", encoding="utf-8")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "base")
+    rev = ["git", "-C", str(repo), "rev-parse", "HEAD"]
+    base = subprocess.run(rev, capture_output=True, text=True, check=True).stdout.strip()  # noqa: S603
+    # '++ x' becomes '+++ x' in the diff: it must not end the file's hunks
+    (repo / spaced).write_text("one\n++ x\nthree " + RU + "\n", encoding="utf-8")
+    (repo / cyr).write_text("one\ntwo\n", encoding="utf-8")
+    _git(repo, "commit", "-q", "-am", "change")
+    monkeypatch.setattr(gitdiff, "PROJECT", repo)
+    assert gitdiff.added_lines(base) == {spaced: {2, 3}, cyr: {2}}
+    assert gitdiff.hunk_lines("@@ -1 +1,2 @@\n+++ x\n+@@ -9 +9 @@\n") == {1, 2}
+
+
+def test_unparsable_python_still_reports_cyrillic():
+    src = f'def broken(:\n    """{RU}"""\n'
+    assert [f.kind for f in english.python_findings("b.py", src, {2})] == ["unparsable file"]
+
+
+def test_byte_order_mark_and_invalid_utf8_are_read(tmp_path):
+    f = tmp_path / "x.py"
+    f.write_bytes(b"\xef\xbb\xbf" + f'"""{RU}."""\n'.encode() + b"# invalid byte \xff here\n")
+    text = english.read_text(f)
+    assert not text.startswith(chr(0xFEFF))
+    assert [x.kind for x in english.python_findings("x.py", text, {1})] == ["docstring"]
+
+
+def test_changed_lines_keep_test_exemptions():
+    setting = changed.per_file_ignores()
+    assert setting.startswith("lint.per-file-ignores = {")
+    assert '"**/tests/**" = [' in setting
+    assert '"S101"' in setting
+    assert '"PLR2004"' in setting

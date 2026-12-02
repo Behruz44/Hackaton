@@ -63,30 +63,43 @@ def _strip(path: str, pre: str) -> str | None:
     return path[len(pre):] if path.startswith(pre) else None
 
 
-def added_lines(base: str, head: str = "HEAD") -> dict[str, set[int]]:
-    """Map each file changed between base and head to the line numbers added or modified in head."""
+def changed_files(base: str, head: str = "HEAD", diff_filter: str = "AM") -> list[str]:
+    """Return files changed between base and head (relative to the project directory).
+
+    NUL-separated output with core.quotePath=false: names with spaces, quotes or non-ASCII characters are
+    returned exactly, never quoted or escaped.
+    """
     pre = prefix()
-    out: dict[str, set[int]] = {}
-    current: str | None = None
-    for line in git("diff", "-U0", "--no-color", "--no-renames", base, head, "--", ".").splitlines():
-        if line.startswith("+++ "):
-            target = line[4:]
-            current = _strip(target[2:], pre) if target.startswith("b/") else None
-            if current is not None:
-                out.setdefault(current, set())
-            continue
+    raw = git("-c", "core.quotePath=false", "diff", "--name-only", "-z", f"--diff-filter={diff_filter}",
+              "--no-renames", base, head, "--", ".")
+    return sorted(p for p in (_strip(n, pre) for n in raw.split("\0") if n) if p is not None)
+
+
+def hunk_lines(patch: str) -> set[int]:
+    """Return new-side line numbers of the hunks of a -U0 patch of one file.
+
+    Only lines starting with '@@' are read: in a patch, content lines always start with '+', '-', ' ' or a
+    backslash, so file content can never be taken for a header.
+    """
+    rows: set[int] = set()
+    for line in patch.splitlines():
         match = _HUNK.match(line)
-        if match and current is not None:
+        if match:
             start, count = int(match.group(1)), int(match.group(2) or "1")
-            out[current].update(range(start, start + count))
-    return out
+            rows.update(range(start, start + count))
+    return rows
+
+
+def added_lines(base: str, head: str = "HEAD") -> dict[str, set[int]]:
+    """Map each file added or modified between base and head to the line numbers added or modified in head."""
+    return {path: hunk_lines(git("-c", "core.quotePath=false", "diff", "-U0", "--no-color", "--no-renames",
+                                 base, head, "--", f":(literal){path}"))
+            for path in changed_files(base, head)}
 
 
 def added_files(base: str, head: str = "HEAD") -> list[str]:
     """Return files added between base and head (relative to the project directory)."""
-    pre = prefix()
-    names = git("diff", "--name-only", "--diff-filter=A", "--no-renames", base, head, "--", ".").splitlines()
-    return sorted(p for p in (_strip(n, pre) for n in names) if p is not None)
+    return changed_files(base, head, diff_filter="A")
 
 
 def commit_messages(base: str, head: str = "HEAD") -> list[tuple[str, str]]:

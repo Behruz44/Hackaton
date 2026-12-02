@@ -1,6 +1,7 @@
 """Secret scan of tracked files with detect-secrets.
 
-The repository stores many digests (manifests, frozen protocol, traces). Accepted without listing:
+The repository stores many digests (manifests, frozen protocol, traces). Accepted without listing
+(see accepted_by_rule):
   * "Hex High Entropy String" on a line holding a lowercase hex digest of 16-64 characters (full or truncated);
   * "Secret Keyword" when the assigned value is a 64-character hex digest (published hash commitments).
 Anything else must be listed in security/secrets_allowlist.json with a reason; each entry is bound to the
@@ -24,7 +25,15 @@ from typing import Any
 import gitdiff
 
 DIGEST = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{16,64}(?![0-9a-fA-F])")
-KEYWORD_DIGEST = re.compile(r"""(?i)secret[a-z0-9_]*["']?\s*[:=]\s*["'][0-9a-f]{64}["']""")
+FULL_DIGEST = re.compile(r"(?<![0-9a-fA-F])([0-9a-f]{64}|[0-9a-f]{40})(?![0-9a-fA-F])")
+# Data stores of digests (manifests, frozen protocol, traces, fixtures) - data formats only, never code.
+DIGEST_STORE = re.compile(r"^market-command/(evidence|protocol|fixtures|handoffs|trials|security)/"
+                          r".+\.(json|csv|sha256|txt|md)$"
+                          r"|^market-command/mc_devsim/.+\.json$|^market-command/data/[^/]+/MANIFEST\.json$"
+                          r"|(^|/)MANIFEST\.sha256$")
+# A digest key followed by an assignment, a mapping colon or a comparison (x["sha256"] == "...").
+DIGEST_KEY = re.compile(r"""(?i)(sha1|sha256|sha|hash|digest|checksum|commit|head)[a-z0-9_]*["']?\]?\s*(==|[:=])""")
+KEYWORD_DIGEST = re.compile(r"""(?i)secret[a-z0-9_]*(sha|hash|digest)[a-z0-9_]*["']?\s*[:=]\s*["'][0-9a-f]{64}["']""")
 HEX_TYPE = "Hex High Entropy String"
 KEYWORD_TYPE = "Secret Keyword"
 ALLOWLIST = "market-command/security/secrets_allowlist.json"
@@ -35,10 +44,17 @@ def line_sha256(line: str) -> str:
     return hashlib.sha256(line.encode("utf-8")).hexdigest()
 
 
-def accepted_by_rule(kind: str, line: str) -> bool:
-    """Return True for digest findings that need no allowlist entry."""
+def accepted_by_rule(kind: str, line: str, path: str) -> bool:
+    """Return True for digest findings that need no allowlist entry.
+
+    A hex finding is accepted in a digest store (data files only), or anywhere when the line names a digest key
+    (sha256, hash, digest, checksum, commit, head) and holds a full 40/64-character digest. A hex token in code
+    or documentation without such a key - the shape of most hex API keys - is not accepted.
+    """
     if kind == HEX_TYPE:
-        return DIGEST.search(line) is not None
+        if DIGEST_STORE.search(path):
+            return DIGEST.search(line) is not None
+        return DIGEST_KEY.search(line) is not None and FULL_DIGEST.search(line) is not None
     if kind == KEYWORD_TYPE:
         return KEYWORD_DIGEST.search(line) is not None
     return False
@@ -53,7 +69,7 @@ def classify(results: dict[str, list[dict[str, Any]]], top: Path,
         for item in items:
             row = int(item["line_number"])
             line = lines[row - 1] if 0 < row <= len(lines) else ""
-            if accepted_by_rule(item["type"], line):
+            if accepted_by_rule(item["type"], line, rel):
                 by_rule += 1
             elif (rel, item["type"], line_sha256(line)) in allow:
                 by_list += 1

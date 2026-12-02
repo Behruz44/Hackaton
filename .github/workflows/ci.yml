@@ -11,7 +11,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Only pull request runs are superseded; every push to main is checked in full against its own base.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   PYTHONUTF8: "1"
@@ -43,7 +44,8 @@ jobs:
         run: ruff check --no-cache .
       - name: New code (strict profile, ruff-strict.toml)
         run: |
-          mapfile -t files < <(python scripts/new_code.py)
+          python scripts/new_code.py > "$RUNNER_TEMP/new_code.txt"   # a crash here fails the step
+          mapfile -t files < "$RUNNER_TEMP/new_code.txt"
           if [ "${#files[@]}" -eq 0 ]; then echo "no new code"; exit 0; fi
           ruff check --no-cache --config ruff-strict.toml "${files[@]}"
       - name: Changed lines of existing files (full rule set, no legacy ignores)
@@ -66,7 +68,8 @@ jobs:
         env:
           MYPYPATH: scripts
         run: |
-          mapfile -t files < <(python scripts/new_code.py --no-tests)
+          python scripts/new_code.py --no-tests > "$RUNNER_TEMP/new_code.txt"   # a crash here fails the step
+          mapfile -t files < "$RUNNER_TEMP/new_code.txt"
           if [ "${#files[@]}" -eq 0 ]; then echo "no new code"; exit 0; fi
           mypy --strict --follow-imports=silent --ignore-missing-imports "${files[@]}"
 
@@ -169,8 +172,11 @@ jobs:
       - name: mc_demo tests (known platform exceptions deselected, each with a reason)
         run: |
           args=()
-          while IFS= read -r line; do
-            id="${line%%#*}"; id="$(echo "$id" | xargs)"
-            [ -n "$id" ] && args+=(--deselect "$id")
+          while IFS= read -r line || [ -n "$line" ]; do
+            line="${line%$'\r'}"                          # CRLF checkout
+            id="${line%% # *}"                              # strip " # reason"
+            id="${id#"${id%%[![:space:]]*}"}"; id="${id%"${id##*[![:space:]]}"}"   # trim, no xargs
+            [ -z "$id" ] || [ "${id:0:1}" = "#" ] && continue
+            args+=(--deselect "$id")
           done < tests/windows_known_failures.txt
           python -m pytest -q -p no:cacheprovider --basetemp="$RUNNER_TEMP/pytest" mc_demo/tests "${args[@]}"
