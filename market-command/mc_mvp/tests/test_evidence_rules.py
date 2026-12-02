@@ -53,9 +53,10 @@ def pt_doc(doc_id: str = "X-D1", *, cost: str | None = "5000", price: str | None
 def pt_case(value: str = "0.10", scope: str = "full", docs: list[JSON] | None = None) -> JSON:
     case = base_case()
     case["documents"] = docs if docs is not None else [pt_doc()]
+    refs = sorted(d["doc_id"] for d in case["documents"])
     case["claims"] = [claim("X-C1", ctype="cost_pass_through", op=">=", value=value, scope=scope,
                             reqs=[{"rule": "pass_through_bound", "inputs": PT_INPUTS,
-                                   "doc_kinds": ["cost_breakdown"]}])]
+                                   "doc_kinds": ["cost_breakdown"], "doc_refs": refs}])]
     return case
 
 
@@ -150,7 +151,8 @@ def inv_case(  # noqa: PLR0913 - test builder, keyword-only options
     case["documents"] = [doc("X-D2", kind=kind, issuer=issuer, period=doc_period,
                              series=series(rows, price_unit=price_unit))]
     case["claims"] = [claim("X-C1", ctype=ctype, value=value, tol=tol,
-                            reqs=[{"rule": "series_change", "aggregation": agg, "doc_kinds": [kind]}])]
+                            reqs=[{"rule": "series_change", "aggregation": agg, "doc_kinds": [kind],
+                                   "doc_refs": ["X-D2"]}])]
     return case
 
 
@@ -413,3 +415,21 @@ def test_module_calls_no_ai_or_network() -> None:
     assert not any(m.split(".")[0] in banned for m in mods), mods
     assert not any(s.split(".")[0] in banned for s in strings if "." in s or s in banned)
 
+
+
+# ---------- units (contract v0.2.2)
+
+def test_cost_and_price_in_different_units_is_unit_mismatch() -> None:
+    d = pt_doc()
+    d["fields"]["unit_price_at_period_start"] = val("5800000", "UZS/t")
+    out = run(pt_case(docs=[d]))
+    assert reason_codes(out) == ["unit_mismatch"]
+    assert out["status"] == "insufficient_data"
+    assert out["documents"][0]["not_used_reason"] == "unit_mismatch"
+    assert missing_codes(out) == ["unit_mismatch", "other_cost_structure"]
+
+
+def test_other_defects_stay_document_defective() -> None:
+    d = pt_doc()
+    d["date"] = "2026-10-15"
+    assert reason_codes(run(pt_case(docs=[d]))) == ["document_defective"]

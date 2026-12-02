@@ -170,6 +170,9 @@ SCHEMA_MUTATIONS: dict[str, Mutation] = {
     "bad_date_format": lambda c: c.update(check_date="25.11.2026"),
     "value_string": lambda c: c["claims"][0]["metric"].update(value="0.1"),
     "value_bool": lambda c: c["claims"][0]["metric"].update(value=True),
+    "unit_not_canonical": lambda c: c["documents"][0]["fields"]["cost_change.flour"].update(unit="сум/кг"),
+    "unit_lowercase_currency": lambda c: c["documents"][0]["fields"]["cost_change.flour"].update(unit="uzs/kg"),
+    "empty_doc_refs": lambda c: c["claims"][0]["required_evidence"][0].update(doc_refs=[]),
 }
 
 
@@ -220,6 +223,9 @@ SEMANTIC_MUTATIONS: dict[str, tuple[Mutation, str]] = {
         {"rule": "series_change", "aggregation": "sum_qty", "doc_kinds": ["invoice_series"]}), "L10"),
     "L11": (lambda c: c["statements"][0].update(date="2026-11-26"), "L11"),
     "L12": (_l12, "L12"),
+    "L12_refs": (lambda c: (c["documents"].append(doc("X-D2", kind="invoice_series",
+                                                      series=series([("2025-10", "1", "10")]))),
+                            c["claims"][0]["required_evidence"][0].update(doc_refs=["X-D1", "X-D2"])), "L12"),
 }
 
 
@@ -267,4 +273,12 @@ def test_unknown_claim_refused() -> None:
 def test_all_issuer_types_accepted(issuer: JSON) -> None:
     case = base_case()
     case["documents"][0]["issuer"] = issuer
+    assert ev.load_case_data(case)["status"] == "loaded"
+
+
+@pytest.mark.parametrize("unit", ["share", "ratio", "UZS", "UZS/kg", "UZS/t", "UZS/l", "UZS/10pcs", "t", "kg"])
+def test_canonical_units_accepted(unit: str) -> None:
+    case = base_case()
+    case["documents"][0]["integrity"] = [{"block_id": "b", "declared_total": val("1", unit),
+                                          "lines": [{"label_ru": "x", "value": Decimal(1), "unit": unit}]}]
     assert ev.load_case_data(case)["status"] == "loaded"

@@ -61,7 +61,8 @@ def claim(  # noqa: PLR0913 - test builder, keyword-only options
                "metric": {"name": "test_metric", "unit": "ratio", "period": {"from": period[0], "to": period[1]},
                           "operator": op, "value": D(value), "tolerance": D(tol)},
                "required_evidence": reqs if reqs is not None else
-               [{"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"]}]}
+               [{"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"],
+                 "doc_refs": ["X-D1"]}]}
     c.update(extra)
     return c
 

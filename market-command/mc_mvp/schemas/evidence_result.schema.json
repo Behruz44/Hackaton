@@ -34,6 +34,8 @@
         {"const": "cost_share_in_price_missing", "x-rules": ["pass_through_bound"], "x-contract": "C.11.1 items 3-4 (RD-4)", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "No unit_cost_at_period_start / unit_price_at_period_start in the document, or cost equals price (default share 1.0 is forbidden)."},
         {"const": "geography_mismatch", "x-rules": ["value_match", "pass_through_bound", "series_change", "market_context"], "x-contract": "C.11.2 items 2-3, 5 (RD-5)", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Geography of the document or market series differs from the claim (level and name)."},
         {"const": "contract_terms_only", "x-rules": ["value_match"], "x-contract": "C.12.2 item 2", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "A supply contract confirms terms, not the fact of delivery."},
+        {"const": "no_linked_document", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "v0.2.2 (Director 2026-12-02): explicit links; C.4.0 item 1 no longer selects documents by kind", "x-appears-in": ["check", "missing"], "description": "The requirement has no doc_refs / doc_id: no document is linked, and links are not guessed."},
+        {"const": "unit_mismatch", "x-rules": ["doc_integrity", "value_match", "pass_through_bound", "series_change"], "x-contract": "v0.2.2 (Director 2026-12-02): canonical units; C.4.1 unit_mismatch", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Units inside the linked document do not agree (e.g. unit cost and unit price in different units); reported instead of document_defective."},
         {"const": "other_cost_structure", "x-rules": ["pass_through_bound"], "x-contract": "C.4.3 item 5", "x-appears-in": ["missing"], "description": "Always listed for pass_through_bound: the structure of the other costs over the same period."},
         {"const": "issuer_self_only", "x-rules": ["status"], "x-contract": "C.5 source filter (RD-3)", "x-appears-in": ["missing"], "description": "Only the company's own documents passed; a counterparty or independent document is needed."},
         {"const": "only_post_statement_documents", "x-rules": ["status"], "x-contract": "C.5 date filter", "x-appears-in": ["missing"], "description": "All passing documents of a requirement were issued after the statement."},
@@ -43,11 +45,11 @@
     },
     "null_reason": {
       "description": "checks[].null_reason (C.6.1 list plus v0.2.1 additions): every reason_code that a check can carry, except within_claim / outside_claim.",
-      "enum": ["no_document", "missing_field", "period_mismatch", "wrong_company", "document_defective", "share_basis_not_unit_cost", "scope_partial_not_checked", "series_point_missing", "quantity_missing", "division_by_zero", "aggregate_series_not_disclosing", "f5_inexpressible", "f5_non_identifiable", "f5_depends_on_reading", "f5_refused", "f5_error", "cost_share_in_price_missing", "geography_mismatch", "contract_terms_only"]
+      "enum": ["no_document", "missing_field", "period_mismatch", "wrong_company", "document_defective", "share_basis_not_unit_cost", "scope_partial_not_checked", "series_point_missing", "quantity_missing", "division_by_zero", "aggregate_series_not_disclosing", "f5_inexpressible", "f5_non_identifiable", "f5_depends_on_reading", "f5_refused", "f5_error", "cost_share_in_price_missing", "geography_mismatch", "contract_terms_only", "no_linked_document", "unit_mismatch"]
     },
     "not_used_reason": {
       "description": "documents[].not_used_reason: why a candidate document did not decide a check.",
-      "enum": ["missing_field", "period_mismatch", "wrong_company", "document_defective", "share_basis_not_unit_cost", "scope_partial_not_checked", "series_point_missing", "quantity_missing", "division_by_zero", "cost_share_in_price_missing", "geography_mismatch", "contract_terms_only"]
+      "enum": ["missing_field", "period_mismatch", "wrong_company", "document_defective", "share_basis_not_unit_cost", "scope_partial_not_checked", "series_point_missing", "quantity_missing", "division_by_zero", "cost_share_in_price_missing", "geography_mismatch", "contract_terms_only", "unit_mismatch"]
     },
     "status": {"enum": ["supported", "partially_supported", "contradicted", "insufficient_data"], "x-contract": "C.5"},
     "status_reason": {

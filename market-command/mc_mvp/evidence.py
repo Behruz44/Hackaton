@@ -17,7 +17,7 @@ Rules of the module:
 """
 from __future__ import annotations
 
-import datetime as _dt
+import datetime as dt
 import hashlib
 import importlib
 import json
@@ -158,6 +158,8 @@ NULL_REASON_UZ = {
     "cost_share_in_price_missing": "kalkulyatsiya kerak: hujjatdan birlik tannarxi va birlik narxi",
     "geography_mismatch": "hujjat yoki qator boshqa geografiyaga tegishli",
     "contract_terms_only": "shartnoma yetkazib berish faktini emas, shartlarni tasdiqlaydi",
+    "no_linked_document": "tasdiqqa hujjat bogʻlanmagan; bogʻlanish avtomatik tanlanmaydi",
+    "unit_mismatch": "hujjatdagi oʻlchov birliklari bir xil emas",
 }
 GEO_LEVEL_RU = {"country": "страна", "region": "регион", "city": "город", "company": "компания"}
 COMPANY_RULE = "any_contradicted>all_supported>all_insufficient>partially_supported"
@@ -334,7 +336,7 @@ def _check_dates(case: JSON, errs: list[JSON]) -> None:
     def check(value: object, path: str) -> None:
         if isinstance(value, str) and len(value) == len("YYYY-MM-DD"):
             try:
-                _dt.date.fromisoformat(value)
+                dt.date.fromisoformat(value)
             except ValueError:
                 errs.append(_err("bad_date", path, f"{path}: даты {value} нет в календаре"))
 
@@ -414,6 +416,14 @@ def _pass_through_pairs_ok(inputs: list[str]) -> bool:
         and len(set(shares)) == len(shares)
 
 
+def _linked_ids(req: JSON) -> list[str]:
+    """Explicit document links of a requirement (v0.2.2): doc_refs, or doc_id as a single link."""
+    ids: list[str] = list(req.get("doc_refs", []))
+    if "doc_id" in req and req["doc_id"] not in ids:
+        ids.append(req["doc_id"])
+    return ids
+
+
 def _check_rule_inputs(ctype: str, req: JSON, rp: str, errs: list[JSON]) -> None:
     """L5, L9, L10: inputs and aggregation fit the rule and the claim type."""
     rule = req["rule"]
@@ -443,9 +453,10 @@ def _check_requirement(ctype: str, req: JSON, rp: str, docs: dict[str, JSON], er
         errs.append(_err("L8", f"{rp}.doc_kinds",
                          f"виды документов {', '.join(bad_kinds)} недопустимы для {rule} у типа {ctype}"))
     _check_rule_inputs(ctype, req, rp, errs)
-    target = docs.get(req.get("doc_id", ""))
-    if target is not None and target["kind"] not in req["doc_kinds"]:
-        errs.append(_err("L12", f"{rp}.doc_id", f"документ {req['doc_id']} вида {target['kind']} не из doc_kinds"))
+    for doc_id in _linked_ids(req):
+        target = docs.get(doc_id)
+        if target is not None and target["kind"] not in req["doc_kinds"]:
+            errs.append(_err("L12", f"{rp}.doc_refs", f"документ {doc_id} вида {target['kind']} не из doc_kinds"))
 
 
 def _check_claim_rules(case: JSON, claim: JSON, p: str, errs: list[JSON]) -> None:
@@ -1096,7 +1107,7 @@ def _call_f5(form: JSON) -> JSON:
 def _f5_outcome(res: JSON) -> tuple[bool | None, str]:
     verdict = res.get("verdict") or {}
     if res.get("status") == "checked":
-        passed, reason = F5_MAP.get(verdict.get("status"), (None, "f5_non_identifiable"))
+        passed, reason = F5_MAP.get(str(verdict.get("status")), (None, "f5_non_identifiable"))
         return passed, reason or ""
     if res.get("status") == "refused":
         return None, "f5_refused"
@@ -1169,24 +1180,29 @@ def _kinds(ctx: _Ctx) -> str:
 
 
 def _candidates(ctx: _Ctx) -> list[JSON] | JSON:
-    """Step 1: the documents D, or a single undecided check (no_document, wrong_company)."""
-    claim, req = ctx.claim, ctx.req
-    if "doc_id" in req:
-        d = next((x for x in ctx.case["documents"] if x["doc_id"] == req["doc_id"]), None)
-        if d is None:
-            return _null(ctx, None, "no_document", f"документа {req['doc_id']} в кейсе нет")
-        if d["company_id"] != claim["company_id"]:
+    """Step 1 (v0.2.2): the linked documents D, or one undecided check.
+
+    Only explicit links count (doc_refs / doc_id); documents are never selected by kind.
+    """
+    claim = ctx.claim
+    ids = _linked_ids(ctx.req)
+    if not ids:
+        return _null(ctx, None, "no_linked_document",
+                     "у утверждения нет ссылки на документ: связь с документами не подбирается автоматически")
+    by_id = {d["doc_id"]: d for d in ctx.case["documents"]}
+    linked = [by_id[i] for i in sorted(ids) if i in by_id]
+    if not linked:
+        return _null(ctx, None, "no_document", f"документа {', '.join(sorted(ids))} в кейсе нет")
+    own = [d for d in linked if d["company_id"] == claim["company_id"]]
+    for d in linked:
+        if d not in own:
             ctx.notes.note(d["doc_id"], used=False, reason="wrong_company")
-            return _null(ctx, d, "wrong_company",
-                         f"документ {d['doc_id']} относится к компании {d['company_id']}, утверждение — к компании "
-                         f"{claim['company_id']}")
-        return [d]
-    found = sorted((d for d in ctx.case["documents"]
-                    if d["company_id"] == claim["company_id"] and d["kind"] in req["doc_kinds"]),
-                   key=lambda d: str(d["doc_id"]))
-    if not found:
-        return _null(ctx, None, "no_document", f"документа вида {_kinds(ctx)} у компании {claim['company_id']} нет")
-    return found
+    if not own:
+        d = linked[0]
+        return _null(ctx, d, "wrong_company",
+                     f"документ {d['doc_id']} относится к компании {d['company_id']}, утверждение — к компании "
+                     f"{claim['company_id']}")
+    return own
 
 
 def _keep(ctx: _Ctx, docs: list[JSON], kept: list[JSON], reason: str) -> list[JSON]:
@@ -1233,6 +1249,11 @@ def _document_check(ctx: _Ctx, d: JSON) -> JSON:
     if not _same_geo(d["geography"], claim["geography"]):           # C.11.2 item 5
         reason = "geography_mismatch"
         text = f"документ относится к ({_geo_text(d['geography'])}), утверждение — к ({_geo_text(claim['geography'])})"
+    elif "unit_mismatch" in ctx.integrity[d["doc_id"]]["defects"]:          # v0.2.2: different units
+        reason = "unit_mismatch"
+        details = "; ".join(next(x["details_ru"] for x in ctx.integrity[d["doc_id"]]["defect_details"]
+                                 if x["code"] == "unit_mismatch"))
+        text = f"в документе {d['doc_id']} разные единицы: {details}"
     elif ctx.integrity[d["doc_id"]]["integrity"] != "ok":
         reason = "document_defective"
         defects = ", ".join(ctx.integrity[d["doc_id"]]["defects"])
@@ -1330,6 +1351,10 @@ def _missing_text(claim: JSON, req: JSON, reason: str) -> tuple[str, str] | None
         "geography_mismatch": (data_for, "документ или ряд относится к другой географии"),
         "contract_terms_only": (f"накладные или акт поставки за {period}",
                                 "договор подтверждает условия, а не факт поставки"),
+        "no_linked_document": (f"ссылка утверждения на документ вида {kinds} за {period}",
+                               "связь утверждения с документами задаётся явно и не подбирается"),
+        "unit_mismatch": (f"документ вида {kinds} с согласованными единицами",
+                          "числа в разных единицах сравнивать нельзя"),
     }
     if reason.startswith("f5_"):
         return (f"рыночные данные за {per['from']} и {per['to']} по товару {m.get('product', '—')}",
@@ -1432,16 +1457,17 @@ def _scope_codes(claim: JSON) -> list[str]:
 
 def _documents_block(notes: _DocNotes, docs: dict[str, JSON], integrity: dict[str, JSON],
                      statement: JSON) -> list[JSON]:
-    out = []
+    out: list[JSON] = []
     for doc_id in sorted(notes.notes):
         d, integ = docs[doc_id], integrity[doc_id]
         used, why = notes.notes[doc_id]
+        validity: JSON = {k: d[k] for k in ("valid_from", "valid_to") if k in d}
         out.append({"doc_id": doc_id, "kind": d["kind"], "integrity": integ["integrity"],
                     "defects": list(integ["defects"]), "defect_details": integ["defect_details"],
                     "sum_check": integ["sum_check"], "used": used, "not_used_reason": None if used else why,
                     "issuer": dict(d["issuer"]), "geography": dict(d["geography"]),
                     "issued_after_statement": d["date"] > statement["date"],
-                    **{k: d[k] for k in ("valid_from", "valid_to") if k in d}})
+                    **validity})
     return out
 
 

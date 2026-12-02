@@ -165,7 +165,7 @@
       "metric": {"name": "price_change_explained_by_cost", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
                  "operator": ">=", "value": 0.10, "tolerance": 0.005},
       "required_evidence": [
-        {"rule": "pass_through_bound", "doc_kinds": ["cost_breakdown"],
+        {"rule": "pass_through_bound", "doc_kinds": ["cost_breakdown"], "doc_refs": ["A-D1", "A-D3"],
          "inputs": ["cost_share.flour", "cost_share.energy", "cost_share.labor", "cost_share.packaging", "cost_share.rent",
                     "cost_change.flour", "cost_change.energy", "cost_change.labor", "cost_change.packaging", "cost_change.rent"]}
       ]
@@ -176,7 +176,7 @@
       "geography": {"level": "company", "name": "A «Оранжевый зонт»"},
       "metric": {"name": "flour_purchase_price_change", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
                  "operator": "=", "value": 0.125, "tolerance": 0.005},
-      "required_evidence": [{"rule": "series_change", "aggregation": "qty_weighted_price", "doc_kinds": ["invoice_series"]}]
+      "required_evidence": [{"rule": "series_change", "aggregation": "qty_weighted_price", "doc_kinds": ["invoice_series"], "doc_refs": ["A-D2"]}]
     },
     {
       "claim_id": "B-C1", "company_id": "B", "statement_id": "B-S1", "type": "supply_volume",
@@ -184,7 +184,7 @@
       "geography": {"level": "company", "name": "B «Медный компас»"},
       "metric": {"name": "flour_supply_change", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
                  "operator": "=", "value": -0.30, "tolerance": 0.05},
-      "required_evidence": [{"rule": "series_change", "aggregation": "sum_qty", "doc_kinds": ["delivery_log"]}]
+      "required_evidence": [{"rule": "series_change", "aggregation": "sum_qty", "doc_kinds": ["delivery_log"], "doc_refs": ["B-D1"]}]
     },
     {
       "claim_id": "B-C2", "company_id": "B", "statement_id": "B-S1", "type": "cost_level",
@@ -192,7 +192,7 @@
       "geography": {"level": "company", "name": "B «Медный компас»"},
       "metric": {"name": "flour_purchase_price_change", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
                  "operator": "=", "value": 0.11, "tolerance": 0.005},
-      "required_evidence": [{"rule": "series_change", "aggregation": "qty_weighted_price", "doc_kinds": ["invoice_series"]}]
+      "required_evidence": [{"rule": "series_change", "aggregation": "qty_weighted_price", "doc_kinds": ["invoice_series"], "doc_refs": ["B-D2"]}]
     },
     {
       "claim_id": "C-C1", "company_id": "C", "statement_id": "C-S1", "type": "demand_change",
@@ -200,7 +200,7 @@
       "geography": {"level": "company", "name": "C «Синий маяк»"},
       "metric": {"name": "sales_volume_change", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
                  "operator": "=", "value": 0.15, "tolerance": 0.02},
-      "required_evidence": [{"rule": "series_change", "aggregation": "sum_qty", "doc_kinds": ["sales_report"]}]
+      "required_evidence": [{"rule": "series_change", "aggregation": "sum_qty", "doc_kinds": ["sales_report"], "doc_refs": ["C-D1"]}]
     },
     {
       "claim_id": "C-C2", "company_id": "C", "statement_id": "C-S1", "type": "market_price_change",

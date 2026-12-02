@@ -113,6 +113,7 @@ def test_independent_before_statement_supported_even_with_later_self_doc() -> No
     case = with_value("0.125", issuer=AUDITOR)
     case["documents"].append(doc("X-D2", issuer=SELF_X, date="2026-11-20",
                                  fields={"cost_change.flour": val("0.125", "ratio")}))
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D1", "X-D2"]
     out = run(case)
     assert out["status"] == "supported"
     assert [d["doc_id"] for d in out["documents"]] == ["X-D1", "X-D2"]
@@ -133,6 +134,7 @@ def test_false_on_post_statement_doc_contradicted() -> None:
 def test_true_and_false_documents_inconsistent() -> None:
     case = with_value("0.125")
     case["documents"].append(doc("X-D2", fields={"cost_change.flour": val("0.2", "ratio")}))
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D1", "X-D2"]
     out = run(case)
     assert out["status"] == "contradicted"
     assert out["inconsistent_documents"] == [{"requirement_index": 0, "docs_true": ["X-D1"], "docs_false": ["X-D2"]}]
@@ -178,20 +180,31 @@ def test_wrong_company_by_doc_id() -> None:
     case = base_case()
     case["companies"].append({"company_id": "Y", "name_ru": "Y", "synthetic": True})
     case["documents"].append(doc("Y-D1", company="Y", fields={"cost_change.flour": val("0.125", "ratio")}))
-    case["claims"][0]["required_evidence"][0]["doc_id"] = "Y-D1"
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["Y-D1"]
     assert reason_codes(_insufficient(case)) == ["wrong_company"]
 
 
-def test_other_company_doc_without_doc_id_ignored() -> None:
+def test_unlinked_requirement_is_no_linked_document() -> None:
+    """v0.2.2: a document of the right kind exists, but without doc_refs it is not used (links are not guessed)."""
     case = base_case()
-    case["companies"].append({"company_id": "Y", "name_ru": "Y", "synthetic": True})
-    case["documents"][0]["company_id"] = "Y"
-    assert reason_codes(_insufficient(case)) == ["no_document"]
+    case["claims"][0]["required_evidence"][0].pop("doc_refs")
+    out = _insufficient(case)
+    assert reason_codes(out) == ["no_linked_document"]
+    assert out["documents"] == []
+    assert missing_codes(out) == ["no_linked_document"]
+
+
+def test_single_doc_id_is_a_link() -> None:
+    case = base_case()
+    req = case["claims"][0]["required_evidence"][0]
+    req.pop("doc_refs")
+    req["doc_id"] = "X-D1"
+    assert run(case)["status"] == "supported"
 
 
 def test_doc_id_missing_document() -> None:
     case = base_case()
-    case["claims"][0]["required_evidence"][0]["doc_id"] = "X-D404"
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D404"]
     assert reason_codes(_insufficient(case)) == ["no_document"]
 
 
@@ -219,7 +232,7 @@ def test_contract_terms_only_for_supply_fact() -> None:
                              fields={"supply_change.flour": val("-0.3", "ratio")})]
     case["claims"][0] = claim("X-C1", ctype="supply_volume", value="-0.3", tol="0.05",
                               reqs=[{"rule": "value_match", "inputs": ["supply_change.flour"],
-                                     "doc_kinds": ["supply_contract", "delivery_log"]}])
+                                     "doc_kinds": ["supply_contract", "delivery_log"], "doc_refs": ["X-K1"]}])
     out = _insufficient(case)
     assert reason_codes(out) == ["contract_terms_only"]
     assert missing_codes(out) == ["contract_terms_only"]
