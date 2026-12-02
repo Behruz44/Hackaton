@@ -3,8 +3,10 @@
 Rules (reports never contain the matched values, only rule, file and count):
   G1 forbidden directories: no tracked path contains a 'lab', 'board' or 'private' component;
   G2 data/raw: only README.md, *.LICENSE.txt and */manifest.json are tracked (no raw source files);
-  G3 hashed term lists: closed-project names (protocol/isolation_denylist.json), real organization names
-     (security/guard_orgs.json) and data-source contacts (security/guard_contacts.json); only hashes are stored;
+  G3 hashed term list: closed-project names (protocol/isolation_denylist.json) is the only hashed list kept
+     here; real organization names and data-source contacts are never stored in the
+     repository, not even as hashes - they are checked before every push by external salted lists (lab tool);
+     security/guard_contacts.json stays empty by design;
   G4 contacts by pattern: e-mail addresses and phone numbers, except reserved test domains and all-zero numbers;
   G5 machine traces: user home paths and machine host names.
 
@@ -41,7 +43,6 @@ HOST = re.compile(rb"(?i)\b(LAPTOP|DESKTOP)-[A-Z0-9]{6,}\b")
 SKIP_CONTENT = (".whl",)
 LISTS = {
     "closed project": "protocol/isolation_denylist.json",
-    "real organization": "security/guard_orgs.json",
     "data-source contact": "security/guard_contacts.json",
 }
 CHUNK = 1 << 20
