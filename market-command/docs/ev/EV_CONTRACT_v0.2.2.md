@@ -1,6 +1,6 @@
 # Evidence Verification (EV) contract v0.2.2
 
-**v0.2.2 = v0.2.1 (`docs/ev/EV_CONTRACT_v0.2.1.md`) plus the four changes below.** Director's decisions of
+**v0.2.2 = v0.2.1 (`docs/ev/EV_CONTRACT_v0.2.1.md`) plus the four changes below.** Design decisions of
 2026-12-02. Every other rule, status, reason and example of v0.2.1 stays as written there. Where this document and
 v0.2.1 disagree, this document wins. Reason codes are stable lower-case English identifiers.
 
