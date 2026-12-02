@@ -73,6 +73,10 @@ S = {
     "ph_limits": ("Итог закрытой независимой оценки системы и границы, за которые её выводы не выходят.",
                   "Tizimni yopiq mustaqil baholash natijasi va uning xulosalari chiqmaydigan chegaralar."),
     "sig_go": ("Разобрать этот товар", "Bu tovarni tahlil qilish"),
+    "flag_result": ("Определённый результат", "Aniq natija"),
+    "flag_refusal": ("Отказ с объяснением", "Tushuntirishli rad etish"),
+    "flag_alarm": ("Тревога", "Xavotir"),
+    "fin_flag": ("Итог протокола оценки", "Baholash protokoli natijasi"),
     "sig_card_signal": ("Рост цены сырья переходит в цену товара сильнее, чем снижение. Стоит разобрать.",
                         ("Xomashyo narxining oʻsishi tovar narxiga pasayishiga qaraganda kuchliroq oʻtadi. "
                          "Tahlil qilish kerak.")),

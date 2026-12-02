@@ -24,10 +24,9 @@ from .i18n import LANGS, ROLES_UZ, tr
 from .monitor import REAL_DIR, SAMPLE_DIR, Monitor, MonitorError
 from .pipeline import Checked, load_claims, load_static, run_variant
 from .real import REAL_ID, RealCases, RealError
-from . import girih
 from . import signals as signal_files
-from .render import (DIGITS, MAX_SERIES, Badge, Code, Ctx, Date, Lit, Small, Source, inline, kv, line_chart, name, number, p, plaque,
-                     section, spans, strong, table, ul)
+from .render import (DIGITS, MAX_SERIES, Badge, Code, Ctx, Date, Lit, Small, Source, hero_flag, inline, kv, line_chart,
+                     name, number, p, plaque, section, spans, strong, table, ul)
 
 SCREENS = ("home", "workbench", "monitor", "signals", "investigation", "proof", "blindspot", "journal", "limits")
 QUALITY_FILE = "evidence/w2/open_large_core_0_4_0.json"  # W0 при интеграции волны 3: оценка ядра 0.4.0, прежний файл относился к ядру 0.3.0
@@ -777,7 +776,7 @@ def final_block(state: State, lang: str) -> str:
                  + p(ctx, t("fin_rule"), cls="kind")
                  + (p(ctx, strong(t("fin_failed")), cls="kind") + ul(ctx, failed, "failed") if failed else ""))
     kind = "alarm" if overall == "FAIL" else ("result" if overall == "PASS" else "refusal")
-    body = f'<div class="hero {kind}">{girih.HERO}{hero_body}</div>'
+    body = f'<div class="hero {kind}">{hero_flag(ctx, kind, ctx.t("fin_flag"))}{hero_body}</div>'
 
     core, proto = r.get("core", {}), d.get("protocol", {})
     isolated = r.get("runner", {}).get("isolation", {}).get("network", {}).get("isolated")

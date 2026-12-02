@@ -188,6 +188,23 @@ def section(ctx: Ctx, title, body: str, cls: str = "", numbered: bool = False, b
     return f'<section class="panel {cls}">{mark}{h(ctx, 2, title, badge=badge, badge_cls=badge_cls)}{body}</section>'
 
 
+# ---------- result tile flag of the design (replaces the old girih edge) ----------
+
+FLAG_ICONS = {
+    "result": '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>',
+    "refusal": '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.3v.2"/>',
+    "alarm": '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5"/><path d="M12 17.3v.2"/>',
+}
+
+
+def hero_flag(ctx: Ctx, kind: str, label: str | None = None) -> str:
+    """Small line at the top of a result tile: an icon and the kind of result (or the given label)."""
+    icon = FLAG_ICONS.get(kind, FLAG_ICONS["refusal"])
+    text = label if label is not None else ctx.t("flag_" + kind)
+    return (f'<p class="flag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{icon}</svg>'
+            f'{html.escape(text)}</p>')
+
+
 # ---------- график: встроенный SVG ----------
 
 CHART_W, CHART_H = 760, 300

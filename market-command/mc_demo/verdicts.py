@@ -11,11 +11,11 @@ from datetime import date, timedelta
 from mc_report.doc import match_token, to_decimal
 from mc_report.report import DETERMINATE, STATUS_KIND, is_number
 
-from . import girih
 from .cases import MEASUREMENT_IDS
 from .pipeline import Checked, run_variant
 from .real import RealCases
-from .render import Code, Ctx, Num, Source, h, inline, kv, name, number, p, plaque, section, spans, strong, table, ul
+from .render import (Code, Ctx, Num, Source, h, hero_flag, inline, kv, name, number, p, plaque, section, spans, strong,
+                     table, ul)
 from .views import (DemoView, State, _joined, check_line, code, enum, failure, fn_name, json_number, label, params,
                     record_origin, scalar, synthetic_banner, value)
 
@@ -46,7 +46,8 @@ def hero(ctx: Ctx, vd: dict | None, checked: Checked | None = None, small: bool 
     t, v = ctx.t, ctx.v
     if vd is None:
         body = f'<div class="status">{html.escape(t("no_verdict"))}</div>'
-        return f'<div class="hero refusal">{girih.HERO}{body}{check_line(ctx, checked) if checked else ""}</div>'
+        return (f'<div class="hero refusal">{hero_flag(ctx, "refusal")}{body}'
+                f'{check_line(ctx, checked) if checked else ""}</div>')
     kind = STATUS_KIND.get(vd["status"], "refusal")
     rows = []
     if vd["answer"]:
@@ -61,7 +62,7 @@ def hero(ctx: Ctx, vd: dict | None, checked: Checked | None = None, small: bool 
            kv(ctx, rows, "herokv") if rows else ""]
     if checked is not None:
         out.append(check_line(ctx, checked))
-    edge = "" if small else girih.HERO   # край гириха — украшение плитки итога, не стоит под текстом и числами
+    edge = "" if small else hero_flag(ctx, kind)   # design: the tile's flag line (icon and kind of result)
     return f'<div class="hero {kind}{" small" if small else ""}">{edge}{"".join(out)}</div>'
 
 
