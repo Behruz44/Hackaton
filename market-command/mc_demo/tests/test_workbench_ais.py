@@ -98,7 +98,8 @@ def test_confirmation_journals_mode_model_and_hashes(jstate: State, sources: che
     assert re.fullmatch(r"[0-9a-f]{64}", p["answer_sha256"])
     assert p["company"] == "A"
     assert p["rejected_by_specialist"] == 1
-    assert p["ev"] == "0=supported, 1=supported"
+    assert p["ev"] == "0=supported, 1=supported, 3=not_run"
+    assert p["market"] == "0=refuted, 1=not_run, 3=not_run"           # A-S1 names the CASE_PACK months
 
 
 @pytest.mark.parametrize(("text", "lang"), [(RULES_TEXT, "ru"), (UZ_TEXT, "uz")])

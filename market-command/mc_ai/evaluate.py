@@ -1,9 +1,12 @@
 """Statement parsing evaluation: AI extraction (with the rules that derive the F5 form) against the rule parser.
 
-    python -m mc_ai.evaluate record     # real claude -p call per statement -> data/ai_eval/recorded (+ RUN_LOG.txt)
-    python -m mc_ai.evaluate            # offline score from the records -> docs/ai/eval_v1.json
+    python -m mc_ai.evaluate record --run run2   # real claude -p call per statement of the run's set (+ RUN_LOG.txt)
+    python -m mc_ai.evaluate score --run run2    # offline score from the run's records -> the run's result file
 
-The labelled set (data/ai_eval/statements_v1.json) is committed before any run. Both parsers are scored on the
+Runs (RUNS): run1 - set v1, prompt mc_ai-claims/3 and the validator before the fixes (frozen: its records are keyed
+by that prompt version and its result docs/ai/eval_v1.json is not recomputed); run2 - set v2, written before the
+fixes, after them; run3 - set v1 again after the fixes (v1 was seen while fixing: for comparison only).
+Each labelled set is committed before any run on it. Both parsers are scored on the
 same fields of the F5 form of mc_mvp.claims_live. A predicted claim is paired with the expected claim it agrees with
 on the most fields (each claim used once). Per field: a predicted value equal to the expected one is a true
 positive; a predicted value that differs, or is given where the label is null, is a false positive; an expected
@@ -21,6 +24,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from . import prompt
 from . import statement as st
 from .extractor import (
     ClaudeCliExtractor,
@@ -34,27 +38,52 @@ from .extractor import (
 from .record import write_record
 
 ROOT = Path(__file__).resolve().parents[1]
-SET_PATH = ROOT / "data" / "ai_eval" / "statements_v1.json"
-RECORDS = ROOT / "data" / "ai_eval" / "recorded"
-OUT_PATH = ROOT / "docs" / "ai" / "eval_v1.json"
+EVAL_DIR = ROOT / "data" / "ai_eval"
 Json = dict[str, Any]
 
 
-def load_set() -> Json:
-    """Return the labelled set."""
-    data: Json = json.loads(SET_PATH.read_text(encoding="utf-8"))
+class Run:
+    """One evaluation run: labelled set, directory of its records, result file."""
+
+    def __init__(self, name: str, set_name: str, records: str, out: str, *, frozen: bool = False) -> None:
+        """Paths are relative to the project root."""
+        self.name, self.frozen = name, frozen
+        self.set_path = EVAL_DIR / set_name
+        self.records = ROOT / records
+        self.out = ROOT / out
+
+
+RUNS = {r.name: r for r in (
+    Run("run1", "statements_v1.json", "data/ai_eval/recorded", "docs/ai/eval_v1.json", frozen=True),
+    Run("run2", "statements_v2.json", "data/ai_eval/run2_v2", "docs/ai/eval_run2_v2.json"),
+    Run("run3", "statements_v1.json", "data/ai_eval/run3_v1", "docs/ai/eval_run3_v1.json"),
+)}
+
+
+def load_set(run: Run) -> Json:
+    """Return the labelled set of the run."""
+    data: Json = json.loads(run.set_path.read_text(encoding="utf-8"))
     return data
+
+
+def _rel(path: Path) -> str:
+    return str(path.relative_to(ROOT)).replace("\\", "/")
 
 
 # ---------------------------------------------------------------- recording: live calls
 
-def record(timeout_s: int = 300) -> int:
+def record(run: Run, timeout_s: int = 300) -> int:
     """Call the CLI once per statement and write the records and the run log; return the number of failures."""
+    if run.frozen or (run.records / "RUN_LOG.txt").exists():
+        msg = f"{run.name}: already recorded; a new run needs a new name"
+        raise SystemExit(msg)
     ex = ClaudeCliExtractor(timeout_s=timeout_s)
-    set_sha = sha256_text(SET_PATH.read_text(encoding="utf-8"))
-    lines = [f"run_start_utc={datetime.now(UTC):%Y-%m-%dT%H:%M:%SZ} set_sha256={set_sha}"]
+    set_sha = sha256_text(run.set_path.read_text(encoding="utf-8"))
+    lines = [(f"run_start_utc={datetime.now(UTC):%Y-%m-%dT%H:%M:%SZ} run={run.name} set={_rel(run.set_path)}"
+              f" set_sha256={set_sha} prompt_version={prompt.CLAIMS_PROMPT_VERSION}")]
     failed = 0
-    for case in load_set()["cases"]:
+    cases = load_set(run)["cases"]
+    for case in cases:
         text = case["text"]
         try:
             _raw, info = ex.call(system_prompt("claims", None), answer_schema("claims"), text, task="claims")
@@ -62,14 +91,15 @@ def record(timeout_s: int = 300) -> int:
             failed += 1
             lines.append(f"call id={case['id']} NOT_RECORDED code={exc.code}")
             continue
-        name = write_record("claims", case["id"], text, None, info, directory=RECORDS)
+        name = write_record("claims", case["id"], text, None, info, directory=run.records)
         lines.append(f"call id={case['id']} task=claims model={info['model']} started_utc={info['started_utc']}"
                      f" elapsed_s={info['elapsed_s']} input_sha256={sha256_text(text)}"
                      f" prompt_sha256={prompt_sha256('claims', None)} answer_sha256={sha256_text(info['result_text'])}"
                      f" session_id={info['session_id']} cli_stdout_sha256={sha256_text(info['cli_stdout'])}"
-                     f" record=data/ai_eval/recorded/{name}")
-    lines.append(f"run_end_utc={datetime.now(UTC):%Y-%m-%dT%H:%M:%SZ} calls={len(load_set()['cases'])} failed={failed}")
-    (RECORDS / "RUN_LOG.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+                     f" record={_rel(run.records)}/{name}")
+    lines.append(f"run_end_utc={datetime.now(UTC):%Y-%m-%dT%H:%M:%SZ} calls={len(cases)} failed={failed}")
+    run.records.mkdir(parents=True, exist_ok=True)
+    (run.records / "RUN_LOG.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return failed
 
 
@@ -123,9 +153,9 @@ def _rates(c: Counter[str]) -> Json:
             "recall": round(tp / (tp + fn), 3) if tp + fn else None}
 
 
-def _predict(case: Json, parser: str, fields: list[str]) -> tuple[list[Json], Json]:
+def _predict(case: Json, parser: str, fields: list[str], records: Path) -> tuple[list[Json], Json]:
     if parser == "ai":
-        p = st.extract_claims(case["text"], case["lang"], "recorded", extractor=RecordedExtractor(RECORDS))
+        p = st.extract_claims(case["text"], case["lang"], "recorded", extractor=RecordedExtractor(records))
     else:
         p = st.extract_claims(case["text"], case["lang"], "rules")
     claims = []
@@ -137,12 +167,16 @@ def _predict(case: Json, parser: str, fields: list[str]) -> tuple[list[Json], Js
     return claims, info
 
 
-def score() -> Json:
-    """Score both parsers on the labelled set."""
-    data = load_set()
+def score(run: Run) -> Json:
+    """Score both parsers on the run's labelled set (the AI from the run's records)."""
+    if run.frozen:
+        msg = f"{run.name} is frozen: its result {_rel(run.out)} was computed with the prompt and validator of then"
+        raise SystemExit(msg)
+    data = load_set(run)
     fields = list(data["fields"])
-    out: Json = {"set": str(SET_PATH.relative_to(ROOT)).replace("\\", "/"),
-                 "set_sha256": sha256_text(SET_PATH.read_text(encoding="utf-8")), "fields": fields, "parsers": {}}
+    out: Json = {"run": run.name, "set": _rel(run.set_path), "records": _rel(run.records),
+                 "set_sha256": sha256_text(run.set_path.read_text(encoding="utf-8")),
+                 "prompt_version": prompt.CLAIMS_PROMPT_VERSION, "fields": fields, "parsers": {}}
     for parser in ("ai", "rules"):
         tally: dict[str, dict[str, Counter[str]]] = {}
         claims_n: Counter[str] = Counter()
@@ -153,7 +187,7 @@ def score() -> Json:
         rows = []
         for case in data["cases"]:
             expected = [_norm(e, fields) | {"geography": e["geography"]} for e in case["claims"]]
-            predicted, info = _predict(case, parser, fields)
+            predicted, info = _predict(case, parser, fields, run.records)
             pairs = _pair(expected, predicted, fields)
             for scope in ("all", case["lang"]):
                 _count(pairs, fields, tally.setdefault(scope, {k: Counter() for k in fields}))
@@ -187,11 +221,13 @@ def main(argv: list[str] | None = None) -> int:
     """Record (live) or score (offline)."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", nargs="?", default="score", choices=("score", "record"))
+    ap.add_argument("--run", default="run2", choices=sorted(RUNS))
     a = ap.parse_args(argv)
+    run = RUNS[a.run]
     if a.action == "record":
-        return 1 if record() else 0
-    result = score()
-    OUT_PATH.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return 1 if record(run) else 0
+    result = score(run)
+    run.out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for parser, r in result["parsers"].items():
         sys.stdout.write(f"{parser}: {json.dumps(r['scores']['all']['total'])} claims {r['claims']}\n")
     return 0

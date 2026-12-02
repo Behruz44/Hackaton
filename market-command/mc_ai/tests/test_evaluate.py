@@ -1,5 +1,5 @@
-"""Statement parsing evaluation (mc_ai.evaluate): offline scoring reproduces the committed result; the records are
-real CLI answers from the logged run on the unchanged set. No network."""
+"""Statement parsing evaluation (mc_ai.evaluate): the records of every run are real CLI answers from its logged run
+on the unchanged set; offline scoring reproduces the committed result of every run that is not frozen. No network."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ from mc_ai import evaluate as ev
 from mc_ai import extractor as ext
 from mc_ai.extractor import sha256_text
 
+RECORDED_RUNS = [name for name, run in sorted(ev.RUNS.items()) if (run.records / "RUN_LOG.txt").exists()]
+
 
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch):
@@ -20,22 +22,28 @@ def no_network(monkeypatch):
     monkeypatch.setattr(ext.subprocess, "run", forbidden)
 
 
-def _log() -> dict[str, dict[str, str]]:
+def _log(run: ev.Run) -> tuple[list[str], dict[str, dict[str, str]]]:
+    lines = (run.records / "RUN_LOG.txt").read_text(encoding="utf-8").splitlines()
     calls = {}
-    for line in (ev.RECORDS / "RUN_LOG.txt").read_text(encoding="utf-8").splitlines():
+    for line in lines:
         if line.startswith("call "):
             kv = dict(part.split("=", 1) for part in line.split()[1:] if "=" in part)
             calls[kv["id"]] = kv
-    return calls
+    return lines, calls
 
 
-def test_set_is_unchanged_since_the_run_and_every_statement_was_recorded():
-    head = (ev.RECORDS / "RUN_LOG.txt").read_text(encoding="utf-8").splitlines()
-    assert head[0].endswith(f"set_sha256={sha256_text(ev.SET_PATH.read_text(encoding='utf-8'))}")
-    assert head[-1].endswith("failed=0")
-    calls = _log()
-    assert sorted(calls) == sorted(c["id"] for c in ev.load_set()["cases"])
-    for case in ev.load_set()["cases"]:
+def test_the_first_run_and_both_later_runs_are_recorded():
+    assert {"run1", "run2", "run3"} <= set(RECORDED_RUNS)
+
+
+@pytest.mark.parametrize("name", RECORDED_RUNS)
+def test_set_unchanged_since_the_run_and_every_statement_recorded(name):
+    run = ev.RUNS[name]
+    lines, calls = _log(run)
+    assert f"set_sha256={sha256_text(run.set_path.read_text(encoding='utf-8'))}" in lines[0].split()
+    assert lines[-1].endswith("failed=0")
+    assert sorted(calls) == sorted(c["id"] for c in ev.load_set(run)["cases"])
+    for case in ev.load_set(run)["cases"]:
         kv = calls[case["id"]]
         rec = json.loads((ev.ROOT / kv["record"]).read_text(encoding="utf-8"))
         env = json.loads(rec["cli_stdout"])
@@ -47,9 +55,21 @@ def test_set_is_unchanged_since_the_run_and_every_statement_was_recorded():
         assert env["usage"]
 
 
-def test_offline_score_reproduces_the_committed_result():
-    committed = json.loads((ev.ROOT / "docs" / "ai" / "eval_v1.json").read_text(encoding="utf-8"))
-    assert ev.score() == committed
+@pytest.mark.parametrize("name", [n for n in RECORDED_RUNS if not ev.RUNS[n].frozen])
+def test_offline_score_reproduces_the_committed_result(name):
+    run = ev.RUNS[name]
+    committed = json.loads(run.out.read_text(encoding="utf-8"))
+    assert ev.score(run) == committed
+    assert committed["parsers"]["ai"]["sources"] == {"ai_recorded": len(ev.load_set(run)["cases"])}
+
+
+def test_frozen_run_is_neither_rescored_nor_rerecorded():
+    run = ev.RUNS["run1"]
+    with pytest.raises(SystemExit, match="frozen"):
+        ev.score(run)
+    with pytest.raises(SystemExit, match="already recorded"):
+        ev.record(run)
+    assert json.loads(run.out.read_text(encoding="utf-8"))["parsers"]["ai"]["sources"] == {"ai_recorded": 24}
 
 
 def test_pairing_and_counting():

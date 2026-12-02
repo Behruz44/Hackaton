@@ -28,7 +28,7 @@ document text ──► Extractor ──► proposed fields {path, value, unit, 
 | `mc_ai/textcheck.py` | quote lookup; numbers "1 234,5", "1234.5", "12,5%" = 0.125; dates and months (Russian, Uzbek Latin) |
 | `mc_ai/prompt.py` | model prompts and the answer schema; `PROMPT_VERSION` (documents), `CLAIMS_PROMPT_VERSION` (statements) |
 | `mc_ai/statement.py` | statement -> claims: `extract_claims` (recorded / live / rules), F5 form and EV claim by the rules, `confirm_and_check`, journal params |
-| `mc_ai/evaluate.py` | statement parsing evaluation: `record` (one real call per labelled statement), offline `score` against the rule parser -> `docs/ai/eval_v1.json`; see `docs/ai/EVAL.md` |
+| `mc_ai/evaluate.py` | statement parsing evaluation by runs (`--run`): `record` (one real call per labelled statement), offline `score` against the rule parser -> `docs/ai/eval_*.json`; see `docs/ai/EVAL.md` |
 | `mc_ai/pipeline.py` | interface function: `propose` → `confirm` → `check` |
 | `mc_ai/record.py` | `python -m mc_ai.record`: records real model answers for the demo documents |
 | `mc_ai/screen.py` | logic of the AI document input (M3): `Inbox` (operator folder), `read_document` (text or PDF), `document_meta`, `parse_manual`, `propose` (recorded / manual / live with the operator flag), `confirm_and_check`; flat journal params |
@@ -95,8 +95,8 @@ and the screen document), `mc_demo/workbench.py` (markup only: `ais_form`, `ais_
   claim phrase), `type`, `metric.value` with its unit (`ratio` for percentages, `UZS/kg`, `UZS`),
   `metric.operator`, `metric.period.from/to` (only months named in the text), `metric.product`, `geography`. Every
   field passes `mc_ai.fields` (quote verbatim in the text, number in the quote). Modes (`w.s.mode`):
-  - `recorded` (default): a recorded real model answer (prompt `mc_ai-claims/3`; records for A-S1, B-S1, C-S1 in
-    `data/ai_recorded`, run log `RUN_LOG_claims3.txt`);
+  - `recorded` (default): a recorded real model answer (prompt `mc_ai-claims/4`; records for A-S1, B-S1, C-S1 in
+    `data/ai_recorded`, run log `RUN_LOG_claims4.txt`);
   - `live`: only with the operator flag `--ai-live`; on a CLI failure the recorded answer, with `fallback`;
   - no record for the text: the rule parser `mc_mvp.claims_text` proposes the fields (`source = rules`,
     `fallback.code = no_record`); `rules` asks it directly.
@@ -104,7 +104,8 @@ and the screen document), `mc_demo/workbench.py` (markup only: `ais_form`, `ais_
   - *market context* (`mc_mvp.claims_live`, the frozen engine on the siat.stat.uz snapshot): the rules build the
     F5 form. Product: the rule parser on the claim text (for example "flour" without a grade stays empty: two flour grades in the
     catalog). Months: `period.to` is A, `period.from` is B, else the rule parser on the claim text. Direction and
-    magnitude: from the sign and unit of the value. Qualifier: from the operator. A named place outside the snapshot
+    magnitude: from the sign and unit of the value. Qualifier: from the operator, except `cost_pass_through`, whose
+    `>=` is the EV bound and not a qualifier of the stated price change (qualifier "about"). A named place outside the snapshot
     regions blocks the check (`geography_outside_snapshot`). With a field missing the check does not run; the page
     links to F5 with the derived fields filled, where the specialist completes the rest;
   - *documents* (EV): the claim takes the evidence plan of the company's case claim of the same type and subject
@@ -115,11 +116,14 @@ and the screen document), `mc_demo/workbench.py` (markup only: `ais_form`, `ais_
   `answer_sha256`, `fallback`, number of claims; after confirmation `company`, `rejected_by_specialist`, `market`
   and `ev` outcomes per claim.
 
+The demo statements name the period of the EV case explicitly (2025-10 to 2026-10, as in
+`docs/case_design/CASE_PACK.md`); numbers and meaning are those of the case.
+
 | Demo statement | Claims (recorded answer) | EV status | Market check |
 |---|---|---|---|
-| A-S1 | price +10% explained by costs; flour +12.5%; gas and electricity +20% | supported; supported; no_evidence_plan | not run: no months in the text |
-| B-S1 | price +9.6% explained by costs; supplies -30%; flour about +11% | no_evidence_plan; contradicted; supported | not run: no months |
-| C-S1 | demand +15%; bread in "our city" about +10% | insufficient_data; insufficient_data | not run: place outside the snapshot, no months |
+| A-S1 | bread price +10% explained by costs; flour +12.5%; gas and electricity +20%; markup in sums unchanged | supported; supported; no_evidence_plan; no_evidence_plan | bread: runs, `refuted` (the snapshot gives about +1.9% for bread); others: product not determined |
+| B-S1 | price +9.6% explained by costs; supplies -30%; flour about +11% | no_evidence_plan; contradicted; supported | not run: product not named or not determined |
+| C-S1 | own price +10.4%; demand +15%; bread in "our city" about +10% | no_evidence_plan; insufficient_data; insufficient_data | not run: product not named; the city is outside the snapshot |
 
 ## Claude Code CLI call (final command)
 

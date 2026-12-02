@@ -61,25 +61,31 @@ def test_recorded_claims_come_with_verbatim_quotes(sid):
             assert tc.quote_in_text(f["quote"], text)
             start, length = f["span"]
             assert tc.normalize(text[start:start + length]) == tc.normalize(f["quote"])
-        assert {"text_ru", "type", "metric.value"} <= set(_paths(c))
+        assert {"text_ru", "type"} <= set(_paths(c))
+        if tc.numbers_in(str(_paths(c)["text_ru"]["value"])):
+            assert "metric.value" in _paths(c)                    # a claim with a number carries its value
 
 
 def test_statement_a_claims_and_their_market_form():
     _meta, text = STATEMENTS["A-S1"]
     claims = st.extract_claims(text, "ru")["claims"]
-    assert [c["type"] for c in claims] == ["cost_pass_through", "cost_level", "cost_level"]
+    assert [c["type"] for c in claims] == ["cost_pass_through", "cost_level", "cost_level", "cost_level"]
     bread = claims[0]["market"]
-    assert bread["form"] == {"product": "Хлеб пшеничный из муки 1-го сорта", "direction": "up", "unit": "percent",
-                             "magnitude": 10.0, "qualifier": "at_least"}
-    assert bread["missing"] == ["period_a", "period_b"]          # the statement names no months
-    assert "product_by_rules:text_ru" in bread["notes"]
+    assert bread["form"] == {"product": "Хлеб пшеничный из муки 1-го сорта", "period_a": "2026-10",
+                             "period_b": "2025-10", "direction": "up", "unit": "percent", "magnitude": 10.0,
+                             "qualifier": "about"}                 # months as in CASE_PACK; '>=' is the EV bound
+    assert bread["missing"] == []
+    assert {"product_by_rules:text_ru", "qualifier_about_for_pass_through"} <= set(bread["notes"])
+    market = st.confirm_and_check(st.extract_claims(text, "ru"), company="A")["results"][0]["market"]
+    assert market["status"] == "checked"
+    assert market["verdict"] == "refuted"                         # the snapshot does not give +10% for bread
     flour = claims[1]["market"]
     assert "product" in flour["missing"]                          # "flour" without a grade: two grades in the catalog
 
 
 def test_geography_outside_the_snapshot_blocks_the_market_check():
     _meta, text = STATEMENTS["C-S1"]
-    city = st.extract_claims(text, "ru")["claims"][1]
+    city = st.extract_claims(text, "ru")["claims"][2]
     assert _paths(city)["geography"]["value"] == "в нашем городе"
     assert city["market"]["missing"][0] == "geography_outside_snapshot"
 
@@ -156,8 +162,9 @@ def test_fabricated_number_and_quote_are_rejected():
 # ---------------------------------------------------------------- checks
 
 def test_documents_check_on_the_company_evidence_plan():
-    expected = {"A-S1": ["supported", "supported", "not_run"], "B-S1": ["not_run", "contradicted", "supported"],
-                "C-S1": ["insufficient_data", "insufficient_data"]}
+    expected = {"A-S1": ["supported", "supported", "not_run", "not_run"],
+                "B-S1": ["not_run", "contradicted", "supported"],
+                "C-S1": ["not_run", "insufficient_data", "insufficient_data"]}
     for sid, statuses in expected.items():
         meta, text = STATEMENTS[sid]
         r = st.confirm_and_check(st.extract_claims(text, "ru"), company=meta["company_id"])
@@ -169,7 +176,7 @@ def test_documents_check_on_the_company_evidence_plan():
 def test_documents_check_needs_a_company_and_respects_rejections():
     p = st.extract_claims(STATEMENTS["A-S1"][1], "ru")
     r = st.confirm_and_check(p, [2], company=None)
-    assert r["kept"] == [0, 1]
+    assert r["kept"] == [0, 1, 3]
     assert r["rejected_by_specialist"] == [2]
     assert {x["ev"]["reason"] for x in r["results"]} == {"no_company"}
 
@@ -180,10 +187,10 @@ def test_journal_params_record_mode_model_and_hashes():
     j = st.journal_params(p, live_allowed=False)
     assert j == {"event": "ais_propose", "mode": "recorded", "live_allowed": False, "lang": "ru",
                  "source": "ai_recorded", "model": "claude-opus-5-5", "prompt_version": prompt.CLAIMS_PROMPT_VERSION,
-                 "text_sha256": sha256_text(text), "answer_sha256": p["answer_sha256"], "fallback": None, "claims": 3}
+                 "text_sha256": sha256_text(text), "answer_sha256": p["answer_sha256"], "fallback": None, "claims": 4}
     checked = st.confirm_and_check(p, company=meta["company_id"])
     j = st.journal_params(p, live_allowed=True, checked=checked)
     assert j["event"] == "ais_check"
-    assert j["ev"] == "0=supported, 1=supported, 2=not_run"
-    assert j["market"] == "0=not_run, 1=not_run, 2=not_run"
+    assert j["ev"] == "0=supported, 1=supported, 2=not_run, 3=not_run"
+    assert j["market"] == "0=refuted, 1=not_run, 2=not_run, 3=not_run"
     assert all(isinstance(v, (str, int, bool, type(None))) for v in j.values())
