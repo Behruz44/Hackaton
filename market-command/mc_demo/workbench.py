@@ -1057,8 +1057,10 @@ def econ_result(ctx: Ctx, res: dict) -> str:
         cards = []
         for c in sec.get("claims") or []:
             ids = c.get("sources") or []
-            origin = spans(*text_of(c.get("kind_label") or ""), *([" · "] if ids else []),
-                           *sum(([*([", "] if j else []), Lit(x)] for j, x in enumerate(ids)), []))
+            refs: list = []
+            for x in ids:
+                refs += [*([", "] if refs else []), Lit(x)]
+            origin = spans(*text_of(c.get("kind_label") or ""), *([" · "] if ids else []), *refs)
             cards.append(f'<div class="cl">{p(ctx, *text_of(c.get("text") or ""))}{p(ctx, *origin, cls="kd")}</div>')
         out.append(section(ctx, name(sec.get("title") or ""), f'<div class="claims-doc">{"".join(cards)}</div>',
                            cls="econ", numbered=True))
@@ -1069,13 +1071,14 @@ def econ_result(ctx: Ctx, res: dict) -> str:
         when_items = [Lit(when)] if when and not when.isdigit() else []
         meta = spans(*name(src.get("publisher") or ""), *([" · ", *when_items] if when_items else []))
         items.append(f'<li><span class="sid">{inline(ctx, [Lit(src["id"])])}</span><span><b>'
-                     f'{inline(ctx, text_of(src.get("title") or ""))}</b><br><span class="kd">{inline(ctx, meta)}</span>'
+                     f'{inline(ctx, text_of(src.get("title") or ""))}</b><br>'
+                     f'<span class="kd">{inline(ctx, meta)}</span>'
                      f'</span></li>')
     if items:
         out.append(f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>'
                    f'{html.escape(t("econ_sources"))}</summary><ol class="srcs">{"".join(items)}</ol></details>')
-    out.append(f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>{html.escape(t("cl_record"))}'
-               f'</summary>{tree(ctx, "wbeco", res["docs"]["wbeco"], r)}</details>')
+    out.append(f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>'
+               f'{html.escape(t("cl_record"))}</summary>{tree(ctx, "wbeco", res["docs"]["wbeco"], r)}</details>')
     return "".join(out)
 
 
