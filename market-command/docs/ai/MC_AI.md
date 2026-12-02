@@ -28,6 +28,7 @@ document text ──► Extractor ──► proposed fields {path, value, unit, 
 | `mc_ai/textcheck.py` | quote lookup; numbers "1 234,5", "1234.5", "12,5%" = 0.125; dates and months (Russian, Uzbek Latin) |
 | `mc_ai/prompt.py` | model prompts and the answer schema; `PROMPT_VERSION` (documents), `CLAIMS_PROMPT_VERSION` (statements) |
 | `mc_ai/statement.py` | statement -> claims: `extract_claims` (recorded / live / rules), F5 form and EV claim by the rules, `confirm_and_check`, journal params |
+| `mc_ai/evaluate.py` | statement parsing evaluation: `record` (one real call per labelled statement), offline `score` against the rule parser -> `docs/ai/eval_v1.json`; see `docs/ai/EVAL.md` |
 | `mc_ai/pipeline.py` | interface function: `propose` → `confirm` → `check` |
 | `mc_ai/record.py` | `python -m mc_ai.record`: records real model answers for the demo documents |
 | `mc_ai/screen.py` | logic of the AI document input (M3): `Inbox` (operator folder), `read_document` (text or PDF), `document_meta`, `parse_manual`, `propose` (recorded / manual / live with the operator flag), `confirm_and_check`; flat journal params |

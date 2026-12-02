@@ -34,7 +34,9 @@ from .extractor import (
 )
 
 
-def _write(task: str, ident: str, text: str, meta: dict[str, Any] | None, info: dict[str, Any]) -> str:
+def write_record(task: str, ident: str, text: str, meta: dict[str, Any] | None, info: dict[str, Any],  # noqa: PLR0913
+                 *, directory: Path = RECORDED_DIR) -> str:
+    """Write one record of a real call into the directory; return the file name."""
     key = record_key(task, text, meta)
     rec = {
         "record_format": "mc_ai.recorded/1",
@@ -57,8 +59,8 @@ def _write(task: str, ident: str, text: str, meta: dict[str, Any] | None, info: 
         "cli_stdout_sha256": sha256_text(info["cli_stdout"]),
         "cli_stdout": info["cli_stdout"],
     }
-    RECORDED_DIR.mkdir(parents=True, exist_ok=True)
-    path = RECORDED_DIR / f"{key}.json"
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f"{key}.json"
     path.write_bytes((json.dumps(rec, ensure_ascii=False, indent=1, default=str) + "\n").encode("utf-8"))
     return path.name
 
@@ -110,7 +112,7 @@ def main(argv: list[str] | None = None) -> int:
             failed += 1
             out(f"call id={ident} task={task} NOT_RECORDED code={exc.code} input_sha256={sha256_text(text)}")
             continue
-        name = _write(task, ident, text, meta, info)
+        name = write_record(task, ident, text, meta, info)
         out(f"call id={ident} task={task} model={info['model']} started_utc={info['started_utc']}"
             f" elapsed_s={info['elapsed_s']} input_sha256={sha256_text(text)}"
             f" prompt_sha256={prompt_sha256(task, meta)} answer_sha256={sha256_text(info['result_text'])}"
