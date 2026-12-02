@@ -184,6 +184,12 @@ def _pct(x) -> str:
     return ("−" + t[1:] if t.startswith("-") else t) + "%"
 
 
+def _ru(x) -> str:
+    """Число для русского текста: десятичная запятая, минус «−»."""
+    t = _num_text(x).replace(".", ",")
+    return "−" + t[1:] if t.startswith("-") else t
+
+
 def _pp(x) -> str:
     """Допуск в процентных пунктах: 0.005 -> «0,5 п.п.»."""
     with localcontext(_CTX):
@@ -683,7 +689,7 @@ def _out_expected(exp: dict) -> dict:
 # ---------------------------------------------------------------- правила
 
 def _geo_text(g: dict) -> str:
-    return f"{GEO_LEVEL_RU[g['level']]} «{g['name']}»"
+    return f"{GEO_LEVEL_RU[g['level']]}: {g['name']}"
 
 
 def _same_geo(a: dict, b: dict) -> bool:
@@ -694,9 +700,18 @@ def _doc_ref(doc: dict) -> dict:
     return {"doc_id": doc["doc_id"], "date": doc["date"], "issuer": dict(doc["issuer"])}
 
 
+ORIGIN_KEYS = ("source", "source_span", "doc_ref")   # расширение v0.2.1: происхождение значения, на статус не влияет
+
+
+def _origin(src: dict) -> dict:
+    """Происхождение значения из кейса — без изменений."""
+    return {k: src[k] for k in ORIGIN_KEYS if k in src}
+
+
 def _field_input(doc: dict, name: str) -> dict:
     f = doc["fields"][name]
-    return {"doc_id": doc["doc_id"], "field": name, "value": f["value"], "unit": f["unit"], "date": doc["date"]}
+    return {"doc_id": doc["doc_id"], "field": name, "value": f["value"], "unit": f["unit"], "date": doc["date"],
+            **_origin(f)}
 
 
 def _check(i: int, rule: str, doc: dict | None, exp: dict, *, inputs=None, computed=None, passed=None,
@@ -747,11 +762,114 @@ def _value_match(i: int, claim: dict, req: dict, doc: dict, exp: dict) -> dict:
                   reason_uz=f"{doc['doc_id']} hujjati boʻyicha {name}: {_pct(x)}; tasdiq: {_expected_text_uz(exp)}")
 
 
-def _rule_not_ready(i, rule, claim, req, doc, exp):
-    raise NotImplementedError(rule)
+def _pass_through_bound(i: int, claim: dict, req: dict, doc: dict, exp: dict) -> dict:
+    """§C.4.3 с РД-4 (§C.11.1): B = s_cost × Σ share_i × change_i, s_cost = себестоимость ÷ цена единицы из документа."""
+    rule = "pass_through_bound"
+    if claim["scope"] == "partial":
+        return _null(i, rule, doc, exp, "scope_partial_not_checked",
+                     "утверждение о частичном объяснении этим правилом не проверяется")
+    if doc.get("share_basis") != "unit_cost_at_period_start":
+        return _null(i, rule, doc, exp, "share_basis_not_unit_cost",
+                     f"доли статей в документе {doc['doc_id']} указаны не от себестоимости единицы на начало периода")
+    fields = doc["fields"]
+    cost_name, price_name = "unit_cost_at_period_start", "unit_price_at_period_start"
+    cost, price = _d(fields[cost_name]["value"]), _d(fields[price_name]["value"])
+    items = []
+    for name in req["inputs"]:
+        item = name.split(".", 1)[1]
+        if item not in items:
+            items.append(item)
+    inputs = [_field_input(doc, f"cost_share.{x}") for x in items] + [_field_input(doc, f"cost_change.{x}") for x in items]
+    inputs += [_field_input(doc, cost_name), _field_input(doc, price_name)]
+    if cost == price:
+        # §C.11.1 п.4: доля 1,0 по умолчанию запрещена — такая калькуляция источником s_cost не служит.
+        return _null(i, rule, doc, exp, "cost_share_in_price_missing",
+                     f"в документе {doc['doc_id']} себестоимость единицы равна цене (доля 1,0): значение по умолчанию "
+                     "не подставляется, нужна калькуляция себестоимости и цены единицы", inputs=inputs)
+    terms = [(_d(fields[f"cost_share.{x}"]["value"]), _d(fields[f"cost_change.{x}"]["value"])) for x in items]
+    raw = sum((s * c for s, c in terms), _ZERO)
+    b = cost * raw / price
+    ok = _passes(b, exp)
+    formula = (f"{_num_text(cost)} / {_num_text(price)} × ("
+               + " + ".join(f"{_num_text(s)} × {_num_text(c)}" for s, c in terms) + ")")
+    computed = {"value": _out(b), "unit": "ratio", "formula": formula, "cost_share_in_price": _out(cost / price),
+                "cost_share_in_price_doc": doc["doc_id"], "items_contribution": _out(raw)}
+    where = "в пределах" if ok else "вне пределов"
+    return _check(i, rule, doc, exp, inputs=inputs, computed=computed, passed=ok,
+                  reason_ru=f"вклад статей при пропорциональном переносе {_pct(b)} (доля себестоимости в цене "
+                            f"{_pct(cost / price)} по документу {doc['doc_id']}), {where} заявленного "
+                            f"({_expected_text(exp)}, допуск {_pp(claim['metric']['tolerance'])})",
+                  reason_uz=f"mutanosib oʻtkazishda moddalar hissasi {_pct(b)} ({doc['doc_id']} hujjati); "
+                            f"tasdiq: {_expected_text_uz(exp)}")
 
 
-RULES = {"value_match": lambda i, claim, req, doc, exp: _value_match(i, claim, req, doc, exp)}
+def _series_change(i: int, claim: dict, req: dict, doc: dict, exp: dict) -> dict:
+    """§C.4.4: цена — средняя, взвешенная по количеству; объём — сумма за месяц. Невзвешенная средняя не считается."""
+    rule = "series_change"
+    s = doc["series"]
+    m0, m1 = claim["metric"]["period"]["from"], claim["metric"]["period"]["to"]
+    inputs = []
+    for r in s["rows"]:
+        row = {"doc_id": doc["doc_id"], "month": r["month"], "qty": r["qty"], "qty_unit": s["qty_unit"]}
+        if "price" in r:
+            row.update(price=r["price"], price_unit=s["price_unit"])
+        for k in ("supplier", "row_id"):
+            if k in r:
+                row[k] = r[k]
+        row.update(_origin(r))
+        inputs.append(row)
+    rows0 = [r for r in s["rows"] if r["month"] == m0]
+    rows1 = [r for r in s["rows"] if r["month"] == m1]
+    absent = [m for m, rows in ((m0, rows0), (m1, rows1)) if not rows]
+    if absent:
+        return _null(i, rule, doc, exp, "series_point_missing",
+                     f"в ряду документа {doc['doc_id']} нет строк за {', '.join(absent)}", inputs=inputs)
+    agg = req["aggregation"]
+    if agg == "qty_weighted_price":
+        if any(r["qty"] is None for r in rows0 + rows1):
+            return _null(i, rule, doc, exp, "quantity_missing",
+                         f"в ряду документа {doc['doc_id']} нет количества по строкам за {m0} или {m1}; цена "
+                         "считается как средняя, взвешенная по количеству", inputs=inputs)
+        q0 = sum((_d(r["qty"]) for r in rows0), _ZERO)
+        q1 = sum((_d(r["qty"]) for r in rows1), _ZERO)
+        if q0 == 0 or q1 == 0:
+            return _null(i, rule, doc, exp, "division_by_zero",
+                         f"количество за {m0 if q0 == 0 else m1} равно нулю: средняя цена не определена", inputs=inputs)
+        p0 = sum((_d(r["qty"]) * _d(r["price"]) for r in rows0), _ZERO) / q0
+        p1 = sum((_d(r["qty"]) * _d(r["price"]) for r in rows1), _ZERO) / q1
+        x = p1 / p0 - _ONE
+
+        def part(rows, q):
+            return "((" + " + ".join(f"{_num_text(r['qty'])}×{_num_text(r['price'])}" for r in rows) + f")/{_num_text(q)})"
+        formula = f"{part(rows1, q1)} / {part(rows0, q0)} − 1"
+        computed = {"value": _out(x), "unit": "ratio", "formula": formula, "aggregation": agg,
+                    "from": {"month": m0, "qty_weighted_price": _out(p0), "qty": _out(q0)},
+                    "to": {"month": m1, "qty_weighted_price": _out(p1), "qty": _out(q1)},
+                    "price_unit": s["price_unit"]}
+        what = (f"средняя цена, взвешенная по количеству: {m0} — {_ru(_out(p0))}, {m1} — "
+                f"{_ru(_out(p1))} {s['price_unit']}; изменение {_pct(x)}")
+    else:
+        q0 = sum((_d(r["qty"]) for r in rows0), _ZERO)
+        q1 = sum((_d(r["qty"]) for r in rows1), _ZERO)
+        if q0 == 0:
+            return _null(i, rule, doc, exp, "division_by_zero",
+                         f"количество за {m0} равно нулю: изменение от нуля не определено", inputs=inputs)
+        x = q1 / q0 - _ONE
+        formula = ("(" + " + ".join(_num_text(r["qty"]) for r in rows1) + ") / ("
+                   + " + ".join(_num_text(r["qty"]) for r in rows0) + ") − 1")
+        computed = {"value": _out(x), "unit": "ratio", "formula": formula, "aggregation": agg,
+                    "from": {"month": m0, "qty": _out(q0)}, "to": {"month": m1, "qty": _out(q1)},
+                    "qty_unit": s["qty_unit"]}
+        what = f"количество за месяц: {m0} — {_ru(q0)}, {m1} — {_ru(q1)} {s['qty_unit']}; изменение {_pct(x)}"
+    ok = _passes(x, exp)
+    where = "в пределах" if ok else "вне пределов"
+    return _check(i, rule, doc, exp, inputs=inputs, computed=computed, passed=ok,
+                  reason_ru=f"{what} по документу {doc['doc_id']}, {where} заявленного ({_expected_text(exp)}, "
+                            f"допуск {_pp(claim['metric']['tolerance'])})",
+                  reason_uz=f"{doc['doc_id']} hujjati qatori boʻyicha oʻzgarish {_pct(x)}; tasdiq: {_expected_text_uz(exp)}")
+
+
+RULES = {"value_match": _value_match, "pass_through_bound": _pass_through_bound, "series_change": _series_change}
 
 
 def _has_inputs(doc: dict, req: dict) -> bool:
@@ -830,9 +948,9 @@ def _run_requirement(case: dict, claim: dict, i: int, req: dict, integrity: dict
     if not P:
         shown = "; ".join(f"{d['doc_id']}: {d['period']['from']}…{d['period']['to']}" if d.get("period")
                           else f"{d['doc_id']}: без периода" for d in E)
-        verb = "не покрывает" if rule == "series_change" else "не совпадает с"
+        verb = "не покрывает период" if rule == "series_change" else "не совпадает с периодом"
         return [_null(i, rule, None, exp, "period_mismatch",
-                      f"период документа ({shown}) {verb} периодом утверждения {period_txt}")]
+                      f"период документа ({shown}) {verb} утверждения {period_txt}")]
 
     checks = []
     for d in P:
@@ -840,8 +958,8 @@ def _run_requirement(case: dict, claim: dict, i: int, req: dict, integrity: dict
         if not _same_geo(d["geography"], claim["geography"]):           # §C.11.2 п.5
             note(d["doc_id"], False, "geography_mismatch")
             checks.append(_null(i, rule, d, exp, "geography_mismatch",
-                                f"документ относится к: {_geo_text(d['geography'])}, утверждение — к: "
-                                f"{_geo_text(claim['geography'])}"))
+                                f"документ относится к ({_geo_text(d['geography'])}), утверждение — к "
+                                f"({_geo_text(claim['geography'])})"))
             continue
         if integ["integrity"] != "ok":
             note(d["doc_id"], False, "document_defective")
@@ -853,20 +971,91 @@ def _run_requirement(case: dict, claim: dict, i: int, req: dict, integrity: dict
             checks.append(_null(i, rule, d, exp, "contract_terms_only",
                                 "договор подтверждает условия, а не факт поставки"))
             continue
-        fn = RULES.get(rule)
-        if fn is None:
-            note(d["doc_id"], False, "rule_not_implemented")
-            checks.append(_check(i, rule, d, exp, null_reason="rule_not_implemented",
-                                 reason_ru=f"правило {rule} ещё не реализовано", reason_uz=f"{rule} qoidasi hali yoʻq"))
-            continue
-        ch = fn(i, claim, req, d, exp)
+        ch = RULES[rule](i, claim, req, d, exp)
         note(d["doc_id"], ch["passed"] is not None, None if ch["passed"] is not None else ch["null_reason"])
         checks.append(ch)
     return checks
 
 
-def _market_context(case, claim, i, exp):
-    raise NotImplementedError("market_context")
+F5_MAP = {  # §C.4.5 п.3 (РД-1): ответ F5 -> (passed, null_reason)
+    "supported_within_limits": (True, None),
+    "refuted": (False, None),
+    "non_identifiable": (None, "f5_non_identifiable"),
+    "depends_on_reading": (None, "f5_depends_on_reading"),
+}
+
+
+def _engine_number(x) -> Decimal:
+    """Число из ответа F5 -> Decimal через его текстовую запись (без арифметики вне Decimal)."""
+    return x if isinstance(x, Decimal) else Decimal(repr(x))
+
+
+def _f5_form(claim: dict) -> dict | None:
+    """§C.4.5 п.2: утверждение -> форма F5; None — условие не выражается в F5."""
+    m = claim["metric"]
+    op, v, t = m["operator"], _d(m["value"]), _d(m["tolerance"])
+    if op == ">=" and v >= 0:
+        direction, qualifier = "up", "at_least"
+    elif op == "<=" and v <= 0:
+        direction, qualifier = "down", "at_least"
+    elif op == "=":
+        direction, qualifier = ("up" if v > 0 else "down" if v < 0 else "same"), "about"
+    else:
+        return None
+    return {"product": m["product"], "period_a": m["period"]["to"], "period_b": m["period"]["from"],
+            "direction": direction, "qualifier": qualifier, "unit": "percent",
+            "magnitude": _num_text(abs(v) * _HUNDRED), "tolerance": _num_text(t * _HUNDRED)}
+
+
+def _market_context(case: dict, claim: dict, i: int, exp: dict) -> dict:
+    """§C.4.5 с РД-5 (§C.11.2): только market_price_change и только при совпадении geography утверждения и ряда."""
+    rule = "market_context"
+    mc = case.get("market_context")
+    if claim["type"] != "market_price_change" or not mc:
+        return _null(i, rule, None, exp, "aggregate_series_not_disclosing",
+                     "агрегированный ряд не раскрывает этот показатель")
+    if not _same_geo(claim["geography"], mc["geography"]):
+        return _null(i, rule, None, exp, "geography_mismatch",
+                     f"агрегированный ряд ({_geo_text(mc['geography'])}) не раскрывает показатель для "
+                     f"утверждения ({_geo_text(claim['geography'])})")
+    form = _f5_form(claim)
+    if form is None:
+        return _null(i, rule, None, exp, "f5_inexpressible", "условие утверждения не выражается в форме F5")
+    from . import claims_live
+    try:
+        res = claims_live.check(form)
+    except Exception as exc:  # noqa: BLE001 — сбой F5 не превращается в вердикт
+        res = {"status": "error", "refusal_reason": f"{type(exc).__name__}: {exc}"}
+    verdict = res.get("verdict") or {}
+    f5 = {"form": form, "status": res.get("status"), "verdict_status": verdict.get("status"),
+          "verdict_id": verdict.get("id"), "verdict_label_ru": verdict.get("label_ru"),
+          "refusal_reason": res.get("refusal_reason")}
+    if res.get("status") == "checked" and verdict.get("status") in F5_MAP:
+        passed, reason = F5_MAP[verdict["status"]]
+    elif res.get("status") == "checked":
+        passed, reason = None, "f5_non_identifiable"
+    elif res.get("status") == "refused":
+        passed, reason = None, "f5_refused"
+    else:
+        passed, reason = None, "f5_error"
+    computed = None
+    rec = res.get("recomputed") or {}
+    if passed is not None and rec.get("value") is not None and rec.get("unit") in ("процент", "percent", "%"):
+        x = _engine_number(rec["value"]) / _HUNDRED
+        computed = {"value": _out(x), "unit": "ratio", "formula": f"F5 {verdict.get('id')}: {rec['value']} % / 100"}
+    if passed is None:
+        ch = _null(i, rule, None, exp, reason,
+                   "сверка с рынком (F5) не дала определённого результата"
+                   + (f": {verdict.get('label_ru')}" if verdict.get("label_ru") else "")
+                   + (f": {res.get('refusal_reason')}" if res.get("refusal_reason") else ""))
+    else:
+        where = "в пределах" if passed else "вне пределов"
+        shown = f"изменение средней цены по рынку {_pct(computed['value'])}, " if computed else ""
+        ch = _check(i, rule, None, exp, computed=computed, passed=passed,
+                    reason_ru=f"{shown}{where} заявленного ({_expected_text(exp)}); ответ F5: {verdict.get('label_ru')}",
+                    reason_uz=f"F5 javobi: {verdict.get('label_uz') or verdict.get('status')}")
+    ch["f5"] = f5
+    return ch
 
 
 # ---------------------------------------------------------------- статус (§C.5 с §C.12.1)
@@ -926,12 +1115,12 @@ def _missing_for(claim: dict, req: dict, ch: dict, integrity: dict) -> dict | No
         "quantity_missing": (f"количество по каждой строке за {per['from']} и {per['to']}",
                              "цена считается как средняя, взвешенная по количеству"),
         "division_by_zero": (f"ненулевое количество за {per['from']}", "изменение от нуля не определено"),
-        "aggregate_series_not_disclosing": (f"данные по показателю {m['name']} для {_geo_text(claim['geography'])}",
+        "aggregate_series_not_disclosing": (f"данные по показателю {m['name']} ({_geo_text(claim['geography'])})",
                                             "агрегированный ряд не раскрывает этот показатель"),
         "cost_share_in_price_missing": (f"калькуляция: себестоимость единицы и цена единицы за {per['from']}",
                                         "без доли себестоимости в цене вклад статей в цену не определён; "
                                         "доля 1,0 по умолчанию не подставляется"),
-        "geography_mismatch": (f"данные по показателю {m['name']} для {_geo_text(claim['geography'])}",
+        "geography_mismatch": (f"данные по показателю {m['name']} ({_geo_text(claim['geography'])})",
                                "документ или ряд относится к другой географии"),
         "contract_terms_only": (f"накладные или акт поставки за {period}",
                                 "договор подтверждает условия, а не факт поставки"),
@@ -1079,7 +1268,7 @@ def _claim_result(loaded: dict, claim: dict) -> dict:
         "type": claim["type"], "geography": dict(claim["geography"]),
         "metric": {"name": claim["metric"]["name"], "unit": "ratio", "period": dict(claim["metric"]["period"]),
                    "operator": claim["metric"]["operator"], "value": _out(claim["metric"]["value"]),
-                   "tolerance": _out(claim["metric"]["tolerance"])},
+                   "tolerance": _out(claim["metric"]["tolerance"]), **_origin(claim["metric"])},
         "status": status, "status_label_ru": labels[status][0], "status_label_uz": labels[status][1],
         "status_reasons": reasons,
         "checks": out_checks, "documents": documents,
@@ -1108,3 +1297,81 @@ def check_claim(case, claim_id: str) -> dict:
     except Exception as exc:  # noqa: BLE001
         return {"status": "error", "claim_id": claim_id, "refusal_code": "internal",
                 "refusal_reason": f"внутренняя ошибка EV: {type(exc).__name__}: {exc}", "errors": []}
+
+
+# ---------------------------------------------------------------- сводка по кейсу (§C.7)
+
+STATUSES = ("supported", "partially_supported", "contradicted", "insufficient_data")
+COMPANY_RULE_RU = ("Итог по компании (правило ag01, в контракте v0.2.1 не задано): есть contradicted — contradicted; "
+                   "все supported — supported; все insufficient_data — insufficient_data; иначе partially_supported.")
+
+
+def _company_status(statuses: list[str]) -> str:
+    if "contradicted" in statuses:
+        return "contradicted"
+    if statuses and all(s == "supported" for s in statuses):
+        return "supported"
+    if all(s == "insufficient_data" for s in statuses):
+        return "insufficient_data"
+    return "partially_supported"
+
+
+def _observations(case: dict) -> list[dict]:
+    """§C.7.2: уведомления о ценах ≥ 2 компаний — таблица без оценки близости."""
+    notices = sorted((d for d in case["documents"] if d["kind"] == "price_notice"),
+                     key=lambda d: (d["company_id"], d["effective_date"], d["doc_id"]))
+    if len({d["company_id"] for d in notices}) < 2:
+        return []
+    rows = []
+    for d in notices:
+        before, after = _d(d["price_before"]), _d(d["price_after"])
+        rows.append({"company_id": d["company_id"], "doc_id": d["doc_id"], "effective_date": d["effective_date"],
+                     "change": _out(after / before - _ONE) if before > 0 else None})
+    return [{"kind": "price_notices", "rows": rows, "text_ru": NOTE_OBSERVATION, "text_uz": NOTE_OBSERVATION_UZ}]
+
+
+def check_case(case) -> dict:
+    """Сводка по кейсу (§C.7): результаты всех утверждений, счётчики, итог по компаниям, дефектные документы.
+    В дело F7 и журнал не регистрируется. Ошибка входа — {"status": "refused", ...}."""
+    loaded = _as_loaded(case)
+    if loaded["status"] != "loaded":
+        return loaded
+    c = loaded["case"]
+    try:
+        with localcontext(_CTX):
+            results = [_claim_result(loaded, cl) for cl in c["claims"]]
+            integrity = {d["doc_id"]: doc_integrity(d, c["check_date"]) for d in c["documents"]}
+            observations = _observations(c)
+            prov = _provenance_block(loaded, {})
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "error", "refusal_code": "internal",
+                "refusal_reason": f"внутренняя ошибка EV: {type(exc).__name__}: {exc}", "errors": []}
+    counts = {s: sum(1 for r in results if r["status"] == s) for s in STATUSES}
+    companies = []
+    for comp in c["companies"]:
+        own = [r for r in results if r["company_id"] == comp["company_id"]]
+        if not own:
+            continue
+        st = _company_status([r["status"] for r in own])
+        companies.append({"company_id": comp["company_id"], "name_ru": comp["name_ru"], "synthetic": comp["synthetic"],
+                          "status": st, "status_label_ru": STATUS_LABELS[st][0], "status_label_uz": STATUS_LABELS[st][1],
+                          "claims": [{"claim_id": r["claim_id"], "status": r["status"]} for r in own]})
+    missing, seen = [], set()
+    for r in results:
+        for m in r["missing"]:
+            key = (m["what_ru"], m["why_ru"])
+            if key not in seen:
+                seen.add(key)
+                missing.append(m)
+    scope_ru, scope_uz = NOTE_BASE, NOTE_BASE_UZ
+    if observations:
+        scope_ru, scope_uz = f"{scope_ru} {NOTE_OBSERVATION}", f"{scope_uz} {NOTE_OBSERVATION_UZ}"
+    return {
+        "status": "checked", "case_id": c["case_id"], "check_date": c["check_date"], "synthetic": c["synthetic"],
+        "synthetic_note_ru": c.get("synthetic_note_ru"),
+        "counts": counts, "companies": companies, "company_rule_ru": COMPANY_RULE_RU, "results": results,
+        "defective_documents": [{"doc_id": k, "defects": v["defects"]} for k, v in sorted(integrity.items())
+                                if v["defects"]],
+        "missing": missing, "observations": observations,
+        "scope_note_ru": scope_ru, "scope_note_uz": scope_uz, "uz_note": UZ_NOTE, "provenance": prov,
+    }
