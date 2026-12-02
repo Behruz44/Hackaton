@@ -10,7 +10,7 @@ import json
 from typing import Any
 
 PROMPT_VERSION = "mc_ai-prompt/2"          # documents
-CLAIMS_PROMPT_VERSION = "mc_ai-claims/3"   # statements: adds geography and units
+CLAIMS_PROMPT_VERSION = "mc_ai-claims/4"   # statements: own price change is a claim; cost items separate
 
 _ITEM = {
     "type": "object", "additionalProperties": False, "required": ["path", "value", "quote"],
@@ -104,9 +104,11 @@ def claims_system_prompt() -> str:
             "- metric.product - product, if named\n"
             "- geography - place the claim is about (city, region, country), value = quote = the words of the "
             "text; omit it if no place is named\n"
-            "A phrase that only says the company raised its own price is not a separate claim. If the company "
-            "explains the growth of its price by cost growth, it is cost_pass_through with metric.value = price "
-            "growth and metric.operator '>='.\n\n" + _RULES)
+            "A change of the company's own price (raised, lowered or kept) is a claim like any other: type "
+            "cost_level, metric.value = the change, metric.product = the product if named. If the company "
+            "explains the growth of its price by cost growth, the price growth is one claim of type "
+            "cost_pass_through with metric.value = price growth and metric.operator '>='; every cost item named "
+            "with its own number (for example flour) is a separate cost_level claim.\n\n" + _RULES)
 
 
 def schema_json(schema: dict[str, Any]) -> str:

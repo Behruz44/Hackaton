@@ -47,6 +47,7 @@ LANGS = ("ru", "uz")
 MAX_CHARS = 2000
 JOURNAL_FUNCTION = "AIS"
 OPERATOR_QUALIFIER = {"=": "about", ">=": "at_least", "<=": "at_most"}
+PASS_THROUGH = "cost_pass_through"  # noqa: S105 - claim type, not a password
 PERCENT_UNIT = "ratio"
 ABSOLUTE_UNITS = ("UZS/kg", "UZS")
 # EV plan subject: metric name of a case claim -> word stems the claim's product or text must contain (RU, UZ)
@@ -224,8 +225,12 @@ def market_form(claim: Json, lang: str) -> Json:
             form["unit"], form["magnitude"] = "percent", float(abs(v) * _HUNDRED)
         elif unit in ABSOLUTE_UNITS:
             form["unit"], form["magnitude"] = "absolute", float(abs(v))
-    op = by_path.get("metric.operator")
-    form["qualifier"] = OPERATOR_QUALIFIER.get(str(op["value"]), "about") if op else "about"
+    op, kind = by_path.get("metric.operator"), by_path.get("type")
+    if kind is not None and kind["value"] == PASS_THROUGH:
+        form["qualifier"] = "about"  # '>=' is the EV bound of the pass-through, not a qualifier of the price change
+        notes.append("qualifier_about_for_pass_through")
+    else:
+        form["qualifier"] = OPERATOR_QUALIFIER.get(str(op["value"]), "about") if op else "about"
     missing = [k for k in REQUIRED_MARKET if k not in form]
     if not geography_ok:
         missing.insert(0, "geography_outside_snapshot")

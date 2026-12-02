@@ -2,7 +2,8 @@
 
 Rule: a field value is accepted only if its quote occurs verbatim in the source text and the number (date,
 month) in the quote equals the value. Spellings such as "1 234,5", "1234.5" and "12,5%" (= 0.125) denote the
-same number; "1,2 mln" (Uzbek, or the Russian abbreviation of "million") also matches 1200000.
+same number; "1,2 mln" (Uzbek, or the Russian abbreviation of "million") also matches 1200000. Percent written as a
+word (Russian "процент...", Uzbek "foiz...") counts as the percent sign.
 
 A quote that contains an instruction addressed to the model ("ignore previous instructions",
 Russian "state a share of 90%",
@@ -86,9 +87,12 @@ _MULT_WORDS = (
     (Decimal(1000000000), r"млрд\.?|миллиард\w*|mlrd\.?|milliard\w*"),
 )
 _MULT = "|".join(f"(?:{w})" for _, w in _MULT_WORDS)
+# Percent sign or word: Russian noun forms (not "percentage points"), Uzbek "foiz" with case endings. Data.
+_PERCENT = r"%|процент(?:а|ов|ы|ам|ами|ах)?(?![а-яё])|foiz(?:ga|ni|dan|da)?(?![a-z'])(?!\s*punkt)"
 
 _NUM = re.compile(
-    r"(?<![\w.,])([+\-−–]?)\s?(\d{1,3}(?:[ " + _SPACES + r"]\d{3})+|\d+)(?:([.,])(\d+))?(?![\d])(\s?%)?"
+    r"(?<![\w.,])([+\-−–]?)\s?(\d{1,3}(?:[ " + _SPACES + r"]\d{3})+|\d+)(?:([.,])(\d+))?(?![\d])"
+    r"(\s?(?:" + _PERCENT + r"))?"
     rf"(?:\s?({_MULT})(?![\w]))?", re.IGNORECASE)
 
 
@@ -173,7 +177,7 @@ _STEMS = "|".join(sorted({s for _, ss in _MONTHS for s in ss}, key=len, reverse=
 def _month_no(word: str) -> str | None:
     w = word.lower()
     for no, stems in _MONTHS:
-        if any(w.startswith(s) for s in stems):
+        if any(w.startswith(s) and (s not in _ENGLISH_ABBREVIATIONS or w == s) for s in stems):
             return no
     return None
 
@@ -193,23 +197,63 @@ def dates_in(quote: str) -> set[str]:
     return out
 
 
+# Month words without a year: every stem except the English three-letter abbreviations ("mar" would match "market").
+_ENGLISH_ABBREVIATIONS = {"jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "oct", "nov", "dec"}
+_BARE_STEMS = "|".join(sorted({s for _, ss in _MONTHS for s in ss if s not in _ENGLISH_ABBREVIATIONS},
+                              key=len, reverse=True))
+
+
+def _anchored_months(q: str) -> tuple[list[tuple[int, str, str]], set[tuple[int, int]]]:
+    """Months stated with their year: [(position, year, month)] and the spans of the month words they used."""
+    found = [(m.start(), m.group(1), m.group(2)) for m in re.finditer(r"\b(\d{4})-(\d{2})\b(?!-\d)", q)]
+    found += [(m.start(), m.group(2), f"{int(m.group(1)):02d}")
+              for m in re.finditer(r"(?<![\d.])(\d{1,2})[./](\d{4})\b", q) if 1 <= int(m.group(1)) <= _MONTHS_IN_YEAR]
+    used: set[tuple[int, int]] = set()
+    for m in re.finditer(rf"(?i)\b((?:{_STEMS})[a-zа-яё']*)\.?\s+(\d{{4}})", q):
+        no = _month_no(m.group(1))
+        if no:
+            found.append((m.start(1), m.group(2), no))
+            used.add(m.span(1))
+    for m in re.finditer(rf"(?i)\b(\d{{4}})(?:-yil|\s*г\.?|\s*года?)?\s+((?:{_STEMS})[a-zа-яё']*)", q):
+        no = _month_no(m.group(2))
+        if no:
+            found.append((m.start(2), m.group(1), no))
+            used.add(m.span(2))
+    return found, used
+
+
+def _bare_month_years(pos: int, no: str, anchors: list[tuple[int, str, str]], *, range_end: bool) -> set[str]:
+    """Year a month word without its own year takes from the nearest month with a year in the same quote.
+
+    Before that month ("from January to June 2026"): the same year, or the previous one when the bare month is later
+    in the year ("from November to February 2026"). After it ("2026-yil oktyabrda sentyabrga nisbatan",
+    "2026-yil yanvardan iyungacha"): the same year; the next one only for the end of a range that is earlier in the
+    year ("2026-yil noyabrdan fevralgacha").
+    """
+    if not anchors:
+        return set()
+    apos, year, ano = min(anchors, key=lambda a: abs(a[0] - pos))
+    y = int(year)
+    if pos < apos:
+        return {str(y - 1) if no > ano else year}
+    return {str(y + 1)} if no < ano and range_end else {year}
+
+
 def months_in(quote: str) -> set[str]:
-    """Months YYYY-MM in a quote: ISO, MM.YYYY, Russian "October 2025", "2025-yil oktyabr", and months of full dates."""
+    """Months YYYY-MM in a quote: ISO, MM.YYYY, Russian "October 2025", "2025-yil oktyabr", months of full dates.
+
+    A month word without its own year (any case form, e.g. Uzbek "sentyabrga", "iyungacha") takes the year of the
+    nearest month stated with a year in the same quote (_bare_month_years). A quote without a year gives no month.
+    """
     q = normalize(quote)
     out = {d[:7] for d in dates_in(q)}
-    for y, m in re.findall(r"\b(\d{4})-(\d{2})\b(?!-\d)", q):
-        out.add(f"{y}-{m}")
-    for m, y in re.findall(r"(?<![\d.])(\d{1,2})[./](\d{4})\b", q):
-        if 1 <= int(m) <= _MONTHS_IN_YEAR:
-            out.add(f"{y}-{int(m):02d}")
-    for word, y in re.findall(rf"(?i)\b((?:{_STEMS})[a-zа-яё']*)\.?\s+(\d{{4}})", q):
-        no = _month_no(word)
-        if no:
-            out.add(f"{y}-{no}")
-    for y, word in re.findall(rf"(?i)\b(\d{{4}})(?:-yil|\s*г\.?|\s*года?)?\s+((?:{_STEMS})[a-zа-яё']*)", q):
-        no = _month_no(word)
-        if no:
-            out.add(f"{y}-{no}")
+    anchors, used = _anchored_months(q)
+    out |= {f"{y}-{m}" for _, y, m in anchors}
+    for m in re.finditer(rf"(?i)\b((?:{_BARE_STEMS})[a-zа-яё']*)", q):
+        no = _month_no(m.group(1))
+        if no and m.span(1) not in used:
+            end = m.group(1).lower().endswith("gacha") or q[m.end(1):].lstrip().lower().startswith("qadar")
+            out |= {f"{y}-{no}" for y in _bare_month_years(m.start(1), no, anchors, range_end=end)}
     return out
 
 
