@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import html
+import importlib
 import json
 import re
 import subprocess
@@ -434,6 +435,18 @@ def step_hash_line(ctx: Ctx, doc: dict | None) -> str:
             + "</p>")
 
 
+def document_texts(state: State) -> dict:
+    """Document texts of the operator's inbox by sha256 of the text.
+
+    The reader is ag02's ``mc_demo.check.document_texts`` (mc_ai inbox on ``State.ai_inbox``), the same function the
+    number check uses, so the screen and the check see the same texts. Without it (no AI input on this build) there
+    are no texts and quotes stay plain data strings.
+    """
+    check = importlib.import_module("mc_demo.check")   # at call time: check imports this module
+    reader = getattr(check, "document_texts", None)
+    return reader(state) if reader is not None else {}
+
+
 def compute(state: State, form: dict) -> dict:
     """Результат функции формы: {"result": словарь, "bundle": пакет ядра или None, "checked": Checked или None,
     "docs": {ключ: документ}} — документы, на пути в которых ссылаются числа экрана."""
@@ -496,6 +509,8 @@ def compute(state: State, form: dict) -> dict:
         out["docs"]["wbeco"] = out["result"]
     elif fn == "ev":   # JSON-safe EV result (no Decimal): the same object goes to the journal, case file and checks
         vm = evidence_view.view(form["ev"])
+        if vm["status"] == "checked":   # quotes marked by the ag02 rule when the document text is in the inbox
+            vm["quotes"] = evidence_view.quotes(vm["result"], document_texts(state))
         out["result"], out["docs"]["wbev"] = vm["result"], vm
     elif fn == "demo":
         from . import demo_mode
@@ -1311,26 +1326,58 @@ def _ev_documents(ctx: Ctx, vm: dict) -> str:
     return table(ctx, header, rows, cls="data")
 
 
-def _ev_origin_row(ctx: Ctx, vm: dict, path: str, x: dict) -> list:
+def ev_quote(q: dict) -> str:
+    """A verbatim fragment of a document by the ag02 rule: sha256 of the document text, start and length.
+    mc_demo.check compares it with the document text at that place (board for_ag01/AI_quote_markup_from_ag02.md)."""
+    return (f'<span class="quote" data-doc="{html.escape(q["doc"])}" data-at="{int(q["at"])}" '
+            f'data-len="{int(q["len"])}">{html.escape(q["text"])}</span>')
+
+
+EV_VALUE_COLUMN = 2   # origin table: document, field, value, ...
+
+
+def _ev_span(ctx: Ctx, vm: dict, x: dict, k: int | None) -> str:
+    """Quote cell: marked fragments (ag02 rule) with document hash and place, or the quote as a data string."""
+    if k is None:
+        return inline(ctx, text_of(x["source_span"]) if x.get("source_span") else spans("—"))
+    out = []
+    for m, q in enumerate(vm["quotes"][k]["parts"]):
+        base = f"quotes.{k}.parts.{m}"
+        place = spans(ctx.t("wb_ev_quote_doc"), " ", Code(q["doc"]), " ", ctx.t("wb_ev_quote_at"), " ",
+                      *_ev_num(ctx, vm, f"{base}.at", "wb_ev_quote_at"), ", ", ctx.t("wb_ev_quote_len"), " ",
+                      *_ev_num(ctx, vm, f"{base}.len", "wb_ev_quote_len"))
+        out.append(ev_quote(q) + f'<small class="kd">{inline(ctx, place)}</small>')
+    return "<br>".join(out)
+
+
+def _ev_origin_row(ctx: Ctx, vm: dict, path: str, x: dict, k: int | None) -> list[str]:
     if "field" in x:
         where, key = [Code(x["field"])], "value"
     else:
         where, key = spans(Date(x["month"]), *([" ", *name(x["supplier"])] if x.get("supplier") else [])), "qty"
-    return [[Code(x["doc_id"])], where, _ev_num(ctx, vm, f"{path}.{key}", "wb_ev_value"),
-            [Code(x["source"])] if x.get("source") else spans(ctx.t("wb_ev_no_origin")),
-            text_of(x["source_span"]) if x.get("source_span") else spans("—"),
-            text_of(x["doc_ref"]) if x.get("doc_ref") else spans("—")]
+    cells = [[Code(x["doc_id"])], where, _ev_num(ctx, vm, f"{path}.{key}", "wb_ev_value"),
+             [Code(x["source"])] if x.get("source") else spans(ctx.t("wb_ev_no_origin"))]
+    return [*(inline(ctx, c) for c in cells), _ev_span(ctx, vm, x, k),
+            inline(ctx, text_of(x["doc_ref"]) if x.get("doc_ref") else spans("—"))]
 
 
 def _ev_origin(ctx: Ctx, vm: dict) -> str:
-    """Show the origin of every number of every check: document, field or series month, value, source fields."""
+    """Show the origin of every number of every check: document, field or series month, value, source fields.
+
+    Quote cells are HTML (marked fragments), so this table is assembled here with the same classes as render.table.
+    """
     t = ctx.t
-    rows = [_ev_origin_row(ctx, vm, f"result.checks.{i}.inputs.{j}", x)
+    marked = {(q["check"], q["input"]): k for k, q in enumerate(vm.get("quotes") or [])}
+    rows = [_ev_origin_row(ctx, vm, f"result.checks.{i}.inputs.{j}", x, marked.get((i, j)))
             for i, ch in enumerate(vm["result"]["checks"]) for j, x in enumerate(ch["inputs"])]
     if not rows:
         return p(ctx, t("wb_ev_no_inputs"), cls="note")
     header = [t("wb_ev_doc"), t("wb_ev_field"), t("value"), t("wb_ev_source"), t("wb_ev_span"), t("wb_ev_ref")]
-    return table(ctx, header, rows, numeric=(2,), cls="data")
+    num = (' class="r"', "")   # value column right-aligned, as render.table numeric=(EV_VALUE_COLUMN,)
+    head = "".join(f"<th{num[i != EV_VALUE_COLUMN]}>{html.escape(x)}</th>" for i, x in enumerate(header))
+    body = "".join("<tr>" + "".join(f"<td{num[i != EV_VALUE_COLUMN]}>{c}</td>" for i, c in enumerate(r)) + "</tr>"
+                   for r in rows)
+    return f'<div class="tw"><table class="data"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def _ev_claim(ctx: Ctx, vm: dict) -> str:

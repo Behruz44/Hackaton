@@ -1,7 +1,8 @@
 """Evidence Verification (EV): check companies' numeric explanations against documents and market data.
 
 Contract: docs/ev/EV_CONTRACT_v0.2.1.md (part C with sections C.11 and C.12) plus the Director's 2026-12-02
-extension: every value may carry an optional origin (``source``, ``source_span``, ``doc_ref``) that is copied
+extension: every value may carry an optional origin (``source``, ``source_span``, ``source_at``, ``doc_ref``;
+documents may carry ``doc_sha256`` for quote markup) that is copied
 to the result unchanged and never affects a status.
 
 Public API: ``load_case(path)``, ``load_case_data(obj)``, ``check_claim(case, claim_id)``, ``check_case(case)``,
@@ -51,7 +52,7 @@ _ZERO, _ONE, _HUNDRED = Decimal(0), Decimal(1), Decimal(100)
 SERIES_KINDS = ("invoice_series", "delivery_log", "sales_report")
 SOURCE_FILTERED = ("cost_pass_through", "cost_level", "supply_volume", "demand_change")
 STATUSES = ("supported", "partially_supported", "contradicted", "insufficient_data")
-ORIGIN_KEYS = ("source", "source_span", "doc_ref")
+ORIGIN_KEYS = ("source", "source_span", "source_at", "doc_ref")
 
 # C.3.2: claim type -> rule -> allowed document kinds.
 ALLOWED: dict[str, dict[str, frozenset[str]]] = {
@@ -868,7 +869,7 @@ def _same_geo(a: JSON, b: JSON) -> bool:
 
 def _origin(src: JSON) -> JSON:
     """Copy the value origin from the case unchanged (Director's extension)."""
-    return {k: src[k] for k in ORIGIN_KEYS if k in src}
+    return {k: _json_copy(src[k]) for k in ORIGIN_KEYS if k in src}
 
 
 def _doc_ref(doc: JSON) -> JSON:
@@ -1465,7 +1466,7 @@ def _documents_block(notes: _DocNotes, docs: dict[str, JSON], integrity: dict[st
     for doc_id in sorted(notes.notes):
         d, integ = docs[doc_id], integrity[doc_id]
         used, why = notes.notes[doc_id]
-        validity: JSON = {k: d[k] for k in ("valid_from", "valid_to") if k in d}
+        validity: JSON = {k: d[k] for k in ("valid_from", "valid_to", "doc_sha256") if k in d}
         out.append({"doc_id": doc_id, "kind": d["kind"], "integrity": integ["integrity"],
                     "defects": list(integ["defects"]), "defect_details": integ["defect_details"],
                     "sum_check": integ["sum_check"], "used": used, "not_used_reason": None if used else why,

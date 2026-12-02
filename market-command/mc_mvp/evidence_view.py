@@ -281,3 +281,41 @@ def explanations(pair_id: str, start: str, end: str) -> JSON:
                       "claims_count": sum(c["claims_count"] for c in comps), "companies": comps})
     return {"schema": EXPLANATIONS_SCHEMA, "pair_id": pair_id, "window": {"start": start, "end": end},
             "company_rule_ru": evidence.COMPANY_RULE_RU, "cases": cases}
+
+
+# ---------------------------------------------------------------- quote markup (ag02 rule)
+
+QUOTE_SEP = " / "
+
+
+def _pairs(at: object) -> list[tuple[int, int]] | None:
+    """source_at as a list of (start, length): the case schema allows one pair or a list of pairs."""
+    if not isinstance(at, list) or not at:
+        return None
+    rows = at if isinstance(at[0], list) else [at]
+    return [(int(r[0]), int(r[1])) for r in rows]
+
+
+def quotes(result: JSON, texts: dict[str, str]) -> list[JSON]:
+    """Quotes of a claim result that can be marked by the ag02 rule (board for_ag01/AI_quote_markup_from_ag02.md).
+
+    ``texts`` maps the sha256 of a document text to the text (the operator's inbox, read by the server). A value's
+    quote is marked only when its document carries ``doc_sha256``, that text is known, ``source_at`` gives one
+    [start, length] pair per " / " part of ``source_span`` and every part equals the text at its place. The answer
+    is a list of {check, input, parts: [{doc, at, len, text}]}; any other quote stays a plain data string.
+    """
+    shas = {d["doc_id"]: d.get("doc_sha256") for d in result.get("documents", [])}
+    out: list[JSON] = []
+    for i, ch in enumerate(result.get("checks", [])):
+        for j, x in enumerate(ch.get("inputs", [])):
+            sha, span, pairs = shas.get(x.get("doc_id")), x.get("source_span"), _pairs(x.get("source_at"))
+            if not (sha and isinstance(span, str) and pairs and sha in texts):
+                continue
+            parts, text = span.split(QUOTE_SEP), texts[sha]
+            if len(parts) != len(pairs):
+                continue
+            if any(text[a:a + n] != part for part, (a, n) in zip(parts, pairs, strict=True)):
+                continue
+            out.append({"check": i, "input": j, "parts": [{"doc": sha, "at": a, "len": n, "text": part}
+                                                          for part, (a, n) in zip(parts, pairs, strict=True)]})
+    return out

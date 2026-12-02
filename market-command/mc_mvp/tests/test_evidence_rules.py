@@ -373,7 +373,8 @@ def test_origin_carried_unchanged_and_status_unaffected() -> None:
     plain = run(pt_case())
     case = pt_case()
     f = case["documents"][0]["fields"]["cost_share.flour"]
-    f.update(source="ai_recorded", source_span="доля муки — 64,8% себестоимости", doc_ref="X-D1, p. 1, line 3")
+    f.update(source="ai_recorded", source_span="доля муки — 64,8% себестоимости", source_at=[120, 31],
+             doc_ref="X-D1, p. 1, line 3")
     case["documents"][0]["fields"]["cost_change.flour"]["source"] = "manual"
     case["claims"][0]["metric"].update(source="ai_live", source_span="рост цены на 10%")
     out = run(case)
@@ -381,7 +382,8 @@ def test_origin_carried_unchanged_and_status_unaffected() -> None:
     assert out["checks"][0]["computed"] == plain["checks"][0]["computed"]
     by_field = {x["field"]: x for x in out["checks"][0]["inputs"]}
     assert {k: by_field["cost_share.flour"][k] for k in ev.ORIGIN_KEYS} == {
-        "source": "ai_recorded", "source_span": "доля муки — 64,8% себестоимости", "doc_ref": "X-D1, p. 1, line 3"}
+        "source": "ai_recorded", "source_span": "доля муки — 64,8% себестоимости", "source_at": [120, 31],
+        "doc_ref": "X-D1, p. 1, line 3"}
     assert by_field["cost_change.flour"]["source"] == "manual"
     assert "source_span" not in by_field["cost_change.flour"]
     assert "source" not in by_field["cost_share.energy"]
@@ -397,6 +399,29 @@ def test_origin_in_series_rows() -> None:
     row = out["checks"][0]["inputs"][1]
     assert row["source"] == "ai_recorded"
     assert row["doc_ref"] == "invoice 17"
+
+
+def test_quote_markup_fields_carried_unchanged() -> None:
+    """ag02 quote rule: documents[].doc_sha256 and source_at ([start, length] or a list of pairs) are copied as is."""
+    case = inv_case(T24_ROWS, value="0.11")
+    sha = "a" * 64
+    case["documents"][0]["doc_sha256"] = sha
+    case["documents"][0]["series"]["rows"][1].update(source="ai_recorded", source_span="x / y",
+                                                     source_at=[[5, 1], [9, 1]], doc_ref="X-D1")
+    plain = run(inv_case(T24_ROWS, value="0.11"))
+    out = run(case)
+    assert out["status"] == plain["status"] == "supported"
+    assert out["checks"][0]["inputs"][1]["source_at"] == [[5, 1], [9, 1]]
+    assert out["documents"][0]["doc_sha256"] == sha
+
+
+@pytest.mark.parametrize("bad", [{"source_at": [1]}, {"source_at": [-1, 3]}, {"source_at": [0, 0]},
+                                 {"source_at": "0:3"}, {"doc_sha256": "ABC"}])
+def test_quote_markup_fields_bad_form_refused(bad: JSON) -> None:
+    case = inv_case(T24_ROWS, value="0.11")
+    target = case["documents"][0] if "doc_sha256" in bad else case["documents"][0]["series"]["rows"][1]
+    target.update(bad)
+    assert ev.check_claim(case, "X-C1")["refusal_code"] == "schema"
 
 
 def test_origin_bad_source_refused() -> None:

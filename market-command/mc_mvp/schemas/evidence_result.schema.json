@@ -143,6 +143,7 @@
       "properties": {
         "source": {"enum": ["manual", "ai_recorded", "ai_live"]},
         "source_span": {"type": "string"},
+        "source_at": {"type": "array"},
         "doc_ref": {"type": "string"}
       }
     },
@@ -172,7 +173,7 @@
             "qty": {"type": ["number", "null"]}, "qty_unit": {"type": ["string", "null"]},
             "price": {"type": ["number", "null"]}, "price_unit": {"type": ["string", "null"]},
             "supplier": {"type": "string"}, "row_id": {"type": "string"},
-            "source": true, "source_span": true, "doc_ref": true
+            "source": true, "source_span": true, "source_at": true, "doc_ref": true
           },
           "additionalProperties": false
         }
@@ -248,7 +249,8 @@
         "geography": {"$ref": "#/$defs/geography"},
         "issued_after_statement": {"type": "boolean"},
         "valid_from": {"$ref": "#/$defs/date_or_month"},
-        "valid_to": {"$ref": "#/$defs/date_or_month"}
+        "valid_to": {"$ref": "#/$defs/date_or_month"},
+        "doc_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Copied from the case: sha256 of the document text (quote markup)."}
       },
       "allOf": [
         {"if": {"properties": {"used": {"const": true}}}, "then": {"properties": {"not_used_reason": {"type": "null"}}}},
@@ -282,7 +284,7 @@
           "properties": {
             "name": {"$ref": "#/$defs/text"}, "unit": {"const": "ratio"}, "period": {"$ref": "#/$defs/period"},
             "operator": {"enum": [">=", "<=", "="]}, "value": {"$ref": "#/$defs/number"},
-            "tolerance": {"$ref": "#/$defs/number"}, "source": true, "source_span": true, "doc_ref": true
+            "tolerance": {"$ref": "#/$defs/number"}, "source": true, "source_span": true, "source_at": true, "doc_ref": true
           },
           "additionalProperties": false
         }

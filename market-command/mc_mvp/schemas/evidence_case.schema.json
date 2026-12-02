@@ -33,6 +33,11 @@
       "enum": ["manual", "ai_recorded", "ai_live"]
     },
     "origin_span": {"description": "Verbatim quote from the source text or document the value was taken from.", "type": "string"},
+    "origin_at": {
+      "description": "Quote markup (ag02 rule, board for_ag01/AI_quote_markup_from_ag02.md): where source_span sits in the document text whose sha256 is documents[].doc_sha256. [start, length] in Unicode code points, 0-based; a series row with several quotes joined by \" / \" in source_span gives a list of pairs in the same order. Does not affect any status; copied to the result unchanged.",
+      "oneOf": [{"$ref": "#/$defs/origin_at_pair"}, {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/origin_at_pair"}}]
+    },
+    "origin_at_pair": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}], "minItems": 2, "maxItems": 2},
     "origin_doc_ref": {"description": "Reference to the place in the source document (identifier, page, line).", "type": "string", "minLength": 1},
     "period": {
       "type": "object", "additionalProperties": false, "required": ["from", "to"],
@@ -50,7 +55,7 @@
     },
     "valued": {
       "type": "object", "additionalProperties": false, "required": ["value", "unit"],
-      "properties": {"value": {"type": ["number", "null"]}, "unit": {"$ref": "#/$defs/unit"}, "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}}
+      "properties": {"value": {"type": ["number", "null"]}, "unit": {"$ref": "#/$defs/unit"}, "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "source_at": {"$ref": "#/$defs/origin_at"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}}
     },
     "market_context": {
       "type": "object", "additionalProperties": false, "required": ["pair_id", "window", "source", "role", "geography"],
@@ -99,7 +104,7 @@
                 "value": {"type": ["number", "null"]},
                 "unit": {"$ref": "#/$defs/unit"},
                 "date": {"$ref": "#/$defs/date_or_month"},
-                "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
+                "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "source_at": {"$ref": "#/$defs/origin_at"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
               }
             }}
           ]
@@ -119,7 +124,7 @@
             "price": {"type": ["number", "null"]},
             "supplier": {"type": "string"},
             "row_id": {"type": "string"},
-            "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
+            "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "source_at": {"$ref": "#/$defs/origin_at"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
           }
         }}
       }
@@ -132,6 +137,7 @@
         "company_id": {"$ref": "#/$defs/id"},
         "kind": {"enum": ["cost_breakdown", "invoice_series", "supply_contract", "delivery_log", "sales_report", "price_notice"]},
         "title_ru": {"type": "string"},
+        "doc_sha256": {"description": "sha256 (lower-case hex) of the UTF-8 document text that mc_ai.screen.read_document returns (LF line endings; for a PDF its text layer). Quote positions source_at refer to this text. Does not affect any status.", "type": "string", "pattern": "^[0-9a-f]{64}$"},
         "date": {"$ref": "#/$defs/date"},
         "synthetic": {"type": "boolean"},
         "issuer": {"$ref": "#/$defs/issuer"},
@@ -173,7 +179,7 @@
         "tolerance": {"type": "number", "minimum": 0},
         "product": {"$ref": "#/$defs/text"},
         "region": {"type": "string"},
-        "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
+        "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "source_at": {"$ref": "#/$defs/origin_at"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
       }
     },
     "requirement": {
