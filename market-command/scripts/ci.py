@@ -10,6 +10,7 @@
   fixtures_validate      корректные пакеты и передачи проходят, каждый некорректный даёт ровно свой код
   handoffs_validate      каждый файл в handoffs/ проходит валидатор контрактов; документы скрининга — проверку формата интерфейса
   isolation              названия закрытых проектов, чужие импорты, абсолютные пути, секреты
+  layers                 layer boundaries: mc_core and mc_mvp do not import mc_ai (scripts/check_layers.py)
 
 Результат: evidence/ci/<время UTC>/ — summary.json, junit.xml, журналы шагов, manifest.sha256.
 """
@@ -110,6 +111,12 @@ def main() -> int:
     code = run(["scripts/check_isolation.py", "--out", str(out / "isolation.json")], out / "isolation.log")
     iso = load(out / "isolation.json")
     steps["isolation"] = {"ok": code == 0, "files_scanned": iso["files_scanned"], "findings": len(iso["findings"])}
+
+    code = run(["scripts/check_layers.py", "--out", str(out / "layers.json")], out / "layers.log")
+    missing = {"modules": 0, "violations": [], "errors": ["layers.json missing"]}
+    lay = load(out / "layers.json") if (out / "layers.json").exists() else missing
+    steps["layers"] = {"ok": code == 0 and not lay["violations"] and not lay["errors"], "modules": lay["modules"],
+                       "violations": len(lay["violations"]), "errors": len(lay["errors"])}
 
     ok = all(s["ok"] for s in steps.values())
     summary = {
