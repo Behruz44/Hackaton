@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import importlib
 import json
 import math
 import re
@@ -28,7 +29,7 @@ from . import signals as signal_files
 from .render import (DIGITS, MAX_SERIES, Badge, Code, Ctx, Date, Lit, Small, Source, inline, kv, line_chart, name, number, p, plaque,
                      section, spans, strong, table, ul)
 
-SCREENS = ("workbench", "monitor", "signals", "investigation", "proof", "blindspot", "journal", "limits")
+SCREENS = ("home", "workbench", "monitor", "signals", "investigation", "proof", "blindspot", "journal", "limits")
 QUALITY_FILE = "evidence/w2/open_large_core_0_4_0.json"  # W0 при интеграции волны 3: оценка ядра 0.4.0, прежний файл относился к ядру 0.3.0
 MODEL_FILE = "evidence/integration/model_structure.json"   # структура модели по совместным исходам (из оракула W2); W0 при интеграции волны 3
 # закрытая финальная оценка 28.11 (ядро freeze-core-1.0, протокол 1.0.1): решение по критериям и агрегаты report_strict
@@ -950,6 +951,10 @@ def render(state: State, screen: str, query: dict[str, str]) -> str:
         raise Rejected("экран: значение вне объявленного списка")
     lang, case, selection, other = parse(state, query)
     from . import verdicts
+    if screen == "home":   # the design's page header sits above the fragment of the screen
+        home = importlib.import_module("mc_demo.home")
+        return home.home_header(lang) + (f'<div class="frag" data-screen="home" data-lang="{lang}">'
+                                         f'{home.home_view(state, lang)}</div>')
     if screen == "workbench":
         from .workbench import workbench_view
         body = workbench_view(state, lang, other)

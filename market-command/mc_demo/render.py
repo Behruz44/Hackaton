@@ -200,13 +200,15 @@ LABEL_GAP = 18      # наименьшее расстояние между по�
 LABEL_MAX = 30      # подпись длиннее не ставится у линии (поле справа отняло бы ширину графика): её несёт легенда
 
 
-def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], label: str, caption: str = "") -> str:
+def line_chart(  # noqa: PLR0913 - size is keyword-only, set per screen by the design
+        ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], label: str, caption: str = "", *,
+        size: tuple[int, int] = (0, 0)) -> str:
     """Линейный график. series: [(название, {период: Num})]; значение точки берётся из источника числа.
 
     Ось значений подписана наименьшим и наибольшим значением данных (оба — числа с источником), ось времени —
     первым, средним и последним периодом. Каждая точка — число с источником: подсказка и переход к «откуда».
     """
-    series = series[:MAX_SERIES]
+    series, chart_w, chart_h = series[:MAX_SERIES], size[0] or CHART_W, size[1] or CHART_H   # size: per screen
     values = [n.sources[0].value for _, pts in series for n in pts.values()]
     if not values or not periods:
         return ""
@@ -222,7 +224,7 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
     labelled = [t for t, pts in series if pts and not DIGITS & set(t) and len(t) <= LABEL_MAX] \
         if len(series) <= DIRECT_LABELS else []
     pad_r = max([24] + [24 + round(len(t) * LABEL_CHAR) for t in labelled])
-    w, hgt = CHART_W - pad_l - pad_r, CHART_H - PAD_T - PAD_B
+    w, hgt = chart_w - pad_l - pad_r, chart_h - PAD_T - PAD_B
     step = w / max(len(periods) - 1, 1)
     xs = {per: pad_l + i * step for i, per in enumerate(periods)}
 
@@ -233,7 +235,8 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
         return origin_attrs(ctx, n)
 
     # role="group", а не "img": точки и подписи оси — нажимаемые элементы, программа чтения должна их видеть
-    out = [f'<svg class="chart" viewBox="0 0 {CHART_W} {CHART_H}" role="group" aria-label="{html.escape(label)}">']
+    out = [(f'<svg class="chart" width="{chart_w}" height="{chart_h}" viewBox="0 0 {chart_w} {chart_h}" '
+            f'role="group" aria-label="{html.escape(label)}">')]
     ticks = [hi_n] if hi == lo else [lo_n, hi_n]
     for n in ticks:
         yy = y(n.sources[0].value)
@@ -245,7 +248,7 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
     marks = sorted({0, (len(periods) - 1) // 2, len(periods) - 1})
     for i in marks:
         anchor = "start" if i == 0 else ("end" if i == len(periods) - 1 and len(periods) > 1 else "middle")
-        out.append(f'<text class="dt tick" x="{xs[periods[i]]:.1f}" y="{CHART_H - 10}" text-anchor="{anchor}">'
+        out.append(f'<text class="dt tick" x="{xs[periods[i]]:.1f}" y="{chart_h - 10}" text-anchor="{anchor}">'
                    f'{html.escape(periods[i])}</text>')
     ends = []
     # длинный ряд: видимая метка только у последней точки (линия несёт форму ряда), нажимаются все точки;

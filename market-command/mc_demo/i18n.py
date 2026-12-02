@@ -10,6 +10,7 @@ LANGS = ("ru", "uz")
 S = {
     # оболочка
     "app_title": ("MARKET COMMAND — рабочее место аналитика", "MARKET COMMAND — tahlilchi ish joyi"),
+    "nav_home": ("Начало", "Bosh sahifa"),
     "nav_monitor": ("Мониторинг", "Monitoring"),
     "nav_signals": ("Сигналы передачи цен", "Narx uzatilishi signallari"),
     "nav_investigation": ("Расследование", "Tekshiruv"),
@@ -17,6 +18,114 @@ S = {
     "nav_blindspot": ("Слепая зона", "Koʻr zona"),
     "nav_journal": ("Журнал", "Jurnal"),
     "nav_limits": ("Качество и границы", "Sifat va chegaralar"),
+    # side menu and shell of the accepted design (snapshot README); UZ by the project's earlier terms
+    "menu_label": ("Разделы", "Boʻlimlar"),
+    "lang_label": ("Язык интерфейса", "Interfeys tili"),
+    "ids_label": ("Технические ID", "Texnik ID"),
+    "num_hint": ("Подчёркнутое число можно нажать: откроется, откуда оно взято.",
+                 "Tagiga chizilgan sonni bosish mumkin: u qayerdan olingani ochiladi."),
+    "menu_work": ("Работа", "Ish"),
+    "menu_market": ("Рынок", "Bozor"),
+    "menu_expert": ("Для специалиста", "Mutaxassis uchun"),
+    "menu_home": ("Начало", "Bosh sahifa"),
+    "menu_inv": ("Почему изменилась цена", "Narx nega oʻzgardi"),
+    "menu_claim": ("Проверить утверждение", "Daʼvoni tekshirish"),
+    "menu_ev": ("Проверить документы", "Hujjatlarni tekshirish"),
+    "menu_case": ("Дело", "Ish hujjati"),
+    "menu_monitor": ("Цены на рынке", "Bozordagi narxlar"),
+    "menu_signals": ("Где присмотреться", "Nimaga eʼtibor berish kerak"),
+    "menu_econ": ("Справка экономиста", "Iqtisodchi maʼlumotnomasi"),
+    "menu_screen": ("Передача цен по паре", "Juftlik boʻyicha narx uzatilishi"),
+    "menu_overview": ("Обзор всех пар", "Barcha juftliklar sharhi"),
+    "menu_catalog": ("Каталог данных", "Maʼlumotlar katalogi"),
+    "menu_investigation": ("Библиотека случаев", "Holatlar kutubxonasi"),
+    "menu_proof": ("Проверенные утверждения", "Tekshirilgan daʼvolar"),
+    "menu_blindspot": ("Слепая зона детектора", "Detektorning koʻr zonasi"),
+    "menu_det": ("Контроль качества анализа", "Tahlil sifati nazorati"),
+    "menu_journal": ("Журнал исследования", "Tadqiqot jurnali"),
+    "menu_limits": ("Качество и границы", "Sifat va chegaralar"),
+    "menu_status": ("Состояние и журнал запусков", "Holat va ishga tushirish jurnali"),
+    # home screen of the accepted design (RU from the snapshot)
+    "home_lead": ("Главная находка, пары товаров под наблюдением и индекс цен по корзинам.",
+                  "Asosiy topilma, kuzatuvdagi tovar juftliklari va savatlar boʻyicha narx indeksi."),
+    "home_st_signal": ("Сигнал", "Signal"),
+    "home_st_no_signal": ("Нет сигнала", "Signal yoʻq"),
+    "home_st_insufficient": ("Мало данных", "Maʼlumot kam"),
+    "home_find_title": ("Когда сырьё дешевеет, товар не дешевеет", "Xomashyo arzonlashganda tovar arzonlashmaydi"),
+    "home_find_a": ("За годы наблюдений сырьё", "Kuzatuv yillarida xomashyo"),
+    "home_find_b": ("дешевело в", "arzonlashgan yillik solishtirishlar soni:"),
+    "home_find_c": ("годовых сравнениях, а товар", "; tovar"),
+    "home_find_d": ("не подешевел в", "ulardan quyidagi sonida arzonlashmagan:"),
+    "home_find_e": ("из них. Рост цены сырья переходит в цену товара сильнее, чем снижение.",
+                    ". Xomashyo narxining oʻsishi tovar narxiga pasayishiga qaraganda kuchliroq oʻtadi."),
+    "home_find_note": (("Изменения меньше процента не учитываются. Это повод разобраться, а не доказательство "
+                        "нарушения."),
+                       ("Bir foizdan kichik oʻzgarishlar hisobga olinmaydi. Bu qoidabuzarlik dalili emas, balki "
+                        "oʻrganish uchun sabab.")),
+    "home_find_go": ("Разобрать эту пару", "Bu juftlikni tahlil qilish"),
+    "home_find_all": ("Все пары", "Barcha juftliklar"),
+    "home_chart_cap": ("Средняя цена в магазинах по месяцам", "Doʻkonlardagi oylik oʻrtacha narx"),
+    "home_chart_out": ("Цена товара", "Tovar narxi"),
+    "home_chart_in": ("Цена сырья", "Xomashyo narxi"),
+    "home_watch_title": ("Пары товаров под наблюдением", "Kuzatuvdagi tovar juftliklari"),
+    "home_watch_note": (("Для каждой пары: как за последний год менялись обе цены и что показала проверка "
+                         "передачи цен. Откройте пару, чтобы разобрать её с числами и источниками."),
+                        ("Har bir juftlik uchun: oxirgi yilda ikkala narx qanday oʻzgargani va narx uzatilishini"
+                         " tekshirish nimani koʻrsatgani. Juftlikni sonlar va manbalar bilan tahlil qilish uchun"
+                         " oching.")),
+    "home_key_out": ("цена товара", "tovar narxi"),
+    "home_key_in": ("цена того, с чем сравниваем", "solishtirilayotgan narx"),
+    "home_key_note": ("обе линии — от уровня первого месяца", "ikkala chiziq birinchi oy darajasidan"),
+    "home_col_product": ("Товар", "Tovar"),
+    "home_col_year": ("Цены за год", "Yil davomidagi narxlar"),
+    "home_col_check": ("Проверка передачи цен", "Narx uzatilishini tekshirish"),
+    "home_go": ("Разобрать", "Tahlil qilish"),
+    "home_vs": ("сравниваем с ценой:", "solishtiriladigan narx:"),
+    "home_market_title": ("Цены на рынке: индекс по корзинам", "Bozordagi narxlar: savatlar boʻyicha indeks"),
+    "home_market_note": (("Как менялись цены в каждой корзине товаров за два года, и значение индекса год назад "
+                          "и в последнем месяце (базовый месяц — сто)."),
+                         ("Har bir tovar savatida narxlar ikki yil davomida qanday oʻzgargani hamda indeksning "
+                          "bir yil oldingi va oxirgi oydagi qiymati (bazaviy oy — yuz).")),
+    "home_col_basket": ("Корзина", "Savat"),
+    "home_col_two_years": ("Два года", "Ikki yil"),
+    "home_market_cap": ("Экспериментальный индекс по открытым данным. Не является официальным ИПЦ.",
+                        "Ochiq maʼlumotlar boʻyicha tajribaviy indeks. Rasmiy IND hisoblanmaydi."),
+    "home_terms": ("Коротко о словах, которые встретятся", "Uchraydigan soʻzlar haqida qisqacha"),
+    "home_term_input": ("Цена входа", "Kirish narxi"),
+    "home_term_input_d": (("Цена того, из чего делают товар: мука для хлеба, комбикорм для мяса. Это "
+                           "показатель-заместитель издержек, а не сами издержки."),
+                          ("Tovar nimadan tayyorlansa, oʻshaning narxi: non uchun un, goʻsht uchun omixta yem. "
+                           "Bu xarajatlarning oʻzi emas, balki ularning oʻrinbosar koʻrsatkichi.")),
+    "home_term_pair": ("Пара", "Juftlik"),
+    "home_term_pair_d": ("Товар и его вход, например хлеб и мука. Разбор всегда идёт по паре.",
+                         ("Tovar va uning kirishi, masalan non va un. Tahlil har doim juftlik boʻyicha olib "
+                          "boriladi.")),
+    "home_term_window": ("Окно", "Oyna"),
+    "home_term_window_d": ("Период сравнения: цена в начале и в конце окна. Объявленное правило — год.",
+                           ("Solishtirish davri: oyna boshidagi va oxiridagi narx. Eʼlon qilingan qoida — bir "
+                            "yil.")),
+    "home_term_explanation": ("Объяснение", "Tushuntirish"),
+    "home_term_explanation_d": (("Возможная причина изменения цены. Вывод определён, только когда все оставшиеся"
+                                 " объяснения дают один ответ."),
+                                ("Narx oʻzgarishining ehtimoliy sababi. Xulosa faqat qolgan barcha "
+                                 "tushuntirishlar bitta javob berganda aniq boʻladi.")),
+    "home_term_signal": ("Сигнал передачи цен", "Narx uzatilishi signali"),
+    "home_term_signal_d": (("Рост цены входа переходит в цену товара сильнее, чем снижение. Это повод для "
+                            "разбора, а не доказательство нарушения."),
+                           ("Kirish narxining oʻsishi tovar narxiga pasayishiga qaraganda kuchliroq oʻtadi. Bu "
+                            "qoidabuzarlik dalili emas, balki tahlil uchun sabab.")),
+    "home_term_data": ("Реальные и синтетические данные", "Haqiqiy va sintetik maʼlumotlar"),
+    "home_term_data_d": (("Плашка у каждого экрана: реальные цены Статкомитета или сгенерированные случаи для "
+                          "проверки методики."),
+                         ("Har bir ekrandagi belgi: Statistika qoʻmitasining haqiqiy narxlari yoki metodikani "
+                          "tekshirish uchun yaratilgan holatlar.")),
+    "home_term_source": ("Источник числа", "Son manbai"),
+    "home_term_source_d": ("Подчёркнутое число открывает справа свою запись: файл, расчёт, входы и хеш.",
+                           ("Tagiga chizilgan son oʻng tomonda oʻz yozuvini ochadi: fayl, hisob-kitob, kirishlar"
+                            " va xesh.")),
+    "home_term_hash": ("Хеш", "Xesh"),
+    "home_term_hash_d": ("Отпечаток файла или результата. По нему видно, что данные и вывод не менялись.",
+                         "Fayl yoki natijaning izi. U orqali maʼlumotlar va xulosa oʻzgarmagani koʻrinadi."),
     "theme": ("Тема", "Mavzu"),
     "origin_title": ("Откуда число", "Son qayerdan olingan"),
     "origin_hint": ("Нажмите на любое число: здесь появятся запись, расчёт из реестра, входы и хеш.",
