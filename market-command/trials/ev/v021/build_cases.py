@@ -25,9 +25,9 @@ OUT = HERE / "cases"
 # cost and unit price names follow the ag01 case schema (mc_mvp/schemas/evidence_case.schema.json, fields
 # propertyNames). Only this table changes if the names change.
 ASSUMED = {
-    "unit_cost": "unit_cost_at_period_start",    # unit cost at the start of the period (sum/kg), §C.11.1 item 1
-    "unit_price": "unit_price_at_period_start",  # unit price at the start of the period (sum/kg), §C.11.1 item 1
-    "money_unit": "sum/kg",
+    "unit_cost": "unit_cost_at_period_start",    # unit cost at the start of the period (UZS/kg), §C.11.1 item 1
+    "unit_price": "unit_price_at_period_start",  # unit price at the start of the period (UZS/kg), §C.11.1 item 1
+    "money_unit": "UZS/kg",                      # Director decision: ISO 4217 currency code per unit
     "qty_unit": "t",
 }
 
@@ -137,27 +137,30 @@ def base_case() -> dict:
         {"claim_id": "A-C1", "company_id": "A", "statement_id": "A-S1", "type": "cost_pass_through", "scope": "full",
          "geography": geo("A"), "text_ru": "Рост цены на 10% объясняется ростом себестоимости",
          "metric": metric("price_change_explained_by_cost", ">=", D("0.10"), D("0.005")),
-         # doc_id: the cost breakdown that has unit cost and unit price (s_cost, §C.11.1). Why not both: README, F1.
+         # doc_id: the cost breakdown that has unit cost and unit price (s_cost, §C.11.1). Every requirement that
+         # uses a document names it explicitly: the engine does not guess links (Director decision on F1).
          "required_evidence": [{"rule": "pass_through_bound", "inputs": list(A_INPUTS), "doc_kinds": ["cost_breakdown"],
                                 "doc_id": "A-D3"}]},
         {"claim_id": "A-C2", "company_id": "A", "statement_id": "A-S1", "type": "cost_level",
          "geography": geo("A"), "text_ru": "Мука подорожала на 12,5%",
          "metric": metric("flour_purchase_price_change", "=", D("0.125"), D("0.005")),
          "required_evidence": [{"rule": "series_change", "doc_kinds": ["invoice_series"],
-                                "aggregation": "qty_weighted_price"}]},
+                                "aggregation": "qty_weighted_price", "doc_id": "A-D2"}]},
         {"claim_id": "B-C1", "company_id": "B", "statement_id": "B-S1", "type": "supply_volume",
          "geography": geo("B"), "text_ru": "Поставки сократились на 30%",
          "metric": metric("flour_supply_volume_change", "=", D("-0.30"), D("0.05")),
-         "required_evidence": [{"rule": "series_change", "doc_kinds": ["delivery_log"], "aggregation": "sum_qty"}]},
+         "required_evidence": [{"rule": "series_change", "doc_kinds": ["delivery_log"], "aggregation": "sum_qty",
+                                "doc_id": "B-D1"}]},
         {"claim_id": "B-C2", "company_id": "B", "statement_id": "B-S1", "type": "cost_level",
          "geography": geo("B"), "text_ru": "Мука в среднем подорожала примерно на 11%",
          "metric": metric("flour_purchase_price_change", "=", D("0.11"), D("0.005")),
          "required_evidence": [{"rule": "series_change", "doc_kinds": ["invoice_series"],
-                                "aggregation": "qty_weighted_price"}]},
+                                "aggregation": "qty_weighted_price", "doc_id": "B-D2"}]},
         {"claim_id": "C-C1", "company_id": "C", "statement_id": "C-S1", "type": "demand_change",
          "geography": geo("C"), "text_ru": "Спрос за год вырос на 15%",
          "metric": metric("sales_volume_change", "=", D("0.15"), D("0.02")),
-         "required_evidence": [{"rule": "series_change", "doc_kinds": ["sales_report"], "aggregation": "sum_qty"}]},
+         "required_evidence": [{"rule": "series_change", "doc_kinds": ["sales_report"], "aggregation": "sum_qty",
+                                "doc_id": "C-D1"}]},
         {"claim_id": "C-C2", "company_id": "C", "statement_id": "C-S1", "type": "market_price_change",
          "geography": {"level": "city", "name": "Н"}, "text_ru": "Хлеб в нашем городе подорожал примерно на 10%",
          "metric": metric("market_price_change", "=", D("0.10"), D("0.01"),
@@ -224,7 +227,7 @@ def v_no_price_doc(case):
 
 
 def v_a_c1_both_docs(case):
-    """A-C1 without doc_id: both A-D1 (no price) and A-D3 are selected; contract ambiguity, README F1."""
+    """A-C1 without doc_id: the engine does not guess the link -> no_linked_document (Director decision, F1)."""
     del _claim(case, "A-C1")["required_evidence"][0]["doc_id"]
 
 
@@ -292,12 +295,17 @@ def v_weighted_18(case):
         "metric": {"name": "flour_purchase_price_change", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
                    "operator": "=", "value": D("0.18"), "tolerance": D("0.005")},
         "required_evidence": [{"rule": "series_change", "doc_kinds": ["invoice_series"],
-                               "aggregation": "qty_weighted_price"}]})
+                               "aggregation": "qty_weighted_price", "doc_id": "B-D2"}]})
 
 
 def v_qty_missing(case):
     """Row 2026-10 "Polevoy tsirkul" has no quantity -> quantity_missing, no unweighted substitute."""
     _doc(case, "B-D2")["series"]["rows"][2]["qty"] = None
+
+
+def v_unit_mismatch_money(case):
+    """A-D3 price block 2025-10: the "rent" line is in USD/kg, the declared total in UZS/kg -> unit_mismatch."""
+    _doc(case, "A-D3")["integrity"][0]["lines"][4]["unit"] = "USD/kg"
 
 
 def v_quote_trap(case):
@@ -365,19 +373,21 @@ def t15(case):
 
 
 def t16(case):
-    """T16: B-C2: invoices (true) + a B cost breakdown that does not exist (no_document) -> partially_supported."""
+    """T16: B-C2: invoices (true) + a cost breakdown requirement with no linked document (no_linked_document)
+    -> partially_supported."""
     _claim(case, "B-C2")["required_evidence"].append(
         {"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"]})
 
 
 def t17(case):
-    """T17: A claims a 25% flour price rise; both cost breakdowns give 12.5%."""
+    """T17: A claims a 25% flour price rise; cost breakdown A-D3 gives 12.5%."""
     _add_claim(case, {
         "claim_id": "A-C3", "company_id": "A", "statement_id": "A-S1", "type": "cost_level", "geography": geo("A"),
         "text_ru": "Мука подорожала на 25%",
         "metric": {"name": "flour_cost_change", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
                    "operator": "=", "value": D("0.25"), "tolerance": D("0.005")},
-        "required_evidence": [{"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"]}]})
+        "required_evidence": [{"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"],
+                               "doc_id": "A-D3"}]})
 
 
 def t18(case):
@@ -418,7 +428,7 @@ VARIANTS = {
     "float_trap": v_float_trap, "share_sum_over": v_share_sum_over, "after_check": v_after_check,
     "indep_after_statement": v_indep_after_statement, "indep_after_statement_false": v_indep_after_statement_false,
     "contract": v_contract, "geo_doc": v_geo_doc, "weighted_18": v_weighted_18, "qty_missing": v_qty_missing,
-    "quote_trap": v_quote_trap,
+    "unit_mismatch_money": v_unit_mismatch_money, "quote_trap": v_quote_trap,
     "T01": t01, "T07": t07, "T08": t08, "T09": t09, "T10": t10, "T11": t11, "T12": t12, "T13": t13, "T14": t14,
     "T15": t15, "T16": t16, "T17": t17, "T18": t18, "T19": t19, "T20": t20, "T21_22": t21_22, "T23": t23,
 }

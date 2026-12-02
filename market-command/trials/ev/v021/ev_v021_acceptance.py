@@ -240,7 +240,7 @@ def test_ref_cases_reproducible():
 EXPECTED_CODES = {
     "null_reason": {"period_mismatch", "geography_mismatch", "cost_share_in_price_missing", "document_defective",
                     "contract_terms_only", "quantity_missing", "share_basis_not_unit_cost", "wrong_company",
-                    "no_document"},
+                    "no_linked_document"},
     "status_reason": {"issuer_self_only", "independent_confirmation_after_statement"},
     "note_code": {"self_documents_only_contradicted", "independent_confirmation_after_statement"},
     "defect_code": {"share_sum_exceeds_one", "dated_after_check", "dated_before_period_end", "sum_mismatch",
@@ -413,6 +413,15 @@ def test_document_geography_mismatch(ev):
     assert r["status"] == "insufficient_data", r
 
 
+def test_unit_mismatch_line_vs_total(ev):
+    """§C.4.1 unit_mismatch: a line of the A-D3 price block is in USD/kg, the declared total in UZS/kg (Director
+    decision: units are ISO 4217 codes, different units -> unit_mismatch)."""
+    r = claim(ev, "unit_mismatch_money", "A-C1")
+    d3 = doc_entry(r, "A-D3")
+    assert "unit_mismatch" in d3["defects"] and d3["integrity"] == "defective", d3
+    assert r["status"] == "insufficient_data" and null_codes(r) == ["document_defective"]
+
+
 UNWEIGHTED_MARKS = ["5430", "0.1804", "0,1804", "18,04", "18.04", "0.18043", "0,18043"]
 
 
@@ -439,7 +448,7 @@ def test_weighted_quantity_missing(ev):
 
 ALL_CASES = ["base", "share_total_one", "no_price_doc", "a_c1_both_docs", "float_trap", "share_sum_over",
              "after_check", "indep_after_statement", "indep_after_statement_false", "contract", "geo_doc",
-             "weighted_18", "qty_missing", "quote_trap", "T01", "T07", "T08", "T09", "T10", "T11", "T12", "T13",
+             "weighted_18", "qty_missing", "unit_mismatch_money", "quote_trap", "T01", "T07", "T08", "T09", "T10", "T11", "T12", "T13",
              "T14", "T16", "T17", "T18", "T19", "T20", "T21_22", "T23"]
 
 
@@ -481,7 +490,7 @@ T_TABLE = [
     ("T12", "T12", "A-C1", "insufficient_data", {"defect": ("A-D3", "incomplete"), "null": "document_defective"}, None),
     ("T13", "T13", "A-C2", "insufficient_data", {"null": "wrong_company"}, None),
     ("T14", "T14", "B-C1", "insufficient_data", {"defect": ("B-D1", "duplicate_row"), "null": "document_defective"}, None),
-    ("T16", "T16", "B-C2", "partially_supported", {"null": "no_document"}, D("0.1128695652")),
+    ("T16", "T16", "B-C2", "partially_supported", {"null": "no_linked_document"}, D("0.1128695652")),
     ("T17", "T17", "A-C3", "contradicted", {}, D("0.125")),
     ("T18", "T18", "A-C2", "contradicted", {}, D("0.125")),
     ("T19", "T19", "A-C1", "insufficient_data", {"null": "period_mismatch"}, None),
@@ -533,13 +542,12 @@ def test_T21_T22_market_national_follows_f5(ev, cid, v):
     assert r["checks"][0]["f5"]["verdict"]["status"] == f5["verdict"]["status"]
 
 
-def test_a_c1_without_doc_id_not_contradicted(ev):
-    """Ambiguity (README, F1): without doc_id both A-D1 (no price) and A-D3 are selected. The contract allows
-    supported or insufficient_data; contradicted and partially_supported are impossible."""
+def test_claim_without_doc_link_is_insufficient(ev):
+    """F1, Director decision: a requirement without an explicit document link (doc_id) is not resolved by guessing
+    among A-D1 and A-D3 -> insufficient_data, reason_code no_linked_document."""
     r = claim(ev, "a_c1_both_docs", "A-C1")
-    assert r["status"] in ("supported", "insufficient_data"), r
-    if r["status"] == "insufficient_data":
-        assert "cost_share_in_price_missing" in null_codes(r)
+    assert r["status"] == "insufficient_data", r
+    assert null_codes(r) == ["no_linked_document"]
 
 
 # ================================================================ 5. provenance and repeatability (N04-N06)

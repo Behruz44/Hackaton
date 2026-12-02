@@ -10,8 +10,8 @@ lists).
 | File | What it is |
 |---|---|
 | `build_cases.py` | case generator, standard library only; numbers are written as Decimal text; `--check` compares the files with the generator |
-| `cases/*.json` | 32 input cases: `base` (A/B/C from CASE_PACK), edge variants, observer T01-T23 for v0.2.1, `base_crlf_reordered` |
-| `ev_v021_acceptance.py` | pytest, 85 tests. The file is not named `test_*`, so the common pytest run and `ci.py` do not collect it. Run it only by path |
+| `cases/*.json` | 33 input cases: `base` (A/B/C from CASE_PACK), edge variants, observer T01-T23 for v0.2.1, `base_crlf_reordered` |
+| `ev_v021_acceptance.py` | pytest, 87 tests. The file is not named `test_*`, so the common pytest run and `ci.py` do not collect it. Run it only by path |
 
 Run from `market-command/`; the command is light, under a minute:
 
@@ -21,7 +21,7 @@ Run from `market-command/`; the command is light, under a minute:
 
 On a tree without the EV module and without the result schema: 3 passed (`test_ref_*`, self-check of the
 references), 6 failed (`test_no_float_in_module`: no file; `test_expected_codes_are_schema_codes` x5: no schema),
-76 errors (`ModuleNotFoundError: mc_mvp.evidence`). This is expected.
+78 errors (`ModuleNotFoundError: mc_mvp.evidence`). This is expected.
 
 ## Machine codes
 
@@ -38,11 +38,15 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
 ## Assumptions (names absent from the contract; recorded before the run)
 
 1. **Unit cost and unit price (§C.11.1).** The contract does not name the fields. The case uses
-   `fields.unit_cost_at_period_start` and `fields.unit_price_at_period_start`, `{value, unit: "sum/kg"}`, in A-D3,
+   `fields.unit_cost_at_period_start` and `fields.unit_price_at_period_start`, `{value, unit: "UZS/kg"}`, in A-D3,
    as in the ag01 case schema (`fields` propertyNames). The same document has `integrity` blocks "price 2025-10 /
    2026-10" with a markup row. Only the `ASSUMED` table in `build_cases.py` holds these names.
-2. **Money and quantity units:** `sum/kg` and `t`. The ag01 demo case uses `UZS/kg`; the rules only need the two
-   values to share a unit.
+2. **Money and quantity units:** `UZS/kg` (Director decision: ISO 4217 currency code, as in the ag01 demo case)
+   and `t`. Different units of a line and its total -> `unit_mismatch` (case `unit_mismatch_money`).
+6. **Document links (Director decision on F1).** Every requirement that uses a document names it in `doc_id`; the
+   engine does not guess links. A requirement without `doc_id` -> `passed: null`, `reason_code`
+   `no_linked_document`. This code is not yet in the ag01 result schema 0cfcc26, so
+   `test_expected_codes_are_schema_codes[null_reason]` fails until ag01 adds it.
 3. **Contract (§C.12.2):** `period` plus `valid_from`/`valid_to`, `fields: {}`.
 4. **Geography:** the series is `market_context.geography = {country, "Республика Узбекистан"}`; documents and
    claims of A, B and C-C1 are `{company, "<name>"}`; C-C2 is `{city, "Н"}`. Statements have no geography: the
@@ -52,14 +56,15 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
 
 ## Findings on the contract and the case (for the lead and the Director)
 
-- **F1 (Medium): A-C1 without `doc_id` is ambiguous.** CASE_PACK names A-D1 and A-D3 as the documents of A-C1. By
+- **F1 (Medium, resolved): A-C1 without `doc_id` was ambiguous.** CASE_PACK names A-D1 and A-D3 as the documents of A-C1. By
   §C.4.0 both are selected without `doc_id`. A-D1 (no price) gives `null`, `cost_share_in_price_missing`. By the
   §C.5 pseudocode an entry with [`null`, `true`] is not "all `true`", so the status is `insufficient_data`, not
   `supported` as CASE_PACK expects. If `s_cost` is taken from any document of the case ("both values from a case
   document"), the result is `supported`. In the acceptance case A-C1 has `doc_id: "A-D3"`, so `supported` follows
   from the contract under either reading. Without `doc_id` there is a separate test
-  `test_a_c1_without_doc_id_not_contradicted`: it allows both outcomes and forbids `contradicted`. A Director
-  decision is needed.
+  **Director decision:** a requirement without a document link -> `insufficient_data`, `no_linked_document`; links
+  are explicit in the data. Test `test_claim_without_doc_link_is_insufficient`; `doc_id` was added to A-C2, B-C1,
+  B-C2, C-C1 (base), B-C4 (weighted_18) and A-C3 (T17).
 - **F2 (Low): the float trap example of §C.12.3 item 4 and CASE_PACK §0 does not fire in Python.** Both
   `0.1 + 0.2 + 0.7` and the A shares (`0.648 + 0.12 + 0.14 + 0.052 + 0.04`) give exactly `1.0` in float, in any
   order. Also, `sum()` in Python 3.12+ adds floats with compensation. So "case A sums to exactly 1" does not tell
@@ -86,7 +91,7 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
 | T11 | kept: total within 0.5% -> `supported` (on A-D3, independent) | `T_TABLE` |
 | T14 | kept, code `duplicate_row`; the status is not `contradicted` | `T_TABLE` |
 | T15 | rewritten: two entries for `cost_pass_through` -> the case is refused (`refusal_code` L8) | `test_T15_...` |
-| T16 | kept: [`true`, `no_document`] -> `partially_supported` | `T_TABLE` |
+| T16 | [`true`, `no_linked_document`] -> `partially_supported` (was `no_document`; the second requirement has no link) | `T_TABLE` |
 | T17, T18 | kept: `contradicted` (`reason_code` `outside_claim`) | `T_TABLE` |
 | T20 | rewritten: August to August -0.333333, the company's own log -> `insufficient_data` (`issuer_self_only`) | `T_TABLE` |
 | T21, T22 | rewritten: status = F5 verdict translated by the RD-1 table (F5 is called in the test) | `test_T21_T22_...` |
