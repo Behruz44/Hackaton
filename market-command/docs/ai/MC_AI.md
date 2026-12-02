@@ -26,7 +26,8 @@ document text ──► Extractor ──► proposed fields {path, value, unit, 
 | `mc_ai/extractor.py` | `Extractor` interface (`extract_document(text, meta)`, `extract_claims(text)`); `ClaudeCliExtractor`, `RecordedExtractor`, `ManualExtractor`, `FallbackExtractor` (live → recorded), `get_extractor(mode)` |
 | `mc_ai/fields.py` | allowed field paths per document kind, field check, EV document assembly, validation against `mc_mvp/schemas/evidence_case.schema.json` |
 | `mc_ai/textcheck.py` | quote lookup; numbers "1 234,5", "1234.5", "12,5%" = 0.125; dates and months (Russian, Uzbek Latin) |
-| `mc_ai/prompt.py` | model prompts and the answer schema; `PROMPT_VERSION` |
+| `mc_ai/prompt.py` | model prompts and the answer schema; `PROMPT_VERSION` (documents), `CLAIMS_PROMPT_VERSION` (statements) |
+| `mc_ai/statement.py` | statement -> claims: `extract_claims` (recorded / live / rules), F5 form and EV claim by the rules, `confirm_and_check`, journal params |
 | `mc_ai/pipeline.py` | interface function: `propose` → `confirm` → `check` |
 | `mc_ai/record.py` | `python -m mc_ai.record`: records real model answers for the demo documents |
 | `mc_ai/screen.py` | logic of the AI document input (M3): `Inbox` (operator folder), `read_document` (text or PDF), `document_meta`, `parse_manual`, `propose` (recorded / manual / live with the operator flag), `confirm_and_check`; flat journal params |
@@ -80,6 +81,44 @@ the place of the fragment:
   `text[start:start + length]` of that document. Otherwise there is a violation: a quote without the three
   attributes, an unknown document, a different text at that place (for example a changed digit), or markup
   inside the quote. Tests: `mc_demo/tests/test_workbench_ai.py`.
+
+## In the product: company statement -> claims (AIS)
+
+Workbench function `AIS` (`wb_fn_ais`), right after `AI`. The principle is the same: AI extracts, the rules decide,
+the specialist confirms. Three layers again: `mc_ai/statement.py` (logic), `mc_demo/ais_input.py` (request parameters
+and the screen document), `mc_demo/workbench.py` (markup only: `ais_form`, `ais_result`).
+
+- **Input.** A demo statement of the EV case (`w.s.demo`: A-S1, B-S1, C-S1) or pasted text (`w.s.text`, up to 2000
+  characters, no control characters), language `w.s.lang` (ru | uz). GET-only, whitelisted parameters as everywhere.
+- **Extraction** (`mc_ai.statement.extract_claims`). Every claim has fields with verbatim quotes: `text_ru` (the
+  claim phrase), `type`, `metric.value` with its unit (`ratio` for percentages, `UZS/kg`, `UZS`),
+  `metric.operator`, `metric.period.from/to` (only months named in the text), `metric.product`, `geography`. Every
+  field passes `mc_ai.fields` (quote verbatim in the text, number in the quote). Modes (`w.s.mode`):
+  - `recorded` (default): a recorded real model answer (prompt `mc_ai-claims/3`; records for A-S1, B-S1, C-S1 in
+    `data/ai_recorded`, run log `RUN_LOG_claims3.txt`);
+  - `live`: only with the operator flag `--ai-live`; on a CLI failure the recorded answer, with `fallback`;
+  - no record for the text: the rule parser `mc_mvp.claims_text` proposes the fields (`source = rules`,
+    `fallback.code = no_record`); `rules` asks it directly.
+- **Rules after the specialist's confirmation** (`w.s.rej`, `w.s.ok=1`, company `w.s.co`):
+  - *market context* (`mc_mvp.claims_live`, the frozen engine on the siat.stat.uz snapshot): the rules build the
+    F5 form. Product: the rule parser on the claim text (for example "flour" without a grade stays empty: two flour grades in the
+    catalog). Months: `period.to` is A, `period.from` is B, else the rule parser on the claim text. Direction and
+    magnitude: from the sign and unit of the value. Qualifier: from the operator. A named place outside the snapshot
+    regions blocks the check (`geography_outside_snapshot`). With a field missing the check does not run; the page
+    links to F5 with the derived fields filled, where the specialist completes the rest;
+  - *documents* (EV): the claim takes the evidence plan of the company's case claim of the same type and subject
+    (`required_evidence`, metric name, tolerance); value, operator, text and named months come from the statement;
+    `evidence.check_claim` gives the status. No plan for the type and subject: `no_evidence_plan`; no company:
+    `no_company`; rule-parser claims have no type: `no_type`.
+- **Journal** (function `AIS`): `mode`, `live_allowed`, `lang`, `source`, `model`, `prompt_version`, `text_sha256`,
+  `answer_sha256`, `fallback`, number of claims; after confirmation `company`, `rejected_by_specialist`, `market`
+  and `ev` outcomes per claim.
+
+| Demo statement | Claims (recorded answer) | EV status | Market check |
+|---|---|---|---|
+| A-S1 | price +10% explained by costs; flour +12.5%; gas and electricity +20% | supported; supported; no_evidence_plan | not run: no months in the text |
+| B-S1 | price +9.6% explained by costs; supplies -30%; flour about +11% | no_evidence_plan; contradicted; supported | not run: no months |
+| C-S1 | demand +15%; bread in "our city" about +10% | insufficient_data; insufficient_data | not run: place outside the snapshot, no months |
 
 ## Claude Code CLI call (final command)
 

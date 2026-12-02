@@ -429,6 +429,12 @@ REJECTED = (
     "/view/workbench?w.fn=ai&w.a.rej=x", "/view/workbench?w.fn=ai&w.a.ok=yes", "/view/workbench?w.fn=ai&w.a.kind=poem",
     "/view/workbench?w.fn=ai&w.am.text=date%3D1", "/view/workbench?w.fn=ev&w.a.doc=A-D2.txt",
     "/view/workbench?w.fn=ai&w.a.path=%2Fetc",
+    # statement -> claims: demo statement from the list, text within the limit, live only with the operator flag
+    "/view/workbench?w.fn=ais&w.s.demo=Z-S9", "/view/workbench?w.fn=ais&w.s.demo=..%2FA-S1",
+    "/view/workbench?w.fn=ais&w.s.lang=en", "/view/workbench?w.fn=ais&w.s.mode=live",
+    "/view/workbench?w.fn=ais&w.s.demo=A-S1&w.s.rej=9", "/view/workbench?w.fn=ais&w.s.ok=yes",
+    "/view/workbench?w.fn=ais&w.s.co=Z", "/view/workbench?w.fn=ais&w.s.text=a%01b",
+    "/view/workbench?w.fn=ai&w.s.demo=A-S1", "/view/workbench?w.fn=ais&w.s.path=%2Fetc",
 )
 NOT_FOUND = ("/view/unknown", "/../etc/passwd", "/view/../../etc/passwd", "/demo/cases/conduct/case.json",
              "/view/investigation/extra", "/favicon.ico")
@@ -480,6 +486,7 @@ def workbench_queries(state: State) -> list[tuple[str, dict[str, str]]]:
             ("workbench", {"w.margin": "1", "w.margin0": "0.2", "w.margin1": "1.5"})]
     out += ev_queries()
     out += ai_queries()
+    out += ais_queries()
     return out
 
 
@@ -506,6 +513,23 @@ def ai_queries() -> list[tuple[str, dict[str, str]]]:
             ("workbench", {"w.fn": "ai", "w.a.doc": "A-D2.txt", "w.a.mode": "manual",
                            "w.am.text": ("date = 2026-11-06 | Дата составления реестра: 06.11.2026; "
                                          "issuer.type = counterparty")})]
+    return out
+
+
+def ais_queries() -> list[tuple[str, dict[str, str]]]:
+    """Statement -> claims without the model: demo statements proposed from the recorded answer and checked,
+    one rejection, the rules mode and pasted texts without a record (rule parser), in both languages."""
+    out = [("workbench", {"w.fn": "ais", "lang": lang}) for lang in LANGS]
+    for sid in ("A-S1", "B-S1", "C-S1"):
+        for lang in LANGS:
+            out += [("workbench", {"w.fn": "ais", "w.s.demo": sid, "lang": lang}),
+                    ("workbench", {"w.fn": "ais", "w.s.demo": sid, "w.s.ok": "1", "lang": lang})]
+    out += [("workbench", {"w.fn": "ais", "w.s.demo": "A-S1", "w.s.rej": "2", "w.s.ok": "1"}),
+            ("workbench", {"w.fn": "ais", "w.s.demo": "A-S1", "w.s.mode": "rules", "w.s.ok": "1"}),
+            ("workbench", {"w.fn": "ais", "w.s.text": "Хлеб подорожал на 5% с сентября 2026 по октябрь 2026",
+                           "w.s.co": "C", "w.s.ok": "1"}),
+            ("workbench", {"w.fn": "ais", "w.s.text": "Non narxi 2026-yil sentyabrdan oktyabrgacha 3% oshdi",
+                           "w.s.lang": "uz", "w.s.ok": "1", "lang": "uz"})]
     return out
 
 

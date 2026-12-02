@@ -190,10 +190,19 @@ def test_recorded_files_are_model_calls():
         json.loads(rec["model_result_text"], parse_float=Decimal)
 
 
+def _run_logs() -> list[Path]:
+    return sorted((ROOT / "data" / "ai_recorded").glob("RUN_LOG*.txt"))
+
+
 def _run_log_calls() -> dict[str, dict[str, str]]:
-    """Parse data/ai_recorded/RUN_LOG.txt (written by `python -m mc_ai.record --log`) into {record path: fields}."""
+    """Parse the run logs data/ai_recorded/RUN_LOG*.txt (`python -m mc_ai.record --log`) into {record path: fields}.
+
+    RUN_LOG.txt: documents and statements, prompt mc_ai-prompt/2; RUN_LOG_claims3.txt: statements again after the
+    claims prompt mc_ai-claims/3 (the earlier statement records were removed: no prompt version reaches them).
+    """
     calls = {}
-    for line in (ROOT / "data" / "ai_recorded" / "RUN_LOG.txt").read_text(encoding="utf-8").splitlines():
+    lines = [x for log in _run_logs() for x in log.read_text(encoding="utf-8").splitlines()]
+    for line in lines:
         if line.startswith("call "):
             kv = dict(part.split("=", 1) for part in line.split()[1:] if "=" in part)
             calls[kv["record"]] = kv
@@ -202,11 +211,11 @@ def _run_log_calls() -> dict[str, dict[str, str]]:
 
 def test_every_record_matches_the_run_log():
     """Provenance: each record comes from the logged run (same time, model, input, prompt and answer sha256)."""
-    log_text = (ROOT / "data" / "ai_recorded" / "RUN_LOG.txt").read_text(encoding="utf-8")
-    assert "failed=0" in log_text.splitlines()[-1]
+    for log in _run_logs():
+        assert "failed=0" in log.read_text(encoding="utf-8").splitlines()[-1]
     calls = _run_log_calls()
     files = sorted((ROOT / "data" / "ai_recorded").glob("*.json"))
-    assert len(calls) == len(files)
+    assert {f"data/ai_recorded/{f.name}" for f in files} <= set(calls)
     for f in files:
         rec = json.loads(f.read_text(encoding="utf-8"))
         kv = calls[f"data/ai_recorded/{f.name}"]

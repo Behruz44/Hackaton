@@ -69,7 +69,7 @@ def run_rounds(rounds: int, timeout_s: int) -> list[dict[str, Any]]:
             row = {"round": r, "id": ident, "task": task, "chars": len(text), "started_utc": _utc()}
             t0 = time.monotonic()
             try:
-                _raw, info = ex.call(system_prompt(task, meta), answer_schema(task), text)
+                _raw, info = ex.call(system_prompt(task, meta), answer_schema(task), text, task=task)
                 row.update(ok=True, elapsed_s=info["elapsed_s"], cli_duration_ms=info["cli_duration_ms"],
                            model=info["model"])
             except ExtractorUnavailableError as exc:

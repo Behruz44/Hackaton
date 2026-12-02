@@ -43,7 +43,7 @@ def _write(task: str, ident: str, text: str, meta: dict[str, Any] | None, info: 
         "id": ident,
         "meta": meta,
         "input_sha256": sha256_text(text),
-        "prompt_version": prompt.PROMPT_VERSION,
+        "prompt_version": prompt.version(task),
         "prompt_sha256": prompt_sha256(task, meta),
         "model": info["model"],
         "requested_model": info["requested_model"],
@@ -96,7 +96,8 @@ def main(argv: list[str] | None = None) -> int:
     jobs: list[tuple[str, str, str, dict[str, Any] | None]] = [
         ("document", m["doc_id"], t, m) for m, t in demo.documents()]
     jobs += [("claims", m["statement_id"], t, None) for m, t in demo.statements()]
-    out(f"run_start_utc={_utc_now()} prompt_version={prompt.PROMPT_VERSION} cli={_cli_version(ex.exe)}"
+    out(f"run_start_utc={_utc_now()} prompt_versions={prompt.PROMPT_VERSION},{prompt.CLAIMS_PROMPT_VERSION}"
+        f" cli={_cli_version(ex.exe)}"
         f" requested_model={a.model}")
     failed = calls = 0
     for task, ident, text, meta in jobs:
@@ -104,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         calls += 1
         try:
-            _raw, info = ex.call(system_prompt(task, meta), answer_schema(task), text)
+            _raw, info = ex.call(system_prompt(task, meta), answer_schema(task), text, task=task)
         except ExtractorUnavailableError as exc:
             failed += 1
             out(f"call id={ident} task={task} NOT_RECORDED code={exc.code} input_sha256={sha256_text(text)}")

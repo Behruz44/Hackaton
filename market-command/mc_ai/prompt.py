@@ -1,6 +1,7 @@
 """Model prompts and the answer schema.
 
-Any change of the text requires a new PROMPT_VERSION; recorded answers
+Any change of a prompt text requires a new version of its task (PROMPT_VERSION for documents,
+CLAIMS_PROMPT_VERSION for statements); recorded answers
 are also keyed by the prompt sha256, so a stale record is never served for a changed prompt.
 """
 from __future__ import annotations
@@ -8,7 +9,8 @@ from __future__ import annotations
 import json
 from typing import Any
 
-PROMPT_VERSION = "mc_ai-prompt/2"
+PROMPT_VERSION = "mc_ai-prompt/2"          # documents
+CLAIMS_PROMPT_VERSION = "mc_ai-claims/3"   # statements: adds geography and units
 
 _ITEM = {
     "type": "object", "additionalProperties": False, "required": ["path", "value", "quote"],
@@ -95,10 +97,13 @@ def claims_system_prompt() -> str:
             "- type - cost_pass_through (price growth is explained by cost growth), cost_level (change of a price or "
             "of a cost item), supply_volume (change of supply volume), demand_change (change of demand, sales), "
             "market_price_change (change of market prices)\n"
-            "- metric.value - magnitude (fraction: 12,5% -> 0.125; a decrease has a minus sign)\n"
+            "- metric.value - magnitude with its unit: a percentage is a fraction with unit ratio (12,5% -> 0.125), "
+            "a sum per kilogram has unit UZS/kg, a sum UZS; a decrease has a minus sign\n"
             "- metric.operator - '=' (about, exactly), '>=' (at least), '<=' (at most)\n"
             "- metric.period.from, metric.period.to - months, only if named explicitly in the text\n"
             "- metric.product - product, if named\n"
+            "- geography - place the claim is about (city, region, country), value = quote = the words of the "
+            "text; omit it if no place is named\n"
             "A phrase that only says the company raised its own price is not a separate claim. If the company "
             "explains the growth of its price by cost growth, it is cost_pass_through with metric.value = price "
             "growth and metric.operator '>='.\n\n" + _RULES)
@@ -107,3 +112,8 @@ def claims_system_prompt() -> str:
 def schema_json(schema: dict[str, Any]) -> str:
     """Return the compact JSON text of a schema."""
     return json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
+
+
+def version(task: str) -> str:
+    """Return the prompt version of the task (document | claims)."""
+    return PROMPT_VERSION if task == "document" else CLAIMS_PROMPT_VERSION

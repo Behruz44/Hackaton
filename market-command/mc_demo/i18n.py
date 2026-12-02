@@ -1239,6 +1239,55 @@ S.update({
     "wb_ev_no_inputs": ("У проверок нет чисел из документов.", "Tekshiruvlarda hujjatlardan olingan raqam yoʻq."),
     "wb_ev_missing": ("Чего не хватает для проверки", "Tekshirish uchun nima yetishmaydi"),
     "wb_ev_scope": ("Пометки и оговорка", "Belgilar va izoh"),
+    # statement -> claims (mc_ai.statement); no digits in these texts
+    "wb_fn_ais": ("Заявление компании: утверждения (ИИ)", "Kompaniya bayonoti: daʼvolar (SI)"),
+    "wb_lead_ais": (("ИИ предлагает утверждения заявления с дословными цитатами, правила проверяют цитату и число и "
+                     "сверяют утверждение с рынком и документами, специалист подтверждает."),
+                    ("SI bayonotdagi daʼvolarni soʻzma-soʻz iqtiboslar bilan taklif qiladi, qoidalar iqtibos va sonni "
+                     "tekshiradi hamda daʼvoni bozor va hujjatlar bilan solishtiradi, mutaxassis tasdiqlaydi.")),
+    "wb_ais_demo": ("Заявления демо-кейса", "Demo-keys bayonotlari"),
+    "wb_ais_text": ("Текст заявления", "Bayonot matni"),
+    "wb_ais_text_note": ("Вставьте текст заявления на русском или узбекском; он передаётся в адресе страницы.",
+                         "Bayonot matnini rus yoki oʻzbek tilida kiriting; u sahifa manzilida uzatiladi."),
+    "wb_ais_lang": ("Язык текста", "Matn tili"),
+    "wb_ais_lang_ru": ("русский", "rus"),
+    "wb_ais_lang_uz": ("узбекский", "oʻzbek"),
+    "wb_ais_mode_recorded": ("записанный ответ модели", "yozib olingan model javobi"),
+    "wb_ais_mode_rules": ("разбор по правилам", "qoidalar boʻyicha tahlil"),
+    "wb_ais_mode_live": ("live: вызов модели", "live: modelni chaqirish"),
+    "wb_ais_company_note": ("Компания нужна для проверки по документам (EV).",
+                            "Hujjatlar boʻyicha tekshiruv (EV) uchun kompaniya kerak."),
+    "wb_ais_pick": ("Выберите заявление демо-кейса или вставьте свой текст.",
+                    "Demo-keys bayonotini tanlang yoki oʻz matningizni kiriting."),
+    "wb_ais_statement": ("Заявление", "Bayonot"),
+    "wb_ais_text_hash": ("Хеш текста", "Matn xeshi"),
+    "wb_ais_fallback": ("Ответа модели нет, утверждения предложил разбор по правилам",
+                        "Model javobi yoʻq, daʼvolarni qoidalar boʻyicha tahlil taklif qildi"),
+    "wb_ais_claim": ("Утверждение", "Daʼvo"),
+    "wb_ais_type": ("Тип утверждения", "Daʼvo turi"),
+    "wb_ais_no_claims": ("Утверждения не предложены.", "Daʼvolar taklif qilinmagan."),
+    "wb_ais_market_form": ("Поля для проверки рыночным контекстом, выведенные правилами:",
+                           "Bozor konteksti tekshiruvi uchun qoidalar chiqargan maydonlar:"),
+    "wb_ais_missing": ("Чего не хватает для проверки рынком", "Bozor tekshiruvi uchun nima yetishmaydi"),
+    "wb_ais_notes": ("Как выведено", "Qanday chiqarilgan"),
+    "wb_ais_to_f5": ("Открыть в проверке своего утверждения и дополнить поля",
+                     "Oʻz daʼvoyingizni tekshirishda ochish va maydonlarni toʻldirish"),
+    "wb_ais_confirm": ("Подтвердить утверждения и проверить", "Daʼvolarni tasdiqlash va tekshirish"),
+    "wb_ais_confirm_note": (("В проверку идут утверждения, кроме отклонённых специалистом: рыночный контекст — "
+                             "если правила заполнили все поля формы, документы — по плану доказательств компании в "
+                             "кейсе EV."),
+                            ("Tekshiruvga mutaxassis rad etganlaridan tashqari daʼvolar boradi: bozor konteksti — "
+                             "agar qoidalar shaklning barcha maydonlarini toʻldirgan boʻlsa, hujjatlar — EV keysidagi "
+                             "kompaniya dalillar rejasi boʻyicha.")),
+    "wb_ais_result": ("Проверка правилами", "Qoidalar boʻyicha tekshiruv"),
+    "wb_ais_market": ("Рынок", "Bozor"),
+    "wb_ais_recomputed": ("Пересчёт по снимку", "Surat boʻyicha qayta hisob"),
+    "wb_ais_ev": ("Документы (EV)", "Hujjatlar (EV)"),
+    "wb_ais_plan": ("План доказательств", "Dalillar rejasi"),
+    "wb_ais_result_note": (("Статусы поставили замороженный движок (рынок) и правила EV (документы); ИИ статусов не "
+                            "ставит."),
+                           ("Maqomlarni muzlatilgan dvigatel (bozor) va EV qoidalari (hujjatlar) belgiladi; SI maqom "
+                            "belgilamaydi.")),
     # AI document input (mc_ai, M3); no digits in these texts: every number on a page needs a source
     "wb_fn_ai": ("Документ на проверку (ИИ)", "Tekshiruvga hujjat (SI)"),
     "wb_lead_ai": (("ИИ предлагает поля документа с дословными цитатами, правила проверяют цитату и число, специалист "

@@ -92,7 +92,7 @@ def prompt_sha256(task: str, meta: Json | None) -> str:
 
 def record_key(task: str, text: str, meta: Json | None) -> str:
     """Return the record key: task, prompt version and sha256, input sha256, and the prompt metadata."""
-    obj = {"task": task, "prompt_version": prompt.PROMPT_VERSION, "prompt_sha256": prompt_sha256(task, meta),
+    obj = {"task": task, "prompt_version": prompt.version(task), "prompt_sha256": prompt_sha256(task, meta),
            "input_sha256": sha256_text(text), "meta": _doc_meta_key(meta) if meta else None}
     return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
@@ -246,7 +246,7 @@ class ClaudeCliExtractor(Extractor):
             raise _classify_failure(proc.returncode, str(envelope.get("result")), proc.stderr)
         return envelope
 
-    def call(self, system: str, schema: Json, text: str) -> tuple[Json, Json]:
+    def call(self, system: str, schema: Json, text: str, *, task: str = "document") -> tuple[Json, Json]:
         """Make one call: text through stdin, JSON answer. Raises ExtractorUnavailableError on any CLI failure."""
         if not self.exe:
             msg = "no_cli"
@@ -268,7 +268,7 @@ class ClaudeCliExtractor(Extractor):
             msg = "bad_answer"
             raise ExtractorUnavailableError(msg, "ответ модели не JSON-объект")
         models = sorted((envelope.get("modelUsage") or {}).keys())
-        info = {"prompt_version": prompt.PROMPT_VERSION, "model": models[0] if len(models) == 1 else models,
+        info = {"prompt_version": prompt.version(task), "model": models[0] if len(models) == 1 else models,
                 "requested_model": self.model, "started_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "elapsed_s": elapsed, "cli_duration_ms": envelope.get("duration_ms"),
                 "command": _redacted_command(cmd, system), "result_text": result_text,
@@ -276,10 +276,10 @@ class ClaudeCliExtractor(Extractor):
         return raw, info
 
     def _raw_document(self, text: str, meta: Json) -> tuple[Any, Json]:
-        return self.call(system_prompt("document", meta), answer_schema("document"), text)
+        return self.call(system_prompt("document", meta), answer_schema("document"), text, task="document")
 
     def _raw_claims(self, text: str) -> tuple[Any, Json]:
-        return self.call(system_prompt("claims", None), answer_schema("claims"), text)
+        return self.call(system_prompt("claims", None), answer_schema("claims"), text, task="claims")
 
 
 # ---------------------------------------------------------------- RecordedExtractor
@@ -297,10 +297,10 @@ class RecordedExtractor(Extractor):
         key = record_key(task, text, meta)
         path = self.directory / f"{key}.json"
         if not path.exists():
-            msg = f"no record for task {task}, input sha256 {sha256_text(text)}, prompt {prompt.PROMPT_VERSION}"
+            msg = f"no record for task {task}, input sha256 {sha256_text(text)}, prompt {prompt.version(task)}"
             raise RecordNotFoundError(msg)
         rec: Json = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
-        if (rec["input_sha256"] != sha256_text(text) or rec["prompt_version"] != prompt.PROMPT_VERSION
+        if (rec["input_sha256"] != sha256_text(text) or rec["prompt_version"] != prompt.version(task)
                 or rec["prompt_sha256"] != prompt_sha256(task, meta)):
             msg = f"record {path.name} does not match the input"
             raise RecordNotFoundError(msg)

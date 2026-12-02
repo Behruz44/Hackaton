@@ -73,6 +73,7 @@ _CLAIM_PATHS = [
     (r"metric\.value", "number", "number"),
     (r"metric\.period\.(from|to)", "month", "#/$defs/month"),
     (r"metric\.product", "text", "#/$defs/text"),
+    (r"geography", "text", "#/$defs/text"),
 ]
 # path prefixes allowed per document kind (in addition to the common ones)
 _KIND_EXTRA: dict[str, tuple[str, ...]] = {

@@ -27,7 +27,7 @@ HOST = "127.0.0.1"      # адрес не настраивается: серве
 MAX_TARGET = 4000       # длина строки запроса (текст утверждения до 500 знаков в кодировке адреса — до 3000)
 MAX_PARAMS = 24
 # parameters longer than 200 characters; the 500-character limit of the text is checked by the form whitelist (400)
-LONG_PARAMS = {"w.c.text": 2000, "w.am.text": 600}
+LONG_PARAMS = {"w.c.text": 2000, "w.am.text": 600, "w.s.text": 2000}
 FONT_DIR = Path(__file__).resolve().parent / "static" / "fonts"
 JOURNAL = Path(__file__).resolve().parents[1] / "demo" / "journal" / "runs.jsonl"   # локальный файл, в git не попадает
 FONT_PATH = re.compile(r"/static/fonts/([a-z0-9-]+\.woff2)")
