@@ -39,6 +39,15 @@ class Lit:
 
 
 @dataclass(frozen=True)
+class Tid:
+    """Technical id next to a name, e.g. ' (code)': shown only with the technical-IDs toggle on (design's .tid)."""
+    spans: tuple
+
+    def __init__(self, *parts) -> None:
+        object.__setattr__(self, "spans", parts)
+
+
+@dataclass(frozen=True)
 class Small:
     """Пояснение под значением в ячейке (что именно сравнивается с порогом): текст и числа с источниками."""
     spans: tuple
@@ -125,6 +134,8 @@ def inline(ctx: Ctx, items) -> str:
             out.append("<strong>" + inline(ctx, list(s.spans)) + "</strong>")
         elif isinstance(s, Small):
             out.append('<small class="kd">' + inline(ctx, list(s.spans)) + "</small>")
+        elif isinstance(s, Tid):
+            out.append('<span class="tid">' + inline(ctx, list(s.spans)) + "</span>")
         elif isinstance(s, Badge):
             out.append(f'<span class="badge">{html.escape(s.s)}</span>')
         else:
@@ -304,5 +315,6 @@ def line_chart(  # noqa: PLR0913, PLR0915 - one chart, size and colours set per 
     return f'<figure class="fig">{head}{"".join(out)}{note}</figure>'
 
 
-__all__ = ["Badge", "Code", "Ctx", "Date", "Ext", "Label", "Lit", "Masked", "Num", "Small", "Source", "Strong", "Text", "h",
+__all__ = ["Badge", "Code", "Ctx", "Date", "Ext", "Label", "Lit", "Masked", "Num", "Small", "Source", "Strong", "Text",
+           "Tid", "h",
            "inline", "kv", "line_chart", "name", "number", "p", "plaque", "section", "spans", "strong", "table", "ul"]

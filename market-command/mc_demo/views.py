@@ -19,14 +19,37 @@ from mc_mvp import workbench as workbench_logic
 from mc_report.doc import CODE_OK, rich_digits
 from mc_report.report import PARAM_OK, View, is_number, role_of
 
+from . import signals as signal_files
 from .cases import CASES_DIR, ROOT, Rejected, load_cases
 from .i18n import LANGS, ROLES_UZ, tr
 from .monitor import REAL_DIR, SAMPLE_DIR, Monitor, MonitorError
 from .pipeline import Checked, load_claims, load_static, run_variant
 from .real import REAL_ID, RealCases, RealError
-from . import signals as signal_files
-from .render import (DIGITS, MAX_SERIES, Badge, Code, Ctx, Date, Lit, Small, Source, hero_flag, inline, kv, line_chart,
-                     name, number, p, plaque, section, spans, strong, table, ul)
+from .render import (
+    DIGITS,
+    MAX_SERIES,
+    Badge,
+    Code,
+    Ctx,
+    Date,
+    Lit,
+    Small,
+    Source,
+    Tid,
+    hero_flag,
+    inline,
+    kv,
+    line_chart,
+    name,
+    number,
+    p,
+    plaque,
+    section,
+    spans,
+    strong,
+    table,
+    ul,
+)
 
 SCREENS = ("home", "workbench", "monitor", "signals", "investigation", "proof", "blindspot", "journal", "limits")
 QUALITY_FILE = "evidence/w2/open_large_core_0_4_0.json"  # W0 при интеграции волны 3: оценка ядра 0.4.0, прежний файл относился к ядру 0.3.0
@@ -519,7 +542,7 @@ def pair_label(state: State, pid: str) -> list:
     pair = state.real.pairs.get(pid) if state.real is not None else None
     if pair is None:
         return code(pid)
-    return spans(name(pair["product"]), " ← ", name(pair["input"]), " (", code(pid), ")")
+    return spans(name(pair["product"]), " ← ", name(pair["input"]), Tid(" (", code(pid), ")"))
 
 
 def signal_detail(state: State, ctx: Ctx, f, i: int, s: dict) -> str:
@@ -598,7 +621,7 @@ def signals_block(state: State, ctx: Ctx, f) -> str:
     for i, s in enumerate(doc["signals"]):
         base = f"signals.{i}"
         rows.append([pair_label(state, s["pair_id"]),
-                     spans(strong(t("sig_" + s["status"])), " (", code(s["status"]), ")"),
+                     spans(strong(t("sig_" + s["status"])), Tid(" (", code(s["status"]), ")")),
                      *[spans("—") if s.get(k) is None else scalar(ctx, f, f"{base}.{k}", s.get(k))   # пусто: короткий прочерк
                        for k in ("cpt_up", "cpt_down", "asymmetry", "p_adjusted", "n_input_up", "n_input_down")]])
         classes.append("sg-" + s["status"])
@@ -667,12 +690,13 @@ def journal_table(ctx: Ctx, checked: Checked) -> str:
     v = ctx.v
     rows = []
     for j in v.journal:
-        stop = spans(" — ", label(ctx, "stop_", j["stop_condition"], None), " (", v.ident(j["stop_condition"]), ")") \
+        stop = spans(" — ", label(ctx, "stop_", j["stop_condition"], None),
+                     Tid(" (", v.ident(j["stop_condition"]), ")")) \
             if j["stop_condition"] else None
         rows.append([
             v.ident(j["id"]),
             v.date(j["at"]),
-            spans(label(ctx, "act_", j["action"], None) or None, " (", v.ident(j["action"]), ")", stop),
+            spans(label(ctx, "act_", j["action"], None) or None, Tid(" (", v.ident(j["action"]), ")"), stop),
             _joined([v.ident(x) for x in j["refs"]]),
             v.text(j["reason"], None, "journal.reason"),
             v.ident(j["entry_hash"]),
@@ -767,7 +791,7 @@ def final_block(state: State, lang: str) -> str:
         return [cases] + [[c] if c is not None else spans(t("denominator_zero")) for c in cells[2:]]
 
     criteria = [c for c in d.get("criteria", []) if isinstance(c, dict)]
-    names = {c.get("id"): spans(label(ctx, "fc_", str(c.get("id")), "fc_other"), " (", code(c.get("id")), ")")
+    names = {c.get("id"): spans(label(ctx, "fc_", str(c.get("id")), "fc_other"), Tid(" (", code(c.get("id")), ")"))
              for c in criteria}
     overall = d.get("overall_protocol")
     failed = [names[x] for x in d.get("failed", []) if x in names]

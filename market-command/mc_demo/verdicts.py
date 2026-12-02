@@ -14,10 +14,43 @@ from mc_report.report import DETERMINATE, STATUS_KIND, is_number
 from .cases import MEASUREMENT_IDS
 from .pipeline import Checked, run_variant
 from .real import RealCases
-from .render import (Code, Ctx, Num, Source, h, hero_flag, inline, kv, name, number, p, plaque, section, spans, strong,
-                     table, ul)
-from .views import (DemoView, State, _joined, check_line, code, enum, failure, fn_name, json_number, label, params,
-                    record_origin, scalar, synthetic_banner, value)
+from .render import (
+    Code,
+    Ctx,
+    Num,
+    Source,
+    Tid,
+    h,
+    hero_flag,
+    inline,
+    kv,
+    name,
+    number,
+    p,
+    plaque,
+    section,
+    spans,
+    strong,
+    table,
+    ul,
+)
+from .views import (
+    DemoView,
+    State,
+    _joined,
+    check_line,
+    code,
+    enum,
+    failure,
+    fn_name,
+    json_number,
+    label,
+    params,
+    record_origin,
+    scalar,
+    synthetic_banner,
+    value,
+)
 
 AXES = ("source_authenticity", "data_quality", "formula_correctness", "statistical_sufficiency", "coverage_match",
         "causal_interpretation")
@@ -53,10 +86,10 @@ def hero(ctx: Ctx, vd: dict | None, checked: Checked | None = None, small: bool 
     if vd["answer"]:
         a = v.answers.get((vd["subject"]["id"], vd["answer"]))
         text = v.text(a["text"], None, "answer.text") if a else None
-        rows.append((t("answer"), spans(strong(text) if text else None, " (", v.ident(vd["answer"]), ")")))
+        rows.append((t("answer"), spans(strong(text) if text else None, Tid(" (", v.ident(vd["answer"]), ")"))))
     question = vd["subject"]["type"] == "question"
     if question and v.stop:
-        rows.append((t("stop"), spans(label(ctx, "stop_", v.stop) or None, " (", v.ident(v.stop), ")")))
+        rows.append((t("stop"), spans(label(ctx, "stop_", v.stop) or None, Tid(" (", v.ident(v.stop), ")"))))
     out = [f'<div class="status">{html.escape(status_text(ctx, vd["status"], v.stop if question else None))}</div>',
            f'<p class="kind">{html.escape(t("kind_" + kind))} <span class="vid">{inline(ctx, v.ident(vd["id"]))}</span></p>',
            kv(ctx, rows, "herokv") if rows else ""]
@@ -105,14 +138,14 @@ def verdict_details(ctx: Ctx, vd: dict) -> str:
                 rows.append([v.ident(cid), spans(t("o_missing")), [], []])
                 continue
             fn = c["function"]["name"]
-            rows.append([v.ident(cid), spans(fn_name(ctx, fn), " (", v.ident(fn, c, "function.name"), ")"),
+            rows.append([v.ident(cid), spans(fn_name(ctx, fn), Tid(" (", v.ident(fn, c, "function.name"), ")")),
                          value(ctx, cid), params(ctx, c)])
         out.append(f'<h3>{html.escape(t("calcs"))}</h3>')
         out.append(table(ctx, [t("calc"), t("quantity"), t("value"), t("params")], rows, numeric=(2,), cls="data"))
 
     out.append(f'<h3>{html.escape(t("preconditions"))}</h3>')
     if ec["preconditions"]:
-        rows = [[spans(label(ctx, "pre_", x["name"], "pre_other"), " (", v.ident(x["name"]), ")"),
+        rows = [[spans(label(ctx, "pre_", x["name"], "pre_other"), Tid(" (", v.ident(x["name"]), ")")),
                  enum(ctx, "ps_", x["status"]),
                  v.ident(x["evidence_ref"]) if x["evidence_ref"] else spans(t("not_attached"))]
                 for x in ec["preconditions"]]
@@ -220,9 +253,9 @@ def request_drafts(ctx: Ctx, vd: dict) -> str:
             differ = {x[1] for x in v.answer_of.get(a, [])} != {x[1] for x in v.answer_of.get(b, [])}
             if d["separable"] != "no" and a in remaining and b in remaining and differ:
                 pairs.append(spans(v.ident(a), " ", t("and"), " ", v.ident(b), " — ",
-                                   label(ctx, "sep_", d["separable"]) or None, " (", v.ident(d["separable"]), ")"))
+                                   label(ctx, "sep_", d["separable"]) or None, Tid(" (", v.ident(d["separable"]), ")")))
         body = kv(ctx, [
-            (t("req_case"), spans(v.text(v.case["title"], None, "case.title"), " (", v.ident(v.case["id"]), ")")),
+            (t("req_case"), spans(v.text(v.case["title"], None, "case.title"), Tid(" (", v.ident(v.case["id"]), ")"))),
             (t("req_question"), v.text(q["text"], None, "question.text") if q else None),
             (t("req_msr"), spans(v.ident(mid), " — ", t("variable").lower(), " ", v.ident(m["variable"], m, "variable"))),
             (t("description"), v.text(m["description"], m, "description")),
@@ -311,7 +344,7 @@ def step_hypotheses(ctx: Ctx, q: dict | None) -> str:
         by = x["eliminated_by"]
         rows.append([v.ident(x["id"]), v.text(x["label"], x, "label"),
                      _joined([v.text(a["text"], None, "answer.text") for a in answers]),
-                     spans(label(ctx, "st_", x["state"]) or None, " (", v.ident(x["state"]), ")"),
+                     spans(label(ctx, "st_", x["state"]) or None, Tid(" (", v.ident(x["state"]), ")")),
                      v.text(by["reason"], x, "eliminated_by.reason") if by else []])
         classes.append("st-" + x["state"])
     body = table(ctx, [t("hyp"), t("name"), t("answer_class"), t("state"), t("eliminated_by")], rows, row_cls=classes)
@@ -470,7 +503,7 @@ def screening_line(state: State, ctx: Ctx, pid: str) -> str:
             viewed = isinstance(f.doc.get("source"), dict) and f.doc["source"].get("viewed_before_declaration") is True
             return (f'<h3>{html.escape(t("sig_title"))}</h3>'
                     + kv(ctx, [
-                        (t("sig_status"), spans(strong(t("sig_" + s["status"])), " (", code(s["status"]), ")")),
+                        (t("sig_status"), spans(strong(t("sig_" + s["status"])), Tid(" (", code(s["status"]), ")"))),
                         (t("sig_asym"), scalar(ctx, f, f"{base}.asymmetry", s.get("asymmetry"))),
                         (t("sig_p_adj"), scalar(ctx, f, f"{base}.p_adjusted", s.get("p_adjusted"))),
                         (t("file"), spans(code(f.rel), " ", code("sha256:" + f.sha256), "; ", t("sig_hash"), " ",
@@ -496,8 +529,9 @@ def real_signal(state: State, ctx: Ctx, pid: str) -> str:
             mark = spans(t("proxy_declared"))
         else:
             mark = []
-        rows.append([spans(strong(label(ctx, "var_", m["variable"]) or None), " (", v.ident(m["variable"], m, "variable"), ")"),
-                     spans(strong(words or None), " (", codes(ctx, labels), ")"),
+        rows.append([spans(strong(label(ctx, "var_", m["variable"]) or None),
+                           Tid(" (", v.ident(m["variable"], m, "variable"), ")")),
+                     spans(strong(words or None), Tid(" (", codes(ctx, labels), ")")),
                      value(ctx, change) if change else spans(t("no_value")), mark])
     body = table(ctx, [t("variable"), t("outcome"), t("change"), t("note")], rows, numeric=(2,)) if rows \
         else p(ctx, t("no_measurements"))
@@ -542,7 +576,7 @@ def real_limits(state: State, ctx: Ctx, vd: dict | None, checked: Checked) -> st
     else:
         stop = v.stop or ""
         out.append(p(ctx, strong(t("real_no_conclusion"), ": ", label(ctx, "stop_", stop) or None),
-                     spans(" (", v.ident(stop), ")") if stop else None, cls="big"))
+                     spans(Tid(" (", v.ident(stop), ")")) if stop else None, cls="big"))
         if vd["blocking_reason"]:
             out.append(p(ctx, v.text(vd["blocking_reason"], vd, "blocking_reason")))
     out.append(check_line(ctx, checked))
@@ -655,7 +689,8 @@ def claim_panel(ctx: Ctx, claim: dict, vd: dict) -> str:
     f = claim["formal"]
     by = claim["stated_by"]
     rows = [
-        (t("claim"), spans(strong(v.text(claim["text"], claim, "text", also=[vd])), " (", v.ident(claim["id"]), ")")),
+        (t("claim"), spans(strong(v.text(claim["text"], claim, "text", also=[vd])),
+                           Tid(" (", v.ident(claim["id"]), ")"))),
         (t("author"), spans(label(ctx, "au_", by["kind"]) or None, ": ", v.text(by["name"], claim, "stated_by.name"),
                             "; ", t("stated"), " ", v.date(claim["stated_at"]))),
     ]
@@ -664,7 +699,7 @@ def claim_panel(ctx: Ctx, claim: dict, vd: dict) -> str:
             t("metric"), " ", v.ident(f["metric"], claim, "formal.metric"), "; ", t("population"), ": ",
             v.text(f["population"], claim, "formal.population") if f["population"] else t("none"), "; ",
             t("condition"), ": ",
-            label(ctx, "op_", f["operator"]) or None, " (", v.ident(f["operator"]), ")")))
+            label(ctx, "op_", f["operator"]) or None, Tid(" (", v.ident(f["operator"]), ")"))))
         rows.append((t("claimed"), spans(claimed_value(ctx, claim, vd), " ",
                                          v.text(f["unit"], claim, "formal.unit") if f["unit"] else None)))
     if claim["calculation_id"]:
