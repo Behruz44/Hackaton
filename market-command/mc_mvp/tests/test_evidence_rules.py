@@ -297,8 +297,9 @@ def test_f5_translation_table(monkeypatch: pytest.MonkeyPatch, status: str, verd
     ch = out["checks"][0]
     assert ch["reason_code"] == code
     assert out["status"] == claim_status
-    assert ch["f5"]["status"] == status
-    assert ch["f5"]["verdict_status"] == verdict
+    assert ch["f5"]["status"] == status                       # original F5 answer, unchanged (C.4.5 item 3)
+    assert (ch["f5"]["verdict"] or {}).get("status") == verdict
+    assert ch["f5_summary"]["verdict_status"] == verdict
     assert ch["doc"] is None
     if code == ev.OUTSIDE_CLAIM:
         assert out["contradictions"][0]["source"] == "market_f5"
@@ -352,7 +353,12 @@ def test_purchase_price_claim_aggregate_not_disclosing(monkeypatch: pytest.Monke
 def test_real_f5_national_bread() -> None:
     """End-to-end call of the real F5: bread nationwide +1.91% (snapshot 20261125)."""
     out = run(market_case(value="0.019", tol="0.005"))
-    assert out["checks"][0]["f5"]["status"] == "checked"
+    f5 = out["checks"][0]["f5"]
+    assert f5["status"] == "checked"
+    assert f5["verdict"]["status"] == "supported_within_limits"
+    assert f5["verdict"]["id"].startswith("vrd_")
+    assert f5["recomputed"]["value"] == Decimal("1.914720909134317")    # F5 number copied via its text
+    assert ev.dumps(out)                                               # still serializable without floats
     assert reason_codes(out) == [ev.WITHIN_CLAIM]
     assert out["status"] == "supported"
     assert run(market_case(value="0.10", tol="0.01"))["status"] == "contradicted"

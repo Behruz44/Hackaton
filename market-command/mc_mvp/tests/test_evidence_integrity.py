@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 
 from mc_mvp import evidence as ev
-from mc_mvp.tests.test_evidence_fixtures import JSON, block, doc, series, val
+from mc_mvp.tests.test_evidence_fixtures import JSON, base_case, block, doc, series, val
 
 CHECK = "2026-11-25"
 
@@ -123,6 +123,24 @@ def test_contract_validity_after_signing_not_defect() -> None:
     assert integ(d)["integrity"] == "ok"
     late = doc("C", kind="supply_contract", date="2026-11-26", period=("2025-01", "2026-12"))
     assert integ(late)["defects"] == ["dated_after_check"]
+
+
+def test_contract_valid_from_after_signing_accepted_not_defect() -> None:
+    """C.12.2 item 1: valid_from/valid_to later than the signing date is accepted and is not a defect."""
+    case = base_case()
+    contract = doc("X-K1", kind="supply_contract", date="2025-01-12", period=("2025-01", "2026-12"),
+                   valid_from="2025-02-01", valid_to="2026-12-31")
+    case["documents"].append(contract)
+    loaded = ev.load_case_data(case)
+    assert loaded["status"] == "loaded", loaded
+    assert integ(loaded["case"]["documents"][1]) == {"integrity": "ok", "defects": [], "defect_details": [],
+                                                    "sum_check": "not_applicable"}
+
+
+def test_contract_valid_to_before_valid_from_is_bad_period() -> None:
+    d = doc("X-K1", kind="supply_contract", date="2025-01-12", period=("2025-01", "2026-12"),
+            valid_from="2026-12-31", valid_to="2025-02-01")
+    assert integ(d)["defects"] == ["bad_period"]
 
 
 def test_invoice_qty_null_is_not_defect() -> None:

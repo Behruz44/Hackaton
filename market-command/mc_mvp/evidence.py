@@ -21,6 +21,7 @@ import datetime as _dt
 import hashlib
 import importlib
 import json
+import numbers
 from collections.abc import Callable
 from dataclasses import dataclass
 from decimal import ROUND_HALF_EVEN, Context, Decimal, DivisionByZero, InvalidOperation, Overflow, localcontext
@@ -602,6 +603,11 @@ def _period_defects(doc: JSON, check_date: str, df: _Defects) -> None:
                    f"документ от {doc['date']} не может содержать итог месяца {period['to']}")
     if doc["date"] > check_date:
         df.add("dated_after_check", "date", f"документ от {doc['date']} позже даты проверки {check_date}")
+    # C.12.2 item 1: the validity period (valid_from..valid_to) may be later than the signing date; only its own
+    # order is checked.
+    valid_from, valid_to = doc.get("valid_from"), doc.get("valid_to")
+    if valid_from and valid_to and valid_from > valid_to:
+        df.add("bad_period", "valid_from", f"начало действия {valid_from} позже окончания {valid_to}")
 
 
 def _in_period(doc: JSON, month: str) -> bool:
@@ -1057,6 +1063,20 @@ def _f5_form(claim: JSON) -> JSON | None:
             "magnitude": _num_text(abs(v) * _HUNDRED), "tolerance": _num_text(t * _HUNDRED)}
 
 
+def _json_copy(obj: object) -> object:
+    """Copy an F5 answer as JSON without changing its content: non-Decimal reals become Decimal via their text."""
+    if obj is None or isinstance(obj, (bool, str, int, Decimal)):
+        return obj
+    if isinstance(obj, dict):
+        return {str(k): _json_copy(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_copy(v) for v in obj]
+    if isinstance(obj, numbers.Real):
+        d = Decimal(repr(obj))
+        return d if d.is_finite() else repr(obj)
+    return str(obj)
+
+
 def _call_f5(form: JSON) -> JSON:
     claims_live = importlib.import_module("mc_mvp.claims_live")    # lazy: F5 reads the data snapshot
     try:
@@ -1111,9 +1131,11 @@ def _market_context(ctx: _Ctx) -> JSON:
         ch = _null(ctx, None, reason, f"сверка с рынком (F5) не дала определённого результата{detail}")
     else:
         ch = _f5_decided(ctx, res, passed=passed)
-    ch["f5"] = {"form": form, "status": res.get("status"), "verdict_status": verdict.get("status"),
-                "verdict_id": verdict.get("id"), "verdict_label_ru": verdict.get("label_ru"),
-                "refusal_reason": res.get("refusal_reason")}
+    ch["f5"] = _json_copy(res)          # C.4.5 item 3: the original F5 answer, unchanged
+    ch["f5_form"] = form
+    ch["f5_summary"] = {"status": res.get("status"), "verdict_status": verdict.get("status"),
+                        "verdict_id": verdict.get("id"), "verdict_label_ru": verdict.get("label_ru"),
+                        "refusal_reason": res.get("refusal_reason")}
     return ch
 
 
@@ -1411,7 +1433,8 @@ def _documents_block(notes: _DocNotes, docs: dict[str, JSON], integrity: dict[st
                     "defects": list(integ["defects"]), "defect_details": integ["defect_details"],
                     "sum_check": integ["sum_check"], "used": used, "not_used_reason": None if used else why,
                     "issuer": dict(d["issuer"]), "geography": dict(d["geography"]),
-                    "issued_after_statement": d["date"] > statement["date"]})
+                    "issued_after_statement": d["date"] > statement["date"],
+                    **{k: d[k] for k in ("valid_from", "valid_to") if k in d}})
     return out
 
 
