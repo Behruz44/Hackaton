@@ -1353,32 +1353,35 @@ def _ev_expected(ctx: Ctx, vm: dict, base: str, exp: dict) -> list:
 
 
 def _ev_checks(ctx: Ctx, vm: dict) -> str:
-    t, rows = ctx.t, []
+    """One card per check: rule and document, reason code, computed value against the expected bound, formula and
+    the reason in words (the design's bordered cards instead of a seven-column table)."""
+    t, cards = ctx.t, []
     for i, ch in enumerate(vm["result"]["checks"]):
         base, computed = f"result.checks.{i}", ch["computed"]
-        rows.append([[Code(ch["rule"])], [Code(ch["doc"]["doc_id"])] if ch["doc"] else spans("—"),
-                     [Code(ch["reason_code"])],
-                     _ev_num(ctx, vm, f"{base}.computed.value", "wb_ev_value") if computed else spans("—"),
-                     _ev_expected(ctx, vm, base, ch["expected"]),
-                     text_of(computed["formula"]) if computed else spans("—"), _ev_text(ctx, ch, "reason")])
-    header = [t("wb_ev_rule"), t("wb_ev_doc"), t("wb_ev_reasons"), t("wb_ev_value"), t("wb_ev_expected"),
-              t("wb_ev_formula"), t("wb_ev_reason")]
-    return table(ctx, header, rows, numeric=(3,), cls="data")
+        doc = spans(" · ", Code(ch["doc"]["doc_id"])) if ch["doc"] else []
+        head = (f'<div class="px-head"><div><small>{inline(ctx, spans(t("wb_ev_rule"), " ", Code(ch["rule"]), *doc))}'
+                f'</small><b>{inline(ctx, [Code(ch["reason_code"])])}</b></div></div>')
+        got = _ev_num(ctx, vm, f"{base}.computed.value", "wb_ev_value") if computed else spans("—")
+        facts = kv(ctx, [(t("wb_ev_value"), got), (t("wb_ev_expected"), _ev_expected(ctx, vm, base, ch["expected"])),
+                         (t("wb_ev_formula"), text_of(computed["formula"]) if computed else None)], "inlinekv")
+        cards.append(f'<div class="px-fig">{head}{facts}{p(ctx, *_ev_text(ctx, ch, "reason"))}</div>')
+    return "".join(cards) if cards else p(ctx, t("wb_ev_no_inputs"), cls="note")
 
 
 def _ev_documents(ctx: Ctx, vm: dict) -> str:
+    """Documents of the claim: id and kind, issuer, integrity with defects, use (with the reason it was not used and
+    whether it was issued after the statement)."""
     t = ctx.t
-    rows = [[[Code(d["doc_id"])], [Code(d["kind"])],
-             spans(Code(d["issuer"]["type"]), " ", *name(d["issuer"]["name"])),
-             spans(Code(d["integrity"]), *([" ", *_codes(d["defects"])] if d["defects"] else [])),
-             spans(yes_no(ctx, d["used"])),
-             [Code(d["not_used_reason"])] if d["not_used_reason"] else spans("—"),
-             spans(yes_no(ctx, d["issued_after_statement"]))] for d in vm["result"]["documents"]]
+    rows = []
+    for d in vm["result"]["documents"]:
+        use = spans(yes_no(ctx, d["used"]), *([" · ", Code(d["not_used_reason"])] if d["not_used_reason"] else []),
+                    *([" · ", t("wb_ev_after")] if d["issued_after_statement"] else []))
+        rows.append([spans(Code(d["doc_id"]), " ", Code(d["kind"])),
+                     spans(Code(d["issuer"]["type"]), " ", *name(d["issuer"]["name"])),
+                     spans(Code(d["integrity"]), *([" ", *_codes(d["defects"])] if d["defects"] else [])), use])
     if not rows:
         return p(ctx, t("wb_ev_no_docs"), cls="note")
-    header = [t("wb_ev_doc"), t("wb_ev_kind"), t("wb_ev_issuer"), t("wb_ev_integrity"), t("wb_ev_used"),
-              t("wb_ev_not_used"), t("wb_ev_after")]
-    return table(ctx, header, rows, cls="data")
+    return table(ctx, [t("wb_ev_doc"), t("wb_ev_issuer"), t("wb_ev_integrity"), t("wb_ev_used")], rows, cls="data")
 
 
 def ev_quote(q: dict) -> str:
@@ -1451,8 +1454,8 @@ def _ev_claim(ctx: Ctx, vm: dict) -> str:
 
 def ev_result(ctx: Ctx, res: dict) -> str:
     t, vm, r = ctx.t, res["docs"]["wbev"], res["result"]
-    raw = (f'<details class="record"><summary>{html.escape(t("wb_raw"))}</summary>'
-           + tree(ctx, "wbev", vm, r, "result") + "</details>")
+    raw = (f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>{html.escape(t("wb_raw"))}'
+           f'</summary>' + tree(ctx, "wbev", vm, r, "result") + "</details>")
     if vm["status"] != "checked":
         return refusal_hero(ctx, r) + raw
     case, cs = vm["case"], vm["company_status"]
@@ -1462,18 +1465,18 @@ def ev_result(ctx: Ctx, res: dict) -> str:
     claim_rows = [[[Code(c["claim_id"])], [Code(c["type"])], _ev_text(ctx, c, "status_label"),
                    _codes(c["reason_codes"])] for c in vm["claims"]]
     header = [t("wb_ev_claim"), t("wb_ev_type"), t("wb_ev_status"), t("wb_ev_reasons")]
-    out += [section(ctx, t("wb_ev_claims"), table(ctx, header, claim_rows, cls="data"), numbered=True),
-            section(ctx, t("wb_ev_claim"), _ev_claim(ctx, vm), numbered=True),
-            section(ctx, t("wb_ev_checks"), _ev_checks(ctx, vm), numbered=True),
-            section(ctx, t("wb_ev_docs"), _ev_documents(ctx, vm), numbered=True),
-            section(ctx, t("wb_ev_origin"), _ev_origin(ctx, vm), numbered=True)]
+    out += [section(ctx, t("wb_ev_claims"), table(ctx, header, claim_rows, cls="data")),
+            section(ctx, t("wb_ev_claim"), _ev_claim(ctx, vm)),
+            section(ctx, t("wb_ev_checks"), f'<div class="px-grid ev-checks">{_ev_checks(ctx, vm)}</div>'),
+            section(ctx, t("wb_ev_docs"), _ev_documents(ctx, vm)),
+            section(ctx, t("wb_ev_origin"), _ev_origin(ctx, vm))]
     if r["missing"]:
         items = [spans(Code(x["reason_code"]), " ", *text_of(x["what_ru"]), " — ", *text_of(x["why_ru"]))
                  for x in r["missing"]]
-        out.append(section(ctx, t("wb_ev_missing"), ul(ctx, items), numbered=True))
+        out.append(section(ctx, t("wb_ev_missing"), ul(ctx, items)))
     notes = [_ev_text(ctx, n, "text") for n in r["notes"]]
     out.append(section(ctx, t("wb_ev_scope"), (ul(ctx, notes) if notes else "")
-                       + p(ctx, *_ev_text(ctx, r, "scope_note"), cls="note"), numbered=True))
+                       + p(ctx, *_ev_text(ctx, r, "scope_note"), cls="note")))
     return "".join(out) + raw
 
 
