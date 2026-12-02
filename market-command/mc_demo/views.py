@@ -558,14 +558,16 @@ def signal_detail(state: State, ctx: Ctx, f, i: int, s: dict) -> str:
 def signals_block(state: State, ctx: Ctx, f) -> str:
     """Один файл сигналов: подписи, происхождение, проверка хеша, таблица пар и раскрытие каждой пары."""
     t = ctx.t
-    out = [f'<p class="origin-note warn big"><strong>{html.escape(t("sig_caption"))}</strong></p>']
+    out = []
     if f.error:
+        out.append(f'<p class="origin-note warn big"><strong>{html.escape(t("sig_caption"))}</strong></p>')
         return "".join(out) + p(ctx, strong(t("sig_error")), ": ", code(f.rel), " — ",
                                 rich_digits(f.error, "signals", "error"), cls="check bad")
     doc = f.doc
     source = doc.get("source") if isinstance(doc.get("source"), dict) else {}
-    if source.get("viewed_before_declaration") is True:
-        out.append(f'<p class="origin-note warn big"><strong>{html.escape(t("sig_viewed"))}</strong></p>')
+    viewed = f" {html.escape(t('sig_viewed'))}" if source.get("viewed_before_declaration") is True else ""
+    out.append(signal_cards(state, ctx, doc))   # design: one card per pair first
+    out.append(f'<p class="origin-note warn"><strong>{html.escape(t("sig_caption"))}</strong>{viewed}</p>')
     out.append(data_plaque(ctx, doc.get("synthetic"), f.example))
     if doc.get("not_a_legal_finding") is not True:
         out.append(p(ctx, t("sig_not_legal_missing"), cls="check bad"))
@@ -575,8 +577,9 @@ def signals_block(state: State, ctx: Ctx, f) -> str:
                       code(f.recorded_hash) if f.recorded_hash else t("no_value"),
                       spans("; ", t("sig_hash_computed"), " ", code(f.computed_hash))
                       if not f.hash_ok and f.computed_hash else None)
-    out.append(f'<p class="check {"ok" if f.hash_ok else "bad"}">{html.escape(t("sig_hash"))}: {inline(ctx, hash_line)}</p>')
-    out.append(kv(ctx, [
+    state_cls = "ok" if f.hash_ok else "bad"
+    prov = [f'<p class="check {state_cls}">{html.escape(t("sig_hash"))}: {inline(ctx, hash_line)}</p>']
+    prov.append(kv(ctx, [
         (t("file"), spans(code(f.rel), " ", code("sha256:" + f.sha256))),
         (t("o_source"), spans(name(source["name"]) if isinstance(source.get("name"), str) else None,
                               spans(" · ", code(source["ref"])) if isinstance(source.get("ref"), str) else None)),
@@ -586,7 +589,12 @@ def signals_block(state: State, ctx: Ctx, f) -> str:
                                 code(fam["method"]) if isinstance(fam.get("method"), str) else t("no_value"), "; ",
                                 t("sig_family_size"), " ", scalar(ctx, f, "family.size", fam.get("size")))),
     ], "inlinekv"))
-    out.append(p(ctx, t("sig_what"), " ", t("sig_cpt_note"), cls="note"))
+    verdict = t("sig_hash_ok" if f.hash_ok else "sig_hash_bad")
+    out.append(f'<details class="record prov"{"" if f.hash_ok else " open"}><summary>'
+               f'<span class="pm" aria-hidden="true"></span>{html.escape(t("sig_prov"))} · '
+               f'{html.escape(t("sig_hash"))}: {html.escape(verdict)}</summary>'
+               f'{"".join(prov)}</details>')
+    expert = [p(ctx, t("sig_what"), " ", t("sig_cpt_note"), cls="note")]
     rows, classes = [], []
     for i, s in enumerate(doc["signals"]):
         base = f"signals.{i}"
@@ -595,12 +603,34 @@ def signals_block(state: State, ctx: Ctx, f) -> str:
                      *[spans("—") if s.get(k) is None else scalar(ctx, f, f"{base}.{k}", s.get(k))   # пусто: короткий прочерк
                        for k in ("cpt_up", "cpt_down", "asymmetry", "p_adjusted", "n_input_up", "n_input_down")]])
         classes.append("sg-" + s["status"])
-    out.append(table(ctx, [t("sig_pair"), t("sig_status"), t("sig_cpt_up"), t("sig_cpt_down"), t("sig_asym"),
+    expert.append(table(ctx, [t("sig_pair"), t("sig_status"), t("sig_cpt_up"), t("sig_cpt_down"), t("sig_asym"),
                            t("sig_p_adj"), t("sig_up"), t("sig_down")], rows, numeric=(2, 3, 4, 5, 6, 7), cls="data",
                      row_cls=classes))
-    out.append(p(ctx, t("sig_fields_note"), cls="note"))
-    out += [signal_detail(state, ctx, f, i, s) for i, s in enumerate(doc["signals"])]
+    expert.append(p(ctx, t("sig_fields_note"), cls="note"))
+    expert += [signal_detail(state, ctx, f, i, s) for i, s in enumerate(doc["signals"])]
+    out.append(f'<details class="record expert"><summary><span class="pm" aria-hidden="true"></span>'
+               f'{html.escape(t("sig_expert"))}</summary>{"".join(expert)}</details>')
     return "".join(out)
+
+
+SIGNAL_CARD = {"signal": "refusal", "no_signal": "result", "insufficient_data": "none"}
+
+
+def signal_cards(state: State, ctx: Ctx, doc: dict) -> str:
+    """One card per pair: check status, pair names, what the status means in plain words, link to its analysis."""
+    t, cards = ctx.t, []
+    for s in doc["signals"]:
+        status = s["status"]
+        pair = state.real.pairs.get(s["pair_id"]) if state.real is not None else None
+        title = spans(*name(pair["product"]), " ← ", *name(pair["input"])) if pair else code(s["pair_id"])
+        word = t("home_st_" + {"insufficient_data": "insufficient"}.get(status, status))
+        href = html.escape("/?" + urlencode({"screen": "workbench", "lang": ctx.lang, "w.fn": "inv",
+                                             "w.pair": s["pair_id"]}))
+        go = (f'<a class="go" data-pair="{html.escape(s["pair_id"])}" href="{href}">{html.escape(t("sig_go"))}</a>'
+              if pair else "")
+        cards.append(f'<div class="sgc {SIGNAL_CARD.get(status, "none")}"><span class="sgc-st">{html.escape(word)}'
+                     f'</span><b>{inline(ctx, title)}</b><p>{html.escape(t("sig_card_" + status))}</p>{go}</div>')
+    return f'<div class="sg-board">{"".join(cards)}</div>'
 
 
 def signals_view(state: State, lang: str) -> str:
@@ -948,7 +978,7 @@ def parse(state: State, query: dict[str, str]) -> tuple[str, object, dict, dict]
     return lang, case, selection, other
 
 
-PAGE_HEADER = ("monitor",)   # screens ported to the design: page header (title, lead) above the fragment
+PAGE_HEADER = ("monitor", "signals")   # screens ported to the design: page header (title, lead) above the fragment
 
 
 def page_header(lang: str, screen: str) -> str:
@@ -962,6 +992,8 @@ def _screen_body(state: State, screen: str, lang: str, other: dict) -> str:
     """Body of an analysis screen inside its fragment."""
     if screen == "monitor":
         return monitor_view(state, lang, other)
+    if screen == "signals":
+        return signals_view(state, lang)
     raise Rejected("экран: значение вне объявленного списка")
 
 

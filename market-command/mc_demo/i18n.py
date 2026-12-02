@@ -50,6 +50,22 @@ S = {
                     "времени. Это не официальный индекс потребительских цен."),
                    ("Statistika qoʻmitasining ochiq maʼlumotlari boʻyicha savatlar narx indeksi (tajribaviy) va "
                     "tovarlar narxlari vaqt boʻyicha. Bu rasmiy isteʼmol narxlari indeksi emas.")),
+    "ph_signals": (("У каких товаров рост цены сырья переходит в цену сильнее, чем снижение. Сигнал — повод "
+                    "разобрать товар, а не доказательство нарушения."),
+                   ("Qaysi tovarlarda xomashyo narxining oʻsishi narxga pasayishiga qaraganda kuchliroq oʻtadi. "
+                    "Signal — tovarni tahlil qilish uchun sabab, qoidabuzarlik dalili emas.")),
+    "sig_go": ("Разобрать этот товар", "Bu tovarni tahlil qilish"),
+    "sig_card_signal": ("Рост цены сырья переходит в цену товара сильнее, чем снижение. Стоит разобрать.",
+                        ("Xomashyo narxining oʻsishi tovar narxiga pasayishiga qaraganda kuchliroq oʻtadi. "
+                         "Tahlil qilish kerak.")),
+    "sig_card_no_signal": ("Разницы между переносом роста и снижения не видно.",
+                           "Oʻsish va pasayishning oʻtishi oʻrtasida farq koʻrinmaydi."),
+    "sig_card_insufficient_data": ("Слишком мало месяцев, когда цена сырья росла или падала: проверить нельзя.",
+                                   "Xomashyo narxi oʻsgan yoki tushgan oylar juda kam: tekshirib boʻlmaydi."),
+    "sig_prov": ("Происхождение файла", "Fayl kelib chiqishi"),
+    "sig_expert": ("Подробно для специалиста: показатели скрининга, происхождение и объяснение по каждой паре",
+                   ("Mutaxassis uchun batafsil: skrining koʻrsatkichlari, kelib chiqishi va har bir juftlik boʻyicha "
+                    "tushuntirish")),
     # «Дело» in the accepted design (RU from the snapshot)
     "wb_head_case": ("Аналитическое дело", "Tahliliy ish hujjati"),
     "case_marked": ("Шагов в деле", "Ish hujjatidagi qadamlar"),
