@@ -43,9 +43,10 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
    2026-10" with a markup row. Only the `ASSUMED` table in `build_cases.py` holds these names.
 2. **Money and quantity units:** `UZS/kg` (Director decision: ISO 4217 currency code, as in the ag01 demo case)
    and `t`. Different units of a line and its total -> `unit_mismatch` (case `unit_mismatch_money`).
-6. **Document links (Director decision on F1).** Every requirement that uses a document names it in `doc_id`; the
-   engine does not guess links. A requirement without `doc_id` -> `passed: null`, `reason_code`
-   `no_linked_document`. This code is not yet in the ag01 result schema 0cfcc26, so
+6. **Document links (Director decisions on F1 and T16).** Requirements name their documents in `doc_id`; the
+   engine does not guess links. `no_linked_document` applies to the claim as a whole: the claim has no document
+   link at all -> `insufficient_data`, `reason_code` `no_linked_document`. If the claim has links but no document
+   of the kind a rule needs -> `no_document` (T16). This code is not yet in the ag01 result schema 0cfcc26, so
    `test_expected_codes_are_schema_codes[null_reason]` fails until ag01 adds it.
 3. **Contract (§C.12.2):** `period` plus `valid_from`/`valid_to`, `fields: {}`.
 4. **Geography:** the series is `market_context.geography = {country, "Республика Узбекистан"}`; documents and
@@ -62,7 +63,7 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
   `supported` as CASE_PACK expects. If `s_cost` is taken from any document of the case ("both values from a case
   document"), the result is `supported`. In the acceptance case A-C1 has `doc_id: "A-D3"`, so `supported` follows
   from the contract under either reading. Without `doc_id` there is a separate test
-  **Director decision:** a requirement without a document link -> `insufficient_data`, `no_linked_document`; links
+  **Director decision:** a claim with no document link at all -> `insufficient_data`, `no_linked_document`; links
   are explicit in the data. Test `test_claim_without_doc_link_is_insufficient`; `doc_id` was added to A-C2, B-C1,
   B-C2, C-C1 (base), B-C4 (weighted_18) and A-C3 (T17).
 - **F2 (Low): the float trap example of §C.12.3 item 4 and CASE_PACK §0 does not fire in Python.** Both
@@ -91,7 +92,7 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
 | T11 | kept: total within 0.5% -> `supported` (on A-D3, independent) | `T_TABLE` |
 | T14 | kept, code `duplicate_row`; the status is not `contradicted` | `T_TABLE` |
 | T15 | rewritten: two entries for `cost_pass_through` -> the case is refused (`refusal_code` L8) | `test_T15_...` |
-| T16 | [`true`, `no_linked_document`] -> `partially_supported` (was `no_document`; the second requirement has no link) | `T_TABLE` |
+| T16 | kept: [`true`, `no_document`] -> `partially_supported` (the claim has a link; no document of the needed kind; Director decision) | `T_TABLE` |
 | T17, T18 | kept: `contradicted` (`reason_code` `outside_claim`) | `T_TABLE` |
 | T20 | rewritten: August to August -0.333333, the company's own log -> `insufficient_data` (`issuer_self_only`) | `T_TABLE` |
 | T21, T22 | rewritten: status = F5 verdict translated by the RD-1 table (F5 is called in the test) | `test_T21_T22_...` |

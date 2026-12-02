@@ -373,8 +373,8 @@ def t15(case):
 
 
 def t16(case):
-    """T16: B-C2: invoices (true) + a cost breakdown requirement with no linked document (no_linked_document)
-    -> partially_supported."""
+    """T16: B-C2 has a link (invoices B-D2, true) + a cost breakdown requirement; B has no cost breakdown
+    (no_document) -> partially_supported. no_linked_document is only for a claim with no link at all."""
     _claim(case, "B-C2")["required_evidence"].append(
         {"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"]})
 

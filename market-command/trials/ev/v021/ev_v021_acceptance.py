@@ -240,7 +240,7 @@ def test_ref_cases_reproducible():
 EXPECTED_CODES = {
     "null_reason": {"period_mismatch", "geography_mismatch", "cost_share_in_price_missing", "document_defective",
                     "contract_terms_only", "quantity_missing", "share_basis_not_unit_cost", "wrong_company",
-                    "no_linked_document"},
+                    "no_document", "no_linked_document"},
     "status_reason": {"issuer_self_only", "independent_confirmation_after_statement"},
     "note_code": {"self_documents_only_contradicted", "independent_confirmation_after_statement"},
     "defect_code": {"share_sum_exceeds_one", "dated_after_check", "dated_before_period_end", "sum_mismatch",
@@ -490,7 +490,7 @@ T_TABLE = [
     ("T12", "T12", "A-C1", "insufficient_data", {"defect": ("A-D3", "incomplete"), "null": "document_defective"}, None),
     ("T13", "T13", "A-C2", "insufficient_data", {"null": "wrong_company"}, None),
     ("T14", "T14", "B-C1", "insufficient_data", {"defect": ("B-D1", "duplicate_row"), "null": "document_defective"}, None),
-    ("T16", "T16", "B-C2", "partially_supported", {"null": "no_linked_document"}, D("0.1128695652")),
+    ("T16", "T16", "B-C2", "partially_supported", {"null": "no_document"}, D("0.1128695652")),
     ("T17", "T17", "A-C3", "contradicted", {}, D("0.125")),
     ("T18", "T18", "A-C2", "contradicted", {}, D("0.125")),
     ("T19", "T19", "A-C1", "insufficient_data", {"null": "period_mismatch"}, None),
@@ -543,8 +543,8 @@ def test_T21_T22_market_national_follows_f5(ev, cid, v):
 
 
 def test_claim_without_doc_link_is_insufficient(ev):
-    """F1, Director decision: a requirement without an explicit document link (doc_id) is not resolved by guessing
-    among A-D1 and A-D3 -> insufficient_data, reason_code no_linked_document."""
+    """F1, Director decision: a claim with no document link at all (no doc_id) is not resolved by guessing among
+    A-D1 and A-D3 -> insufficient_data, reason_code no_linked_document."""
     r = claim(ev, "a_c1_both_docs", "A-C1")
     assert r["status"] == "insufficient_data", r
     assert null_codes(r) == ["no_linked_document"]
