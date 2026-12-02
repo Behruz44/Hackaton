@@ -54,6 +54,24 @@ S = {
                     "разобрать товар, а не доказательство нарушения."),
                    ("Qaysi tovarlarda xomashyo narxining oʻsishi narxga pasayishiga qaraganda kuchliroq oʻtadi. "
                     "Signal — tovarni tahlil qilish uchun sabab, qoidabuzarlik dalili emas.")),
+    "ph_investigation": (("Записанные случаи на реальных и синтетических данных: что наблюдается, какие объяснения "
+                          "конкурируют, какое измерение выбрано и почему, каким получился итог."),
+                         ("Haqiqiy va sintetik maʼlumotlardagi yozilgan holatlar: nima kuzatiladi, qaysi "
+                          "tushuntirishlar raqobatlashadi, qaysi oʻlchov tanlandi va nima uchun, natija qanday "
+                          "boʻldi.")),
+    "ph_proof": ("Количественные утверждения о ценах, проверенные пересчётом по реестру расчётов на реальном индексе.",
+                 ("Narxlar haqidagi miqdoriy daʼvolar, haqiqiy indeksda hisob-kitoblar reyestri boʻyicha qayta "
+                  "hisoblash bilan tekshirilgan.")),
+    "ph_blindspot": (("Сколько нарушений детектор пропускает среди записей, которые он не отметил: проверка заявления "
+                      "по аудиту случайной выборки."),
+                     ("Detektor belgilamagan yozuvlar orasida qancha qoidabuzarlikni oʻtkazib yuboradi: bayonotni "
+                      "tasodifiy tanlama auditi boʻyicha tekshirish.")),
+    "ph_journal": (("Последовательность действий исследования по выбранному случаю: что, когда и на каком основании "
+                    "было сделано."),
+                   ("Tanlangan holat boʻyicha tadqiqot harakatlari ketma-ketligi: nima, qachon va qanday asosda "
+                    "qilingan.")),
+    "ph_limits": ("Итог закрытой независимой оценки системы и границы, за которые её выводы не выходят.",
+                  "Tizimni yopiq mustaqil baholash natijasi va uning xulosalari chiqmaydigan chegaralar."),
     "sig_go": ("Разобрать этот товар", "Bu tovarni tahlil qilish"),
     "sig_card_signal": ("Рост цены сырья переходит в цену товара сильнее, чем снижение. Стоит разобрать.",
                         ("Xomashyo narxining oʻsishi tovar narxiga pasayishiga qaraganda kuchliroq oʻtadi. "

@@ -978,7 +978,8 @@ def parse(state: State, query: dict[str, str]) -> tuple[str, object, dict, dict]
     return lang, case, selection, other
 
 
-PAGE_HEADER = ("monitor", "signals")   # screens ported to the design: page header (title, lead) above the fragment
+# screens with the design's page header (title, lead) above the fragment
+PAGE_HEADER = ("monitor", "signals", "investigation", "proof", "blindspot", "journal", "limits")
 
 
 def page_header(lang: str, screen: str) -> str:
@@ -988,13 +989,22 @@ def page_header(lang: str, screen: str) -> str:
             f'<p>{html.escape(t("ph_" + screen))}</p></div></header>')
 
 
-def _screen_body(state: State, screen: str, lang: str, other: dict) -> str:
-    """Body of an analysis screen inside its fragment."""
-    if screen == "monitor":
-        return monitor_view(state, lang, other)
-    if screen == "signals":
-        return signals_view(state, lang)
-    raise Rejected("экран: значение вне объявленного списка")
+def _screen_body(state: State, screen: str, lang: str, parsed: tuple) -> str:
+    """Body of an analysis screen inside its fragment; parsed = (case, selection, other) from parse()."""
+    case, selection, other = parsed
+    verdicts = importlib.import_module("mc_demo.verdicts")
+    bodies = {
+        "monitor": lambda: monitor_view(state, lang, other),
+        "signals": lambda: signals_view(state, lang),
+        "investigation": lambda: verdicts.investigation_view(state, lang, case, selection),
+        "proof": lambda: verdicts.engine_view(state, lang, "proof_engine"),
+        "blindspot": lambda: verdicts.engine_view(state, lang, "blindspot"),
+        "journal": lambda: journal_view(state, lang, case, selection),
+        "limits": lambda: limits_view(state, lang, case),
+    }
+    if screen not in bodies:
+        raise Rejected("экран: значение вне объявленного списка")
+    return bodies[screen]()
 
 
 def render(state: State, screen: str, query: dict[str, str]) -> str:
@@ -1008,7 +1018,7 @@ def render(state: State, screen: str, query: dict[str, str]) -> str:
         return home.home_header(lang) + (f'<div class="frag" data-screen="home" data-lang="{lang}">'
                                          f'{home.home_view(state, lang)}</div>')
     if screen in PAGE_HEADER:
-        body = _screen_body(state, screen, lang, other)
+        body = _screen_body(state, screen, lang, (case, selection, other))
         return page_header(lang, screen) + f'<div class="frag" data-screen="{screen}" data-lang="{lang}">{body}</div>'
     if screen == "workbench":
         from .workbench import workbench_view
