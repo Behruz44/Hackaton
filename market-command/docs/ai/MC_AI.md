@@ -1,0 +1,124 @@
+# MARKET COMMAND architecture: the AI layer (mc_ai)
+
+Principle: **the AI extracts, rules decide, a person confirms.** The model only proposes document or claim fields,
+each with a verbatim quote. mc_ai rules check the quote, the number and the EV schema. The specialist confirms or
+corrects. Only EV (`mc_mvp/evidence.py`) computes a status; mc_ai never produces statuses. `mc_core` and `mc_mvp`
+do not import `mc_ai` (checked by a test).
+
+```
+document text ──► Extractor ──► proposed fields {path, value, unit, label, quote}
+                   │ ClaudeCliExtractor (claude -p, source = ai_live)
+                   │ RecordedExtractor  (data/ai_recorded, source = ai_recorded)
+                   │ ManualExtractor    (specialist input, source = manual)
+                   ▼
+             mc_ai.fields rules: allowed path → quote verbatim in text → number/date/month in quote equals
+             value → EV sub-schema   ⇒ accepted / rejected (reason_code + reason_ru)
+                   ▼
+             specialist: accept / reject / correct   (mc_ai.pipeline.confirm)
+                   ▼
+             EV document (fields carry source, source_span, doc_ref) ──► mc_mvp.evidence.check_claim ──► status
+```
+
+## Modules
+
+| Module | Purpose |
+|---|---|
+| `mc_ai/extractor.py` | `Extractor` interface (`extract_document(text, meta)`, `extract_claims(text)`); `ClaudeCliExtractor`, `RecordedExtractor`, `ManualExtractor`, `FallbackExtractor` (live → recorded), `get_extractor(mode)` |
+| `mc_ai/fields.py` | allowed field paths per document kind, field check, EV document assembly, validation against `mc_mvp/schemas/evidence_case.schema.json` |
+| `mc_ai/textcheck.py` | quote lookup; numbers "1 234,5", "1234.5", "12,5%" = 0.125; dates and months (Russian, Uzbek Latin) |
+| `mc_ai/prompt.py` | model prompts and the answer schema; `PROMPT_VERSION` |
+| `mc_ai/pipeline.py` | interface function: `propose` → `confirm` → `check` |
+| `mc_ai/record.py` | `python -m mc_ai.record`: records real model answers for the demo documents |
+| `mc_ai/screen.py` | functions for the "check documents" screen: `read_document` (text or PDF), `propose` (live / recorded / manual), `confirm_and_check`; flat journal params (mode, model, doc_sha256, answer_sha256, fallback) |
+| `mc_ai/pdftext.py` | text layer of a PDF, standard library only (Flate streams, object streams, ToUnicode CMaps); scans are refused with `no_text_layer` |
+| `mc_ai/bench.py` | `python -m mc_ai.bench`: live mode timing and timeout probe; results in `docs/ai/LIVE_MODE.md` |
+| `mc_ai/demo.py`, `data/ai_demo_docs/` | texts of documents and statements of companies A/B/C (fictional data; B-D2 and C-D2 are in Uzbek, Latin script) |
+
+## Claude Code CLI call (final command)
+
+Flags were checked against `claude --help` of the installed version **2.1.334 (Claude Code)** on 2026-12-02:
+
+```
+claude -p --output-format json --json-schema <answer schema> --system-prompt <mc_ai prompt> \
+       --tools "" --strict-mcp-config --setting-sources "" --disable-slash-commands --no-session-persistence \
+       [--model <model>]
+```
+
+- **Input and output.** The document text goes through **stdin**. The answer is the CLI JSON envelope; its
+  `result` holds the model answer that follows `--json-schema`. The answer is parsed with `Decimal` only
+  (`parse_float=Decimal`).
+- **Isolation:**
+  - working directory: an empty temporary `market-command/.mc_ai_tmp/<uuid>/` inside the project, removed after
+    the call (listed in `.gitignore`); `TEMP`/`TMP` of the process point there too;
+  - `--tools ""`: built-in tools disabled (no file reads, commands or web access);
+  - `--strict-mcp-config` without `--mcp-config`: no MCP servers are loaded;
+  - `--setting-sources ""`: user, project and local settings are not loaded;
+  - `--disable-slash-commands`: skills and commands disabled;
+  - `--no-session-persistence`: the session is not saved.
+- **Why not `--bare`.** With `--bare` the CLI accepts only `ANTHROPIC_API_KEY` and does not read the OAuth
+  login.
+- **Isolation test.** The live test `mc_ai/tests/test_live_isolation.py` (`MC_AI_LIVE=1`) checks that the model
+  cannot read a sentinel file inside the project and cannot list the project files.
+- **Timeout.** 240 s (300 s in `record`).
+- **Errors.** `ExtractorUnavailableError.code` is one of `no_cli`, `no_login`, `no_network`, `timeout`, `cli_error`,
+  `empty_answer` (empty CLI output or model answer), `bad_answer` (CLI output or model answer not a JSON object).
+  In `auto` mode (`FallbackExtractor`) such an error switches to the recorded answer, and the result carries
+  `fallback: {code, message_ru, mode: "ai_recorded"}`.
+
+## Recorded answers
+
+`data/ai_recorded/<key>.json`. The key is the sha256 of: task, prompt version and prompt sha256, input sha256 and
+document metadata. Each record holds:
+- `model` (from the CLI answer);
+- `recorded_utc`;
+- `prompt_version`, `prompt_sha256`;
+- `input_sha256`;
+- `command` (without the prompt and schema text);
+- `model_result_text` (the model answer verbatim).
+- `cli_stdout` (the CLI JSON answer verbatim: `session_id`, `modelUsage`, `usage`, `duration_ms`,
+  `total_cost_usd` and the other envelope fields), `cli_stdout_sha256`, `cli_session_id`.
+
+Records are created only by `python -m mc_ai.record`, that is by real calls; hand-written records are forbidden.
+
+**Provenance.** `python -m mc_ai.record --log <path>` writes a run log; the log of the run that produced the
+current records is `data/ai_recorded/RUN_LOG.txt`. It holds the run start and end (UTC), the CLI version, the
+number of calls, and per call: id, task, model, call time, input sha256, prompt sha256, sha256 of the verbatim
+answer, CLI session id, sha256 of the verbatim CLI answer and the record file. The test `test_every_record_matches_the_run_log` checks every record against it.
+When the prompt text changes, no record matches until the answers are recorded again.
+
+## Field check (mc_ai.fields)
+
+Machine `reason_code` values (the interface shows `reason_ru`):
+- `unknown_path`;
+- `no_quote`;
+- `quote_not_in_text`;
+- `instruction_in_quote` (the quote is an instruction addressed to the model, see below);
+- `number_mismatch`, `date_mismatch`, `month_mismatch`;
+- `text_not_in_quote`;
+- `schema`;
+- `duplicate_path`;
+- `rejected_by_specialist`.
+
+Proposal text warnings (`propose(...)["text_warnings"]`, `{code, ref, message_ru}`):
+- `instruction_like_text`: the document text contains fragments that look like instructions to the model.
+
+Assembly warnings (`{code, ref, message_ru}`):
+- `integrity_block_incomplete`: the block is not passed to EV;
+- `series_row_without_month`.
+
+Document schema errors (`{code, path, message}`) use `code = schema_<keyword>`, for example
+`schema_required` for a missing `issuer`.
+
+Quote matching normalizes only whitespace, line endings and Uzbek Latin apostrophes (`ʻ ʼ ’` → `'`). A number
+without a sign in the quote matches a signed value (for example Russian "decreased by 30%" → −0.30); such a field is
+accepted with the interface note "sign from the words of the quote".
+
+Numbers with a multiplier word ("1,2 mln", "5 ming", "10" with the Russian word for thousand, "1,5 mlrd") match the scaled value
+and, as before, the bare value.
+
+## Safety
+
+Prompt injection inside a document: a field is accepted only with a verbatim quote and a matching number, and a
+quote that looks like an instruction to the model (`mc_ai.textcheck.instruction_markers`, EN/RU/UZ patterns) is
+rejected with `instruction_in_quote`; the proposal then carries the text warning `instruction_like_text`. Safety
+tests and their results: `docs/ai/SAFETY_TESTS.md`.
