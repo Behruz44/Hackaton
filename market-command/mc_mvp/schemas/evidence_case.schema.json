@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "mc_mvp.evidence_case/0.2",
-  "title": "Кейс EV (Evidence Verification), контракт v0.2.1",
-  "description": "Утверждения компаний, документы, ряды. Числа читаются только как Decimal (json.loads(parse_float=Decimal)). Доли и изменения — в долях (share, ratio); проценты только в тексте.",
+  "title": "EV case (Evidence Verification), contract v0.2.1",
+  "description": "Company claims, documents, series. Numbers are parsed as Decimal only (json.loads(parse_float=Decimal)). Shares and changes are fractions (share, ratio); percentages appear only in text.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "case_id", "synthetic", "check_date", "companies", "statements", "documents", "claims"],
@@ -26,22 +26,22 @@
     "text": {"type": "string", "minLength": 1},
     "unit": {"type": "string", "minLength": 1, "maxLength": 32},
     "origin_source": {
-      "description": "Расширение v0.2.1 (решение Директора 02.12): откуда взято значение. manual — внесено специалистом; ai_recorded — извлечено ИИ заранее (записанный ответ mc_ai); ai_live — извлечено ИИ при подготовке. На статус не влияет, переносится в результат без изменений.",
+      "description": "Extension of v0.2.1 (Director's decision 2026-12-02): where the value comes from. manual: entered by a specialist; ai_recorded: extracted by AI beforehand (recorded mc_ai answer); ai_live: extracted by AI during preparation. Does not affect any status; copied to the result unchanged.",
       "enum": ["manual", "ai_recorded", "ai_live"]
     },
-    "origin_span": {"description": "Дословная цитата из исходного текста или документа, откуда взято значение.", "type": "string"},
-    "origin_doc_ref": {"description": "Ссылка на место в исходном документе (идентификатор, страница, строка).", "type": "string", "minLength": 1},
+    "origin_span": {"description": "Verbatim quote from the source text or document the value was taken from.", "type": "string"},
+    "origin_doc_ref": {"description": "Reference to the place in the source document (identifier, page, line).", "type": "string", "minLength": 1},
     "period": {
       "type": "object", "additionalProperties": false, "required": ["from", "to"],
       "properties": {"from": {"$ref": "#/$defs/month"}, "to": {"$ref": "#/$defs/month"}}
     },
     "geography": {
-      "description": "РД-5 (§C.11.2): обязательна у утверждения, рыночного ряда и документа; сравнение по level и name.",
+      "description": "RD-5 (C.11.2): required for every claim, market series and document; compared by level and name.",
       "type": "object", "additionalProperties": false, "required": ["level", "name"],
       "properties": {"level": {"enum": ["country", "region", "city", "company"]}, "name": {"$ref": "#/$defs/text"}}
     },
     "issuer": {
-      "description": "РД-3: self — сама компания; counterparty — поставщик или покупатель; independent — третья сторона; official — государственный орган.",
+      "description": "RD-3: self = the company itself; counterparty = supplier or buyer; independent = third party; official = government body.",
       "type": "object", "additionalProperties": false, "required": ["type", "name"],
       "properties": {"type": {"enum": ["self", "counterparty", "independent", "official"]}, "name": {"$ref": "#/$defs/text"}}
     },
@@ -136,7 +136,7 @@
         "period": {"$ref": "#/$defs/period"},
         "share_basis": {"enum": ["unit_cost_at_period_start", "unit_cost_at_period_end", "price_at_period_start", "other"]},
         "fields": {
-          "description": "Скаляры {value, unit}: cost_share.<статья> (share), cost_change.<статья>, supply_change.<что>, sales_change.<что> (ratio); для РД-4 — unit_cost_at_period_start и unit_price_at_period_start в одной денежной единице.",
+          "description": "Scalars {value, unit}: cost_share.<item> (share); cost_change.<item>, supply_change.<what>, sales_change.<what> (ratio); for RD-4, unit_cost_at_period_start and unit_price_at_period_start in one currency unit.",
           "type": "object",
           "propertyNames": {"pattern": "^((cost_share|cost_change|supply_change|sales_change)\\.[a-z0-9_]{1,40}|unit_cost_at_period_start|unit_price_at_period_start)$"},
           "additionalProperties": {"$ref": "#/$defs/valued"}
