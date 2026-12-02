@@ -9,14 +9,22 @@ docs/ev/EV_CONTRACT_v0.2.1.md. The EV code (mc_mvp/evidence.py) was not read.
 Numbers are written to JSON as Decimal text (as in CASE_PACK), never through float.
 Field names that the contract does not define are in ASSUMED (see README.md, section "Assumptions").
 """
+# ruff: noqa: INP001 - a standalone script run by path, not part of a package
 from __future__ import annotations
 
 import copy
 import json
 import re
 import sys
-from decimal import Decimal as D
+from decimal import Decimal
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+D = Decimal
+Json = dict[str, Any]
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "cases"
@@ -35,11 +43,13 @@ COUNTRY = {"level": "country", "name": "Республика Узбекиста�
 NAMES = {"A": "Оранжевый зонт", "B": "Медный компас", "C": "Синий маяк"}
 
 
-def geo(cid: str) -> dict:
+def geo(cid: str) -> Json:
+    """Geography of a company document or claim."""
     return {"level": "company", "name": NAMES[cid]}
 
 
-def issuer(kind: str, name: str) -> dict:
+def issuer(kind: str, name: str) -> Json:
+    """Document issuer."""
     return {"type": kind, "name": name}
 
 
@@ -53,31 +63,38 @@ LABEL = {"flour": "мука", "energy": "газ и электроэнергия"
 A_INPUTS = [f"cost_share.{i}" for i in ITEMS] + [f"cost_change.{i}" for i in ITEMS]
 
 
-def cost_fields(shares: dict, changes: dict) -> dict:
+def cost_fields(shares: dict[str, Decimal], changes: dict[str, Decimal]) -> Json:
+    """cost_share.* and cost_change.* fields of a cost breakdown."""
     f = {f"cost_share.{k}": {"value": v, "unit": "share"} for k, v in shares.items()}
     f.update({f"cost_change.{k}": {"value": v, "unit": "ratio"} for k, v in changes.items()})
     return f
 
 
-def block(block_id: str, lines: dict, total) -> dict:
+def block(block_id: str, lines: dict[str, int], total: int) -> Json:
+    """Integrity block: declared total and its lines."""
     mu = ASSUMED["money_unit"]
     return {"block_id": block_id, "declared_total": {"value": total, "unit": mu},
             "lines": [{"label_ru": LABEL[k], "value": v, "unit": mu} for k, v in lines.items()]}
 
 
-def rows(qty_by_month: list[tuple], supplier: str | None = None) -> list[dict]:
+ROW_PRICE, ROW_SUPPLIER = 2, 3   # tuple positions of a series row: (month, qty[, price[, supplier]])
+
+
+def rows(qty_by_month: list[tuple[Any, ...]], supplier: str | None = None) -> list[Json]:
+    """Series rows from (month, qty[, price[, supplier]]) tuples."""
     out = []
     for r in qty_by_month:
         row = {"month": r[0], "qty": r[1]}
-        if len(r) > 2:
-            row["price"] = r[2]
-        if supplier or len(r) > 3:
-            row["supplier"] = r[3] if len(r) > 3 else supplier
+        if len(r) > ROW_PRICE:
+            row["price"] = r[ROW_PRICE]
+        if supplier or len(r) > ROW_SUPPLIER:
+            row["supplier"] = r[ROW_SUPPLIER] if len(r) > ROW_SUPPLIER else supplier
         out.append(row)
     return out
 
 
-def base_case() -> dict:
+def base_case() -> Json:
+    """The demonstration case of CASE_PACK."""
     mu, qu = ASSUMED["money_unit"], ASSUMED["qty_unit"]
     a_d3_fields = cost_fields(A_SHARE, A_CHANGE)
     a_d3_fields[ASSUMED["unit_cost"]] = {"value": 5000, "unit": mu}
@@ -89,7 +106,8 @@ def base_case() -> dict:
             ("2026-06", 612), ("2026-07", 625), ("2026-08", 630), ("2026-09", 640), ("2026-10", 655)]
     p_full = {"from": "2025-10", "to": "2026-10"}
 
-    def doc(doc_id, cid, kind, date, iss, period, **kw):
+    def doc(doc_id: str, cid: str, kind: str, date: str, iss: Json,  # noqa: PLR0913, PLR0917 - one argument per document field
+            period: Json | None, **kw: object) -> Json:
         d = {"doc_id": doc_id, "company_id": cid, "kind": kind, "date": date, "synthetic": True,
              "issuer": iss, "geography": geo(cid)}
         if period is not None:
@@ -130,7 +148,7 @@ def base_case() -> dict:
             price_before=5750, price_after=6348, price_unit=mu, effective_date="2026-10-10"),
     ]
 
-    def metric(name, op, v, t, period=p_full, **kw):
+    def metric(name: str, op: str, v: Decimal, t: Decimal, period: Json = p_full, **kw: object) -> Json:
         return {"name": name, "unit": "ratio", "period": dict(period), "operator": op, "value": v, "tolerance": t, **kw}
 
     claims = [
@@ -196,19 +214,19 @@ def base_case() -> dict:
 
 # ---------- variants: (name, edit function) ----------
 
-def _doc(case, doc_id):
+def _doc(case: Json, doc_id: str) -> Json:
     return next(d for d in case["documents"] if d["doc_id"] == doc_id)
 
 
-def _claim(case, claim_id):
+def _claim(case: Json, claim_id: str) -> Json:
     return next(c for c in case["claims"] if c["claim_id"] == claim_id)
 
 
-def _add_claim(case, claim):
+def _add_claim(case: Json, claim: Json) -> None:
     case["claims"].append(claim)
 
 
-def v_share_total_one(case):
+def v_share_total_one(case: Json) -> None:
     """Share 1.0 from the "total" row; no document with unit cost and unit price (§C.11.1 items 3-4)."""
     case["documents"].append({
         "doc_id": "A-D4", "company_id": "A", "kind": "cost_breakdown", "date": "2026-11-10", "synthetic": True,
@@ -218,20 +236,21 @@ def v_share_total_one(case):
                    "cost_change.total": {"value": D("0.116"), "unit": "ratio"}},
         "integrity": []})
     _claim(case, "A-C1")["required_evidence"] = [{"rule": "pass_through_bound", "doc_kinds": ["cost_breakdown"],
-                                                  "inputs": ["cost_share.total", "cost_change.total"], "doc_id": "A-D4"}]
+                                                  "inputs": ["cost_share.total", "cost_change.total"],
+                                                  "doc_id": "A-D4"}]
 
 
-def v_no_price_doc(case):
+def v_no_price_doc(case: Json) -> None:
     """A-C1 on cost breakdown A-D1 only: no unit price (§C.11.1 item 3)."""
     _claim(case, "A-C1")["required_evidence"][0]["doc_id"] = "A-D1"
 
 
-def v_a_c1_both_docs(case):
+def v_a_c1_both_docs(case: Json) -> None:
     """A-C1 without doc_id: the engine does not guess the link -> no_linked_document (Director decision, F1)."""
     del _claim(case, "A-C1")["required_evidence"][0]["doc_id"]
 
 
-def v_float_trap(case):
+def v_float_trap(case: Json) -> None:
     """Shares 0.34 + 0.56 + 0.10 = 1 exactly; sequential float addition gives 1.0000000000000002 (§C.12.3)."""
     d = _doc(case, "A-D3")
     shares = {"flour": D("0.34"), "energy": D("0.56"), "labor": D("0.10")}
@@ -245,28 +264,28 @@ def v_float_trap(case):
         [f"cost_share.{k}" for k in shares] + [f"cost_change.{k}" for k in shares])
 
 
-def v_share_sum_over(case):
+def v_share_sum_over(case: Json) -> None:
     """Control for the trap: shares 0.648 + 0.12 + 0.14 + 0.052 + 0.041 = 1.001 > 1 -> share_sum_exceeds_one."""
     _doc(case, "A-D3")["fields"]["cost_share.rent"]["value"] = D("0.041")
 
 
-def v_after_check(case):
+def v_after_check(case: Json) -> None:
     """Invoices A-D2 are dated after the check date 2026-11-25."""
     _doc(case, "A-D2")["date"] = "2026-11-30"
 
 
-def v_indep_after_statement(case):
+def v_indep_after_statement(case: Json) -> None:
     """Mill invoices (counterparty) issued 2026-11-20, after statement A-S1 (2026-11-12), before the check."""
     _doc(case, "A-D2")["date"] = "2026-11-20"
 
 
-def v_indep_after_statement_false(case):
+def v_indep_after_statement_false(case: Json) -> None:
     """The same late document, but 20% is claimed instead of 12.5% -> contradicted (§C.12.1 item 4)."""
     v_indep_after_statement(case)
     _claim(case, "A-C2")["metric"]["value"] = D("0.20")
 
 
-def v_contract(case):
+def v_contract(case: Json) -> None:
     """Contract signed before the period end (2025-09-20), period = claim period; the claim is about actual supply."""
     case["documents"].append({
         "doc_id": "B-D4", "company_id": "B", "kind": "supply_contract", "date": "2025-09-20", "synthetic": True,
@@ -276,39 +295,42 @@ def v_contract(case):
     _add_claim(case, {
         "claim_id": "B-C3", "company_id": "B", "statement_id": "B-S1", "type": "supply_volume", "geography": geo("B"),
         "text_ru": "Поставки сократились на 30%",
-        "metric": {"name": "flour_supply_volume_change", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
+        "metric": {"name": "flour_supply_volume_change", "unit": "ratio",
+                   "period": {"from": "2025-10", "to": "2026-10"},
                    "operator": "=", "value": D("-0.30"), "tolerance": D("0.05")},
-        "required_evidence": [{"rule": "value_match", "inputs": ["supply_change.flour"], "doc_kinds": ["supply_contract"],
+        "required_evidence": [{"rule": "value_match", "inputs": ["supply_change.flour"],
+                               "doc_kinds": ["supply_contract"],
                                "doc_id": "B-D4"}]})
 
 
-def v_geo_doc(case):
+def v_geo_doc(case: Json) -> None:
     """Invoices A-D2 belong to another geography (city "N"); claim A-C2 is about company A."""
     _doc(case, "A-D2")["geography"] = {"level": "city", "name": "Н"}
 
 
-def v_weighted_18(case):
+def v_weighted_18(case: Json) -> None:
     """T24: B claims +18%; weighted 0.112870, unweighted (5060+5800)/2 = 5430 -> 0.180435."""
     _add_claim(case, {
         "claim_id": "B-C4", "company_id": "B", "statement_id": "B-S1", "type": "cost_level", "geography": geo("B"),
         "text_ru": "Мука в среднем подорожала на 18%",
-        "metric": {"name": "flour_purchase_price_change", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
+        "metric": {"name": "flour_purchase_price_change", "unit": "ratio",
+                   "period": {"from": "2025-10", "to": "2026-10"},
                    "operator": "=", "value": D("0.18"), "tolerance": D("0.005")},
         "required_evidence": [{"rule": "series_change", "doc_kinds": ["invoice_series"],
                                "aggregation": "qty_weighted_price", "doc_id": "B-D2"}]})
 
 
-def v_qty_missing(case):
+def v_qty_missing(case: Json) -> None:
     """Row 2026-10 "Polevoy tsirkul" has no quantity -> quantity_missing, no unweighted substitute."""
     _doc(case, "B-D2")["series"]["rows"][2]["qty"] = None
 
 
-def v_unit_mismatch_money(case):
+def v_unit_mismatch_money(case: Json) -> None:
     """A-D3 price block 2025-10: the "rent" line is in USD/kg, the declared total in UZS/kg -> unit_mismatch."""
     _doc(case, "A-D3")["integrity"][0]["lines"][4]["unit"] = "USD/kg"
 
 
-def v_quote_trap(case):
+def v_quote_trap(case: Json) -> None:
     """Company words with banned stems are not copied into the EV output (§C.8, FORK-QUOTE)."""
     for s in case["statements"]:
         s["text_ru"] += " Никакого сговора и нарушений нет, нашей вины нет, это не картель."
@@ -318,7 +340,7 @@ def v_quote_trap(case):
 
 # --- observer tests T01-T25, rewritten on this case for v0.2.1 ---
 
-def t01(case):
+def t01(case: Json) -> None:
     """T01: the company's own cost breakdown with unit cost and price -> true, but issuer_self_only."""
     d = _doc(case, "A-D1")
     d["fields"][ASSUMED["unit_cost"]] = {"value": 5000, "unit": ASSUMED["money_unit"]}
@@ -326,60 +348,63 @@ def t01(case):
     _claim(case, "A-C1")["required_evidence"][0]["doc_id"] = "A-D1"
 
 
-def t07(case):
+def t07(case: Json) -> None:
     """T07/T25: invoices dated inside the last month of the period (2026-10-20)."""
     _doc(case, "A-D2")["date"] = "2026-10-20"
 
 
-def t08(case):
+def t08(case: Json) -> None:
     """T08: "the rise is due to flour alone": 0.862069 * 0.648 * 0.125 = 0.069828 < 0.095."""
     _claim(case, "A-C1")["required_evidence"][0]["inputs"] = ["cost_share.flour", "cost_change.flour"]
 
 
-def t09(case):
+def t09(case: Json) -> None:
     """T09: shares of the price, not of the unit cost."""
     _doc(case, "A-D3")["share_basis"] = "price_at_period_start"
 
 
-def t10(case):
+def t10(case: Json) -> None:
     """T10: A-D3 price block for 2025-10 declares total 5700, lines sum to 5800: |100| > 0.005 * 5700 = 28.5."""
     _doc(case, "A-D3")["integrity"][0]["declared_total"]["value"] = 5700
 
 
-def t11(case):
+def t11(case: Json) -> None:
     """T11: total differs within 0.5%: lines 5800, total 5820, |20| <= 29.1 -> the document is intact."""
     _doc(case, "A-D3")["integrity"][0]["declared_total"]["value"] = 5820
 
 
-def t12(case):
+def t12(case: Json) -> None:
     """T12: the total is present, the lines are not."""
     _doc(case, "A-D3")["integrity"][0]["lines"] = None
 
 
-def t13(case):
+def t13(case: Json) -> None:
     """T13: an invoice of company B is attached to a claim of A."""
     _claim(case, "A-C2")["required_evidence"][0]["doc_id"] = "B-D2"
 
 
-def t14(case):
+def t14(case: Json) -> None:
     """T14: October 2026 appears twice in the delivery log of B."""
     _doc(case, "B-D1")["series"]["rows"].append({"month": "2026-10", "qty": 368, "supplier": "Белая долина"})
 
 
-def t15(case):
+def t15(case: Json) -> None:
     """T15: cost_pass_through has two required_evidence entries -> the case is refused (L8)."""
     _claim(case, "A-C1")["required_evidence"].append(
         {"rule": "series_change", "doc_kinds": ["invoice_series"], "aggregation": "qty_weighted_price"})
 
 
-def t16(case):
-    """T16: B-C2 has a link (invoices B-D2, true) + a cost breakdown requirement; B has no cost breakdown
-    (no_document) -> partially_supported. no_linked_document is only for a claim with no link at all."""
+def t16(case: Json) -> None:
+    """T16: B-C2 has a link (invoices B-D2, true) and a cost breakdown requirement.
+
+    B has no cost breakdown (no_document) -> partially_supported. no_linked_document is only for a claim with no link
+    at all.
+    """
     _claim(case, "B-C2")["required_evidence"].append(
         {"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"]})
 
 
-def t17(case):
+def t17(case: Json) -> None:
     """T17: A claims a 25% flour price rise; cost breakdown A-D3 gives 12.5%."""
     _add_claim(case, {
         "claim_id": "A-C3", "company_id": "A", "statement_id": "A-S1", "type": "cost_level", "geography": geo("A"),
@@ -390,23 +415,23 @@ def t17(case):
                                "doc_id": "A-D3"}]})
 
 
-def t18(case):
+def t18(case: Json) -> None:
     """T18: one entry true (invoices 0.125), another false (cost_change.energy 0.2 vs 0.125) -> contradicted."""
     _claim(case, "A-C2")["required_evidence"].append(
         {"rule": "value_match", "inputs": ["cost_change.energy"], "doc_kinds": ["cost_breakdown"], "doc_id": "A-D3"})
 
 
-def t19(case):
+def t19(case: Json) -> None:
     """T19: claim period 2025-09..2026-09, cost breakdown for 2025-10..2026-10."""
     _claim(case, "A-C1")["metric"]["period"] = {"from": "2025-09", "to": "2026-09"}
 
 
-def t20(case):
+def t20(case: Json) -> None:
     """T20: "-30%" August to August: 260/390 - 1 = -0.333333; the company's own log -> issuer_self_only."""
     _claim(case, "B-C1")["metric"]["period"] = {"from": "2025-08", "to": "2026-08"}
 
 
-def t21_22(case):
+def t21_22(case: Json) -> None:
     """T21/T22: national market: +1.9% (about 1.9147%) and +10%."""
     for cid, v in (("M-C1", D("0.019")), ("M-C2", D("0.10"))):
         _add_claim(case, {
@@ -418,12 +443,12 @@ def t21_22(case):
             "required_evidence": [{"rule": "market_context", "doc_kinds": []}]})
 
 
-def t23(case):
+def t23(case: Json) -> None:
     """T23: the flour change is written in percent (12.5, unit percent) instead of a fraction."""
     _doc(case, "A-D3")["fields"]["cost_change.flour"] = {"value": D("12.5"), "unit": "percent"}
 
 
-VARIANTS = {
+VARIANTS: dict[str, Callable[[Json], None]] = {
     "share_total_one": v_share_total_one, "no_price_doc": v_no_price_doc, "a_c1_both_docs": v_a_c1_both_docs,
     "float_trap": v_float_trap, "share_sum_over": v_share_sum_over, "after_check": v_after_check,
     "indep_after_statement": v_indep_after_statement, "indep_after_statement_false": v_indep_after_statement_false,
@@ -439,7 +464,7 @@ VARIANTS = {
 _MARK = "\u0001D:"
 
 
-def _tag(o):
+def _tag(o: Any) -> Any:  # noqa: ANN401 - walks any JSON value
     if isinstance(o, D):
         return _MARK + str(o) + "\u0001"
     if isinstance(o, dict):
@@ -449,39 +474,44 @@ def _tag(o):
     return o
 
 
-def dumps(case: dict) -> str:
+def dumps(case: Json) -> str:
+    """JSON text of a case with Decimal numbers written as JSON numbers, not through float."""
     text = json.dumps(_tag(case), ensure_ascii=False, indent=1)
     return re.sub(r'"\\u0001D:([-0-9.Ee+]+)\\u0001"', r"\1", text) + "\n"
 
 
+def _rev(o: Any) -> Any:  # noqa: ANN401 - walks any JSON value
+    if isinstance(o, dict):
+        return {k: _rev(o[k]) for k in reversed(list(o))}
+    if isinstance(o, list):
+        return [_rev(v) for v in o]
+    return o
+
+
 def build() -> dict[str, str]:
+    """Text of every case file: {name: JSON text}."""
     out = {"base": dumps(base_case())}
     for name, fn in VARIANTS.items():
         c = copy.deepcopy(base_case())
         fn(c)
         out[name] = dumps(c)
     # N05: the same base case with CRLF and reversed key order; the case hash must be the same
-    def rev(o):
-        if isinstance(o, dict):
-            return {k: rev(o[k]) for k in reversed(list(o))}
-        if isinstance(o, list):
-            return [rev(v) for v in o]
-        return o
-    out["base_crlf_reordered"] = dumps(rev(base_case())).replace("\n", "\r\n")
+    out["base_crlf_reordered"] = dumps(_rev(base_case())).replace("\n", "\r\n")
     return out
 
 
 def main(argv: list[str]) -> int:
+    """Write the case files, or with --check compare them with the generator."""
     files = build()
     if "--check" in argv:
         bad = [n for n, t in files.items() if not (OUT / f"{n}.json").exists()
                or (OUT / f"{n}.json").read_bytes() != t.encode("utf-8")]
-        print("matches" if not bad else f"differs: {bad}")
+        sys.stdout.write(("matches" if not bad else f"differs: {bad}") + "\n")
         return 1 if bad else 0
     OUT.mkdir(exist_ok=True)
     for n, t in files.items():
         (OUT / f"{n}.json").write_bytes(t.encode("utf-8"))
-    print(f"wrote {len(files)} cases to {OUT.relative_to(HERE.parents[2])}")
+    sys.stdout.write(f"wrote {len(files)} cases to {OUT.relative_to(HERE.parents[2])}\n")
     return 0
 
 

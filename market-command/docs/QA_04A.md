@@ -161,7 +161,10 @@ No Critical and no High.
 - `userpath/`: A/B/C/D screenshots, screen texts, `case.html`, `case.json`, `case_after_demo.json`, `runs.jsonl`,
   `server.log`, `F9_garbage_input.json`, `results.json`.
 - `tamper/`: results of the tampering check.
-- `userpath.py`, `tamper.py`, `retry_heavy.sh`: the reviewer's scripts.
+- `userpath.py`, `tamper.py`, `retry_heavy.sh`: the reviewer's scripts. `userpath.py` and `tamper.py` were later
+  restructured for the strict lint profile of new code (annotations, smaller functions, narrower exception lists),
+  without changing the requests, checks or texts. The versions that produced this evidence are in the commit
+  "QA 04-A: independent Windows check of snapshot 674cacf298, with evidence".
 
 Absolute paths of the working directory are replaced with `<WS>`, the user name with `<USER>`, the machine name with
 `<HOST>`.
