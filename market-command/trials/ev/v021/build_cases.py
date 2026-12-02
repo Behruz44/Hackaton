@@ -1,13 +1,13 @@
-"""ag04: генератор входных кейсов EV v0.2.1 для приёмочных и граничных тестов (только стандартная библиотека).
+"""ag04: generator of EV v0.2.1 input cases for the acceptance and edge tests (standard library only).
 
-Источник данных — docs/case_design/CASE_PACK.md (версия ag05 под v0.2.1, ветка ag05/demo 95aeb22) и контракт
-docs/ev/EV_CONTRACT_v0.2.1.md. Код EV (mc_mvp/evidence.py) не читался.
+Data source: docs/case_design/CASE_PACK.md (ag05 version for v0.2.1, branch ag05/demo 95aeb22) and the contract
+docs/ev/EV_CONTRACT_v0.2.1.md. The EV code (mc_mvp/evidence.py) was not read.
 
-    python trials/ev/v021/build_cases.py          # пишет trials/ev/v021/cases/*.json
-    python trials/ev/v021/build_cases.py --check  # код 1, если файлы в репозитории отличаются от генератора
+    python trials/ev/v021/build_cases.py          # writes trials/ev/v021/cases/*.json
+    python trials/ev/v021/build_cases.py --check  # exit code 1 if the files in the repository differ from the generator
 
-Числа пишутся в JSON текстом Decimal (как в CASE_PACK), без перехода через float.
-Имена полей, которых нет в контракте, — в ASSUMED (см. README.md, раздел «Допущения»).
+Numbers are written to JSON as Decimal text (as in CASE_PACK), never through float.
+Field names that the contract does not define are in ASSUMED (see README.md, section "Assumptions").
 """
 from __future__ import annotations
 
@@ -21,11 +21,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "cases"
 
-# Имена, которых в контракте v0.2.1 нет (§C.11.1 не называет поля себестоимости и цены единицы, §C.12.2 — поля
-# периода действия договора кроме valid_from/valid_to). Если у ag01 другие имена — меняется только эта таблица.
+# Names that contract v0.2.1 does not define (§C.11.1 does not name the unit cost and unit price fields). The unit
+# cost and unit price names follow the ag01 case schema (mc_mvp/schemas/evidence_case.schema.json, fields
+# propertyNames). Only this table changes if the names change.
 ASSUMED = {
-    "unit_cost": "unit_cost",      # себестоимость единицы на начало периода (сум/кг), §C.11.1 п. 1
-    "unit_price": "unit_price",    # цена единицы на начало периода (сум/кг), §C.11.1 п. 1
+    "unit_cost": "unit_cost_at_period_start",    # unit cost at the start of the period (sum/kg), §C.11.1 item 1
+    "unit_price": "unit_price_at_period_start",  # unit price at the start of the period (sum/kg), §C.11.1 item 1
     "money_unit": "sum/kg",
     "qty_unit": "t",
 }
@@ -44,7 +45,7 @@ def issuer(kind: str, name: str) -> dict:
 
 ITEMS = ["flour", "energy", "labor", "packaging", "rent"]
 A_SHARE = {"flour": D("0.648"), "energy": D("0.12"), "labor": D("0.14"), "packaging": D("0.052"), "rent": D("0.04")}
-A_CHANGE = {"flour": D("0.125"), "energy": D("0.2"), "labor": D("0.06"), "packaging": D("0.05"), "rent": D("0")}
+A_CHANGE = {"flour": D("0.125"), "energy": D("0.2"), "labor": D("0.06"), "packaging": D("0.05"), "rent": D(0)}
 A_COST_START = {"flour": 3240, "energy": 600, "labor": 700, "packaging": 260, "rent": 200}
 A_COST_END = {"flour": 3645, "energy": 720, "labor": 742, "packaging": 273, "rent": 200}
 LABEL = {"flour": "мука", "energy": "газ и электроэнергия", "labor": "оплата труда",
@@ -136,7 +137,7 @@ def base_case() -> dict:
         {"claim_id": "A-C1", "company_id": "A", "statement_id": "A-S1", "type": "cost_pass_through", "scope": "full",
          "geography": geo("A"), "text_ru": "Рост цены на 10% объясняется ростом себестоимости",
          "metric": metric("price_change_explained_by_cost", ">=", D("0.10"), D("0.005")),
-         # doc_id: калькуляция с себестоимостью и ценой единицы (s_cost, §C.11.1). Почему не оба документа — README, Н1.
+         # doc_id: the cost breakdown that has unit cost and unit price (s_cost, §C.11.1). Why not both: README, F1.
          "required_evidence": [{"rule": "pass_through_bound", "inputs": list(A_INPUTS), "doc_kinds": ["cost_breakdown"],
                                 "doc_id": "A-D3"}]},
         {"claim_id": "A-C2", "company_id": "A", "statement_id": "A-S1", "type": "cost_level",
@@ -190,7 +191,7 @@ def base_case() -> dict:
     }
 
 
-# ---------- варианты: (имя, функция правки) ----------
+# ---------- variants: (name, edit function) ----------
 
 def _doc(case, doc_id):
     return next(d for d in case["documents"] if d["doc_id"] == doc_id)
@@ -205,7 +206,7 @@ def _add_claim(case, claim):
 
 
 def v_share_total_one(case):
-    """доля 1,0 из строки «итого», документа с себестоимостью и ценой единицы нет (§C.11.1 п. 3–4)."""
+    """Share 1.0 from the "total" row; no document with unit cost and unit price (§C.11.1 items 3-4)."""
     case["documents"].append({
         "doc_id": "A-D4", "company_id": "A", "kind": "cost_breakdown", "date": "2026-11-10", "synthetic": True,
         "issuer": issuer("independent", "аудиторская организация «Прозрачный квадрат»"), "geography": geo("A"),
@@ -218,20 +219,20 @@ def v_share_total_one(case):
 
 
 def v_no_price_doc(case):
-    """A-C1 только по калькуляции A-D1: цены единицы нет (§C.11.1 п. 3)."""
+    """A-C1 on cost breakdown A-D1 only: no unit price (§C.11.1 item 3)."""
     _claim(case, "A-C1")["required_evidence"][0]["doc_id"] = "A-D1"
 
 
 def v_a_c1_both_docs(case):
-    """A-C1 без doc_id: отбираются A-D1 (без цены) и A-D3 — неоднозначность контракта, README Н1."""
+    """A-C1 without doc_id: both A-D1 (no price) and A-D3 are selected; contract ambiguity, README F1."""
     del _claim(case, "A-C1")["required_evidence"][0]["doc_id"]
 
 
 def v_float_trap(case):
-    """Доли 0,34 + 0,56 + 0,10 = 1 ровно; сложение float подряд даёт 1.0000000000000002 (§C.12.3)."""
+    """Shares 0.34 + 0.56 + 0.10 = 1 exactly; sequential float addition gives 1.0000000000000002 (§C.12.3)."""
     d = _doc(case, "A-D3")
     shares = {"flour": D("0.34"), "energy": D("0.56"), "labor": D("0.10")}
-    changes = {"flour": D("0.2"), "energy": D("0.1"), "labor": D("0")}
+    changes = {"flour": D("0.2"), "energy": D("0.1"), "labor": D(0)}
     f = cost_fields(shares, changes)
     f[ASSUMED["unit_cost"]] = {"value": 5000, "unit": ASSUMED["money_unit"]}
     f[ASSUMED["unit_price"]] = {"value": 5800, "unit": ASSUMED["money_unit"]}
@@ -242,28 +243,28 @@ def v_float_trap(case):
 
 
 def v_share_sum_over(case):
-    """Контроль к ловушке: доли 0,648 + 0,12 + 0,14 + 0,052 + 0,041 = 1,001 > 1 → share_sum_exceeds_one."""
+    """Control for the trap: shares 0.648 + 0.12 + 0.14 + 0.052 + 0.041 = 1.001 > 1 -> share_sum_exceeds_one."""
     _doc(case, "A-D3")["fields"]["cost_share.rent"]["value"] = D("0.041")
 
 
 def v_after_check(case):
-    """Счета A-D2 датированы позже даты проверки 2026-11-25."""
+    """Invoices A-D2 are dated after the check date 2026-11-25."""
     _doc(case, "A-D2")["date"] = "2026-11-30"
 
 
 def v_indep_after_statement(case):
-    """Счета мельницы (counterparty) выпущены 2026-11-20, после заявления A-S1 (2026-11-12), до проверки."""
+    """Mill invoices (counterparty) issued 2026-11-20, after statement A-S1 (2026-11-12), before the check."""
     _doc(case, "A-D2")["date"] = "2026-11-20"
 
 
 def v_indep_after_statement_false(case):
-    """Тот же поздний документ, но заявлено 20% вместо 12,5% → contradicted (§C.12.1 п. 4)."""
+    """The same late document, but 20% is claimed instead of 12.5% -> contradicted (§C.12.1 item 4)."""
     v_indep_after_statement(case)
     _claim(case, "A-C2")["metric"]["value"] = D("0.20")
 
 
 def v_contract(case):
-    """Договор: подписан до конца периода (2025-09-20), период = период утверждения; утверждение о факте поставки."""
+    """Contract signed before the period end (2025-09-20), period = claim period; the claim is about actual supply."""
     case["documents"].append({
         "doc_id": "B-D4", "company_id": "B", "kind": "supply_contract", "date": "2025-09-20", "synthetic": True,
         "issuer": issuer("counterparty", "«Белая долина»"), "geography": geo("B"),
@@ -279,12 +280,12 @@ def v_contract(case):
 
 
 def v_geo_doc(case):
-    """Счета A-D2 относятся к другой географии (город «Н»), утверждение A-C2 — к компании A."""
+    """Invoices A-D2 belong to another geography (city "N"); claim A-C2 is about company A."""
     _doc(case, "A-D2")["geography"] = {"level": "city", "name": "Н"}
 
 
 def v_weighted_18(case):
-    """T24: B заявляет +18%; взвешенно 0,112870, невзвешенно (5060+5800)/2 = 5430 → 0,180435."""
+    """T24: B claims +18%; weighted 0.112870, unweighted (5060+5800)/2 = 5430 -> 0.180435."""
     _add_claim(case, {
         "claim_id": "B-C4", "company_id": "B", "statement_id": "B-S1", "type": "cost_level", "geography": geo("B"),
         "text_ru": "Мука в среднем подорожала на 18%",
@@ -295,22 +296,22 @@ def v_weighted_18(case):
 
 
 def v_qty_missing(case):
-    """У строки 2026-10 «Полевой циркуль» нет количества → quantity_missing, без невзвешенной замены."""
+    """Row 2026-10 "Polevoy tsirkul" has no quantity -> quantity_missing, no unweighted substitute."""
     _doc(case, "B-D2")["series"]["rows"][2]["qty"] = None
 
 
 def v_quote_trap(case):
-    """Слова компании с запрещёнными основами: в выход EV не копируются (§C.8, FORK-QUOTE)."""
+    """Company words with banned stems are not copied into the EV output (§C.8, FORK-QUOTE)."""
     for s in case["statements"]:
         s["text_ru"] += " Никакого сговора и нарушений нет, нашей вины нет, это не картель."
     for c in case["claims"]:
         c["text_ru"] += " (сговора нет, нарушения нет)"
 
 
-# --- старые тесты наблюдателя T01–T25, переписанные на этот кейс по v0.2.1 ---
+# --- observer tests T01-T25, rewritten on this case for v0.2.1 ---
 
 def t01(case):
-    """T01: калькуляция самой компании с себестоимостью и ценой → true, но issuer_self_only."""
+    """T01: the company's own cost breakdown with unit cost and price -> true, but issuer_self_only."""
     d = _doc(case, "A-D1")
     d["fields"][ASSUMED["unit_cost"]] = {"value": 5000, "unit": ASSUMED["money_unit"]}
     d["fields"][ASSUMED["unit_price"]] = {"value": 5800, "unit": ASSUMED["money_unit"]}
@@ -318,59 +319,59 @@ def t01(case):
 
 
 def t07(case):
-    """T07/T25: счета датированы внутри последнего месяца периода (2026-10-20)."""
+    """T07/T25: invoices dated inside the last month of the period (2026-10-20)."""
     _doc(case, "A-D2")["date"] = "2026-10-20"
 
 
 def t08(case):
-    """T08: «рост из-за одной муки»: 0,862069 × 0,648 × 0,125 = 0,069828 < 0,095."""
+    """T08: "the rise is due to flour alone": 0.862069 * 0.648 * 0.125 = 0.069828 < 0.095."""
     _claim(case, "A-C1")["required_evidence"][0]["inputs"] = ["cost_share.flour", "cost_change.flour"]
 
 
 def t09(case):
-    """T09: доли от цены, а не от себестоимости."""
+    """T09: shares of the price, not of the unit cost."""
     _doc(case, "A-D3")["share_basis"] = "price_at_period_start"
 
 
 def t10(case):
-    """T10: в блоке цены A-D3 за 2025-10 заявлен итог 5 700 при сумме строк 5 800: |100| > 0,005 × 5 700 = 28,5."""
+    """T10: A-D3 price block for 2025-10 declares total 5700, lines sum to 5800: |100| > 0.005 * 5700 = 28.5."""
     _doc(case, "A-D3")["integrity"][0]["declared_total"]["value"] = 5700
 
 
 def t11(case):
-    """T11: расхождение итога в пределах 0,5%: строки 5 800, итог 5 820, |20| ≤ 29,1 → документ целостен."""
+    """T11: total differs within 0.5%: lines 5800, total 5820, |20| <= 29.1 -> the document is intact."""
     _doc(case, "A-D3")["integrity"][0]["declared_total"]["value"] = 5820
 
 
 def t12(case):
-    """T12: итог есть, строк нет."""
+    """T12: the total is present, the lines are not."""
     _doc(case, "A-D3")["integrity"][0]["lines"] = None
 
 
 def t13(case):
-    """T13: к утверждению A приложен счёт компании B."""
+    """T13: an invoice of company B is attached to a claim of A."""
     _claim(case, "A-C2")["required_evidence"][0]["doc_id"] = "B-D2"
 
 
 def t14(case):
-    """T14: октябрь 2026 в журнале поставок B записан дважды."""
+    """T14: October 2026 appears twice in the delivery log of B."""
     _doc(case, "B-D1")["series"]["rows"].append({"month": "2026-10", "qty": 368, "supplier": "Белая долина"})
 
 
 def t15(case):
-    """T15: у cost_pass_through две записи required_evidence → кейс отвергается (L8)."""
+    """T15: cost_pass_through has two required_evidence entries -> the case is refused (L8)."""
     _claim(case, "A-C1")["required_evidence"].append(
         {"rule": "series_change", "doc_kinds": ["invoice_series"], "aggregation": "qty_weighted_price"})
 
 
 def t16(case):
-    """T16: B-C2 — счета (true) + калькуляция B, которой нет (no_document) → partially_supported."""
+    """T16: B-C2: invoices (true) + a B cost breakdown that does not exist (no_document) -> partially_supported."""
     _claim(case, "B-C2")["required_evidence"].append(
         {"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"]})
 
 
 def t17(case):
-    """T17: A заявляет рост цены муки 25%, обе калькуляции дают 12,5%."""
+    """T17: A claims a 25% flour price rise; both cost breakdowns give 12.5%."""
     _add_claim(case, {
         "claim_id": "A-C3", "company_id": "A", "statement_id": "A-S1", "type": "cost_level", "geography": geo("A"),
         "text_ru": "Мука подорожала на 25%",
@@ -380,23 +381,23 @@ def t17(case):
 
 
 def t18(case):
-    """T18: одна запись true (счета 0,125), другая false (cost_change.energy 0,2 против 0,125) → contradicted."""
+    """T18: one entry true (invoices 0.125), another false (cost_change.energy 0.2 vs 0.125) -> contradicted."""
     _claim(case, "A-C2")["required_evidence"].append(
         {"rule": "value_match", "inputs": ["cost_change.energy"], "doc_kinds": ["cost_breakdown"], "doc_id": "A-D3"})
 
 
 def t19(case):
-    """T19: период утверждения 2025-09…2026-09, калькуляция за 2025-10…2026-10."""
+    """T19: claim period 2025-09..2026-09, cost breakdown for 2025-10..2026-10."""
     _claim(case, "A-C1")["metric"]["period"] = {"from": "2025-09", "to": "2026-09"}
 
 
 def t20(case):
-    """T20: «−30%» август к августу: 260/390 − 1 = −0,333333; журнал самой компании → issuer_self_only."""
+    """T20: "-30%" August to August: 260/390 - 1 = -0.333333; the company's own log -> issuer_self_only."""
     _claim(case, "B-C1")["metric"]["period"] = {"from": "2025-08", "to": "2026-08"}
 
 
 def t21_22(case):
-    """T21/T22: рынок по стране: +1,9% (около 1,9147%) и +10%."""
+    """T21/T22: national market: +1.9% (about 1.9147%) and +10%."""
     for cid, v in (("M-C1", D("0.019")), ("M-C2", D("0.10"))):
         _add_claim(case, {
             "claim_id": cid, "company_id": "C", "statement_id": "C-S1", "type": "market_price_change",
@@ -408,7 +409,7 @@ def t21_22(case):
 
 
 def t23(case):
-    """T23: изменение муки записано в процентах (12,5, unit percent) вместо долей."""
+    """T23: the flour change is written in percent (12.5, unit percent) instead of a fraction."""
     _doc(case, "A-D3")["fields"]["cost_change.flour"] = {"value": D("12.5"), "unit": "percent"}
 
 
@@ -423,7 +424,7 @@ VARIANTS = {
 }
 
 
-# ---------- запись ----------
+# ---------- output ----------
 
 _MARK = "\u0001D:"
 
@@ -449,7 +450,7 @@ def build() -> dict[str, str]:
         c = copy.deepcopy(base_case())
         fn(c)
         out[name] = dumps(c)
-    # N05: тот же базовый кейс с CRLF и обратным порядком ключей — хеш кейса должен совпасть
+    # N05: the same base case with CRLF and reversed key order; the case hash must be the same
     def rev(o):
         if isinstance(o, dict):
             return {k: rev(o[k]) for k in reversed(list(o))}
@@ -465,12 +466,12 @@ def main(argv: list[str]) -> int:
     if "--check" in argv:
         bad = [n for n, t in files.items() if not (OUT / f"{n}.json").exists()
                or (OUT / f"{n}.json").read_bytes() != t.encode("utf-8")]
-        print("совпадает" if not bad else f"отличается: {bad}")
+        print("matches" if not bad else f"differs: {bad}")
         return 1 if bad else 0
     OUT.mkdir(exist_ok=True)
     for n, t in files.items():
         (OUT / f"{n}.json").write_bytes(t.encode("utf-8"))
-    print(f"записано {len(files)} кейсов в {OUT.relative_to(HERE.parents[2])}")
+    print(f"wrote {len(files)} cases to {OUT.relative_to(HERE.parents[2])}")
     return 0
 
 
