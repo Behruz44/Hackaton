@@ -439,7 +439,7 @@ def _check_rule_inputs(ctype: str, req: JSON, rp: str, errs: list[JSON]) -> None
 
 
 def _check_requirement(ctype: str, req: JSON, rp: str, docs: dict[str, JSON], errs: list[JSON]) -> None:
-    """L5, L8, L9, L10, L12 for one required_evidence entry."""
+    """L5, L8, L9, L10, L12 (link to a document absent from the case) for one required_evidence entry."""
     rule, allowed = req["rule"], ALLOWED[ctype]
     if rule == "market_context":
         if req["doc_kinds"]:
@@ -453,10 +453,8 @@ def _check_requirement(ctype: str, req: JSON, rp: str, docs: dict[str, JSON], er
         errs.append(_err("L8", f"{rp}.doc_kinds",
                          f"виды документов {', '.join(bad_kinds)} недопустимы для {rule} у типа {ctype}"))
     _check_rule_inputs(ctype, req, rp, errs)
-    for doc_id in _linked_ids(req):
-        target = docs.get(doc_id)
-        if target is not None and target["kind"] not in req["doc_kinds"]:
-            errs.append(_err("L12", f"{rp}.doc_refs", f"документ {doc_id} вида {target['kind']} не из doc_kinds"))
+    errs.extend(_err("L12", f"{rp}.doc_refs", f"документа {doc_id} в кейсе нет")
+                for doc_id in sorted(_linked_ids(req)) if doc_id not in docs)
 
 
 def _check_claim_rules(case: JSON, claim: JSON, p: str, errs: list[JSON]) -> None:
@@ -1190,9 +1188,15 @@ def _candidates(ctx: _Ctx) -> list[JSON] | JSON:
         return _null(ctx, None, "no_linked_document",
                      "у утверждения нет ссылки на документ: связь с документами не подбирается автоматически")
     by_id = {d["doc_id"]: d for d in ctx.case["documents"]}
-    linked = [by_id[i] for i in sorted(ids) if i in by_id]
+    linked = [by_id[i] for i in sorted(ids) if i in by_id]     # an absent id is refused at load (L12)
+    kinds = ctx.req["doc_kinds"]
+    for d in linked:
+        if d["kind"] not in kinds:
+            ctx.notes.note(d["doc_id"], used=False, reason="no_document")
+    linked = [d for d in linked if d["kind"] in kinds]
     if not linked:
-        return _null(ctx, None, "no_document", f"документа {', '.join(sorted(ids))} в кейсе нет")
+        return _null(ctx, None, "no_document",
+                     f"среди связанных документов ({', '.join(sorted(ids))}) нет документа вида {_kinds(ctx)}")
     own = [d for d in linked if d["company_id"] == claim["company_id"]]
     for d in linked:
         if d not in own:

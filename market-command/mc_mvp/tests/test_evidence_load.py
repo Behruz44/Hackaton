@@ -204,8 +204,9 @@ def test_calendar_date_checked() -> None:
 
 
 def _l12(c: JSON) -> None:
-    c["documents"].append(doc("X-D2", kind="invoice_series", series=series([("2025-10", "1", "10")])))
-    c["claims"][0]["required_evidence"][0]["doc_id"] = "X-D2"
+    """Director 02.12 item 1: L12 is a link to a document absent from the case."""
+    c["claims"][0]["required_evidence"][0].pop("doc_refs")
+    c["claims"][0]["required_evidence"][0]["doc_id"] = "X-D404"
 
 
 SEMANTIC_MUTATIONS: dict[str, tuple[Mutation, str]] = {
@@ -223,9 +224,7 @@ SEMANTIC_MUTATIONS: dict[str, tuple[Mutation, str]] = {
         {"rule": "series_change", "aggregation": "sum_qty", "doc_kinds": ["invoice_series"]}), "L10"),
     "L11": (lambda c: c["statements"][0].update(date="2026-11-26"), "L11"),
     "L12": (_l12, "L12"),
-    "L12_refs": (lambda c: (c["documents"].append(doc("X-D2", kind="invoice_series",
-                                                      series=series([("2025-10", "1", "10")]))),
-                            c["claims"][0]["required_evidence"][0].update(doc_refs=["X-D1", "X-D2"])), "L12"),
+    "L12_refs": (lambda c: c["claims"][0]["required_evidence"][0].update(doc_refs=["X-D1", "X-D404"]), "L12"),
 }
 
 
@@ -281,4 +280,12 @@ def test_canonical_units_accepted(unit: str) -> None:
     case = base_case()
     case["documents"][0]["integrity"] = [{"block_id": "b", "declared_total": val("1", unit),
                                           "lines": [{"label_ru": "x", "value": Decimal(1), "unit": unit}]}]
+    assert ev.load_case_data(case)["status"] == "loaded"
+
+
+def test_link_to_existing_document_of_other_kind_is_not_a_load_error() -> None:
+    """Director 02.12 item 1: only structural errors refuse a case; a link to another kind loads (no_document later)."""
+    case = base_case()
+    case["documents"].append(doc("X-D2", kind="invoice_series", series=series([("2025-10", "1", "10")])))
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D1", "X-D2"]
     assert ev.load_case_data(case)["status"] == "loaded"

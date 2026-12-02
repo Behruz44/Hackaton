@@ -15,7 +15,7 @@
       "oneOf": [
         {"const": "within_claim", "x-rules": ["value_match", "pass_through_bound", "series_change", "market_context"], "x-contract": "C.4.2 (comparison table); C.4.5 item 3 (F5 checked + supported_within_limits)", "x-appears-in": ["check"], "description": "Decided check: the computed value is inside the stated bound; passed = true."},
         {"const": "outside_claim", "x-rules": ["value_match", "pass_through_bound", "series_change", "market_context"], "x-contract": "C.4.2 (comparison table); C.4.5 item 3 (F5 checked + refuted)", "x-appears-in": ["check"], "description": "Decided check: the computed value is outside the stated bound; passed = false."},
-        {"const": "no_document", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 1", "x-appears-in": ["check", "missing"], "description": "The requirement has links (doc_refs / doc_id), but the case has no linked document of the kind the rule needs: every linked doc_id is absent from the case. (A linked document of a kind outside doc_kinds is refused at load, L12.)"},
+        {"const": "no_document", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 1", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "The requirement has links (doc_refs / doc_id) and every linked document exists, but none of them is of a kind in doc_kinds (Director decision 02.12 item 1). As a not-used reason: this linked document is of another kind. A link to a document absent from the case is refused at load (L12)."},
         {"const": "missing_field", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 2", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "No candidate document has all input fields (or a series)."},
         {"const": "period_mismatch", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 3", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Document period differs from the claim period (series: does not cover it)."},
         {"const": "wrong_company", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 1", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "The referenced document belongs to another company."},
@@ -49,7 +49,7 @@
     },
     "not_used_reason": {
       "description": "documents[].not_used_reason: why a candidate document did not decide a check.",
-      "enum": ["missing_field", "period_mismatch", "wrong_company", "document_defective", "share_basis_not_unit_cost", "scope_partial_not_checked", "series_point_missing", "quantity_missing", "division_by_zero", "cost_share_in_price_missing", "geography_mismatch", "contract_terms_only", "unit_mismatch"]
+      "enum": ["no_document", "missing_field", "period_mismatch", "wrong_company", "document_defective", "share_basis_not_unit_cost", "scope_partial_not_checked", "series_point_missing", "quantity_missing", "division_by_zero", "cost_share_in_price_missing", "geography_mismatch", "contract_terms_only", "unit_mismatch"]
     },
     "status": {"enum": ["supported", "partially_supported", "contradicted", "insufficient_data"], "x-contract": "C.5"},
     "status_reason": {
@@ -114,7 +114,7 @@
         {"const": "L9", "x-rules": ["load_case"], "x-contract": "C.3.3 L9 (value_match field of the wrong kind)"},
         {"const": "L10", "x-rules": ["load_case"], "x-contract": "C.3.3 L10 (aggregation does not fit the document kind)"},
         {"const": "L11", "x-rules": ["load_case"], "x-contract": "C.3.3 L11 (statement after check_date)"},
-        {"const": "L12", "x-rules": ["load_case"], "x-contract": "C.3.3 L12 (doc_id of a kind outside doc_kinds)"},
+        {"const": "L12", "x-rules": ["load_case"], "x-contract": "C.3.3 L12 as redefined by the Director 02.12 item 1: doc_refs / doc_id names a document absent from the case (a document of another kind is not refused, the rule returns no_document)"},
         {"const": "unknown_claim", "x-rules": ["check_claim"], "x-contract": "C.6 (claim_id not in the case)"},
         {"const": "internal", "x-rules": ["check_claim", "check_case"], "x-contract": "C.6 (internal error; no exception leaves EV)"}
       ]

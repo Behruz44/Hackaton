@@ -152,13 +152,20 @@ def _insufficient(case: JSON) -> JSON:
     return out
 
 
+def other_kind(doc_id: str = "X-D2") -> JSON:
+    """An existing document of a kind outside doc_kinds (cost_breakdown) of the base claim."""
+    return doc(doc_id, kind="sales_report", series=series([("2025-10", "1")], price_unit=None))
+
+
 def test_no_document() -> None:
     case = base_case()
-    case["documents"] = []
+    case["documents"] = [other_kind()]
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D2"]
     out = _insufficient(case)
     assert reason_codes(out) == ["no_document"]
     assert out["checks"][0]["doc"] is None
-    assert out["documents"] == []
+    assert [(d["doc_id"], d["used"], d["not_used_reason"]) for d in out["documents"]] == [
+        ("X-D2", False, "no_document")]
     assert missing_codes(out) == ["no_document"]
 
 
@@ -203,10 +210,14 @@ def test_single_doc_id_is_a_link() -> None:
     assert run(case)["status"] == "supported"
 
 
-def test_doc_id_missing_document() -> None:
+def test_link_to_absent_document_is_refused_at_load() -> None:
+    """Director 02.12 item 1: a link to a doc_id absent from the case is a structural error (L12)."""
     case = base_case()
     case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D404"]
-    assert reason_codes(_insufficient(case)) == ["no_document"]
+    out = ev.check_claim(case, "X-C1")
+    assert out["status"] == "refused"
+    assert out["refusal_code"] == "L12"
+    assert [e["path"] for e in out["errors"]] == ["$.claims[0].required_evidence[0].doc_refs"]
 
 
 def test_defective_document_never_decides() -> None:
@@ -241,6 +252,7 @@ def test_contract_terms_only_for_supply_fact() -> None:
 
 def test_partially_supported_two_requirements_one_without_document() -> None:
     case = with_value("0.125")
+    case["documents"].append(other_kind("X-D9"))
     case["claims"][0]["required_evidence"].append(
         {"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"], "doc_id": "X-D9"})
     out = run(case)
@@ -267,19 +279,32 @@ def test_no_links_is_no_linked_document_not_no_document() -> None:
 
 
 def test_links_without_document_of_needed_kind_is_no_document() -> None:
-    """Links exist, but no linked document of the needed kind is in the case: no_document."""
+    """Links exist, but no linked document is of the needed kind: no_document."""
     case = base_case()
+    case["documents"] += [other_kind("X-D7"), other_kind("X-D8")]
     case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D7", "X-D8"]
     out = _insufficient(case)
     assert reason_codes(out) == ["no_document"]
     assert missing_codes(out) == ["no_document"]
 
 
-def test_link_to_document_of_other_kind_is_refused_at_load() -> None:
-    """A link to an existing document of a kind outside doc_kinds never reaches a check: L12 refusal."""
+def test_link_to_document_of_other_kind_loads_and_gives_no_document() -> None:
+    """Director 02.12 item 1: an existing document of another kind passes load; the rule returns no_document."""
     case = base_case()
-    case["documents"].append(doc("X-D2", kind="sales_report", series=series([("2025-10", "1")], price_unit=None)))
+    case["documents"].append(other_kind())
     case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D2"]
-    out = ev.check_claim(case, "X-C1")
-    assert out["status"] == "refused"
-    assert out["refusal_code"] == "L12"
+    assert ev.load_case_data(case)["status"] == "loaded"
+    out = _insufficient(case)
+    assert reason_codes(out) == ["no_document"]
+    assert missing_codes(out) == ["no_document"]
+
+
+def test_other_kind_link_next_to_right_kind_is_not_used() -> None:
+    """A right-kind link decides the check; the other-kind link is listed as not used (no_document)."""
+    case = base_case()
+    case["documents"].append(other_kind())
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D1", "X-D2"]
+    out = run(case)
+    assert out["status"] == "supported"
+    assert {d["doc_id"]: (d["used"], d["not_used_reason"]) for d in out["documents"]} == {
+        "X-D1": (True, None), "X-D2": (False, "no_document")}
