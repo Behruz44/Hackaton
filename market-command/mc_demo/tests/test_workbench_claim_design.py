@@ -1,4 +1,4 @@
-"""«Проверить утверждение» (F5) in the accepted design: the phrase panel first (text, language, «Проверить»,
+"""'Check a claim' (F5) in the accepted design: the phrase panel first (text, language, 'Check',
 examples, folded fields), then the verdict tile, what was checked and the folded record; every number traced."""
 from __future__ import annotations
 

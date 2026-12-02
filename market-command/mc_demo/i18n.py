@@ -88,7 +88,7 @@ S = {
     "sig_expert": ("Подробно для специалиста: показатели скрининга, происхождение и объяснение по каждой паре",
                    ("Mutaxassis uchun batafsil: skrining koʻrsatkichlari, kelib chiqishi va har bir juftlik boʻyicha "
                     "tushuntirish")),
-    # «Дело» in the accepted design (RU from the snapshot)
+    # 'Case file' in the accepted design (RU from the snapshot)
     "wb_head_case": ("Аналитическое дело", "Tahliliy ish hujjati"),
     "case_marked": ("Шагов в деле", "Ish hujjatidagi qadamlar"),
     "case_steps": ("Шагов текущей работы", "Joriy ish qadamlari"),
@@ -110,7 +110,7 @@ S = {
     "case_st_partially_supported": ("подтверждается частично", "qisman tasdiqlanadi"),
     "case_st_contradicted": ("расходится", "mos kelmaydi"),
     "case_st_insufficient_data": ("недостаточно данных", "maʼlumot yetarli emas"),
-    # «Проверить утверждение» in the accepted design (RU from the snapshot)
+    # 'Check a claim' in the accepted design (RU from the snapshot)
     "wb_head_claim": ("Проверка утверждения о цене", "Narx haqidagi daʼvoni tekshirish"),
     "wb_lead2_claim": (("Вставьте фразу о цене из новости или обращения — или выберите пример. Система пересчитает"
                         " её по данным и скажет: верно, неверно или проверить нельзя."),
@@ -131,7 +131,7 @@ S = {
     "cl_checked": ("Что проверялось", "Nima tekshirildi"),
     "cl_record": ("Полная запись результата модуля: поля, расчёты, источники",
                   "Modul natijasining toʻliq yozuvi: maydonlar, hisob-kitoblar, manbalar"),
-    # «Почему изменилась цена» in the accepted design (RU from the snapshot)
+    # 'Why the price changed' in the accepted design (RU from the snapshot)
     "wb_panel": ("Параметры", "Parametrlar"),
     "wb_head_inv": ("Почему изменилась цена", "Narx nega oʻzgardi"),
     "wb_lead2_inv": (("Выберите товар и период. Система покажет, как изменились цены, и скажет, можно ли назвать "

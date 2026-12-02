@@ -112,7 +112,7 @@ def test_menu_item_between_claim_check_and_case() -> None:
 
 
 def test_side_menu_has_ev_between_claim_check_and_case(jstate: State) -> None:
-    """Design shell: «Проверить документы» is between «Проверить утверждение» and «Дело», current on its page."""
+    """Design shell: 'Check documents' is between 'Check a claim' and 'Case file', current on its page."""
     code, _, body, _ = respond(jstate, "/?screen=workbench&w.fn=ev")
     assert code == 200
     menu = re.search(r'<nav class="menu".*?</nav>', body, re.DOTALL)

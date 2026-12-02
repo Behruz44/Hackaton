@@ -444,7 +444,8 @@ def test_limits_screen_opens_with_the_closed_final_evaluation_and_its_fail(state
         final = body[:body.index(html.escape(t("lim_quality")))]
         # design: the page header (title and lead) comes first, then the fragment opens with the final evaluation
         head, frag = final.split('<div class="frag" data-screen="limits"', 1)
-        assert head.startswith('<header class="ph">') and html.escape(t("fin_title")) in frag
+        assert head.startswith('<header class="ph">')
+        assert html.escape(t("fin_title")) in frag
         assert f'<div class="hero alarm">' in final and f'<div class="status">{decision["overall_protocol"]}</div>' in final
         assert decision["overall_protocol"] == "FAIL"   # если файл изменится, тест скажет об этом, а не экран
         for i, c in enumerate(decision["criteria"]):

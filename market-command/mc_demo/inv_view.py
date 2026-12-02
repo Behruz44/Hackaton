@@ -1,4 +1,4 @@
-"""Screen «Почему изменилась цена» (workbench F4) in the accepted design: form and result markup only.
+"""Screen 'Why the price changed' (workbench F4) in the accepted design: form and result markup only.
 
 The logic stays in mc_mvp.investigate and mc_demo.workbench; this module only lays out what they return. Numbers keep
 their existing sources and formatting:
@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import html
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from mc_report.doc import Code, Date, Source
 
@@ -23,6 +23,9 @@ from .verdicts import status_text, verdict_details
 from .views import cell_number, check_line, label, scalar, value
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from .pipeline import Checked
     from .views import State
 
 ALERT = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/>'
@@ -32,6 +35,7 @@ PLUS = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false
 PX_CHART = (400, 220)
 PX_FIGS = 2   # product price and input price
 PLAN_COST_COLUMN = 2
+Json = dict[str, Any]
 SEP = " · "
 NUMERIC = ' class="r"'   # right-aligned number column, as render.table numeric=(...)
 OUT_VAR, IN_VAR = "retail_price", "upstream_cost"   # product price and input price measurements of a real pair
@@ -54,11 +58,11 @@ class _Cards:
     state: State
     ctx: Ctx
     months: list[str]
-    signals: dict
+    signals: Json
     current: str
 
 
-def _card(c: _Cards, pid: str, pair: dict) -> str:
+def _card(c: _Cards, pid: str, pair: Json) -> str:
     """One product card: name, check status (declared pairs), the price we compare with, a year of both prices."""
     state, ctx, months, signals, on = c.state, c.ctx, c.months, c.signals, pid == c.current
     status = ""
@@ -72,7 +76,7 @@ def _card(c: _Cards, pid: str, pair: dict) -> str:
                 cls="card")
 
 
-def inv_form(state: State, ctx: Ctx, form: dict) -> str:
+def inv_form(state: State, ctx: Ctx, form: Json) -> str:
     """Three steps: product (cards), period (length and end month), own data (folded, optional)."""
     t = ctx.t
     pairs = wb.investigation_pairs()
@@ -116,7 +120,7 @@ def inv_form(state: State, ctx: Ctx, form: dict) -> str:
 
 # ---------- result ----------
 
-def _ctxbar(ctx: Ctx, form: dict, res: dict) -> str:
+def _ctxbar(ctx: Ctx, form: Json, res: Json) -> str:
     """Context bar: pair, window, data the specialist has, entered data; then the window rule."""
     r, key, doc = res["result"], "wbinv", res["docs"]["wbinv"]
     pair, w = r.get("pair") or wb.investigation_pairs()[form["pair"]], r.get("window") or {}
@@ -157,7 +161,7 @@ def _sig_bridge(state: State, ctx: Ctx, pid: str) -> str:
     return f'<p class="sig-bridge">{home.status_chip(ctx, s["status"])}<span>{inline(ctx, text)}</span></p>'
 
 
-def head_panel(state: State, ctx: Ctx, form: dict, res: dict, link: str) -> str:
+def head_panel(state: State, ctx: Ctx, form: Json, res: Json, link: str) -> str:
     """Data plaque, context bar (pair, window, data), the pair's signal and the link to the claim check."""
     t = ctx.t
     lead = (f'<p class="big"><span class="badge real">{html.escape(t("real_badge"))}</span> '
@@ -166,14 +170,14 @@ def head_panel(state: State, ctx: Ctx, form: dict, res: dict, link: str) -> str:
     return f'<section class="panel wbhead">{lead}{bar}{_sig_bridge(state, ctx, form["pair"])}{link}</section>'
 
 
-def _change(ctx: Ctx, cid: str) -> list:
+def _change(ctx: Ctx, cid: str) -> list[Any]:
     rec = ctx.v.recs.get(cid)
     if rec is None or rec["type"] != "calculation":
         return spans(ctx.t("o_missing"))
     return [number(Source(cid, "output.value", rec["output"]["value"]))]
 
 
-def _ac_row(ctx: Ctx, r: dict, mid: str, pair: dict, w: dict) -> str:
+def _ac_row(ctx: Ctx, r: Json, mid: str, pair: Json, w: Json) -> str:
     t, v = ctx.t, ctx.v
     m = v.typed(mid, "measurement")
     change = r["summary"]["changes"][mid]
@@ -201,14 +205,14 @@ def ctx_keys() -> set[str]:
     return set(wb.dictionary_keys())
 
 
-def _need(t, x: dict) -> str:  # noqa: ANN001 - the page translator
+def _need(t: Callable[[str], str], x: Json) -> str:
     """Plain name of a missing item; an already measured but noisy price needs a more precise measurement."""
     if x["obstacle"] == "noisy" and x["data"] is None:
-        return t("inv_need_noisy")
-    return t("wb_data_" + (x["data"] or "other"))
+        return str(t("inv_need_noisy"))
+    return str(t("wb_data_" + (x["data"] or "other")))
 
 
-def answer_card(ctx: Ctx, r: dict, pair: dict, checked: object) -> str:
+def answer_card(ctx: Ctx, r: Json, pair: Json, checked: Checked | None) -> str:
     """The answer first: status, how both prices changed, why there is no answer yet and what would help."""
     t, v = ctx.t, ctx.v
     vd = r["verdict"]
@@ -241,7 +245,7 @@ def answer_card(ctx: Ctx, r: dict, pair: dict, checked: object) -> str:
             f'</div>')
 
 
-def _px_fig(state: State, ctx: Ctx, r: dict, mid: str, k: int) -> str:
+def _px_fig(state: State, ctx: Ctx, r: Json, mid: str, k: int) -> str:
     t, v, w = ctx.t, ctx.v, r.get("window") or {}
     m = v.typed(mid, "measurement")
     if m is None or m["variable"] not in (OUT_VAR, IN_VAR):
@@ -273,7 +277,7 @@ def _px_fig(state: State, ctx: Ctx, r: dict, mid: str, k: int) -> str:
     return f'<div class="px-fig">{head}{kpi}{chart}</div>'
 
 
-def prices_panel(state: State, ctx: Ctx, r: dict) -> str:
+def prices_panel(state: State, ctx: Ctx, r: Json) -> str:
     """How both prices moved over the window: start and end values and a monthly chart each, own scales."""
     t = ctx.t
     w = r.get("window") or {}
@@ -285,14 +289,14 @@ def prices_panel(state: State, ctx: Ctx, r: dict) -> str:
             f'{p(ctx, t("inv_px_note"), cls="note")}<div class="px-grid">{"".join(figs)}</div></section>')
 
 
-def causes_panel(ctx: Ctx, r: dict, key: str, doc: dict) -> str:
+def causes_panel(ctx: Ctx, r: Json, key: str, doc: Json) -> str:
     """Explanations the data has not ruled out, grouped by the answer they give; ruled-out ones folded."""
     t, v = ctx.t, ctx.v
     vd = r["verdict"]
     qid = vd["subject"]["id"] if vd and vd["subject"]["type"] == "question" else None
     alive = [x for x in v.of("hypothesis") if x["state"] != "eliminated"]
     gone = [x for x in v.of("hypothesis") if x["state"] == "eliminated"]
-    cols: dict[str, list] = {}
+    cols: dict[str, list[Json]] = {}
     for x in alive:
         for k in v.answer_of.get(x["id"], []):
             if qid is None or k[0] == qid:
@@ -309,21 +313,21 @@ def causes_panel(ctx: Ctx, r: dict, key: str, doc: dict) -> str:
                    for i, a in enumerate(answers))
     columns = []
     for i, a in enumerate(answers):
-        items = "".join(f'<li>{inline(ctx, v.text(x["label"], x, "label"))}{_tid(ctx, " ", *v.ident(x["id"]))}</li>'
-                        for x in cols[a])
+        lis = "".join(f'<li>{inline(ctx, v.text(x["label"], x, "label"))}{_tid(ctx, " ", *v.ident(x["id"]))}</li>'
+                      for x in cols[a])
         columns.append(f'<div class="xm-col a{i}"><h3><span class="xm-key" aria-hidden="true"></span>'
                        f'{inline(ctx, v.text(v.answers[(qid, a)]["text"], None, "answer.text"))}</h3>'
-                       f'<ul class="xm-list">{items}</ul></div>')
+                       f'<ul class="xm-list">{lis}</ul></div>')
     more = (f'<details class="xm-more"><summary>{_pm()}<span class="xm-st">{html.escape(t("inv_xm_show"))}</span>'
             f'{keys}</summary><div class="xm-cols">{"".join(columns)}</div></details>') if columns else ""
     rule = ""
     if gone:
-        items = []
+        items: list[str] = []
         for x in gone:
             by = x["eliminated_by"]
             why = spans(" — ", *v.text(by["reason"], x, "eliminated_by.reason")) if by else []
             calcs = (by or {}).get("calculation_ids") or []
-            ids: list = []
+            ids: list[Any] = []
             for c in calcs:
                 ids += [*([", "] if ids else []), *v.ident(c)]
             tid = _tid(ctx, " (", *ids, ")") if calcs else ""
@@ -334,16 +338,16 @@ def causes_panel(ctx: Ctx, r: dict, key: str, doc: dict) -> str:
             f'</section>')
 
 
-def _condition(ctx: Ctx, c: dict) -> list:
+def _condition(ctx: Ctx, c: Json) -> list[Any]:
     """Outcomes under which the answer would be determined (conditions on missing data, not a conclusion)."""
     joint = " и " if ctx.lang == "ru" else " va "
-    parts: list = []
+    parts: list[Any] = []
     for m, o in c["when"].items():
         parts += [*([joint] if parts else []), Code(m), " = ", Code(o)]
     return spans(*parts, " → ", Code(c["answer"]))
 
 
-def plan_panel(ctx: Ctx, r: dict, key: str, doc: dict) -> str:
+def plan_panel(ctx: Ctx, r: Json, key: str, doc: Json) -> str:
     """What would help and what it costs: budget figures and one table row per sufficient set."""
     t, plan = ctx.t, r["plan"]
     out = [p(ctx, t("inv_plan_note"), cls="note")]
@@ -390,7 +394,7 @@ def plan_panel(ctx: Ctx, r: dict, key: str, doc: dict) -> str:
     return f'<section class="panel plan"><h2>{html.escape(t("wb_plan_title"))}</h2>{"".join(out)}</section>'
 
 
-def done_panel(ctx: Ctx, r: dict) -> str:
+def done_panel(ctx: Ctx, r: Json) -> str:
     """What was computed: start, end, change, outcome and role of every executed measurement."""
     t, v = ctx.t, ctx.v
     rows = []
@@ -414,6 +418,6 @@ def done_panel(ctx: Ctx, r: dict) -> str:
             f'</table></div></section>')
 
 
-def record_details(ctx: Ctx, vd: dict) -> str:
-    """Verdict record (calculations, axes, limits, assumptions) for the folded «Записи для проверки» block."""
+def record_details(ctx: Ctx, vd: Json) -> str:
+    """Verdict record (calculations, axes, limits, assumptions) for the folded 'Records for checking' block."""
     return verdict_details(ctx, vd)

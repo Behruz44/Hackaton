@@ -151,7 +151,7 @@ def csp() -> str:
 
 
 # Side menu of the design (snapshot README): section, collapsed by default, items (key, screen, workbench function).
-# "Проверить документы" (EV) sits between "Проверить утверждение" and "Дело" (Director, 02.12).
+# 'Check documents' (EV) sits between 'Check a claim' and 'Case file' (Director, 02.12).
 MENU = (
     ("menu_work", False, (("home", "home", None), ("inv", "workbench", "inv"), ("claim", "workbench", "claim"),
                           ("ev", "workbench", "ev"), ("case", "workbench", "case"))),

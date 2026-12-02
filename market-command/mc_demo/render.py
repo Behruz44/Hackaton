@@ -217,7 +217,7 @@ LABEL_GAP = 18      # наименьшее расстояние между по�
 LABEL_MAX = 30      # подпись длиннее не ставится у линии (поле справа отняло бы ширину графика): её несёт легенда
 
 
-def line_chart(  # noqa: PLR0913 - size is keyword-only, set per screen by the design
+def line_chart(  # noqa: PLR0913, PLR0915 - one chart, size and colours set per screen by the design
         ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], label: str, caption: str = "", *,
         size: tuple[int, int] = (0, 0), first: int = 0, legend: bool = True) -> str:
     """Линейный график. series: [(название, {период: Num})]; значение точки берётся из источника числа.

@@ -30,7 +30,8 @@ def test_every_font_in_the_style_sheet_is_a_file_of_the_package_under_an_open_li
         text = (FONT_DIR / name).read_text(encoding="utf-8")
         assert "SIL Open Font License, Version 1.1" in text and authors in text
     dejavu = (FONT_DIR / "LICENSE-DejaVu.txt").read_text(encoding="utf-8")
-    assert "Bitstream Vera" in dejavu and "DejaVu changes are in public domain" in dejavu
+    assert "Bitstream Vera" in dejavu
+    assert "DejaVu changes are in public domain" in dejavu
     assert sorted(p.name for p in FONT_DIR.glob("*.woff2")) == sorted(u.rsplit("/", 1)[1] for u in urls)
 
 

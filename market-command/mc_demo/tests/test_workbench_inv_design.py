@@ -1,4 +1,4 @@
-"""«Почему изменилась цена» (F4) in the accepted design: frame, three-step form, answer card, price panel,
+"""'Why the price changed' (F4) in the accepted design: frame, three-step form, answer card, price panel,
 possible causes, company explanations as cards and the folded expert part; every number traced (RU and UZ)."""
 from __future__ import annotations
 

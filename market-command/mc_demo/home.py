@@ -1,4 +1,4 @@
-"""Home screen of the accepted design ("Начало"): the main finding, the watched pairs and the basket index.
+"""Home screen of the accepted design ('Home'): the main finding, the watched pairs and the basket index.
 
 Everything shown comes from data the server already reads; nothing is computed anew except the shape of the
 sparklines (decoration without numbers):
@@ -10,10 +10,16 @@ sparklines (decoration without numbers):
 from __future__ import annotations
 
 import html
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlencode
 
 from .render import Ctx, Date, inline, line_chart, name, p, spans, strong
 from .views import DemoView, State, cell_number, index_number, record_origin, scalar
+
+if TYPE_CHECKING:
+    from .signals import SignalFile
+
+Json = dict[str, Any]
 
 ARROW = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/>'
          '<path d="M13 6l6 6-6 6"/></svg>')
@@ -44,7 +50,7 @@ def months_back(last: str, n: int) -> list[str]:
     return list(reversed(out))
 
 
-def prices(state: State, product: str) -> dict[str, dict]:
+def prices(state: State, product: str) -> dict[str, Json]:
     """Monthly country price rows of one product: {period: row}."""
     m = state.monitor
     if m is None:
@@ -75,7 +81,7 @@ def spark(lines: list[list[float | None]], cls: tuple[str, ...], *, base: bool) 
     return "".join(out) + "</svg>"
 
 
-def relative(rows: dict[str, dict], months: list[str]) -> list[float | None]:
+def relative(rows: dict[str, Json], months: list[str]) -> list[float | None]:
     """Values of the months relative to the first available one (decoration only: no digits are shown)."""
     vals = [rows[m]["value"].value if m in rows else None for m in months]
     first = next((v for v in vals if v), None)
@@ -94,12 +100,12 @@ def pair_name(state: State, pid: str) -> tuple[str, str] | None:
     return (pair["product"], pair["input"]) if pair else None
 
 
-def signal_file(state: State):  # noqa: ANN201 - mc_demo.signals.SignalFile or None
+def signal_file(state: State) -> SignalFile | None:
     """The first readable signal file that is not the format example, or None."""
     return next((x for x in state.signals if not x.error and not x.example), None)
 
 
-def signals_by_pair(state: State) -> dict[str, tuple[int, dict]]:
+def signals_by_pair(state: State) -> dict[str, tuple[int, Json]]:
     """{pair_id: (index in the signal file, signal)} of the first signal file."""
     f = signal_file(state)
     return {s["pair_id"]: (i, s) for i, s in enumerate(f.doc["signals"])} if f is not None else {}
@@ -143,7 +149,7 @@ def _find_chart(state: State, ctx: Ctx, product: str, source: str) -> str:
         return ""
     t = ctx.t
 
-    def pts(rows: dict[str, dict], what: str) -> dict:
+    def pts(rows: dict[str, Json], what: str) -> Json:
         return {per: cell_number(ctx, m, r["value"], [("period", [Date(r["period"])]), ("product", name(what)),
                                                       ("region", name(REGION)), ("unit", name(r["unit"]))])
                 for per, r in rows.items()}

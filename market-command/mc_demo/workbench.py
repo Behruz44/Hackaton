@@ -40,9 +40,9 @@ from mc_report.report import STATUS_KIND
 from . import inv_view
 from .cases import Rejected
 from .pipeline import _LOCK, Checked, _check
-from .render import (Code, Ctx, Date, Lit, Text, h, inline, kv, name, number, p, plaque, section, spans, strong,
+from .render import (Code, Ctx, Date, Lit, Text, inline, kv, name, number, p, plaque, section, spans, strong,
                      table, ul)
-from .views import DemoView, State, code, record_origin, value
+from .views import DemoView, State, code, record_origin
 
 FNS = ("inv", "catalog", "overview", "screen", "claim", "ev", "det", "econ", "case", "demo", "status")
 FUNCTION = {"inv": "F4", "catalog": "F1", "overview": "F3", "screen": "F3", "claim": "F5", "ev": "EV", "det": "F6",
@@ -973,7 +973,7 @@ ARROW_ICON = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable=
 
 
 def claim_ask(ctx: Ctx, form: dict) -> str:
-    """F5 in the design: the phrase about a price (text, its language, «Проверить»), examples, what the system
+    """F5 in the design: the phrase about a price (text, its language, 'Check'), examples, what the system
     understood from the text, and the form fields folded (they can be corrected by hand)."""
     t, fn = ctx.t, "claim"
     fields = _fields(fn)
@@ -1059,8 +1059,8 @@ def refusal_hero(ctx: Ctx, r: dict, kind: str = "refusal") -> str:
 
 
 def inv_result(state: State, ctx: Ctx, form: dict, res: dict) -> str:
-    """Result of «Почему изменилась цена» in the design: context, answer card, prices, possible causes, company
-    explanations (EV), then calculations, plan, record and limits folded under «Как система пришла к ответу»."""
+    """Result of 'Why the price changed' in the design: context, answer card, prices, possible causes, company
+    explanations (EV), then calculations, plan, record and limits folded under 'How the system reached the answer'."""
     t = ctx.t
     r, key, doc = res["result"], "wbinv", res["docs"]["wbinv"]
     pair = r.get("pair") or _pairs()[form["pair"]]
@@ -1090,7 +1090,7 @@ def inv_result(state: State, ctx: Ctx, form: dict, res: dict) -> str:
 
 def _explanation_card(ctx: Ctx, case: dict, k: int) -> str:
     """One company of the F4 block as a card: name, explanation type and company status, its statements, claims
-    with EV statuses and the link to «Проверить документы» with this case and company chosen."""
+    with EV statuses and the link to 'Check documents' with this case and company chosen."""
     t, comp = ctx.t, case["companies"][k]
     said = "".join(f'<p class="note">{inline(ctx, spans(Code(s["statement_id"]), " ", Date(s["date"])))}</p>'
                    f'<p>{inline(ctx, text_of(s["text_ru"]))}</p>' for s in comp["statements"])
@@ -1901,7 +1901,7 @@ JSON_ICON = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="
 
 
 def _case_step_title(ctx: Ctx, code_: str) -> str:
-    """Screen name of a case step by its function code (F4 → «Почему изменилась цена»)."""
+    """Screen name of a case step by its function code (F4 → 'Why the price changed')."""
     fn = next((k for k, v in FUNCTION.items() if v == code_), None)
     keys = _keys()
     for key in (f"wb_head_{fn}", f"menu_{fn}", f"wb_fn_{fn}"):
@@ -1920,7 +1920,7 @@ def _case_chip(ctx: Ctx, status: object) -> str:
 
 
 def case_result(ctx: Ctx, res: dict) -> str:
-    """«Дело» in the design: three figures, the steps of the current work with add/remove links, export panel."""
+    """'Case file' in the design: three figures, the steps of the current work with add/remove links, export panel."""
     t, c = ctx.t, res["result"]
     key, doc = "wbcase", res["docs"]["wbcase"]
     if c["status"] == "journal_off":
@@ -2121,7 +2121,7 @@ FULL = ("claim", "case", "catalog", "status")   # design: no parameter panel; a 
 
 
 def frame(ctx: Ctx, fn: str, controls: str, steps: str, add: str) -> str:
-    """Workbench page frame of the design: header (function code, title, lead, «Добавить в дело»), parameter panel
+    """Workbench page frame of the design: header (function code, title, lead, 'Add to the case'), parameter panel
     and the result steps. The side menu of the shell replaces the old function list."""
     t, keys = ctx.t, _keys()
     title = t("wb_head_" + fn) if ("wb_head_" + fn) in keys else t("wb_fn_" + fn)
