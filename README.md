@@ -4,8 +4,9 @@
 explanations companies give for price increases.**
 
 > **Status: work in progress.** This is a working prototype, not a finished product. Known failures of its own
-> evaluations are listed under [Status](#status). The user interface is in Russian and Uzbek; all engineering
-> text in this repository is in English.
+> evaluations are listed under [Status](#status). The user interface is in Russian and Uzbek; engineering text is in
+> English, except `protocol/`, the frozen core and `evidence/`, which stay in their original language (mostly
+> Russian) because they are sealed by hashes.
 
 ## What it is and who it is for
 
@@ -117,7 +118,6 @@ Then open <http://127.0.0.1:8765/>. Stop the server with Ctrl+C.
 - Self-check of the frozen core and data: the "Status and run log" section of the interface.
 - Because the raw file of dataset 1329 is not included, its SHA-256 cannot be compared with the snapshot
   manifest, and the snapshot status is shown as `NOT_VERIFIED`. The flat file and the rest of the pipeline work.
-- `MANIFEST.sha256` lists the SHA-256 of every file of the offline package as it was built.
 
 Without the scripts, from `market-command/`:
 
@@ -160,7 +160,6 @@ python scripts/demo_script_numbers.py --check
 ```
 run_demo.sh, run_demo.bat   offline launch (Linux/macOS, Windows)
 wheels/                     bundled dependency wheels for offline installation
-MANIFEST.sha256             SHA-256 of every file of the offline package
 market-command/
   mc_contracts/             schema, validator, calculation registry (frozen)
   mc_model/, mc_core/       declared market model and core (frozen)
@@ -180,6 +179,7 @@ market-command/
   fixtures/, handoffs/      contract fixtures, files exchanged between components
   evidence/                 recorded runs and evaluation reports
   scripts/                  CI, checks, sealing, packaging
+  tasks/                    original task statements of the components (referenced by code, tests, evidence)
   tests/, trials/           tests and evaluation trials
 ```
 

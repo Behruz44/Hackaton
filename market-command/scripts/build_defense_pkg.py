@@ -95,17 +95,21 @@ pause
 exit /b 1
 """
 
-README = """MARKET COMMAND — рабочее место специалиста (офлайн-пакет)
+README = """# MARKET COMMAND: offline package
 
-Проект в работе: рабочий прототип, не готовое решение. Сеть не нужна.
+A competition analyst's workstation. Work in progress: a working prototype, not a finished product. No network
+access is needed.
 
-Linux, macOS: bash run_demo.sh      (Python 3.12 или 3.13)
-Windows:      run_demo.bat          (Python 3.12 или 3.13 с python.org; на Windows не проверялось)
-Затем открыть http://127.0.0.1:8765/ . Самопроверка (заморозка ядра и данных) — раздел «Состояние и журнал».
-Остановить: Ctrl+C. Файл MANIFEST.sha256 — sha256 каждого файла пакета.
+| Platform | Command | Python |
+|---|---|---|
+| Linux, macOS | `bash run_demo.sh` | 3.12 or 3.13 |
+| Windows | `run_demo.bat` | 3.12 or 3.13 from python.org |
 
-Сырой файл набора 1329 в пакет не входит (в его метаданных есть контактные данные): сверка sha256 этого файла
-с манифестом снимка не выполняется, статус снимка NOT_VERIFIED; плоский файл и остальной конвейер работают.
+Then open http://127.0.0.1:8765/ . Self-check of the frozen core and data: the "Status and run log" section of the
+interface. Stop with Ctrl+C. `MANIFEST.sha256` lists the sha256 of every file of the package.
+
+The raw file of dataset 1329 is not included (its metadata contains contact details): its sha256 cannot be compared
+with the snapshot manifest, so the snapshot status is NOT_VERIFIED; the flat file and the rest of the pipeline work.
 """
 
 
@@ -165,7 +169,7 @@ def build_tree(repo: Path, wheels: Path, pkg: Path) -> str:
     (pkg / "run_demo.sh").write_text(RUN_SH.replace("__REQ__", WHEEL_REQ), encoding="utf-8")
     (pkg / "run_demo.sh").chmod(0o755)
     (pkg / "run_demo.bat").write_bytes(RUN_BAT.replace("__REQ__", WHEEL_REQ).replace("\n", "\r\n").encode("ascii"))
-    (pkg / "README_ЗАПУСК.txt").write_text(README, encoding="utf-8")
+    (pkg / "README.md").write_text(README, encoding="utf-8")
     return head
 
 
