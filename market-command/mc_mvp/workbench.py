@@ -39,6 +39,8 @@ FUNCTIONS = {
            "interface": "case_file.build(session: list[dict]) -> (html, bundle)"},
     "F8": {"module": "econ", "calls": ("note",), "owner": "ECON",
            "interface": "econ.note(pair_id) -> dict"},
+    "EV": {"module": "evidence", "calls": ("check_claim", "check_case"), "owner": "EV",
+           "interface": "evidence.check_claim(case, claim_id) -> dict; evidence.check_case(case) -> dict"},
 }
 IN_DEVELOPMENT = "модуль в разработке"
 # файлы данных, без которых функции рабочего места не работают; хеш сверяется с замороженным манифестом

@@ -889,6 +889,58 @@ S.update({
     "wb_ent_outcome": ("Исход", "Natija"),
     "wb_ent_zone": ("Мёртвая зона", "Oʻlik zona"),
     "wb_fn_case": ("Дело", "Ish hujjati"),
+    # EV screen (check documents)
+    "wb_fn_ev": ("Проверить документы", "Hujjatlarni tekshirish"),
+    "wb_lead_ev": (("Сверка объяснений компаний с приложенными документами: статус по каждому утверждению, коды "
+                    "причин, документы и происхождение чисел. Проверяется число, а не обоснованность цены; это не "
+                    "правовая квалификация."),
+                   ("Kompaniyalar izohlarini ilova qilingan hujjatlar bilan solishtirish: har bir tasdiq boʻyicha "
+                    "holat, sabab kodlari, hujjatlar va raqamlar manbai. Raqam tekshiriladi, narx asoslanganligi "
+                    "emas; bu huquqiy baho emas.")),
+    "wb_ev_case": ("Файл кейса", "Keys fayli"),
+    "wb_ev_upload_note": (("Свой кейс: положите файл JSON по схеме кейса EV в папку demo/ev_cases на сервере — он "
+                           "появится в этом списке с пометкой «загружен». Загрузки через браузер нет."),
+                          ("Oʻz keysingiz: EV keys sxemasidagi JSON faylni serverdagi demo/ev_cases papkasiga "
+                           "qoʻying — u shu roʻyxatda «yuklangan» belgisi bilan chiqadi. "
+                           "Brauzer orqali yuklash yoʻq.")),
+    "wb_ev_uploaded": ("загружен", "yuklangan"),
+    "wb_ev_company": ("Компания", "Kompaniya"),
+    "wb_ev_claim": ("Утверждение", "Tasdiq"),
+    "wb_ev_claims": ("Утверждения компании", "Kompaniya tasdiqlari"),
+    "wb_ev_company_status": ("Итог по компании", "Kompaniya boʻyicha natija"),
+    "wb_ev_type": ("Тип", "Turi"),
+    "wb_ev_status": ("Статус", "Holati"),
+    "wb_ev_reasons": ("Коды причин", "Sabab kodlari"),
+    "wb_ev_status_reasons": ("Причины статуса", "Holat sabablari"),
+    "wb_ev_statement": ("Заявление", "Bayonot"),
+    "wb_ev_metric": ("Заявленное число", "Daʼvo qilingan raqam"),
+    "wb_ev_tolerance": ("Допуск", "Ruxsat etilgan chetlanish"),
+    "wb_ev_period": ("Период", "Davr"),
+    "wb_ev_checks": ("Проверки", "Tekshiruvlar"),
+    "wb_ev_rule": ("Правило", "Qoida"),
+    "wb_ev_doc": ("Документ", "Hujjat"),
+    "wb_ev_value": ("Расчёт", "Hisob"),
+    "wb_ev_expected": ("Заявлено", "Daʼvo qilingan"),
+    "wb_ev_formula": ("Формула", "Formula"),
+    "wb_ev_reason": ("Причина", "Sabab"),
+    "wb_ev_docs": ("Документы", "Hujjatlar"),
+    "wb_ev_no_docs": ("Документы к утверждению не привязаны или не нужны для этого правила.",
+                      "Tasdiqqa hujjatlar bogʻlanmagan yoki bu qoida uchun kerak emas."),
+    "wb_ev_kind": ("Вид", "Hujjat turi"),
+    "wb_ev_issuer": ("Кто выпустил", "Kim chiqargan"),
+    "wb_ev_integrity": ("Целостность", "Yaxlitlik"),
+    "wb_ev_used": ("Использован", "Foydalanilgan"),
+    "wb_ev_not_used": ("Почему не использован", "Nega foydalanilmagan"),
+    "wb_ev_after": ("Выпущен после заявления", "Bayonotdan keyin chiqarilgan"),
+    "wb_ev_origin": ("Происхождение чисел", "Raqamlar manbai"),
+    "wb_ev_field": ("Поле или месяц", "Maydon yoki oy"),
+    "wb_ev_source": ("Как внесено", "Qanday kiritilgan"),
+    "wb_ev_span": ("Цитата", "Iqtibos"),
+    "wb_ev_ref": ("Место в документе", "Hujjatdagi joyi"),
+    "wb_ev_no_origin": ("не указано", "koʻrsatilmagan"),
+    "wb_ev_no_inputs": ("У проверок нет чисел из документов.", "Tekshiruvlarda hujjatlardan olingan raqam yoʻq."),
+    "wb_ev_missing": ("Чего не хватает для проверки", "Tekshirish uchun nima yetishmaydi"),
+    "wb_ev_scope": ("Пометки и оговорка", "Belgilar va izoh"),
     "wb_lead_case": ("Отметьте шаги текущей работы — дело соберётся из их результатов: отчёт для печати и пакет JSON с "
                      "хешами и происхождением. Шаги берутся только из журнала этого сервера.",
                      "Joriy ishning qadamlarini belgilang — ish hujjati ularning natijalaridan yigʻiladi: chop etish uchun "

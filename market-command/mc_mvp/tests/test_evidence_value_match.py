@@ -19,6 +19,7 @@ from mc_mvp.tests.test_evidence_fixtures import (
     missing_codes,
     note_codes,
     reason_codes,
+    series,
     val,
     validate_ev_outputs,  # noqa: F401 - autouse: outputs are schema-checked
 )
@@ -253,3 +254,32 @@ def test_repeat_run_byte_identical() -> None:
     b = ev.dumps(ev.check_claim(with_value("0.125"), "X-C1"))
     assert a == b
     assert '"case_sha256"' in a
+
+
+# ---------- no_linked_document vs no_document (Director, 2026-12-02)
+
+def test_no_links_is_no_linked_document_not_no_document() -> None:
+    """No links on the requirement: no_linked_document, even though a document of the right kind exists."""
+    case = base_case()
+    case["claims"][0]["required_evidence"][0].pop("doc_refs")
+    out = _insufficient(case)
+    assert reason_codes(out) == ["no_linked_document"]
+
+
+def test_links_without_document_of_needed_kind_is_no_document() -> None:
+    """Links exist, but no linked document of the needed kind is in the case: no_document."""
+    case = base_case()
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D7", "X-D8"]
+    out = _insufficient(case)
+    assert reason_codes(out) == ["no_document"]
+    assert missing_codes(out) == ["no_document"]
+
+
+def test_link_to_document_of_other_kind_is_refused_at_load() -> None:
+    """A link to an existing document of a kind outside doc_kinds never reaches a check: L12 refusal."""
+    case = base_case()
+    case["documents"].append(doc("X-D2", kind="sales_report", series=series([("2025-10", "1")], price_unit=None)))
+    case["claims"][0]["required_evidence"][0]["doc_refs"] = ["X-D2"]
+    out = ev.check_claim(case, "X-C1")
+    assert out["status"] == "refused"
+    assert out["refusal_code"] == "L12"
