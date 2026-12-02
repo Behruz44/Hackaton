@@ -1893,51 +1893,88 @@ def case_link(ctx: Ctx, sid: int | None) -> str:
             f'</a> <small class="kd">{html.escape(ctx.t("wb_case_add_note"))}</small></p>')
 
 
+CASE_CHIP_OK = ("ok", "checked", "supported", "supported_within_limits", "no_signal")
+DOC_ICON = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/>'
+            '<path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>')
+JSON_ICON = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4H7a2 2 0 0 0-2 2v4'
+             'l-2 2 2 2v4a2 2 0 0 0 2 2h2"/><path d="M15 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></svg>')
+
+
+def _case_step_title(ctx: Ctx, code_: str) -> str:
+    """Screen name of a case step by its function code (F4 → «Почему изменилась цена»)."""
+    fn = next((k for k, v in FUNCTION.items() if v == code_), None)
+    keys = _keys()
+    for key in (f"wb_head_{fn}", f"menu_{fn}", f"wb_fn_{fn}"):
+        if fn is not None and key in keys:
+            return ctx.t(key)
+    return code_
+
+
+def _case_chip(ctx: Ctx, status: object) -> str:
+    """Outcome of a step as the design's chip, with the status code as a technical id."""
+    s = str(status) if status is not None else ""
+    word = ctx.t("case_st_" + s) if ("case_st_" + s) in _keys() else s
+    cls = "ok" if s in CASE_CHIP_OK else "no"
+    return (f'<span class="chip {cls}">{inline(ctx, text_of(word))}</span>'
+            f'<code class="tid">{inline(ctx, text_of(s))}</code>')
+
+
 def case_result(ctx: Ctx, res: dict) -> str:
+    """«Дело» in the design: three figures, the steps of the current work with add/remove links, export panel."""
     t, c = ctx.t, res["result"]
     key, doc = "wbcase", res["docs"]["wbcase"]
     if c["status"] == "journal_off":
         return (f'<div class="hero refusal small"><div class="status">{html.escape(t("wb_case_off"))}</div>'
                 f'<p class="kind">{html.escape(t("wb_case_off_note"))}</p></div>')
     what = "case_file.build"
-    lead = spans(t("wb_case_marked"), ": ", *_num(ctx, key, doc, "marked_count", what), SEP, t("wb_case_steps"), ": ",
-                 *_num(ctx, key, doc, "steps_count", what))
-    out = [f'<div class="hero {"result" if c["status"] == "ok" else "refusal"} small"><div class="status">'
-           f'{html.escape(t("wb_case_status_" + c["status"]))}</div><p class="kind">{inline(ctx, lead)}</p></div>']
+    chip = "ok" if c["status"] == "ok" else "no"
+    stats = [(t("case_marked"), inline(ctx, _num(ctx, key, doc, "marked_count", what))),
+             (t("case_steps"), inline(ctx, _num(ctx, key, doc, "steps_count", what))),
+             (t("status"), f'<span class="chip {chip}">{html.escape(t("wb_case_status_" + c["status"]))}</span>')]
+    out = ['<div class="mc-stats">' + "".join(f'<div class="stat"><span>{html.escape(k)}</span><b>{x}</b></div>'
+                                              for k, x in stats) + "</div>"]
     rows = []
     for i, st in enumerate(c["steps"]):
         on = st["marked"]
         href = wb_href(ctx, **{"w.fn": "case", ("w.drop" if on else "w.add"): str(st["id"])})
         go = (f'<a class="go" data-go="{"case-drop" if on else "case-add"}" href="{href}">'
-              f'{html.escape(t("wb_case_drop" if on else "wb_case_add"))}</a>')
-        cells = [_num(ctx, key, doc, f"steps.{i}.id", what), spans(*code(st["function"]), " ", *code(st["case_fn"])),
-                 name(st["at"]), text_of(st.get("status")), name(st["result_sha256"]),
-                 spans(t("yes") if on else t("no"))]
-        tds = "".join(f"<td>{inline(ctx, x)}</td>" for x in cells)
-        cls = ' class="in-case"' if on else ""   # строка «в деле» выделена (UX C-1)
-        rows.append(f'<tr data-step="{st["id"]}"{cls}>{tds}<td>{go}</td></tr>')
-    head = "".join(f"<th>{html.escape(x)}</th>" for x in (t("wb_case_col_n"), t("wb_fn"), t("wb_at"), t("status"),
-                                                           t("hash"), t("wb_case_col_in"), t("wb_ov_col_go")))
-    table_html = (f'<div class="tw"><table class="data case"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody>'
-                  f'</table></div>' if rows else p(ctx, t("wb_case_none"), cls="note"))
-    out.append(section(ctx, t("wb_case_work"), p(ctx, t("wb_case_work_note"), cls="note") + table_html, numbered=True))
-    for x in c["refused"]:
-        out.append(p(ctx, strong(t("wb_case_refused")), " ", *name(str(x["id"])), " — ", *name(x["reason"]), cls="note"))
+              f'{"" if on else inv_view.PLUS}{html.escape(t("wb_case_drop" if on else "wb_case_add"))}</a>')
+        what_done = (f'<strong>{html.escape(_case_step_title(ctx, st["function"]))}</strong> '
+                     f'<code class="tid">{inline(ctx, code(st["function"]))}</code> '
+                     f'<code class="tid">{inline(ctx, code(st["case_fn"]))}</code>')
+        cells = [f'<td class="r">{inline(ctx, _num(ctx, key, doc, f"steps.{i}.id", what))}</td>',
+                 f"<td>{what_done}</td>", f"<td>{inline(ctx, name(st['at']))}</td>",
+                 f"<td>{_case_chip(ctx, st.get('status'))}</td>",
+                 f'<td class="hash">{inline(ctx, name(st["result_sha256"]))}</td>', f"<td>{go}</td>"]
+        cls = ' class="in in-case"' if on else ""   # the row «in the case» stands out (UX C-1)
+        rows.append(f'<tr data-step="{st["id"]}"{cls}>{"".join(cells)}</tr>')
+    num = (' class="r"', "")   # the step number column is right-aligned
+    head = "".join(f"<th{num[i != 0]}>{html.escape(x)}</th>" for i, x in enumerate(
+        (t("wb_case_col_n"), t("case_col_what"), t("case_col_at"), t("case_col_outcome"), t("hash"), t("case_col_go"))))
+    table_html = (f'<div class="tw"><table class="data case"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}'
+                  f'</tbody></table></div>' if rows else p(ctx, t("wb_case_none"), cls="note"))
+    work = section(ctx, t("wb_case_work"), p(ctx, t("wb_case_work_note"), cls="note") + table_html, numbered=True)
+    work += "".join(p(ctx, strong(t("wb_case_refused")), " ", *name(str(x["id"])), " — ", *name(x["reason"]),
+                      cls="note") for x in c["refused"])
+    export = ""
     b = doc["bundle"]
     if b:
-        steps = [spans(*_num(ctx, key, doc, f"bundle_steps.{j}.index", what), ". ", *name(x["title"]), " ", *code(x["fn"]),
-                       SEP, t("hash"), " ", *name(x["hash"]), " (", *name(x["hash_kind"]), ")")
+        steps = [spans(*_num(ctx, key, doc, f"bundle_steps.{j}.index", what), ". ", *name(x["title"]), " ",
+                       *code(x["fn"]), SEP, t("hash"), " ", *name(x["hash"]), " (", *name(x["hash_kind"]), ")")
                  for j, x in enumerate(doc["bundle_steps"])]
-        files = (f'<p><a class="go" data-go="case-html" href="/case.html">{html.escape(t("wb_case_html"))}</a> '
-                 f'<a class="go" data-go="case-json" href="/case.json">{html.escape(t("wb_case_json"))}</a></p>')
-        out.append(section(ctx, t("wb_case_bundle"),
-                           kv(ctx, [(t("wb_case_bundle_sha"), name(b["bundle_sha256"]) if b.get("bundle_sha256") else None),
-                                    (t("wb_case_steps_in"), _num(ctx, key, doc, "bundle.step_count", what)
-                                     if b.get("step_count") is not None else None),
-                                    (t("wb_scr_reason"), name(b["refusal_reason"]) if b.get("refusal_reason") else None)],
-                              "inlinekv")
-                           + ul(ctx, steps) + files + p(ctx, name(b.get("disclaimer") or ""), cls="note"),
-                           numbered=True))
+        links = (f'<div class="export"><a class="go" data-go="case-html" href="/case.html" target="_blank" '
+                 f'rel="noopener">{DOC_ICON}<span>{html.escape(t("wb_case_html"))}<small>'
+                 f'{html.escape(t("case_html_note"))}</small></span></a>'
+                 f'<a class="go" data-go="case-json" href="/case.json">{JSON_ICON}<span>'
+                 f'{html.escape(t("wb_case_json"))}'
+                 f'<small>{html.escape(t("case_json_note"))}</small></span></a></div>')
+        facts = kv(ctx, [(t("wb_case_bundle_sha"), name(b["bundle_sha256"]) if b.get("bundle_sha256") else None),
+                         (t("wb_case_steps_in"), _num(ctx, key, doc, "bundle.step_count", what)
+                          if b.get("step_count") is not None else None),
+                         (t("wb_scr_reason"), name(b["refusal_reason"]) if b.get("refusal_reason") else None)])
+        export = (f'<section class="panel export-panel"><h2>{html.escape(t("case_export"))}</h2>{links}{facts}'
+                  + ul(ctx, steps) + p(ctx, name(b.get("disclaimer") or ""), cls="note") + "</section>")
+    out.append(f'<div class="case-grid"><div>{work}</div>{export}</div>')
     return "".join(out)
 
 
@@ -2066,7 +2103,7 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
     elif fn == "ev":
         controls, main = ev_form(ctx, form, res), ev_result(ctx, res)
     elif fn == "case":
-        controls, main = p(ctx, t("wb_case_lead_note"), cls="note"), case_result(ctx, res)
+        controls, main = "", case_result(ctx, res)   # design: the header lead is enough
     else:
         controls, main = p(ctx, t("wb_status_note"), cls="note"), status_result(ctx, res)
     banner = ""
