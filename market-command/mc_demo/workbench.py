@@ -40,7 +40,7 @@ from mc_report.report import STATUS_KIND
 from . import inv_view
 from .cases import Rejected
 from .pipeline import _LOCK, Checked, _check
-from .render import (Code, Ctx, Date, Lit, Text, inline, kv, name, number, p, plaque, section, spans, strong,
+from .render import (Code, Ctx, Date, Lit, Text, Tid, inline, kv, name, number, p, plaque, section, spans, strong,
                      table, ul)
 from .views import DemoView, State, code, record_origin
 
@@ -1007,8 +1007,8 @@ def claim_ask(ctx: Ctx, form: dict) -> str:
     return f'<section class="ask panel" aria-labelledby="ask-h">{head}{row}{ex}{note}{parsed}{box}{reset}</section>'
 
 
-def claim_result(ctx: Ctx, res: dict) -> str:
-    """F5 result in the design: the verdict tile with its flag, what was checked, then the full module record."""
+def claim_result(ctx: Ctx, res: dict, head: str = "wb_head_claim") -> str:
+    """F5/F6 result in the design: the verdict tile with its flag, what was checked, then the full module record."""
     t, r = ctx.t, res["result"]
     if r.get("status") == "empty":
         return p(ctx, t("wb_fill_form"), cls="big")
@@ -1029,7 +1029,7 @@ def claim_result(ctx: Ctx, res: dict) -> str:
                f'{p(ctx, *text_of(claim["text"]), cls="big")}</section>') if claim.get("text") else ""
     record = (f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>'
               f'{html.escape(t("cl_record"))}'
-              f'</summary>' + section(ctx, t("wb_head_claim"), tree(ctx, "wbclm", res["docs"]["wbclm"], r),
+              f'</summary>' + section(ctx, t(head), tree(ctx, "wbclm", res["docs"]["wbclm"], r),
                                       numbered=True) + "</details>")
     return hero + checked + record
 
@@ -1648,12 +1648,12 @@ def overview_result(ctx: Ctx, form: dict, res: dict) -> str:
         if g != group:
             group = g
             body.append(f'<tr class="grp"><th colspan="{len(header)}">{html.escape(t("wb_ov_group_" + g))}</th></tr>')
-        origin = spans(*name(row.get("selection") or ""), " ", *code(row.get("origin") or ""))
+        origin = spans(*name(row.get("selection") or ""), Tid(" ", *code(row.get("origin") or "")))
         if row.get("disclosure"):
             origin = spans(*origin, " ", strong(t("wb_ov_disclosure")), ": ", *name(row["disclosure"]))
         reasons = (row.get("refusal") or {}).get("reasons") or []
-        cells = [spans(*name(row.get("output_name") or ""), " ← ", *name(row.get("input_name") or ""), " ",
-                       *code(row["pair_id"])),
+        cells = [spans(*name(row.get("output_name") or ""), " ← ", *name(row.get("input_name") or ""),
+                       Tid(" ", *code(row["pair_id"]))),
                  origin, _status_text(ctx, row["status"]),
                  _num(ctx, key, doc, f"rows.{i}.p_value", what),
                  spans(*_num(ctx, key, doc, f"rows.{i}.p_holm", what), " ", *code(row.get("family") or "")),
@@ -1689,8 +1689,8 @@ def screen_result(ctx: Ctx, form: dict, res: dict) -> str:
                      t("wb_ov_table_pairs")) if idx is not None else spans("—"))
     why = r.get("refusal_reason") or {}
     rows = [
-        (t("wb_pair"), spans(*name(pair.get("output_name") or ""), " ← ", *name(pair.get("input_name") or ""), " ",
-                             *code(pid)) if pid else None),
+        (t("wb_pair"), spans(*name(pair.get("output_name") or ""), " ← ", *name(pair.get("input_name") or ""),
+                             Tid(" ", *code(pid))) if pid else None),
         (t("wb_window"), spans(Date(start), " — ", Date(end), *([SEP, *_num(ctx, key, doc, "window.n_months", what), " ",
                                                                    t("wb_months")] if w else []))),
         (t("wb_ov_col_p"), _num(ctx, key, doc, "p_value", what)),
@@ -2137,6 +2137,10 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
         controls, main = overview_form(ctx, form, res), overview_result(ctx, form, res)
     elif fn == "claim":   # design: the form is part of the page, not a side panel
         controls, main, after = "", claim_ask(ctx, form), claim_result(ctx, res)
+    elif fn == "det":   # design: result tile and folded record as in F5; the sample plan stays visible
+        plan = (section(ctx, t("wb_det_plan"), tree(ctx, "wbplan", res["docs"]["wbplan"], res["docs"]["wbplan"]))
+                if "wbplan" in res["docs"] else "")
+        controls, main = claim_form(ctx, form, fn), claim_result(ctx, res, "wb_head_det") + plan
     elif fn in FORM_PREFIX:
         controls, main = claim_form(ctx, form, fn), module_result(ctx, res, "wbclm", t("wb_fn_" + fn))
     elif fn == "econ":

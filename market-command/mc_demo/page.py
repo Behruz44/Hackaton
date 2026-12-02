@@ -36,7 +36,7 @@ DEMO_TOKENS = (".demo{--panel:var(--surface);--line:var(--border3);--ink:var(--t
                "--on-hero:#ffffff;--on-hero2:var(--on-ink2)}")
 
 DEMO_CSS = """
-.demo{max-width:none;margin:0 auto;padding:0 0 2rem}
+.demo{max-width:none;margin:0 auto;padding:var(--s5) 0 2rem}
 .dsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;margin:0 0 1.6rem}
 .dsteps a{display:flex;align-items:center;gap:.55rem;padding:.75rem .9rem;border-radius:3px;text-decoration:none;
  background:var(--panel);color:var(--ink2);border:2px solid var(--line);font-weight:700;font-size:clamp(.85rem,1.05vw,1.15rem);

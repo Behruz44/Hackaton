@@ -74,6 +74,23 @@ S = {
                   "Tizimni yopiq mustaqil baholash natijasi va uning xulosalari chiqmaydigan chegaralar."),
     "sig_go": ("Разобрать этот товар", "Bu tovarni tahlil qilish"),
     "econ_kicker": ("Справка по паре", "Juftlik boʻyicha maʼlumotnoma"),
+    "wb_head_screen": ("Передача цен по паре", "Juftlik boʻyicha narx uzatilishi"),
+    "wb_lead2_screen": (("Любая пара рядов из каталога и окно: переносится ли рост цены входа в цену товара сильнее, "
+                         "чем снижение, с поправкой на множественные проверки и отказом при нехватке данных."),
+                        ("Katalogdagi istalgan qatorlar juftligi va oyna: kirish narxining oʻsishi tovar narxiga "
+                         "pasayishiga qaraganda kuchliroq oʻtadimi, koʻp tekshiruvlarga tuzatish va maʼlumot "
+                         "yetishmaganda rad etish bilan.")),
+    "wb_head_det": ("Контроль качества анализа", "Tahlil sifati nazorati"),
+    "wb_lead2_det": (("Проверьте заявление о детекторе нарушений: сколько нарушений он пропускает среди записей, "
+                      "которые не отметил. Проверка — по аудиту случайной выборки (BLINDSPOT)."),
+                     ("Qoidabuzarliklar detektori haqidagi bayonotni tekshiring: u belgilamagan yozuvlar orasida "
+                      "qancha qoidabuzarlikni oʻtkazib yuboradi. Tekshiruv — tasodifiy tanlama auditi boʻyicha "
+                      "(BLINDSPOT).")),
+    "wb_head_status": ("Состояние и журнал запусков", "Holat va ishga tushirish jurnali"),
+    "wb_lead2_status": (("Самопроверка при старте: замороженные вычисления, данные, версии и модули; журнал запусков "
+                         "функций."),
+                        ("Ishga tushirishdagi oʻz-oʻzini tekshirish: muzlatilgan hisob-kitoblar, maʼlumotlar, "
+                         "versiyalar va modullar; funksiyalarni ishga tushirish jurnali.")),
     "econ_sources": ("Источники справки", "Maʼlumotnoma manbalari"),
     "flag_result": ("Определённый результат", "Aniq natija"),
     "flag_refusal": ("Отказ с объяснением", "Tushuntirishli rad etish"),
@@ -1008,7 +1025,7 @@ S.update({
     "wb_at": ("Время (UTC)", "Vaqt (UTC)"),
     "wb_params": ("Значения формы", "Shakl qiymatlari"),
     "wb_refusal": ("Вид отказа", "Rad turi"),
-    "wb_examples": ("Примеры из модуля", "Moduldagi misollar"),
+    "wb_examples": ("Примеры", "Misollar"),
     "wb_examples_note": ("Пример заполняет форму значениями из описания модуля; любое поле можно изменить.",
                          "Misol shaklni modul tavsifidagi qiymatlar bilan toʻldiradi; istalgan maydonni oʻzgartirish mumkin."),
     "wb_fields": ("Поля формы", "Shakl maydonlari"),
