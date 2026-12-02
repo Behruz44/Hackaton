@@ -36,36 +36,36 @@ SCOPE_NOTE = ("Дело собрано из результатов функци�
 
 # функция -> (название, пути ключевых чисел: (подпись, путь в результате))
 FUNCTIONS: dict[str, tuple[str, list[tuple[str, str]]]] = {
-    "screening_live.run": ("Скрининг пары (F3)", [
+    "screening_live.run": ("Передача цен по паре (F3)", [
         ("пара", "pair.pair_id"), ("окно, начало", "window.start"), ("окно, конец", "window.end"),
         ("месяцев в расчёте", "statistics.n_months_used"), ("рост входа, месяцев", "statistics.n_input_up"),
         ("снижение входа, месяцев", "statistics.n_input_down"), ("CPT+ (рост входа)", "statistics.cpt_up"),
         ("CPT− (снижение входа)", "statistics.cpt_down"), ("асимметрия", "statistics.asymmetry"),
         ("p", "p_value"), ("p с поправкой Холма", "p_adjusted"), ("размер семьи для Холма", "holm.family_size"),
         ("причина отказа", "refusal_reason.code")]),
-    "investigate.run": ("Расследование (F4)", [
+    "investigate.run": ("Почему изменилась цена (F4)", [
         ("пара", "pair.id"), ("окно, начало", "window.start"), ("окно, конец", "window.end"),
         ("вердикт ядра", "verdict.status"), ("условие остановки", "summary.stop_condition"),
         ("живых гипотез", "summary.alive_hypotheses"), ("основа данных", "summary.data_basis"),
         ("причина отказа", "refusal_reason")]),
-    "claims_live.check": ("Проверка утверждения (F5)", [
+    "claims_live.check": ("Проверить утверждение (F5)", [
         ("утверждение", "claim.text"), ("вердикт", "verdict.status"), ("пересчёт", "recomputed.value"),
         ("единица пересчёта", "recomputed.unit"), ("заявленное значение", "claim.formal.value"),
         ("оператор", "claim.formal.operator"), ("допуск", "claim.formal.tolerance"),
         ("данные покрывают область", "coverage.complete"), ("причина отказа", "refusal_reason")]),
-    "claims_text.parse": ("Разбор текста утверждения (F5)", [
+    "claims_text.parse": ("Проверить утверждение: разбор фразы (F5)", [
         ("язык", "lang"), ("разбор", "status"), ("причина отказа", "refusal_reason")]),
-    "blindspot_live.check": ("Проверка заявления о детекторе (F6)", [
+    "blindspot_live.check": ("Контроль качества анализа (F6)", [
         ("вердикт", "verdict.status"), ("нужный объём", "required_n"),
         ("порог пропусков m*", "m_star"), ("причина отказа", "refusal_reason")]),
-    "blindspot_live.plan": ("План выборки для заявления о детекторе (F6)", [
+    "blindspot_live.plan": ("Контроль качества анализа: план выборки (F6)", [
         ("нужный объём выборки", "required_n"), ("порог пропусков m*", "m_star"), ("объём в расчёте", "sample_size_used"),
         ("опровергается от пропусков", "refute_at_misses"), ("уровень на проверку", "level_per_check"),
         ("размер семьи", "family_size"), ("причина отказа", "refusal_reason")]),
     "econ.note": ("Справка экономиста (F8)", [
         ("пара", "pair_id"), ("язык", "lang"), ("вид справки", "kind"), ("причина отказа", "refusal_reason")]),
     # EV: a company's explanation checked against documents (EV contract C.9); status and reasons are codes
-    "evidence.check_claim": ("Проверка документов (EV)", [
+    "evidence.check_claim": ("Проверить документы (EV)", [
         ("утверждение", "claim_id"), ("компания", "company_id"), ("тип утверждения", "type"), ("статус", "status"),
         ("заявленное число", "metric.value"), ("допуск", "metric.tolerance"), ("причина отказа", "refusal_reason")]),
 }

@@ -159,7 +159,7 @@ def test_add_to_case_and_export(jstate: State) -> None:
     assert any(lim.startswith("Проверено конкретное числовое утверждение") for lim in step["limits"])
     code, _, page_html, _ = respond(jstate, "/case.html")
     assert code == 200
-    assert "Проверка документов (EV)" in page_html
+    assert "Проверить документы (EV)" in page_html
 
 
 # ---------- whitelist and uploaded cases
