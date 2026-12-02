@@ -45,6 +45,27 @@ S = {
     "menu_journal": ("Журнал исследования", "Tadqiqot jurnali"),
     "menu_limits": ("Качество и границы", "Sifat va chegaralar"),
     "menu_status": ("Состояние и журнал запусков", "Holat va ishga tushirish jurnali"),
+    # «Проверить утверждение» in the accepted design (RU from the snapshot)
+    "wb_head_claim": ("Проверка утверждения о цене", "Narx haqidagi daʼvoni tekshirish"),
+    "wb_lead2_claim": (("Вставьте фразу о цене из новости или обращения — или выберите пример. Система пересчитает"
+                        " её по данным и скажет: верно, неверно или проверить нельзя."),
+                       ("Yangilik yoki murojaatdagi narx haqidagi iborani qoʻying yoki misolni tanlang. Tizim uni "
+                        "maʼlumotlar boʻyicha qayta hisoblaydi va toʻgʻri, notoʻgʻri yoki tekshirib boʻlmasligini "
+                        "aytadi.")),
+    "cl_ask_title": ("Фраза о цене", "Narx haqidagi ibora"),
+    "cl_ask_placeholder": ("Вставьте фразу из новости или обращения…", "Yangilik yoki murojaatdagi iborani qoʻying…"),
+    "cl_ask_go": ("Проверить", "Tekshirish"),
+    "cl_ask_examples": ("Или возьмите пример:", "Yoki misolni oling:"),
+    "cl_ask_note": (("Система разберёт фразу на товар, период и число, пересчитает по данным и покажет, что из "
+                     "текста взято. Разбор можно поправить вручную."),
+                    ("Tizim iborani tovar, davr va songa ajratadi, maʼlumotlar boʻyicha qayta hisoblaydi va "
+                     "matndan nima olinganini koʻrsatadi. Tahlilni qoʻlda tuzatish mumkin.")),
+    "cl_fields_box": ("Что система поняла из текста (можно поправить вручную)",
+                      "Tizim matndan nimani tushundi (qoʻlda tuzatish mumkin)"),
+    "cl_flag_result": ("Определённый результат", "Aniq natija"),
+    "cl_checked": ("Что проверялось", "Nima tekshirildi"),
+    "cl_record": ("Полная запись результата модуля: поля, расчёты, источники",
+                  "Modul natijasining toʻliq yozuvi: maydonlar, hisob-kitoblar, manbalar"),
     # «Почему изменилась цена» in the accepted design (RU from the snapshot)
     "wb_panel": ("Параметры", "Parametrlar"),
     "wb_head_inv": ("Почему изменилась цена", "Narx nega oʻzgardi"),

@@ -918,7 +918,15 @@ def claim_form(ctx: Ctx, form: dict, fn: str) -> str:
             pick(prefix + "ex", eid, inline(ctx, name(e[ctx.lang])), form.get(fn + "_ex") == eid, drop=drop, cls="sm")
             for eid, e in examples.items()) + "</div>")
         out.append(p(ctx, t("wb_examples_note"), cls="note"))
-    out.append(f'<h3>{html.escape(t("wb_fields"))}</h3>')
+    out.append(f'<h3>{html.escape(t("wb_fields"))}</h3>' + claim_fields(ctx, form, fn, fields))
+    out.append(f'<button type="button" class="reset" data-reset="wb">{html.escape(t("wb_reset"))}</button>')
+    return "".join(out)
+
+
+def claim_fields(ctx: Ctx, form: dict, fn: str, fields: list[dict]) -> str:  # noqa: PLR0912 - a branch per type
+    """Controls of the form fields (pick lists, month and date selects, numbers, journal, yes/no) with hints."""
+    t = ctx.t
+    prefix, current, out = FORM_PREFIX[fn], form[fn], []
     for f in fields:
         if f["type"] == "timestamp" and not f["required"]:
             continue
@@ -957,8 +965,73 @@ def claim_form(ctx: Ctx, form: dict, fn: str) -> str:
             out.append(p(ctx, strong(title), " — ", t("wb_free_text"), cls="note"))
         if hint:
             out.append(p(ctx, name(hint), cls="note"))
-    out.append(f'<button type="button" class="reset" data-reset="wb">{html.escape(t("wb_reset"))}</button>')
     return "".join(out)
+
+
+ARROW_ICON = ('<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/>'
+              '<path d="M8 12.5l2.7 2.7L16 10"/></svg>')
+
+
+def claim_ask(ctx: Ctx, form: dict) -> str:
+    """F5 in the design: the phrase about a price (text, its language, «Проверить»), examples, what the system
+    understood from the text, and the form fields folded (they can be corrected by hand)."""
+    t, fn = ctx.t, "claim"
+    fields = _fields(fn)
+    if not fields:
+        return p(ctx, t("wb_form_later"), cls="note")
+    prefix = FORM_PREFIX[fn]
+    cur = (form.get("claim_text") or {}).get("lang", TEXT_LANGS[0])
+    langs = "".join(pick(prefix + "tl", lg, html.escape(lg.upper()), cur == lg, cls="sm") for lg in TEXT_LANGS)
+    title = t("cl_ask_title")
+    head = (f'<div class="ask-h"><h2 id="ask-h">{html.escape(title)}</h2><div class="ask-lang">'
+            f'<span class="ctl-name">{html.escape(t("wb_text_lang"))}</span><div class="picks seg">{langs}</div>'
+            f'</div></div>')
+    row = (f'<div class="ask-row"><label class="ctl num-in"><span class="sr">{html.escape(title)}</span>'
+           f'<input type="text" autocomplete="off" spellcheck="false" maxlength="{TEXT_MAX}" data-text="1" '
+           f'data-param="{prefix}text" placeholder="{html.escape(t("cl_ask_placeholder"))}"></label>'
+           f'<button type="button" class="btn primary" data-commit="1">{html.escape(t("cl_ask_go"))}</button></div>')
+    examples = _examples(fn)
+    ex = ""
+    if examples:
+        drop = " ".join(prefix + f["id"] for f in fields)
+        ex = (f'<div class="ask-ex"><span class="ctl-name">{html.escape(t("cl_ask_examples"))}</span>'
+              f'<div class="picks">' + "".join(
+                  pick(prefix + "ex", eid, inline(ctx, name(e[ctx.lang])), form.get(fn + "_ex") == eid, drop=drop,
+                       cls="sm") for eid, e in examples.items()) + "</div></div>")
+    note = p(ctx, t("cl_ask_note"), cls="note ask-note")
+    parsed = text_block(ctx, form, fields)
+    box = (f'<details class="fields-box"><summary><span class="pm" aria-hidden="true"></span>'
+           f'{html.escape(t("cl_fields_box"))}</summary><div class="form">{claim_fields(ctx, form, fn, fields)}</div>'
+           f'</details>')
+    reset = f'<button type="button" class="reset" data-reset="wb">{html.escape(t("wb_reset"))}</button>'
+    return f'<section class="ask panel" aria-labelledby="ask-h">{head}{row}{ex}{note}{parsed}{box}{reset}</section>'
+
+
+def claim_result(ctx: Ctx, res: dict) -> str:
+    """F5 result in the design: the verdict tile with its flag, what was checked, then the full module record."""
+    t, r = ctx.t, res["result"]
+    if r.get("status") == "empty":
+        return p(ctx, t("wb_fill_form"), cls="big")
+    if r.get("status") == "refused":
+        return (refusal_hero(ctx, r) + f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>'
+                f'{html.escape(t("cl_record"))}</summary>' + tree(ctx, "wbclm", res["docs"]["wbclm"], r) + "</details>")
+    vd = r.get("verdict") if isinstance(r.get("verdict"), dict) else {}
+    status = vd.get("status") or r.get("status")
+    words = vd.get(f"label_{ctx.lang}") or vd.get("label_ru") or r.get(f"wording_{ctx.lang}") or r.get("wording_ru")
+    kind = STATUS_KIND.get(status, "refusal") if isinstance(status, str) else "refusal"
+    flag = (f'<p class="flag">{ARROW_ICON}{html.escape(t("cl_flag_" + kind))}</p>'
+            if ("cl_flag_" + kind) in _keys() else "")
+    hero = (f'<div class="hero {kind}">{flag}<div class="status">{inline(ctx, text_of(words or status))}</div>'
+            f'<p class="kind">{html.escape(t("kind_" + kind))} <span class="tid">'
+            f'{inline(ctx, spans(t("wb_module_status"), " ", *text_of(status)))}</span></p></div>')
+    claim = r.get("claim") if isinstance(r.get("claim"), dict) else {}
+    checked = (f'<section class="panel "><h2>{html.escape(t("cl_checked"))}</h2>'
+               f'{p(ctx, *text_of(claim["text"]), cls="big")}</section>') if claim.get("text") else ""
+    record = (f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>'
+              f'{html.escape(t("cl_record"))}'
+              f'</summary>' + section(ctx, t("wb_head_claim"), tree(ctx, "wbclm", res["docs"]["wbclm"], r),
+                                      numbered=True) + "</details>")
+    return hero + checked + record
 
 
 def _optional_select(param: str, options, current, title: str, ctx: Ctx) -> str:
@@ -1972,6 +2045,7 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
         view = DemoView(res["bundle"], names=(pair["product"], pair["input"]))
     ctx = Ctx(lang, view)
     t = ctx.t
+    after = ""   # F5 only: the result below the phrase
     if fn == "inv":
         controls, main = inv_view.inv_form(state, ctx, form), inv_result(state, ctx, form, res)
     elif fn == "catalog":
@@ -1980,6 +2054,8 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
         controls, main = screen_form(ctx, form), screen_result(ctx, form, res)
     elif fn == "overview":
         controls, main = overview_form(ctx, form, res), overview_result(ctx, form, res)
+    elif fn == "claim":   # design: the form is part of the page, not a side panel
+        controls, main, after = "", claim_ask(ctx, form), claim_result(ctx, res)
     elif fn in FORM_PREFIX:
         controls, main = claim_form(ctx, form, fn), module_result(ctx, res, "wbclm", t("wb_fn_" + fn))
     elif fn == "econ":
@@ -1996,11 +2072,12 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
                   f'</span> {html.escape(t("wb_self_fail_note"))}</p>')
     if fn == "case" and isinstance(res["result"], dict):
         journal_case_build(state, res["result"], "build", {k: v for k, v in query.items() if k.startswith("w.")})
-    return frame(ctx, fn, controls, banner + step_hash_line(ctx, res["docs"].get("wbstep")) + main,
-                 case_link(ctx, sid)) + ctx.origins(record_origin)
+    hashed = step_hash_line(ctx, res["docs"].get("wbstep"))
+    steps = main + hashed + after if fn == "claim" else hashed + main   # F5: the phrase comes first
+    return frame(ctx, fn, controls, banner + steps, case_link(ctx, sid)) + ctx.origins(record_origin)
 
 
-FULL = ("case", "catalog", "status")   # design: these pages have no parameter panel; their note sits in the header
+FULL = ("claim", "case", "catalog", "status")   # design: no parameter panel; a note goes to the header
 
 
 def frame(ctx: Ctx, fn: str, controls: str, steps: str, add: str) -> str:
