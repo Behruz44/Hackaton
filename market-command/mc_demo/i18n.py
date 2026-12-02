@@ -73,6 +73,8 @@ S = {
     "ph_limits": ("Итог закрытой независимой оценки системы и границы, за которые её выводы не выходят.",
                   "Tizimni yopiq mustaqil baholash natijasi va uning xulosalari chiqmaydigan chegaralar."),
     "sig_go": ("Разобрать этот товар", "Bu tovarni tahlil qilish"),
+    "econ_kicker": ("Справка по паре", "Juftlik boʻyicha maʼlumotnoma"),
+    "econ_sources": ("Источники справки", "Maʼlumotnoma manbalari"),
     "flag_result": ("Определённый результат", "Aniq natija"),
     "flag_refusal": ("Отказ с объяснением", "Tushuntirishli rad etish"),
     "flag_alarm": ("Тревога", "Xavotir"),

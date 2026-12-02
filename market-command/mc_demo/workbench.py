@@ -1041,6 +1041,44 @@ def _optional_select(param: str, options, current, title: str, ctx: Ctx) -> str:
             f'<select data-param="{param}">{"".join(opts)}</select></label>')
 
 
+def econ_result(ctx: Ctx, res: dict) -> str:
+    """Economist note in the design: the pair and the disclaimer, one panel per section with its claims (text and
+    where it comes from), the note's sources and the full module record, both folded."""
+    t, r = ctx.t, res["result"]
+    if r.get("status") != "ok" or not isinstance(r.get("sections"), list):
+        return module_result(ctx, res, "wbeco", t("wb_fn_econ"))
+    pair = spans(*name(r.get("product_name") or r.get("product") or ""), " ← ",
+                 *name(r.get("input_name") or r.get("input") or ""))
+    intro = (f'<section class="econ-intro"><p class="kicker">{html.escape(t("econ_kicker"))}</p>'
+             f'<p class="econ-pair">{inline(ctx, pair)} <code class="tid">{inline(ctx, code(r["pair_id"]))}</code></p>'
+             f'<p class="note"><strong>{inline(ctx, text_of(r.get("disclaimer") or ""))}</strong></p></section>')
+    out = [intro]
+    for sec in r["sections"]:
+        cards = []
+        for c in sec.get("claims") or []:
+            ids = c.get("sources") or []
+            origin = spans(*text_of(c.get("kind_label") or ""), *([" · "] if ids else []),
+                           *sum(([*([", "] if j else []), Lit(x)] for j, x in enumerate(ids)), []))
+            cards.append(f'<div class="cl">{p(ctx, *text_of(c.get("text") or ""))}{p(ctx, *origin, cls="kd")}</div>')
+        out.append(section(ctx, name(sec.get("title") or ""), f'<div class="claims-doc">{"".join(cards)}</div>',
+                           cls="econ", numbered=True))
+    items = []
+    for src in r.get("sources") or []:
+        when = str(src.get("published") or "")
+        # a bare year is not shown (as in the design): it would be a number without a source; titles carry it
+        when_items = [Lit(when)] if when and not when.isdigit() else []
+        meta = spans(*name(src.get("publisher") or ""), *([" · ", *when_items] if when_items else []))
+        items.append(f'<li><span class="sid">{inline(ctx, [Lit(src["id"])])}</span><span><b>'
+                     f'{inline(ctx, text_of(src.get("title") or ""))}</b><br><span class="kd">{inline(ctx, meta)}</span>'
+                     f'</span></li>')
+    if items:
+        out.append(f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>'
+                   f'{html.escape(t("econ_sources"))}</summary><ol class="srcs">{"".join(items)}</ol></details>')
+    out.append(f'<details class="record"><summary><span class="pm" aria-hidden="true"></span>{html.escape(t("cl_record"))}'
+               f'</summary>{tree(ctx, "wbeco", res["docs"]["wbeco"], r)}</details>')
+    return "".join(out)
+
+
 def econ_form(ctx: Ctx, form: dict) -> str:
     picks = [pick("w.pair", pid, inline(ctx, spans(name(pair["product"]), " ← ", name(pair["input"]))),
                   pid == form["pair"], drop="w.end") for pid, pair in _pairs().items()]
@@ -2099,7 +2137,7 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
     elif fn in FORM_PREFIX:
         controls, main = claim_form(ctx, form, fn), module_result(ctx, res, "wbclm", t("wb_fn_" + fn))
     elif fn == "econ":
-        controls, main = econ_form(ctx, form), module_result(ctx, res, "wbeco", t("wb_fn_econ"))
+        controls, main = econ_form(ctx, form), econ_result(ctx, res)
     elif fn == "ev":
         controls, main = ev_form(ctx, form, res), ev_result(ctx, res)
     elif fn == "case":
