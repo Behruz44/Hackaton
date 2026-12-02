@@ -26,6 +26,7 @@ from mc_mvp.tests.test_evidence_fixtures import (
     reason_codes,
     series,
     val,
+    validate_ev_outputs,  # noqa: F401 - autouse: outputs are schema-checked
 )
 
 ITEMS = {"flour": ("0.648", "0.125"), "energy": ("0.12", "0.2"), "labor": ("0.14", "0.06"),
@@ -157,7 +158,7 @@ T24_ROWS: list[tuple[str | None, ...]] = [("2025-10", "400", "4600", "A"), ("202
                                          ("2026-10", "32", "5800", "B")]
 
 
-def sum_case(rows: list[tuple[str | None, ...]], value: str, tol: str = "0.05", **kw: Any) -> JSON:  # noqa: ANN401
+def sum_case(rows: list[tuple[str | None, ...]], value: str, tol: str = "0.05", **kw: Any) -> JSON:
     return inv_case(rows, value=value, tol=tol, agg="sum_qty", kind="delivery_log", ctype="supply_volume", **kw)
 
 

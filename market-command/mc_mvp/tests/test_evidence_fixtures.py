@@ -1,15 +1,24 @@
-"""Builders of small EV cases for test_evidence_*.py (this file has no tests).
+"""Builders of small EV cases and the result-schema fixture for test_evidence_*.py (this file has no tests).
 
 Numbers are given as strings and converted to Decimal: no binary floats enter a case.
+``validate_ev_outputs`` is an autouse fixture: every test module of EV imports it, so every output of
+``evidence.check_claim`` and ``evidence.check_case`` in those tests is validated against
+``schemas/evidence_result.schema.json``.
 """
 from __future__ import annotations
 
 import copy
 from decimal import Decimal
+from functools import lru_cache
 from typing import TYPE_CHECKING, Any
 
+import jsonschema
+import pytest
+
+from mc_mvp import evidence as ev
+
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Sequence
+    from collections.abc import Callable, Iterator, Sequence
 
 JSON = dict[str, Any]
 
@@ -29,7 +38,7 @@ def doc(  # noqa: PLR0913 - test builder, keyword-only options
         doc_id: str, *, kind: str = "cost_breakdown", date: str = "2026-11-05", issuer: JSON | None = None,
         period: tuple[str, str] | None = ("2025-10", "2026-10"), fields: JSON | None = None,
         series: JSON | None = None, integrity: list[JSON] | None = None, company: str = "X",
-        geography: JSON | None = None, **extra: Any) -> JSON:  # noqa: ANN401 - extra document keys
+        geography: JSON | None = None, **extra: Any) -> JSON:
     d: JSON = {"doc_id": doc_id, "company_id": company, "kind": kind, "date": date, "synthetic": True,
                "issuer": dict(issuer or SUPPLIER), "geography": dict(geography or GEO_X),
                "integrity": integrity or []}
@@ -46,7 +55,7 @@ def doc(  # noqa: PLR0913 - test builder, keyword-only options
 def claim(  # noqa: PLR0913 - test builder, keyword-only options
         claim_id: str, *, ctype: str = "cost_level", op: str = "=", value: str = "0.125", tol: str = "0.005",
           period: tuple[str, str] = ("2025-10", "2026-10"), reqs: list[JSON] | None = None, company: str = "X",
-          statement: str = "X-S1", geography: JSON | None = None, **extra: Any) -> JSON:  # noqa: ANN401
+          statement: str = "X-S1", geography: JSON | None = None, **extra: Any) -> JSON:
     c: JSON = {"claim_id": claim_id, "company_id": company, "statement_id": statement, "type": ctype,
                "text_ru": "…", "geography": dict(geography or GEO_X),
                "metric": {"name": "test_metric", "unit": "ratio", "period": {"from": period[0], "to": period[1]},
@@ -116,3 +125,41 @@ def missing_codes(result: JSON) -> list[str]:
 
 def note_codes(result: JSON) -> list[str]:
     return [n["code"] for n in result["notes"]]
+
+
+# ---------- result schema (contract part, C.6 / C.7)
+
+@lru_cache(maxsize=1)
+def result_validator() -> jsonschema.Draft202012Validator:
+    schema = ev.parse_json(ev.RESULT_SCHEMA_PATH.read_text(encoding="utf-8"))
+    jsonschema.Draft202012Validator.check_schema(schema)
+    return jsonschema.Draft202012Validator(schema)
+
+
+def result_errors(out: object) -> list[str]:
+    """Schema violations of one EV output, as readable lines (empty list: valid)."""
+    errors = sorted(result_validator().iter_errors(out), key=lambda e: list(e.absolute_path))
+    return [f"{'/'.join(map(str, e.absolute_path))}: {e.message}" for e in errors]
+
+
+def assert_valid_result(out: object) -> None:
+    errors = result_errors(out)
+    assert not errors, "; ".join(errors[:20])
+
+
+@pytest.fixture(autouse=True)
+def validate_ev_outputs(monkeypatch: pytest.MonkeyPatch) -> list[JSON]:
+    """Validate every check_claim / check_case output of the test against the result schema."""
+    seen: list[JSON] = []
+
+    def checked(fn: Callable[..., JSON]) -> Callable[..., JSON]:
+        def wrapper(*args: Any, **kwargs: Any) -> JSON:
+            out = fn(*args, **kwargs)
+            assert_valid_result(out)
+            seen.append(out)
+            return out
+        return wrapper
+
+    monkeypatch.setattr(ev, "check_claim", checked(ev.check_claim))
+    monkeypatch.setattr(ev, "check_case", checked(ev.check_case))
+    return seen

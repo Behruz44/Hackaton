@@ -20,6 +20,7 @@ from mc_mvp.tests.test_evidence_fixtures import (
     note_codes,
     reason_codes,
     val,
+    validate_ev_outputs,  # noqa: F401 - autouse: outputs are schema-checked
 )
 
 

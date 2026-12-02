@@ -11,7 +11,16 @@ from typing import Any
 import pytest
 
 from mc_mvp import evidence as ev
-from mc_mvp.tests.test_evidence_fixtures import AUDITOR, JSON, base_case, claim, doc, series, val
+from mc_mvp.tests.test_evidence_fixtures import (
+    AUDITOR,
+    JSON,
+    base_case,
+    claim,
+    doc,
+    series,
+    val,
+    validate_ev_outputs,  # noqa: F401 - autouse: outputs are schema-checked
+)
 
 EV_PATH = Path(ev.__file__)
 

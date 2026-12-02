@@ -6,7 +6,15 @@ from decimal import Decimal
 import pytest
 
 from mc_mvp import evidence as ev
-from mc_mvp.tests.test_evidence_fixtures import JSON, base_case, block, doc, series, val
+from mc_mvp.tests.test_evidence_fixtures import (
+    JSON,
+    base_case,
+    block,
+    doc,
+    series,
+    val,
+    validate_ev_outputs,  # noqa: F401 - autouse: outputs are schema-checked
+)
 
 CHECK = "2026-11-25"
 

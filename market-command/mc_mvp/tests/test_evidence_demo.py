@@ -9,7 +9,13 @@ from typing import TYPE_CHECKING
 import pytest
 
 from mc_mvp import evidence as ev
-from mc_mvp.tests.test_evidence_fixtures import JSON, missing_codes, reason_codes, walk_strings
+from mc_mvp.tests.test_evidence_fixtures import (
+    JSON,
+    missing_codes,
+    reason_codes,
+    validate_ev_outputs,  # noqa: F401 - autouse: outputs are schema-checked
+    walk_strings,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

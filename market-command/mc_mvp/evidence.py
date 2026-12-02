@@ -37,6 +37,7 @@ EV_VERSION = "ev-0.2"
 RULES_VERSION = "ev-rules/0.2"
 CASE_SCHEMA_ID = "mc_mvp.evidence_case/0.2"
 SCHEMA_PATH = Path(__file__).resolve().parent / "schemas" / "evidence_case.schema.json"
+RESULT_SCHEMA_PATH = Path(__file__).resolve().parent / "schemas" / "evidence_result.schema.json"
 ROOT = Path(__file__).resolve().parents[1]
 
 # C.4: precision 28, ROUND_HALF_EVEN; arithmetic errors raise instead of producing NaN or Infinity.
@@ -73,6 +74,12 @@ DEFECT_ORDER = ("bad_period", "dated_before_period_end", "dated_after_check", "i
 
 # Reason codes of decided checks; undecided checks use their null_reason as reason_code (C.6.1).
 WITHIN_CLAIM, OUTSIDE_CLAIM = "within_claim", "outside_claim"
+# Codes that appear only in missing[] (besides null reasons and status reasons).
+OTHER_COST_STRUCTURE, NO_DECISIVE_CHECK = "other_cost_structure", "no_decisive_check"
+# Refusal codes of load_case / check_claim / check_case (errors[].code uses the same set).
+REFUSAL_CODES = ("unreadable", "encoding", "bad_json", "not_decimal", "schema", "bad_date",
+                 "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12",
+                 "unknown_claim", "internal")
 
 # ---------------------------------------------------------------- user-interface texts (RU / UZ)
 
@@ -253,7 +260,7 @@ def _pct(x: object) -> str:
 
 
 def _pp(x: object) -> str:
-    """Tolerance in percentage points: 0.005 -> '0,5 п.п.'."""
+    """Format a tolerance in percentage points for Russian text: 0.005 -> '0,5' followed by the RU unit."""
     with localcontext(_CTX):
         return _ru(_d(x) * _HUNDRED) + " п.п."
 
@@ -1369,12 +1376,12 @@ def _collect_missing(claim: JSON, checks: list[JSON], integrity: dict[str, JSON]
         if text:
             missing.add(reason, *text)
     if any(r["rule"] == "pass_through_bound" for r in claim["required_evidence"]):
-        missing.add("other_cost_structure", "структура остальных затрат за тот же период",
+        missing.add(OTHER_COST_STRUCTURE, "структура остальных затрат за тот же период",
                     "без неё нельзя оценить, объясняют ли рост другие статьи")
     for r in reasons:
         missing.add(r, *STATUS_REASON_MISSING[r])
     if status in ("partially_supported", "insufficient_data") and not missing.items:
-        missing.add("no_decisive_check", "документы, по которым утверждение можно сверить",
+        missing.add(NO_DECISIVE_CHECK, "документы, по которым утверждение можно сверить",
                     "проверки не дали определённого результата")
     return missing.items
 
