@@ -908,6 +908,17 @@ S.update({
     "wb_ev_claim": ("Утверждение", "Tasdiq"),
     "wb_ev_claims": ("Утверждения компании", "Kompaniya tasdiqlari"),
     "wb_ev_company_status": ("Итог по компании", "Kompaniya boʻyicha natija"),
+    "wb_exp_title": ("Объяснения компаний", "Kompaniyalarning tushuntirishlari"),
+    "wb_exp_note": (("Кейс EV с той же парой и тем же окном: что заявили компании и что показала проверка их "
+                     "документов. Статусы EV относятся к документам компаний, а не к вердикту ядра по рынку."),
+                    ("Xuddi shu juftlik va shu oyna boʻyicha EV keysi: kompaniyalar nima deb bayon qilgani va "
+                     "ularning hujjatlarini tekshirish nimani koʻrsatgani. EV holatlari bozor boʻyicha yadro "
+                     "xulosasiga emas, kompaniyalar hujjatlariga tegishli.")),
+    "wb_exp_type": ("Тип объяснения", "Tushuntirish turi"),
+    "wb_exp_said": ("Заявление компании", "Kompaniya bayonoti"),
+    "wb_exp_claims": ("утверждений", "tasdiq"),
+    "wb_exp_statuses": ("Статусы утверждений", "Tasdiqlar holati"),
+    "wb_exp_to_ev": ("Проверить документы", "Hujjatlarni tekshirish"),
     "wb_ev_type": ("Тип", "Turi"),
     "wb_ev_status": ("Статус", "Holati"),
     "wb_ev_reasons": ("Коды причин", "Sabab kodlari"),

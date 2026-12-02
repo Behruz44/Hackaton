@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -117,3 +118,41 @@ def test_case_file_ev_minimal_and_refused_results() -> None:
     _, bundle = case_file.build([{"fn": "evidence.check_claim", "request": {}, "result": {"status": "refused",
                                                                                          "refusal_reason": "нет"}}])
     assert bundle["steps"][0]["status"] == "refused"
+
+
+# ---------- F4 block "company explanations" (contract C.9)
+
+def test_explanations_for_the_demo_pair_and_window() -> None:
+    doc = evidence_view.explanations("bread_flour1", "2025-10", "2026-10")
+    assert doc["schema"] == evidence_view.EXPLANATIONS_SCHEMA
+    [case] = [c for c in doc["cases"] if c["name"] == CASE]
+    assert {c["company_id"]: c["status"] for c in case["companies"]} == EXPECTED
+    assert case["claims_count"] == sum(c["claims_count"] for c in case["companies"]) == 6
+    a = case["companies"][0]
+    assert [s["statement_id"] for s in a["statements"]] == ["A-S1"]
+    assert [c["claim_id"] for c in a["claims"]] == ["A-C1", "A-C2"]
+    assert all(not isinstance(x, (Decimal, float)) for x in _leaves(doc))
+
+
+@pytest.mark.parametrize(("pair", "start", "end"), [("bread_flour1", "2025-11", "2026-10"),
+                                                    ("bread_flour1", "2025-10", "2026-09"),
+                                                    ("other_pair", "2025-10", "2026-10")])
+def test_explanations_need_the_same_pair_and_window(pair: str, start: str, end: str) -> None:
+    assert evidence_view.explanations(pair, start, end)["cases"] == []
+
+
+def test_explanations_skip_refused_and_include_uploaded(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Uploaded cases count too; a case refused at load is left out (temporary folder inside the project)."""
+    folder = evidence_view.ROOT / "demo" / "ev_cases_test_view_tmp"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    try:
+        src = json.loads((evidence_view.ROOT / CASE_PATH).read_text(encoding="utf-8"))
+        monkeypatch.setattr(evidence_view, "UPLOAD_DIR", folder)
+        (folder / "copy_case.json").write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
+        broken = dict(src, claims=[dict(src["claims"][0], statement_id="NOPE")])
+        (folder / "broken_case.json").write_text(json.dumps(broken, ensure_ascii=False), encoding="utf-8")
+        names = [c["name"] for c in evidence_view.explanations("bread_flour1", "2025-10", "2026-10")["cases"]]
+        assert names == [CASE, "copy_case"]
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)

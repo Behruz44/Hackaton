@@ -216,3 +216,68 @@ def view(sel: Selection) -> JSON:
             "company": sel.company,
             "claim": sel.claim, "company_status": status_of[sel.company], "claims": claims,
             "company_rule_ru": summary["company_rule_ru"], "result": result}
+
+
+# ---------------------------------------------------------------- F4 block "company explanations" (contract C.9)
+
+EXPLANATIONS_SCHEMA = "mc_mvp.evidence_explanations/0.1"
+
+
+@lru_cache(maxsize=16)
+def _summary(path: str, mtime_ns: int, size: int) -> JSON:
+    del mtime_ns, size          # cache key only, as in _load
+    loaded = evidence.load_case(ROOT / path)
+    out: JSON = plain(evidence.check_case(loaded)) if loaded.get("status") == "loaded" else plain(loaded)
+    return out
+
+
+def summary(case: CaseFile) -> JSON:
+    """evidence.check_case of a whitelisted case as plain JSON (cached by modification time and size)."""
+    try:
+        st = (ROOT / case.path).stat()
+    except OSError:
+        return {"status": "refused"}
+    return _summary(case.path, st.st_mtime_ns, st.st_size)
+
+
+def _matches(case: JSON, pair_id: str, start: str, end: str) -> bool:
+    mc = case.get("market_context") or {}
+    return bool(mc.get("pair_id") == pair_id and mc.get("window") == {"start": start, "end": end})
+
+
+def _company_block(case: JSON, comp: JSON, results: list[JSON], status: JSON) -> JSON:
+    cid = comp["company_id"]
+    statements = [{"statement_id": s["statement_id"], "date": s["date"], "text_ru": s["text_ru"]}
+                  for s in case["statements"] if s["company_id"] == cid]
+    claims = [{"claim_id": r["claim_id"], "type": r["type"], "status": r["status"],
+               "status_label_ru": r["status_label_ru"], "status_label_uz": r["status_label_uz"]}
+              for r in results if r["company_id"] == cid]
+    return {"company_id": cid, "name_ru": comp["name_ru"], "explanation_type": comp.get("explanation_type"),
+            "statements": statements, "claims_count": len(claims), "claims": claims, "status": status["status"],
+            "status_label_ru": status["status_label_ru"], "status_label_uz": status["status_label_uz"]}
+
+
+def explanations(pair_id: str, start: str, end: str) -> JSON:
+    """Company explanations for the F4 page (contract C.9).
+
+    Every accepted whitelisted case whose market_context has this pair and exactly this window, with each company's
+    statements, claim statuses and EV company status. A case that is refused at load or at check is left out:
+    its market context cannot be trusted.
+    """
+    cases: list[JSON] = []
+    for cf in case_files():
+        loaded = load(cf)
+        if loaded.get("status") != "loaded" or not _matches(loaded["case"], pair_id, start, end):
+            continue
+        summ = summary(cf)
+        if summ.get("status") != "checked":
+            continue
+        case = plain(loaded["case"])
+        status_of = {c["company_id"]: c for c in summ["companies"]}
+        comps = [_company_block(case, comp, summ["results"], status_of[comp["company_id"]])
+                 for comp in case["companies"] if comp["company_id"] in status_of]
+        cases.append({"name": cf.name, "path": cf.path, "kind": cf.kind, "case_id": case["case_id"],
+                      "synthetic": case["synthetic"], "synthetic_note_ru": case.get("synthetic_note_ru"),
+                      "claims_count": sum(c["claims_count"] for c in comps), "companies": comps})
+    return {"schema": EXPLANATIONS_SCHEMA, "pair_id": pair_id, "window": {"start": start, "end": end},
+            "company_rule_ru": evidence.COMPANY_RULE_RU, "cases": cases}

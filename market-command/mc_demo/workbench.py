@@ -454,6 +454,7 @@ def compute(state: State, form: dict) -> dict:
                     out["checked"] = Checked(None, error="; ".join(exc.problems), stage="assemble")
         doc = {k: v for k, v in r.items() if k != "output"}
         out["result"], out["docs"]["wbinv"] = r, doc
+        out["docs"]["wbexp"] = evidence_view.explanations(form["pair"], start, form["end"])   # EV contract C.9
     elif fn == "catalog":
         series = wb.call("F1", "list_series")
         pairs = wb.call("F1", "pairs_checked") if wb.module("F1") is not None and \
@@ -971,13 +972,14 @@ def inv_result(state: State, ctx: Ctx, form: dict, res: dict) -> str:
     ], "inlinekv")
     parts.append(f'<section class="panel wbhead"><p class="big"><span class="badge real">{html.escape(t("real_badge"))}'
                  f'</span> {html.escape(t("wb_inv_lead"))}</p>{head}{claim_link(ctx, pair, w)}</section>')
+    explained = explanations_block(ctx, res["docs"].get("wbexp"))
     if r["status"] != "ok":
         parts.insert(0, refusal_hero(ctx, r))
         if r.get("entered_changes"):
             parts.append(entered_block(ctx, r, key, doc))
         if r.get("observed_changes"):
             parts.append(observed_block(ctx, r, key, doc))
-        return "".join(parts)
+        return "".join(parts) + explained
     v = ctx.v
     vd = r["verdict"]
     from .verdicts import hero, verdict_details
@@ -1001,10 +1003,55 @@ def inv_result(state: State, ctx: Ctx, form: dict, res: dict) -> str:
     parts.append(section(ctx, t("wb_alive_title"), p(ctx, t("wb_alive"), ": ", alive, ". ", t("wb_alive_note")),
                          numbered=True))
     parts.append(plan_block(ctx, r, key, doc))
+    parts.append(explained)
     record = verdict_details(ctx, vd)
     parts.append(f'<details class="record"><summary>{html.escape(t("real_record_title"))}</summary>{record}</details>')
     parts.append(section(ctx, t("wb_limits"), ul(ctx, [name(x) for x in r["limits"]]), cls="reallimits"))
     return "".join(parts)
+
+
+def _explanation_row(ctx: Ctx, doc: dict, case: dict, ci: int, k: int) -> list:
+    """One company of the F4 block: its statements, claims with EV statuses and the company status."""
+    comp, base = case["companies"][k], f"cases.{ci}.companies.{k}"
+    said: list = []
+    for s in comp["statements"]:
+        said += [*([" "] if said else []), Code(s["statement_id"]), " ", Date(s["date"]), ": ", *text_of(s["text_ru"])]
+    claims: list = []
+    for c in comp["claims"]:
+        claims += [*(["; "] if claims else []), Code(c["claim_id"]), " — ", *_ev_text(ctx, c, "status_label")]
+    return [spans(Code(comp["company_id"]), " ", *name(comp["name_ru"])),
+            [Code(comp["explanation_type"])] if comp["explanation_type"] else spans("—"), said or spans("—"),
+            _num(ctx, "wbexp", doc, f"{base}.claims_count", ctx.t("wb_exp_claims")), claims or spans("—"),
+            _ev_text(ctx, comp, "status_label")]
+
+
+def _explanation_links(ctx: Ctx, case: dict) -> str:
+    """Links to the EV screen with this case and company chosen (plain GET links, whitelisted parameters)."""
+    links = []
+    for comp in case["companies"]:
+        href = wb_href(ctx, **{"w.fn": "ev", "w.e.case": case["name"], "w.e.co": comp["company_id"]})
+        links.append(f'<a class="go" data-go="ev" href="{href}">{html.escape(ctx.t("wb_exp_to_ev"))} '
+                     f'{inline(ctx, [Code(comp["company_id"])])}</a>')
+    return f'<p>{" ".join(links)}</p>'
+
+
+def explanations_block(ctx: Ctx, doc: dict | None) -> str:
+    """F4 block "company explanations" (EV contract C.9): shown only when a whitelisted EV case has this page's
+    pair and window in its market_context; per company: statements, EV statuses, link to the EV screen."""
+    if not doc or not doc["cases"]:
+        return ""
+    t, out = ctx.t, []
+    for ci, case in enumerate(doc["cases"]):
+        head = spans(t("wb_ev_case"), " ", *name(case["name"]), ": ",
+                     _num(ctx, "wbexp", doc, f"cases.{ci}.claims_count", t("wb_exp_claims")), " ", t("wb_exp_claims"))
+        rows = [_explanation_row(ctx, doc, case, ci, k) for k in range(len(case["companies"]))]
+        header = [t("wb_ev_company"), t("wb_exp_type"), t("wb_exp_said"), t("wb_exp_claims"), t("wb_exp_statuses"),
+                  t("wb_ev_company_status")]
+        syn = plaque(ctx, "synthetic", *text_of(case["synthetic_note_ru"])) if case["synthetic"] else ""
+        out.append(syn + p(ctx, *head) + table(ctx, header, rows, numeric=(3,), cls="data")
+                   + _explanation_links(ctx, case))
+    return section(ctx, t("wb_exp_title"), p(ctx, t("wb_exp_note"), cls="note") + "".join(out)
+                   + p(ctx, *text_of(doc["company_rule_ru"]), cls="note"))
 
 
 def claim_link(ctx: Ctx, pair: dict, w: dict) -> str:
