@@ -33,7 +33,7 @@ EASE = "cubic-bezier(.23,1,.32,1)"        # strong ease-out: entry and response
 # here onto the design tokens inside .demo only.
 DEMO_TOKENS = (".demo{--panel:var(--surface);--line:var(--border3);--ink:var(--text);--ink2:var(--text2);"
                "--lapis:var(--primary);--turq:var(--primary);--turq-ink:var(--primary-text);--saff:var(--warning);"
-               "--on-hero:#ffffff;--on-hero2:var(--on-ink2)}")
+               "--on-hero:var(--text);--on-hero2:var(--text2)}")   # result tiles are light in the design
 
 DEMO_CSS = """
 .demo{max-width:none;margin:0 auto;padding:var(--s5) 0 2rem}
@@ -44,8 +44,8 @@ DEMO_CSS = """
 .dsteps a .dn{flex:none;width:.8rem;height:.8rem;border-radius:50%;border:3px solid var(--turq);background:transparent}
 .dsteps a.done{border-color:var(--turq);color:var(--ink)}
 .dsteps a.done .dn{background:var(--turq)}
-.dsteps a.on{background:var(--lapis);border-color:var(--lapis);color:#f6f1e7}
-.dsteps a.on .dn{border-color:#f6f1e7;background:#f0b243}
+.dsteps a.on{background:var(--lapis);border-color:var(--lapis);color:#ffffff}
+.dsteps a.on .dn{border-color:#ffffff;background:#f0b243}
 .dsteps a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .dlead .eyebrow{margin:0 0 .3rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--turq-ink);
  font-size:clamp(.85rem,1vw,1.1rem)}
@@ -115,7 +115,7 @@ details.dmore summary{cursor:pointer;font-weight:700;color:var(--turq-ink)}
 .dgo>:first-child{margin-left:auto}
 .dgo a.go{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;border-radius:3px;font-weight:800;
  font-size:clamp(1.05rem,1.35vw,1.5rem);text-decoration:none;min-height:3.6rem}
-.dgo a.dnext{background:var(--lapis);color:#f6f1e7;border:3px solid var(--lapis)}
+.dgo a.dnext{background:var(--lapis);color:#ffffff;border:3px solid var(--lapis)}
 .dgo a.dprev{background:transparent;color:var(--ink);border:3px solid var(--line)}
 .dgo.dexport{margin-top:.4rem}
 .dgo.dexport>:first-child{margin-left:0}
@@ -133,7 +133,12 @@ details.dmore summary{cursor:pointer;font-weight:700;color:var(--turq-ink)}
  .dgo a.go:active{transform:scale(.97)}}
 @media (forced-colors:active){.dsteps a.on{outline:3px solid Highlight}.dtile,.dset{border:2px solid CanvasText}}
 """
-CSS = APP_CSS + DEMO_TOKENS + DEMO_CSS
+# Projector width 1024x768: the design keeps the parameter panel beside the result down to 980px, which leaves
+# the result too narrow next to the side menu (horizontal scroll); below 1180px the panel goes above the result.
+LAYOUT_CSS = ("@media (max-width:1180px){.inv{grid-template-columns:minmax(0,1fr)}}"
+              # nested record trees: one column, so a value is never squeezed into a sliver (no page scroll)
+              "dl.kv.tree dl.kv.tree{grid-template-columns:minmax(0,1fr);gap:0}")
+CSS = APP_CSS + LAYOUT_CSS + DEMO_TOKENS + DEMO_CSS
 
 SCRIPT = (STATIC / "app.js").read_text(encoding="utf-8")
 
