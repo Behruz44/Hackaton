@@ -159,3 +159,15 @@ def test_refused_parameters(jstate: State, query: dict[str, str]):
 def test_statement_parameters_only_on_their_function(jstate: State):
     code, *_ = respond(jstate, target({"w.fn": "ai", "w.s.demo": "A-S1"}))
     assert code == 400
+
+
+def test_demo_statement_language_tag_maps_to_screen_language(monkeypatch):
+    idx = ais_input.ai_demo.index()
+    uz = [{**idx["statements"][0], "statement_id": "U-S1", "language": "uz-Latn"}]
+    monkeypatch.setattr(ais_input.ai_demo, "index", lambda: {**idx, "statements": idx["statements"] + uz})
+    demos = ais_input.demo_statements()
+    assert demos["U-S1"]["lang"] == "uz"
+    assert {d["lang"] for k, d in demos.items() if k != "U-S1"} == {"ru"}
+    f = ais_input.parse({"w.s.demo": "U-S1"}, "ais")
+    assert f is not None
+    assert f["lang"] == "uz"

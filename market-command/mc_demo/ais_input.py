@@ -38,7 +38,8 @@ def _refuse(message: str) -> NoReturn:
 def demo_statements() -> dict[str, Json]:
     """Demo statements by id: {id: {text, company_id, lang}} (fictional texts of the EV demo case)."""
     return {s["statement_id"]: {"text": ai_demo.read_text(s["file"]), "company_id": s.get("company_id"),
-                                "lang": s.get("language", "ru")} for s in ai_demo.index()["statements"]}
+                                "lang": "uz" if str(s.get("language", "ru")).startswith("uz") else "ru"}
+            for s in ai_demo.index()["statements"]}
 
 
 def _choices(f: Json) -> None:
