@@ -1,7 +1,7 @@
 """End-to-end chain in the product for companies A, B and C, over HTTP, without network.
 
-signal (overview row of the pair) → «Почему изменилась цена» (F4) with «Объяснения компаний» → «Проверить
-утверждение» (F5, link from F4) → «Проверить документы» (EV, link from the F4 block) → «Дело» (F7).
+signal (overview row of the pair) → 'Why the price changed' (F4) with 'Company explanations' → 'Check a
+claim' (F5, link from F4) → 'Check documents' (EV, link from the F4 block) → 'Case file' (F7).
 
 Checked: EV statuses and reason codes on the pages, journal entries (function, params, result sha256) and the EV
 section of the case file and its report. Each company runs on its own server with its own journal.
@@ -100,13 +100,13 @@ def test_chain_signal_to_case(server: tuple[State, Any], company: str) -> None: 
     company_status, claims = CHAIN[company]
     adds: list[str] = []
 
-    # 1. signal: overview row of the pair → «Исследовать эту пару»
+    # 1. signal: overview row of the pair → 'Investigate this pair'
     overview = ok(get, "/?screen=workbench&w.fn=overview")
     assert '<tr data-pair="bread_flour1"' in overview
     f4 = link(overview, "inv", ' data-pair="bread_flour1"')
     assert wq(f4) == {"w.fn": "inv", "w.pair": "bread_flour1", "w.len": "12", "w.end": "2026-10"}
 
-    # 2. «Почему изменилась цена» (F4) with the block «Объяснения компаний»
+    # 2. 'Why the price changed' (F4) with the block 'Company explanations'
     inv = ok(get, f4)
     assert "Объяснения компаний" in inv
     doc = evidence_view.explanations("bread_flour1", "2025-10", "2026-10")
@@ -116,13 +116,13 @@ def test_chain_signal_to_case(server: tuple[State, Any], company: str) -> None: 
     assert {c["claim_id"]: c["status"] for c in comp["claims"]} == {k: v[0] for k, v in claims.items()}
     adds.append(link(inv, "case-add"))
 
-    # 3. «Проверить утверждение» (F5) from F4: the specialist completes direction, magnitude and unit
+    # 3. 'Check a claim' (F5) from F4: the specialist completes direction, magnitude and unit
     f5 = link(inv, "claim") + "&w.c.direction=up&w.c.magnitude=10&w.c.unit=percent"
     claim_page = ok(get, f5)
     assert re.search(r'<div class="hero (result|refusal|alarm)', claim_page)
     adds.append(link(claim_page, "case-add"))
 
-    # 4. «Проверить документы» (EV) from the F4 block: case and company chosen; every claim of the company
+    # 4. 'Check documents' (EV) from the F4 block: case and company chosen; every claim of the company
     ev_href = next(h for h in (html.unescape(x) for x in re.findall(r'<a class="go" data-go="ev" href="([^"]+)"', inv))
                    if wq(h).get("w.e.co") == company)
     assert wq(ev_href) == {"w.fn": "ev", "w.e.case": CASE, "w.e.co": company}
@@ -138,7 +138,7 @@ def test_chain_signal_to_case(server: tuple[State, Any], company: str) -> None: 
             assert f"<code>{code}</code>" in body
         adds.append(link(body, "case-add"))
 
-    # 5. «Дело»: every step added by plain links; the case is built from this server's journal only
+    # 5. 'Case file': every step added by plain links; the case is built from this server's journal only
     for add in adds:
         ok(get, add)
     code, _, raw = get("/case.json")
