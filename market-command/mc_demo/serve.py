@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import io
 import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -25,7 +26,8 @@ from .views import SCREENS, State, origin_view, render
 HOST = "127.0.0.1"      # адрес не настраивается: сервер не слушает внешние интерфейсы
 MAX_TARGET = 4000       # длина строки запроса (текст утверждения до 500 знаков в кодировке адреса — до 3000)
 MAX_PARAMS = 24
-LONG_PARAMS = {"w.c.text": 2000}   # параметры длиннее 200 знаков; предел 500 знаков проверяет белый список формы (400)
+# parameters longer than 200 characters; the 500-character limit of the text is checked by the form whitelist (400)
+LONG_PARAMS = {"w.c.text": 2000, "w.am.text": 600}
 FONT_DIR = Path(__file__).resolve().parent / "static" / "fonts"
 JOURNAL = Path(__file__).resolve().parents[1] / "demo" / "journal" / "runs.jsonl"   # локальный файл, в git не попадает
 FONT_PATH = re.compile(r"/static/fonts/([a-z0-9-]+\.woff2)")
@@ -160,6 +162,10 @@ def make_server(state: State, port: int, quiet: bool = False) -> ThreadingHTTPSe
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Russian status lines must print when stdout is a pipe with a legacy code page (Windows cp1252)
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(prog="python -m mc_demo.serve", description="Рабочее место аналитика MARKET COMMAND")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--data", type=Path, default=None, help="каталог данных мониторинга (по умолчанию demo/sample)")
@@ -173,10 +179,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--journal", type=Path, default=JOURNAL,
                     help="журнал запусков функций рабочего места, JSON Lines (по умолчанию demo/journal/runs.jsonl)")
     ap.add_argument("--no-journal", action="store_true", help="не вести журнал запусков")
+    ap.add_argument("--ai-docs", type=Path, default=None,
+                    help="папка входящих документов для проверки (txt, pdf с текстовым слоем); по умолчанию "
+                         "демонстрационные документы data/ai_demo_docs")
+    ap.add_argument("--ai-live", action="store_true",
+                    help="разрешить режим live: извлечение полей вызовом claude -p на этой машине")
     args = ap.parse_args(argv)
     try:
         state = State(args.data, args.cases, signals_path=args.signals, claims_paths=tuple(args.claims),
-                      journal_path=None if args.no_journal else args.journal)
+                      journal_path=None if args.no_journal else args.journal, ai_docs=args.ai_docs,
+                      ai_live=args.ai_live)
     except (CaseError, OSError, ValueError) as exc:
         print(f"mc_demo: запуск невозможен: {exc}", file=sys.stderr)
         return 2
@@ -192,6 +204,8 @@ def main(argv: list[str] | None = None) -> int:
     journal_start(state)   # F9: запись о запуске (версии, итог самопроверки) — до первого запроса
     if state.journal is not None:
         print(f"mc_demo: журнал запусков: {state.journal.path}", flush=True)
+    print(f"mc_demo: папка входящих документов: {state.ai_inbox.directory}; режим live "
+          f"{'разрешён' if state.ai_live else 'выключен'}", flush=True)
     if state.monitor is None:
         print(f"mc_demo: данные мониторинга не прочитаны: {state.monitor_error}", file=sys.stderr)
     for f in state.signals:

@@ -19,6 +19,7 @@ import argparse
 import copy
 import csv
 import hashlib
+import html
 import itertools
 import json
 import re
@@ -29,6 +30,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
+from mc_ai.screen import ScreenError
 from mc_contracts.hashing import content_hash
 from mc_mvp import evidence_view
 from mc_mvp.provenance import sha256_obj
@@ -58,6 +60,53 @@ NUMBER_CELL = re.compile(r"-?\d+(?:\.\d+)?")
 
 
 CODE_RE = re.compile(r"(?s)(<code\b[^>]*>).*?(</code>)")
+
+
+# Quote of a document (mc_ai, EV "check documents" screen): the element carries the sha256 of the document text and
+# the place of the fragment; digits inside are allowed only when the shown text is the document text at that place.
+QUOTE_RE = re.compile(r'(?s)<(span|q|blockquote|pre)\b([^>]*\bclass="(?:[^"]*\s)?quote(?:\s[^"]*)?"[^>]*)>(.*?)</\1>')
+QUOTE_ATTR = re.compile(r'\b(data-doc|data-at|data-len)="([^"]*)"')
+
+
+def check_quotes(text: str, documents: dict[str, str]) -> tuple[str, list[str]]:
+    """Check every quote element against the document text; return the text with quote contents removed and problems.
+
+    `documents` maps the sha256 of a document text to the text, read from disk by the check itself.
+    """
+    problems: list[str] = []
+
+    def one(m: re.Match[str]) -> str:
+        attrs = dict(QUOTE_ATTR.findall(m.group(2)))
+        inner = m.group(3)
+        shown = html.unescape(inner)
+        doc, at, size = attrs.get("data-doc", ""), attrs.get("data-at", ""), attrs.get("data-len", "")
+        if "<" in inner:
+            problems.append(f"в цитате разметка: {shown[:60]!r}")
+        elif not (re.fullmatch(r"[0-9a-f]{64}", doc) and at.isdigit() and size.isdigit()):
+            problems.append(f"цитата без атрибутов документа и позиции: {shown[:60]!r}")
+        elif doc not in documents:
+            problems.append(f"цитата из неизвестного документа {doc[:12]}: {shown[:60]!r}")
+        elif documents[doc][int(at):int(at) + int(size)] != shown or len(shown) != int(size):
+            problems.append(f"цитата не совпадает с документом {doc[:12]} в позиции {at}+{size}: {shown[:60]!r}")
+        return f"<{m.group(1)}{m.group(2)}></{m.group(1)}>"
+
+    return QUOTE_RE.sub(one, text), problems
+
+
+def document_texts(state: State) -> dict[str, str]:
+    """Texts of the documents of the operator's inbox, read and extracted again: {sha256 of the text: text}."""
+    out: dict[str, str] = {}
+    inbox = getattr(state, "ai_inbox", None)
+    if inbox is None:
+        return out
+    for f in inbox.files():
+        try:
+            doc = inbox.read(f)
+        except ScreenError:
+            continue
+        out[hashlib.sha256(doc["text"].encode("utf-8")).hexdigest()] = doc["text"]
+    return out
+
 
 
 def external_addresses(text: str) -> list[str]:
@@ -99,6 +148,7 @@ class Sources:
         self.codes: set[str] = set(FIXED_CODES) | set(MEASUREMENT_IDS) | set(state.cases)
         self.dates: set[str] = set()
         self.csv: dict[str, tuple[list[str], list[list[str]]]] = {}
+        self.texts: dict[str, str] = document_texts(state)   # quotes: document texts by sha256
         self.json: dict[str, object] = {}
         m = state.monitor
         if m is not None:
@@ -223,6 +273,7 @@ class Sources:
 
 def check_fragment(text: str, bundles: list[dict], sources: Sources) -> dict:
     """Сверяет фрагмент с пакетами и файлами. Если пакетов несколько, число обязано сойтись хотя бы с одним."""
+    text, quote_problems = check_quotes(text, sources.texts)
     scan = scan_html(SCRIPT_RE.sub("", text))
     indexes = [{r["id"]: r for r in b["records"]} for b in bundles]
     ids = set().union(*(identifier_strings(b) for b in bundles)) if bundles else set()
@@ -233,7 +284,7 @@ def check_fragment(text: str, bundles: list[dict], sources: Sources) -> dict:
             if r["type"] == "observation":
                 ids |= {r["entity"]["product"], r["source"]["name"], r["source"]["ref"]}
                 ids |= {x for x in (r.get("raw_ref") or {}).values() if isinstance(x, str)}
-    problems: list[str] = []
+    problems: list[str] = list(quote_problems)
     for n in scan["traced"]:
         tags = [x for x in n["sources"] if x]
         if not tags or not n["shown"]:
@@ -370,6 +421,14 @@ REJECTED = (
     "/view/workbench?w.fn=ev&w.e.case=nope", "/view/workbench?w.fn=ev&w.e.case=..%2F..%2Fetc",
     "/view/workbench?w.fn=ev&w.e.co=Z", "/view/workbench?w.fn=ev&w.e.claim=Z-C9",
     "/view/workbench?w.fn=ev&w.e.co=A&w.e.claim=B-C1", "/view/workbench?w.fn=ev&w.e.co=%3Cscript%3E",
+    # AI document input: a file name only from the inbox listing, live mode only with the operator flag
+    "/view/workbench?w.fn=ai&w.a.doc=..%2F..%2Fetc%2Fpasswd", "/view/workbench?w.fn=ai&w.a.doc=index.json",
+    "/view/workbench?w.fn=ai&w.a.doc=A-S1.txt", "/view/workbench?w.fn=ai&w.a.doc=nope.txt",
+    "/view/workbench?w.fn=ai&w.a.doc=C%3A%2FWindows%2Fwin.ini", "/view/workbench?w.fn=ai&w.a.mode=live",
+    "/view/workbench?w.fn=ai&w.a.mode=auto", "/view/workbench?w.fn=ai&w.a.doc=A-D2.txt&w.a.rej=99",
+    "/view/workbench?w.fn=ai&w.a.rej=x", "/view/workbench?w.fn=ai&w.a.ok=yes", "/view/workbench?w.fn=ai&w.a.kind=poem",
+    "/view/workbench?w.fn=ai&w.am.text=date%3D1", "/view/workbench?w.fn=ev&w.a.doc=A-D2.txt",
+    "/view/workbench?w.fn=ai&w.a.path=%2Fetc",
 )
 NOT_FOUND = ("/view/unknown", "/../etc/passwd", "/view/../../etc/passwd", "/demo/cases/conduct/case.json",
              "/view/investigation/extra", "/favicon.ico")
@@ -420,6 +479,7 @@ def workbench_queries(state: State) -> list[tuple[str, dict[str, str]]]:
                            "w.margin0": "0.2", "w.margin1": "0.3"}),
             ("workbench", {"w.margin": "1", "w.margin0": "0.2", "w.margin1": "1.5"})]
     out += ev_queries()
+    out += ai_queries()
     return out
 
 
@@ -430,6 +490,22 @@ def ev_queries() -> list[tuple[str, dict[str, str]]]:
         for comp in evidence_view.companies(evidence_view.load(case)):
             out += [("workbench", {"w.fn": "ev", "w.e.case": case.name, "w.e.co": comp["company_id"],
                                    "w.e.claim": claim, "lang": lang}) for claim in comp["claims"] for lang in LANGS]
+    return out
+
+
+def ai_queries() -> list[tuple[str, dict[str, str]]]:
+    """AI document input states without the model: every inbox document proposed from the recorded answer and
+    confirmed for EV, one specialist rejection and the manual mode, in both languages."""
+    out = [("workbench", {"w.fn": "ai", "lang": lang}) for lang in LANGS]
+    for name in ("A-D1.txt", "A-D2.txt", "A-D3.txt", "B-D2.txt", "B-D3.txt", "C-D2.txt"):
+        for lang in LANGS:
+            out += [("workbench", {"w.fn": "ai", "w.a.doc": name, "lang": lang}),
+                    ("workbench", {"w.fn": "ai", "w.a.doc": name, "w.a.ok": "1", "lang": lang})]
+    out += [("workbench", {"w.fn": "ai", "w.a.doc": "A-D3.txt", "w.a.rej": "0,2", "w.a.ok": "1"}),
+            ("workbench", {"w.fn": "ai", "w.a.doc": "A-D2.txt", "w.a.mode": "manual"}),
+            ("workbench", {"w.fn": "ai", "w.a.doc": "A-D2.txt", "w.a.mode": "manual",
+                           "w.am.text": ("date = 2026-11-06 | Дата составления реестра: 06.11.2026; "
+                                         "issuer.type = counterparty")})]
     return out
 
 

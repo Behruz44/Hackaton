@@ -29,10 +29,57 @@ document text ──► Extractor ──► proposed fields {path, value, unit, 
 | `mc_ai/prompt.py` | model prompts and the answer schema; `PROMPT_VERSION` |
 | `mc_ai/pipeline.py` | interface function: `propose` → `confirm` → `check` |
 | `mc_ai/record.py` | `python -m mc_ai.record`: records real model answers for the demo documents |
-| `mc_ai/screen.py` | functions for the "check documents" screen: `read_document` (text or PDF), `propose` (live / recorded / manual), `confirm_and_check`; flat journal params (mode, model, doc_sha256, answer_sha256, fallback) |
+| `mc_ai/screen.py` | logic of the AI document input (M3): `Inbox` (operator folder), `read_document` (text or PDF), `document_meta`, `parse_manual`, `propose` (recorded / manual / live with the operator flag), `confirm_and_check`; flat journal params |
 | `mc_ai/pdftext.py` | text layer of a PDF, standard library only (Flate streams, object streams, ToUnicode CMaps); scans are refused with `no_text_layer` |
 | `mc_ai/bench.py` | `python -m mc_ai.bench`: live mode timing and timeout probe; results in `docs/ai/LIVE_MODE.md` |
 | `mc_ai/demo.py`, `data/ai_demo_docs/` | texts of documents and statements of companies A/B/C (fictional data; B-D2 and C-D2 are in Uzbek, Latin script) |
+
+## In the product: AI document input (M3)
+
+Workbench function `AI` ("document to check (AI)" in the interface, `wb_fn_ai`), right after `EV` in the menu.
+
+Code in three layers, so a redesign of the screen changes only the markup:
+- `mc_ai/screen.py`: inbox, document reading, proposal, confirmation and EV check, journal params;
+- `mc_demo/ai_input.py`: request parameters (`parse`) and the screen document (`compute`), JSON types only;
+- `mc_demo/workbench.py`: markup only (`ai_form`, `ai_result`, `ai_quote`).
+
+- **Documents come from the operator's inbox folder**: `python -m mc_demo.serve --ai-docs <folder>` (default: the
+  demo documents `data/ai_demo_docs`). The server stays GET-only with whitelisted parameters. The browser sends
+  only a file name (`w.a.doc`), and that name must be in the listing of the folder: plain `.txt` / `.pdf` files
+  directly in the folder; no subfolders, links, paths or `..`. A file the folder index (`index.json`) does not
+  describe needs a company (`w.a.co`) and a document kind (`w.a.kind`) chosen from lists.
+- **Modes** (`w.a.mode`): `recorded` (default), `manual` (`w.am.text`: `path = value | quote; ...`, quote
+  optional), and `live` only when the operator starts the server with `--ai-live`. Without the flag the live
+  button is not shown and `w.a.mode=live` is refused with 400. A live proposal is made once per document text and
+  metadata in the server process; page reloads reuse it.
+- **Proposal on screen:** accepted fields with value and quote, fields rejected by the rules with reason code and
+  text, warnings. The specialist rejects or restores fields (`w.a.rej`: numbers of accepted fields) and confirms
+  (`w.a.ok=1`). The confirmed document replaces the document with the same doc_id in the EV demo case;
+  `evidence.check_claim` runs on the claims of its company and the screen shows status, status reasons and
+  missing items per claim.
+- **Journal** (`demo/journal/runs.jsonl`, function `AI`): `mode`, `live_allowed` (the operator flag), `source`,
+  `model`, `prompt_version`, `doc_id`, `file`, `doc_sha256` (document text), `file_sha256` (file),
+  `answer_sha256` (verbatim model answer, or canonical JSON of manual input), `fallback`, counts, and after
+  confirmation `ready_for_ev`, `rejected_by_specialist` and `statuses`.
+
+### Quote markup and its check
+
+A quote of a document on a page is an element with class `quote` carrying the sha256 of the document text and
+the place of the fragment:
+
+```
+<span class="quote" data-doc="<sha256 of the text>" data-at="<start>" data-len="<length>">verbatim fragment</span>
+```
+
+- `start` and `length` are 0-based character offsets (Unicode code points) in the text that
+  `mc_ai.screen.read_document` returns (UTF-8, LF line endings; for a PDF, the extracted text layer).
+  `mc_ai.textcheck.quote_span` finds them: the quote matches the text after whitespace normalization, and the
+  span covers the source characters verbatim. The whole document text is shown the same way (`<pre class="quote">`).
+- `mc_demo.check` (`check_quotes`, called by `check_fragment`) reads every inbox document again, extracts its
+  text and keys it by sha256. Digits inside a quote element are allowed only when the shown text equals
+  `text[start:start + length]` of that document. Otherwise there is a violation: a quote without the three
+  attributes, an unknown document, a different text at that place (for example a changed digit), or markup
+  inside the quote. Tests: `mc_demo/tests/test_workbench_ai.py`.
 
 ## Claude Code CLI call (final command)
 
