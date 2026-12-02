@@ -1,0 +1,125 @@
+{
+  "stream": "w2",
+  "task": "третья итерация, часть C: прогоны ядра на devsim-0.2.0 и пробная оценка нового закрытого комплекта",
+  "status": "подготовка; ядро не заморожено, пороги не зафиксированы; пробная оценка — не финальная, PASS/FAIL не выносится",
+  "where": {
+    "integration_head": "0ac46019c50879b02862639f9872510d6013c566",
+    "mc_core_git_tree": "73204f50a915e6c26109e508d97a2daa3577ec6a"
+  },
+  "code_changes": "mc_devsim в части C не менялся; дополнительные строки отчёта собраны внешним сценарием сборки (вне репозитория) из отчёта оценщика",
+  "checks": [
+    {
+      "what": "1. учебный набор 600 на ядре",
+      "commands": [
+        "python -m mc_core.batch data/devset/inputs /tmp/w2_c/dev_outputs",
+        "python -m mc_devsim.evaluate --inputs data/devset/inputs --truth data/devset/truth --outputs /tmp/w2_c/dev_outputs --report /tmp/w2_c/dev_rep.json"
+      ],
+      "inputs_sha256": "f2d80785fed86c9a9fa7d210d9c20b25ef0a15e9be6a5e21e4d73585093c4733",
+      "raw_outputs": "/tmp/w2_c/dev_outputs (600 файлов)",
+      "raw_outputs_sha256": "65f6f2ddcc87ecfc8ee909d5c80d1f97c785ba7ecc5f7dad66a106025aba546c",
+      "hash_rule": "как scripts/ci.py: путь\\0sha256(файла)\\n по отсортированным относительным путям",
+      "core_failures": 0,
+      "invalid_outputs": 0
+    },
+    {
+      "what": "2. большой открытый прогон 3000, зерно 20261123",
+      "commands": [
+        "python -m mc_devsim.generate --seed 20261123 --n 3000 --out /tmp/w2_c/large_set",
+        "python -m mc_core.batch /tmp/w2_c/large_set/inputs /tmp/w2_c/large_outputs",
+        "python -m mc_devsim.evaluate --inputs /tmp/w2_c/large_set/inputs --truth /tmp/w2_c/large_set/truth --outputs /tmp/w2_c/large_outputs --report /tmp/w2_c/large_rep.json"
+      ],
+      "inputs_sha256": "786192e6c750997258eaab465c1e9d36e14ffdcf0f4074606d389e5290f02719",
+      "raw_outputs_sha256": "eb727cff5e7d485507e59a7be1423ed1034a587403cdfe668ea9195fb6d993ab",
+      "row_level": "/tmp/w2_c/large_rows_full.json (в репозиторий не кладётся)",
+      "core_failures": 0,
+      "invalid_outputs": 0
+    },
+    {
+      "what": "3. проверка исправления: conduct_changed в мирах без шока",
+      "devset": {
+        "note": "проверка исправления модели 0.2.0: определённые ответы conduct_changed в мирах без шока",
+        "among_determinate": {
+          "numerator": 0,
+          "denominator": 24,
+          "value": 0.0,
+          "upper_95": 0.11734615615494877
+        },
+        "among_all_none": {
+          "numerator": 0,
+          "denominator": 60,
+          "value": 0.0,
+          "upper_95": 0.04870291331009751
+        }
+      },
+      "large": {
+        "note": "проверка исправления модели 0.2.0: определённые ответы conduct_changed в мирах без шока",
+        "among_determinate": {
+          "numerator": 0,
+          "denominator": 130,
+          "value": 0.0,
+          "upper_95": 0.02278060709122925
+        },
+        "among_all_none": {
+          "numerator": 0,
+          "denominator": 300,
+          "value": 0.0,
+          "upper_95": 0.009936081944457713
+        }
+      },
+      "before": "модель 0.1.0, прогон 3000 (зерно 20261121): 20 неверных из 148 определённых в мирах без шока"
+    },
+    {
+      "what": "4. ПРОБНАЯ оценка комплекта 19f9e071…: 1000 сценариев, два режима",
+      "result_file": "evidence/w2/pilot_out_of_family.json",
+      "note": "по семействам — только в закрытом каталоге"
+    },
+    {
+      "what": "5. скорость, 3 повтора",
+      "median_seconds": 9.978278452000268,
+      "scenarios_per_second_median": 60.13061299965253,
+      "estimated_seconds_median": {
+        "10000": 166.30464086667112,
+        "2000": 33.26092817333422
+      },
+      "note": "линейная экстраполяция по медиане и по худшему из трёх повторов; не измерение. Время включает запуск интерпретатора."
+    },
+    {
+      "what": "6. парное сравнение стоимости с «самое дешёвое первым»",
+      "devset": {
+        "equal": 558,
+        "core_higher": 42
+      },
+      "large": {
+        "equal": 2800,
+        "core_higher": 200
+      }
+    },
+    {
+      "what": "тесты mc_devsim в интеграции",
+      "command": "python -m pytest -q -p no:cacheprovider mc_devsim",
+      "result": "38 passed"
+    }
+  ],
+  "findings": [
+    "Внутри семейств неверных определённых 0 из 239 (граница 0,012) на 3000 и 0 из 45 на 600; ложных тревог 0 из 2100 (граница 0,0014).",
+    "Миры без шока: conduct_changed 0 из 130 определённых (граница 0,023) против 20 из 148 в модели 0.1.0.",
+    "При шуме 0 все лишние отказы внутри семейств (3 из 134 разрешимых на 3000, 1 из 25 на 600) — расхождение по определению разрешимости: оракул находит набор «издержки + маржа» за 10, ядро последовательно выбирает объём продаж и не укладывается в бюджет; базовая стратегия делает то же. Ошибкой ни одной стороны не выглядит.",
+    "Все пропущенные тревоги при шуме 0 — в мирах, где объявленная модель даёт единственный неверный или неоднозначный ответ; в пилоте все случаи «тревога обнаружима оракулом, ядро не подняло» — при шуме 1–2, при шуме 0 расхождений нет.",
+    "Стоимость: ядро дороже базовой стратегии в 200 из 3000 и 42 из 600 сценариев, ни разу не дешевле (было 231 из 3000).",
+    "Пробная оценка: при долях учебного набора тревога обнаружима оракулом лишь в 8 из 1000; при открытых измерениях и неограниченном бюджете — в 58 из 1000, ядро подняло тревогу в 43 из них."
+  ],
+  "outputs_sha256": {
+    "evidence/w2/dev_evaluation.json": "4aa8c91f9b7dcaa841a56b67370c9042eb49ea10fc4dd8242856d8cfb1ca7b1f",
+    "evidence/w2/dev_large_evaluation.json": "494ab3401a2cd9e7e34b1cf33707cb6b90ff1e8ad0c3a27ca8c158edd0fd2fcf",
+    "evidence/w2/pilot_out_of_family.json": "b8b604cdcbbdb42e6b291fa457992dfc199a45f349d893507a3ffd263d7795d6",
+    "evidence/w2/benchmark.json": "3aa101e886db5b357300ed45cc45f7ec4489ad80acb3ccbe3e41338f65097c9a"
+  },
+  "not_verified": [
+    "независимый пересчёт W7 по сырым выходам /tmp/w2_c/dev_outputs",
+    "финальный набор не генерировался",
+    "пробная оценка: одно зерно, ядро не заморожено",
+    "исходники mc_core не читались",
+    "скорость — три повтора на одной машине; оценки — экстраполяция",
+    "строка «неотличимо от нулевой гипотезы» определена мной: все четыре изменения без шума в мёртвой зоне; это определение не утверждено"
+  ]
+}

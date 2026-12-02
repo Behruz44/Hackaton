@@ -1,0 +1,343 @@
+{
+ "kind": "mvp_f5_unknown_product_holdout",
+ "task": "T-F5-5",
+ "recorded_before_fix": true,
+ "reason": "W2 F5-4 FAIL 2/50: товар вне каталога давал non_identifiable, ожидался отказ формы с причиной",
+ "rule": "форма: товар не из каталога снимка -> status refused, refusal_field product, причина «нет в каталоге», список similar_products (ближайшие товары каталога; у far пустой допустим); текст: товар вне каталога -> разбор не готов к проверке (ready_for_check false), причина названа; контроль: товары каталога разбираются",
+ "form_base": {
+  "period_a": "2026-10",
+  "period_b": "2026-09",
+  "direction": "up",
+  "magnitude": 5,
+  "unit": "percent",
+  "qualifier": "about"
+ },
+ "form_cases": [
+  {
+   "id": "f01",
+   "product": "Хлеб пшеничный из муки высшего сорта",
+   "expected_similar": "Хлеб пшеничный из муки 1-го сорта",
+   "kind": "near_grade"
+  },
+  {
+   "id": "f02",
+   "product": "Хлеб пшеничный из муки 2-го сорта",
+   "expected_similar": "Хлеб пшеничный из муки 1-го сорта",
+   "kind": "near_grade"
+  },
+  {
+   "id": "f03",
+   "product": "Мука пшеничная второго сорта",
+   "expected_similar": "Мука пшеничная первого сорта",
+   "kind": "near_grade"
+  },
+  {
+   "id": "f04",
+   "product": "Мука пшеничная",
+   "expected_similar": "Мука пшеничная высшего сорта",
+   "kind": "near_grade"
+  },
+  {
+   "id": "f05",
+   "product": "картофель",
+   "expected_similar": "Картофель",
+   "kind": "case"
+  },
+  {
+   "id": "f06",
+   "product": "РИС",
+   "expected_similar": "Рис",
+   "kind": "case"
+  },
+  {
+   "id": "f07",
+   "product": "  Яблоки  ",
+   "expected_similar": "Яблоки",
+   "kind": "spaces"
+  },
+  {
+   "id": "f08",
+   "product": "Картофэль",
+   "expected_similar": "Картофель",
+   "kind": "typo"
+  },
+  {
+   "id": "f09",
+   "product": "Помидор",
+   "expected_similar": "Помидоры",
+   "kind": "number_form"
+  },
+  {
+   "id": "f10",
+   "product": "Огурец",
+   "expected_similar": "Огурцы",
+   "kind": "number_form"
+  },
+  {
+   "id": "f11",
+   "product": "Сахар",
+   "expected_similar": "Сахар песок",
+   "kind": "partial"
+  },
+  {
+   "id": "f12",
+   "product": "Масло подсолнечное",
+   "expected_similar": "Масло подсолнечное (1 литр)",
+   "kind": "partial"
+  },
+  {
+   "id": "f13",
+   "product": "Молоко",
+   "expected_similar": "Молоко свежее (1 литр)",
+   "kind": "partial"
+  },
+  {
+   "id": "f14",
+   "product": "Яйца",
+   "expected_similar": "Яйца (10 штук)",
+   "kind": "partial"
+  },
+  {
+   "id": "f15",
+   "product": "Говядина свежая",
+   "expected_similar": "Говядина",
+   "kind": "partial"
+  },
+  {
+   "id": "f16",
+   "product": "Лук",
+   "expected_similar": "Лук репчатый",
+   "kind": "partial"
+  },
+  {
+   "id": "f17",
+   "product": "Кофе",
+   "expected_similar": null,
+   "kind": "far"
+  },
+  {
+   "id": "f18",
+   "product": "Гречка",
+   "expected_similar": null,
+   "kind": "far"
+  },
+  {
+   "id": "f19",
+   "product": "Чай чёрный",
+   "expected_similar": null,
+   "kind": "far"
+  },
+  {
+   "id": "f20",
+   "product": "Бензин АИ-92",
+   "expected_similar": null,
+   "kind": "far"
+  },
+  {
+   "id": "f21",
+   "product": "Телевизор",
+   "expected_similar": null,
+   "kind": "far"
+  },
+  {
+   "id": "f22",
+   "product": "Макароны",
+   "expected_similar": null,
+   "kind": "far"
+  },
+  {
+   "id": "f23",
+   "product": "Kartoshka",
+   "expected_similar": "Картофель",
+   "kind": "uz_latin"
+  },
+  {
+   "id": "f24",
+   "product": "Guruch",
+   "expected_similar": "Рис",
+   "kind": "uz_latin"
+  },
+  {
+   "id": "f25",
+   "product": "Pomidor",
+   "expected_similar": "Помидоры",
+   "kind": "uz_latin"
+  },
+  {
+   "id": "f26",
+   "product": "Qand",
+   "expected_similar": null,
+   "kind": "uz_latin_far"
+  },
+  {
+   "id": "f27",
+   "product": "Un",
+   "expected_similar": null,
+   "kind": "uz_latin_far"
+  },
+  {
+   "id": "f28",
+   "product": "товар X",
+   "expected_similar": null,
+   "kind": "far"
+  },
+  {
+   "id": "f29",
+   "product": "1329",
+   "expected_similar": null,
+   "kind": "digits"
+  },
+  {
+   "id": "f30",
+   "product": "Хлеб пшеничный из муки 1-го сорта (серый)",
+   "expected_similar": "Хлеб пшеничный из муки 1-го сорта",
+   "kind": "near_suffix"
+  }
+ ],
+ "text_cases": [
+  {
+   "id": "t01",
+   "lang": "ru",
+   "text": "Цена кофе в октябре 2026 года выросла на 5% по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t02",
+   "lang": "ru",
+   "text": "Гречка подорожала на 8% в октябре 2026 года к сентябрю 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t03",
+   "lang": "ru",
+   "text": "Стоимость чая выросла на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t04",
+   "lang": "ru",
+   "text": "Хлеб из муки высшего сорта подорожал на 4% в октябре 2026 года к сентябрю 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t05",
+   "lang": "ru",
+   "text": "Макароны подорожали на 6% в октябре 2026 года к сентябрю 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t06",
+   "lang": "ru",
+   "text": "Цена бензина выросла на 2% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t07",
+   "lang": "ru",
+   "text": "Говяжья тушенка подорожала на 7% в октябре 2026 года к сентябрю 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t08",
+   "lang": "ru",
+   "text": "Цена на подсолнечный жмых снизилась на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t09",
+   "lang": "ru",
+   "text": "Цена на соль выросла на 1% в октябре 2026 года к сентябрю 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t10",
+   "lang": "ru",
+   "text": "Цена на нут выросла на 9% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t11",
+   "lang": "ru",
+   "text": "Мука второго сорта подорожала на 5% в октябре 2026 года к сентябрю 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "t12",
+   "lang": "ru",
+   "text": "Ананасы подорожали на 12% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u01",
+   "lang": "uz",
+   "text": "Kofe narxi 2026 yil oktyabrda 2026 yil sentyabrga nisbatan 5% ga oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u02",
+   "lang": "uz",
+   "text": "Grechka narxi 2026 yil oktyabrda 2026 yil sentyabrga nisbatan 8% ga oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u03",
+   "lang": "uz",
+   "text": "Makaron narxi 2026 yil oktyabrda 2026 yil sentyabrga nisbatan 4% ga tushdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u04",
+   "lang": "uz",
+   "text": "Choy narxi 2026 yil oktyabrda 2026 yil sentyabrga nisbatan 2% ga oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u05",
+   "lang": "uz",
+   "text": "Tuz narxi 2026 yil oktyabrda 2026 yil sentyabrga nisbatan 1% ga oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u06",
+   "lang": "uz",
+   "text": "Benzin narxi 2026 yil oktyabrda 2026 yil sentyabrga nisbatan 3% ga oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "c01",
+   "lang": "ru",
+   "text": "Цена картофеля в октябре 2026 года выросла на 5% по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Картофель"
+  },
+  {
+   "id": "c02",
+   "lang": "ru",
+   "text": "Рис подорожал на 3% в октябре 2026 года к сентябрю 2026 года.",
+   "expect": "ready:Рис"
+  },
+  {
+   "id": "c03",
+   "lang": "ru",
+   "text": "Цена на яблоки снизилась на 4% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Яблоки"
+  },
+  {
+   "id": "c04",
+   "lang": "uz",
+   "text": "Kartoshka narxi 2026 yil oktyabrda 2026 yil sentyabrga nisbatan 5% ga oshdi.",
+   "expect": "ready:Картофель"
+  },
+  {
+   "id": "c05",
+   "lang": "uz",
+   "text": "Guruch narxi 2026 yil oktyabrda 2026 yil sentyabrga nisbatan 3% ga oshdi.",
+   "expect": "ready:Рис"
+  },
+  {
+   "id": "c06",
+   "lang": "ru",
+   "text": "Цена на лук в октябре 2026 года выросла на 6% по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Лук репчатый"
+  }
+ ]
+}

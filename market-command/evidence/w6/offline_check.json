@@ -1,0 +1,98 @@
+{
+  "claim": "Сборка, отчёт и проверка прослеживаемости выполняются без сети; report.html не ссылается на внешние ресурсы",
+  "iteration": "вторая: фикстуры валидатора 0.2.3 и сквозной пакет из реальных передач W3, W4, W5",
+  "code_search": {
+    "command": "grep -rnE '<шаблон>' mc_report --include=*.py --exclude-dir=tests",
+    "pattern": "\\b(socket|urllib|requests|ftplib|smtplib|telnetlib|xmlrpc|asyncio|aiohttp|websockets?|urlopen|webbrowser|subprocess|httpx|ssl)\\b|http\\.client|http\\.server|os\\.system|https?://|\\b(datetime|time)\\b\\.|import (datetime|time)\\b|from (datetime|time) import",
+    "files": [
+      "mc_report/__init__.py",
+      "mc_report/assemble.py",
+      "mc_report/deliver.py",
+      "mc_report/doc.py",
+      "mc_report/report.py",
+      "mc_report/trace_check.py"
+    ],
+    "matches": [],
+    "note": "тесты (mc_report/tests) вызывают subprocess только для запуска модулей mc_report этим же интерпретатором"
+  },
+  "imports": {
+    "mc_report/__init__.py": [],
+    "mc_report/assemble.py": [
+      "__future__",
+      "argparse",
+      "hashlib",
+      "json",
+      "mc_contracts.hashing",
+      "mc_contracts.validate",
+      "pathlib",
+      "sys"
+    ],
+    "mc_report/deliver.py": [
+      ".assemble",
+      ".doc",
+      ".report",
+      ".trace_check",
+      "__future__",
+      "collections",
+      "hashlib",
+      "json",
+      "mc_contracts.validate",
+      "pathlib",
+      "re",
+      "sys"
+    ],
+    "mc_report/doc.py": [
+      "__future__",
+      "dataclasses",
+      "decimal",
+      "html",
+      "math",
+      "re"
+    ],
+    "mc_report/report.py": [
+      ".",
+      ".doc",
+      ".trace_check",
+      "__future__",
+      "argparse",
+      "hashlib",
+      "json",
+      "mc_contracts.validate",
+      "pathlib",
+      "re",
+      "sys"
+    ],
+    "mc_report/trace_check.py": [
+      "__future__",
+      "argparse",
+      "decimal",
+      "html.parser",
+      "json",
+      "math",
+      "pathlib",
+      "re",
+      "sys"
+    ]
+  },
+  "import_allowlist_test": "mc_report/tests/test_report.py::test_code_has_no_network_clock_or_foreign_imports",
+  "html_search": {
+    "command": "grep -rlE 'https?://|<script|<link|<img|<iframe|@import|url\\(|@font-face| src=' evidence/w6 --include=*.html",
+    "files_checked": 8,
+    "files_with_matches": [],
+    "test": "mc_report/tests/test_report.py::test_html_is_self_contained"
+  },
+  "run_without_network": {
+    "log": "evidence/w6/offline_run.log",
+    "isolation": "unshare -n: в пространстве имён только выключенный интерфейс lo (вывод /proc/net/dev в журнале прогона)",
+    "commands": 11,
+    "nonzero_exit_codes": 0,
+    "outputs_identical_to_repository": "cmp: код возврата 0",
+    "browser": "Google Chrome for Testing 153.0.8010.12",
+    "page_rendered": true
+  },
+  "not_verified": [
+    "Отрисовка проверена одним браузером (headless Chrome): в этом прогоне — отчёт по пакету из реальных передач; другие браузеры и печать не проверялись.",
+    "Снимок страницы просмотрен автором и в репозиторий не положен.",
+    "Поиск по коду ищет перечисленные имена; обращение к сети способом, не названным в шаблоне, им не обнаруживается. Закрытый список импортов проверяется тестом."
+  ]
+}

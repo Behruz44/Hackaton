@@ -1,0 +1,4924 @@
+{
+  "kind": "blindspot_exact_error",
+  "format_version": "2",
+  "generator": {
+    "module": "mc_blindspot.controls",
+    "version": "0.2.1",
+    "registry": "0.2.0"
+  },
+  "what": "вероятность неверного определённого вердикта при выполненных предпосылках: точный перебор всех значений числа пропусков M от 0 до N0; выборочной ошибки нет",
+  "rule": "S1: supported_within_limits при p поддержки <= alpha / family_size, иначе refuted при p опровержения <= alpha / family_size, иначе insufficient_evidence",
+  "preconditions_assumed": "все предпосылки выполнены: простая случайная выборка без возвращения заранее заданного объёма из зафиксированной совокупности, один просмотр на прогон, эталонная процедура не ошибается, выборки прогонов независимы",
+  "single_run": [
+    {
+      "design": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "alpha": 0.05,
+        "family_size": 2,
+        "n": 300
+      },
+      "m_star": {
+        "function": {
+          "name": "fnr_threshold_count",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          100
+        ],
+        "params": {
+          "tau": 0.2
+        },
+        "output": 25
+      },
+      "decision_sets": {
+        "values_of_k": 301,
+        "k_evaluated_by_registry": 29,
+        "support_if_k_at_most": null,
+        "refute_if_k_at_least": 4,
+        "support_values_of_k": 0,
+        "refute_values_of_k": 297
+      },
+      "values_of_M_enumerated": 9501,
+      "claim_true": {
+        "M_from": 0,
+        "M_to": 25,
+        "values_of_M": 26,
+        "wrong_status": "refuted",
+        "wrong_verdict_possible": true,
+        "argmax_M": 25,
+        "max_probability": {
+          "function": {
+            "name": "hypergeom_refute_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            300,
+            4,
+            25
+          ],
+          "params": {},
+          "output": 0.007299599563055911
+        }
+      },
+      "claim_false": {
+        "M_from": 26,
+        "M_to": 9500,
+        "values_of_M": 9475,
+        "wrong_status": "supported_within_limits",
+        "wrong_verdict_possible": false,
+        "note": "ни при одном k поддержка не выдаётся: объём мал для поддержки",
+        "argmax_M": null,
+        "max_probability": null
+      },
+      "max_wrong_definite": {
+        "argmax_M": 25,
+        "probability": {
+          "function": {
+            "name": "hypergeom_refute_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            300,
+            4,
+            25
+          ],
+          "params": {},
+          "output": 0.007299599563055911
+        }
+      },
+      "max_not_above_level": true,
+      "selected_M": [
+        {
+          "M": 0,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              4,
+              0
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 1,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              4,
+              1
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 5,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              4,
+              5
+            ],
+            "params": {},
+            "output": 4.754970464196438e-06
+          }
+        },
+        {
+          "M": 10,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              4,
+              10
+            ],
+            "params": {},
+            "output": 0.0001760861913200008
+          }
+        },
+        {
+          "M": 20,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              4,
+              20
+            ],
+            "params": {},
+            "output": 0.0031645080292238502
+          }
+        },
+        {
+          "M": 24,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              4,
+              24
+            ],
+            "params": {},
+            "output": 0.006285137853891345
+          }
+        },
+        {
+          "M": 25,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              4,
+              25
+            ],
+            "params": {},
+            "output": 0.007299599563055911
+          }
+        },
+        {
+          "M": 26,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 27,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 30,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 40,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 50,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 100,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 500,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 1000,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 9500,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        }
+      ]
+    },
+    {
+      "design": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "alpha": 0.05,
+        "family_size": 2,
+        "n": 1255
+      },
+      "m_star": {
+        "function": {
+          "name": "fnr_threshold_count",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          100
+        ],
+        "params": {
+          "tau": 0.2
+        },
+        "output": 25
+      },
+      "decision_sets": {
+        "values_of_k": 1256,
+        "k_evaluated_by_registry": 29,
+        "support_if_k_at_most": 0,
+        "refute_if_k_at_least": 8,
+        "support_values_of_k": 1,
+        "refute_values_of_k": 1248
+      },
+      "values_of_M_enumerated": 9501,
+      "claim_true": {
+        "M_from": 0,
+        "M_to": 25,
+        "values_of_M": 26,
+        "wrong_status": "refuted",
+        "wrong_verdict_possible": true,
+        "argmax_M": 25,
+        "max_probability": {
+          "function": {
+            "name": "hypergeom_refute_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            1255,
+            8,
+            25
+          ],
+          "params": {},
+          "output": 0.01229771067353051
+        }
+      },
+      "claim_false": {
+        "M_from": 26,
+        "M_to": 9500,
+        "values_of_M": 9475,
+        "wrong_status": "supported_within_limits",
+        "wrong_verdict_possible": true,
+        "argmax_M": 26,
+        "max_probability": {
+          "function": {
+            "name": "hypergeom_support_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            1255,
+            0,
+            25
+          ],
+          "params": {},
+          "output": 0.02499640512482892
+        }
+      },
+      "max_wrong_definite": {
+        "argmax_M": 26,
+        "probability": {
+          "function": {
+            "name": "hypergeom_support_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            1255,
+            0,
+            25
+          ],
+          "params": {},
+          "output": 0.02499640512482892
+        }
+      },
+      "max_not_above_level": true,
+      "selected_M": [
+        {
+          "M": 0,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              8,
+              0
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 1,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              8,
+              1
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 5,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              8,
+              5
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 10,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              8,
+              10
+            ],
+            "params": {},
+            "output": 3.194299346864973e-06
+          }
+        },
+        {
+          "M": 20,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              8,
+              20
+            ],
+            "params": {},
+            "output": 0.0026206838911678244
+          }
+        },
+        {
+          "M": 24,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              8,
+              24
+            ],
+            "params": {},
+            "output": 0.009431179438664818
+          }
+        },
+        {
+          "M": 25,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              8,
+              25
+            ],
+            "params": {},
+            "output": 0.01229771067353051
+          }
+        },
+        {
+          "M": 26,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              25
+            ],
+            "params": {},
+            "output": 0.02499640512482892
+          }
+        },
+        {
+          "M": 27,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              26
+            ],
+            "params": {},
+            "output": 0.021685186164341237
+          }
+        },
+        {
+          "M": 30,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              29
+            ],
+            "params": {},
+            "output": 0.014157218862283745
+          }
+        },
+        {
+          "M": 40,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              39
+            ],
+            "params": {},
+            "output": 0.003413802061631647
+          }
+        },
+        {
+          "M": 50,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              49
+            ],
+            "params": {},
+            "output": 0.000821857665367879
+          }
+        },
+        {
+          "M": 100,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              99
+            ],
+            "params": {},
+            "output": 6.486344625577448e-07
+          }
+        },
+        {
+          "M": 500,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              499
+            ],
+            "params": {},
+            "output": 2.144154723847729e-32
+          }
+        },
+        {
+          "M": 1000,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              999
+            ],
+            "params": {},
+            "output": 5.062900023119042e-66
+          }
+        },
+        {
+          "M": 9500,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1255,
+              0,
+              9499
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "design": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "alpha": 0.05,
+        "family_size": 1,
+        "n": 300
+      },
+      "m_star": {
+        "function": {
+          "name": "fnr_threshold_count",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          100
+        ],
+        "params": {
+          "tau": 0.2
+        },
+        "output": 25
+      },
+      "decision_sets": {
+        "values_of_k": 301,
+        "k_evaluated_by_registry": 29,
+        "support_if_k_at_most": null,
+        "refute_if_k_at_least": 3,
+        "support_values_of_k": 0,
+        "refute_values_of_k": 298
+      },
+      "values_of_M_enumerated": 9501,
+      "claim_true": {
+        "M_from": 0,
+        "M_to": 25,
+        "values_of_M": 26,
+        "wrong_status": "refuted",
+        "wrong_verdict_possible": true,
+        "argmax_M": 25,
+        "max_probability": {
+          "function": {
+            "name": "hypergeom_refute_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            300,
+            3,
+            25
+          ],
+          "params": {},
+          "output": 0.042927637627111444
+        }
+      },
+      "claim_false": {
+        "M_from": 26,
+        "M_to": 9500,
+        "values_of_M": 9475,
+        "wrong_status": "supported_within_limits",
+        "wrong_verdict_possible": false,
+        "note": "ни при одном k поддержка не выдаётся: объём мал для поддержки",
+        "argmax_M": null,
+        "max_probability": null
+      },
+      "max_wrong_definite": {
+        "argmax_M": 25,
+        "probability": {
+          "function": {
+            "name": "hypergeom_refute_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            300,
+            3,
+            25
+          ],
+          "params": {},
+          "output": 0.042927637627111444
+        }
+      },
+      "max_not_above_level": true,
+      "selected_M": [
+        {
+          "M": 0,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              3,
+              0
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 1,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              3,
+              1
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 5,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              3,
+              5
+            ],
+            "params": {},
+            "output": 0.00029742371944332875
+          }
+        },
+        {
+          "M": 10,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              3,
+              10
+            ],
+            "params": {},
+            "output": 0.0031720392486223594
+          }
+        },
+        {
+          "M": 20,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              3,
+              20
+            ],
+            "params": {},
+            "output": 0.023870808385384475
+          }
+        },
+        {
+          "M": 24,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              3,
+              24
+            ],
+            "params": {},
+            "output": 0.03865227305942478
+          }
+        },
+        {
+          "M": 25,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              300,
+              3,
+              25
+            ],
+            "params": {},
+            "output": 0.042927637627111444
+          }
+        },
+        {
+          "M": 26,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 27,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 30,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 40,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 50,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 100,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 500,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 1000,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        },
+        {
+          "M": 9500,
+          "wrong_status": "supported_within_limits",
+          "probability": null
+        }
+      ]
+    },
+    {
+      "design": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "alpha": 0.05,
+        "family_size": 1,
+        "n": 1033
+      },
+      "m_star": {
+        "function": {
+          "name": "fnr_threshold_count",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          100
+        ],
+        "params": {
+          "tau": 0.2
+        },
+        "output": 25
+      },
+      "decision_sets": {
+        "values_of_k": 1034,
+        "k_evaluated_by_registry": 29,
+        "support_if_k_at_most": 0,
+        "refute_if_k_at_least": 6,
+        "support_values_of_k": 1,
+        "refute_values_of_k": 1028
+      },
+      "values_of_M_enumerated": 9501,
+      "claim_true": {
+        "M_from": 0,
+        "M_to": 25,
+        "values_of_M": 26,
+        "wrong_status": "refuted",
+        "wrong_verdict_possible": true,
+        "argmax_M": 25,
+        "max_probability": {
+          "function": {
+            "name": "hypergeom_refute_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            1033,
+            6,
+            25
+          ],
+          "params": {},
+          "output": 0.04734089524984423
+        }
+      },
+      "claim_false": {
+        "M_from": 26,
+        "M_to": 9500,
+        "values_of_M": 9475,
+        "wrong_status": "supported_within_limits",
+        "wrong_verdict_possible": true,
+        "argmax_M": 26,
+        "max_probability": {
+          "function": {
+            "name": "hypergeom_support_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            1033,
+            0,
+            25
+          ],
+          "params": {},
+          "output": 0.049927372808699716
+        }
+      },
+      "max_wrong_definite": {
+        "argmax_M": 26,
+        "probability": {
+          "function": {
+            "name": "hypergeom_support_pvalue",
+            "version": "0.2.0"
+          },
+          "inputs": [
+            9500,
+            1033,
+            0,
+            25
+          ],
+          "params": {},
+          "output": 0.049927372808699716
+        }
+      },
+      "max_not_above_level": true,
+      "selected_M": [
+        {
+          "M": 0,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              6,
+              0
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 1,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              6,
+              1
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 5,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              6,
+              5
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        },
+        {
+          "M": 10,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              6,
+              10
+            ],
+            "params": {},
+            "output": 0.00023246778683431462
+          }
+        },
+        {
+          "M": 20,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              6,
+              20
+            ],
+            "params": {},
+            "output": 0.01653097351248181
+          }
+        },
+        {
+          "M": 24,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              6,
+              24
+            ],
+            "params": {},
+            "output": 0.03948067633683982
+          }
+        },
+        {
+          "M": 25,
+          "wrong_status": "refuted",
+          "probability": {
+            "function": {
+              "name": "hypergeom_refute_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              6,
+              25
+            ],
+            "params": {},
+            "output": 0.04734089524984423
+          }
+        },
+        {
+          "M": 26,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              25
+            ],
+            "params": {},
+            "output": 0.049927372808699716
+          }
+        },
+        {
+          "M": 27,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              26
+            ],
+            "params": {},
+            "output": 0.0444835290139576
+          }
+        },
+        {
+          "M": 30,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              29
+            ],
+            "params": {},
+            "output": 0.03145916020898384
+          }
+        },
+        {
+          "M": 40,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              39
+            ],
+            "params": {},
+            "output": 0.009905467411563597
+          }
+        },
+        {
+          "M": 50,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              49
+            ],
+            "params": {},
+            "output": 0.0031148714505713406
+          }
+        },
+        {
+          "M": 100,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              99
+            ],
+            "params": {},
+            "output": 9.392497437455978e-06
+          }
+        },
+        {
+          "M": 500,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              499
+            ],
+            "params": {},
+            "output": 1.906275670883838e-26
+          }
+        },
+        {
+          "M": 1000,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              999
+            ],
+            "params": {},
+            "output": 9.854354605032516e-54
+          }
+        },
+        {
+          "M": 9500,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "function": {
+              "name": "hypergeom_support_pvalue",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              9500,
+              1033,
+              0,
+              9499
+            ],
+            "params": {},
+            "output": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "variant": "family_of_two",
+      "what": "процедура поставки: оба прогона на уровне alpha / 2 (family_size = 2 зафиксирован в design_fixed каждого протокола до зерна)",
+      "population": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "alpha": 0.05
+      },
+      "m_star": {
+        "function": {
+          "name": "fnr_threshold_count",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          100
+        ],
+        "params": {
+          "tau": 0.2
+        },
+        "output": 25
+      },
+      "runs": [
+        {
+          "run": 1,
+          "n": 300,
+          "family_size": 2,
+          "decision_sets": {
+            "values_of_k": 301,
+            "k_evaluated_by_registry": 29,
+            "support_if_k_at_most": null,
+            "refute_if_k_at_least": 4,
+            "support_values_of_k": 0,
+            "refute_values_of_k": 297
+          }
+        },
+        {
+          "run": 2,
+          "n": 1255,
+          "family_size": 2,
+          "decision_sets": {
+            "values_of_k": 1256,
+            "k_evaluated_by_registry": 29,
+            "support_if_k_at_most": 0,
+            "refute_if_k_at_least": 8,
+            "support_values_of_k": 1,
+            "refute_values_of_k": 1248
+          }
+        }
+      ],
+      "sum_of_levels": {
+        "output": 0.05,
+        "steps": [
+          {
+            "name": "run1_level",
+            "function": {
+              "name": "ratio",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.05,
+              2
+            ],
+            "params": {},
+            "output": 0.025
+          },
+          {
+            "name": "run2_level",
+            "function": {
+              "name": "ratio",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.05,
+              2
+            ],
+            "params": {},
+            "output": 0.025
+          },
+          {
+            "name": "levels_up_to_run2_negated_term",
+            "function": {
+              "name": "difference",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              0.025
+            ],
+            "params": {},
+            "output": -0.025
+          },
+          {
+            "name": "levels_up_to_run2",
+            "function": {
+              "name": "difference",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.025,
+              -0.025
+            ],
+            "params": {},
+            "output": 0.05
+          }
+        ]
+      },
+      "sum_of_levels_not_above_alpha": true,
+      "values_of_M_enumerated": 9501,
+      "claim_true": {
+        "M_from": 0,
+        "M_to": 25,
+        "values_of_M": 26,
+        "wrong_status": "refuted",
+        "argmax_M": 25,
+        "max_probability": {
+          "output": 0.01950754187312733,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                4,
+                25
+              ],
+              "params": {},
+              "output": 0.007299599563055911
+            },
+            {
+              "name": "run1_correct",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0
+              ],
+              "params": {},
+              "output": 0.0
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.007299599563055911,
+                0.0
+              ],
+              "params": {},
+              "output": 0.007299599563055911
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.007299599563055911
+              ],
+              "params": {},
+              "output": 0.9927004004369441
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1255,
+                8,
+                25
+              ],
+              "params": {},
+              "output": 0.01229771067353051
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.01229771067353051
+              ],
+              "params": {},
+              "output": 81.31594786600336
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9927004004369441,
+                81.31594786600336
+              ],
+              "params": {},
+              "output": 0.01220794231007142
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.01220794231007142
+              ],
+              "params": {},
+              "output": -0.01220794231007142
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.007299599563055911,
+                -0.01220794231007142
+              ],
+              "params": {},
+              "output": 0.01950754187312733
+            }
+          ]
+        }
+      },
+      "claim_false": {
+        "M_from": 26,
+        "M_to": 9500,
+        "values_of_M": 9475,
+        "wrong_status": "supported_within_limits",
+        "argmax_M": 26,
+        "max_probability": {
+          "output": 0.024786025794489523,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_correct",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                4,
+                26
+              ],
+              "params": {},
+              "output": 0.008416383447491214
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.008416383447491214
+              ],
+              "params": {},
+              "output": -0.008416383447491214
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                -0.008416383447491214
+              ],
+              "params": {},
+              "output": 0.008416383447491214
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.008416383447491214
+              ],
+              "params": {},
+              "output": 0.9915836165525088
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_support_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1255,
+                0,
+                25
+              ],
+              "params": {},
+              "output": 0.02499640512482892
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.02499640512482892
+              ],
+              "params": {},
+              "output": 40.00575262747284
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9915836165525088,
+                40.00575262747284
+              ],
+              "params": {},
+              "output": 0.024786025794489523
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.024786025794489523
+              ],
+              "params": {},
+              "output": -0.024786025794489523
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                -0.024786025794489523
+              ],
+              "params": {},
+              "output": 0.024786025794489523
+            }
+          ]
+        }
+      },
+      "max_wrong_definite": {
+        "argmax_M": 26,
+        "wrong_status": "supported_within_limits",
+        "probability": {
+          "output": 0.024786025794489523,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_correct",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                4,
+                26
+              ],
+              "params": {},
+              "output": 0.008416383447491214
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.008416383447491214
+              ],
+              "params": {},
+              "output": -0.008416383447491214
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                -0.008416383447491214
+              ],
+              "params": {},
+              "output": 0.008416383447491214
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.008416383447491214
+              ],
+              "params": {},
+              "output": 0.9915836165525088
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_support_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1255,
+                0,
+                25
+              ],
+              "params": {},
+              "output": 0.02499640512482892
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.02499640512482892
+              ],
+              "params": {},
+              "output": 40.00575262747284
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9915836165525088,
+                40.00575262747284
+              ],
+              "params": {},
+              "output": 0.024786025794489523
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.024786025794489523
+              ],
+              "params": {},
+              "output": -0.024786025794489523
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                -0.024786025794489523
+              ],
+              "params": {},
+              "output": 0.024786025794489523
+            }
+          ]
+        }
+      },
+      "max_not_above_alpha": true,
+      "selected_M": [
+        {
+          "M": 24,
+          "wrong_status": "refuted",
+          "probability": {
+            "output": 0.01565704102965937,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  4,
+                  24
+                ],
+                "params": {},
+                "output": 0.006285137853891345
+              },
+              {
+                "name": "run1_correct",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0
+                ],
+                "params": {},
+                "output": 0.0
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.006285137853891345,
+                  0.0
+                ],
+                "params": {},
+                "output": 0.006285137853891345
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.006285137853891345
+                ],
+                "params": {},
+                "output": 0.9937148621461086
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  8,
+                  24
+                ],
+                "params": {},
+                "output": 0.009431179438664818
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.009431179438664818
+                ],
+                "params": {},
+                "output": 106.03127705325169
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9937148621461086,
+                  106.03127705325169
+                ],
+                "params": {},
+                "output": 0.009371903175768023
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.009371903175768023
+                ],
+                "params": {},
+                "output": -0.009371903175768023
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.006285137853891345,
+                  -0.009371903175768023
+                ],
+                "params": {},
+                "output": 0.01565704102965937
+              }
+            ]
+          }
+        },
+        {
+          "M": 25,
+          "wrong_status": "refuted",
+          "probability": {
+            "output": 0.01950754187312733,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  4,
+                  25
+                ],
+                "params": {},
+                "output": 0.007299599563055911
+              },
+              {
+                "name": "run1_correct",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0
+                ],
+                "params": {},
+                "output": 0.0
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.007299599563055911,
+                  0.0
+                ],
+                "params": {},
+                "output": 0.007299599563055911
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.007299599563055911
+                ],
+                "params": {},
+                "output": 0.9927004004369441
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  8,
+                  25
+                ],
+                "params": {},
+                "output": 0.01229771067353051
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.01229771067353051
+                ],
+                "params": {},
+                "output": 81.31594786600336
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9927004004369441,
+                  81.31594786600336
+                ],
+                "params": {},
+                "output": 0.01220794231007142
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.01220794231007142
+                ],
+                "params": {},
+                "output": -0.01220794231007142
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.007299599563055911,
+                  -0.01220794231007142
+                ],
+                "params": {},
+                "output": 0.01950754187312733
+              }
+            ]
+          }
+        },
+        {
+          "M": 26,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.024786025794489523,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  4,
+                  26
+                ],
+                "params": {},
+                "output": 0.008416383447491214
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.008416383447491214
+                ],
+                "params": {},
+                "output": -0.008416383447491214
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.008416383447491214
+                ],
+                "params": {},
+                "output": 0.008416383447491214
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.008416383447491214
+                ],
+                "params": {},
+                "output": 0.9915836165525088
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  0,
+                  25
+                ],
+                "params": {},
+                "output": 0.02499640512482892
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.02499640512482892
+                ],
+                "params": {},
+                "output": 40.00575262747284
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9915836165525088,
+                  40.00575262747284
+                ],
+                "params": {},
+                "output": 0.024786025794489523
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.024786025794489523
+                ],
+                "params": {},
+                "output": -0.024786025794489523
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.024786025794489523
+                ],
+                "params": {},
+                "output": 0.024786025794489523
+              }
+            ]
+          }
+        },
+        {
+          "M": 27,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.021476154164743026,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  4,
+                  27
+                ],
+                "params": {},
+                "output": 0.009639391518894999
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.009639391518894999
+                ],
+                "params": {},
+                "output": -0.009639391518894999
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.009639391518894999
+                ],
+                "params": {},
+                "output": 0.009639391518894999
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.009639391518894999
+                ],
+                "params": {},
+                "output": 0.990360608481105
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  0,
+                  26
+                ],
+                "params": {},
+                "output": 0.021685186164341237
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.021685186164341237
+                ],
+                "params": {},
+                "output": 46.114430027093036
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.990360608481105,
+                  46.114430027093036
+                ],
+                "params": {},
+                "output": 0.021476154164743026
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.021476154164743026
+                ],
+                "params": {},
+                "output": -0.021476154164743026
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.021476154164743026
+                ],
+                "params": {},
+                "output": 0.021476154164743026
+              }
+            ]
+          }
+        },
+        {
+          "M": 40,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.003289116788745231,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  4,
+                  40
+                ],
+                "params": {},
+                "output": 0.03652387298249553
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.03652387298249553
+                ],
+                "params": {},
+                "output": -0.03652387298249553
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.03652387298249553
+                ],
+                "params": {},
+                "output": 0.03652387298249553
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.03652387298249553
+                ],
+                "params": {},
+                "output": 0.9634761270175045
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  0,
+                  39
+                ],
+                "params": {},
+                "output": 0.003413802061631647
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.003413802061631647
+                ],
+                "params": {},
+                "output": 292.9285242513575
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9634761270175045,
+                  292.9285242513575
+                ],
+                "params": {},
+                "output": 0.003289116788745231
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.003289116788745231
+                ],
+                "params": {},
+                "output": -0.003289116788745231
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.003289116788745231
+                ],
+                "params": {},
+                "output": 0.003289116788745231
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "variant": "first_run_at_full_alpha",
+      "what": "первый прогон с family_size = 1 (так он был оформлен в первых двух поставках), повторный — на уровне alpha / 2; при таком первом прогоне BLINDSPOT повторный вердикт не выдаёт (правило S2)",
+      "population": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "alpha": 0.05
+      },
+      "m_star": {
+        "function": {
+          "name": "fnr_threshold_count",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          100
+        ],
+        "params": {
+          "tau": 0.2
+        },
+        "output": 25
+      },
+      "runs": [
+        {
+          "run": 1,
+          "n": 300,
+          "family_size": 1,
+          "decision_sets": {
+            "values_of_k": 301,
+            "k_evaluated_by_registry": 29,
+            "support_if_k_at_most": null,
+            "refute_if_k_at_least": 3,
+            "support_values_of_k": 0,
+            "refute_values_of_k": 298
+          }
+        },
+        {
+          "run": 2,
+          "n": 1255,
+          "family_size": 2,
+          "decision_sets": {
+            "values_of_k": 1256,
+            "k_evaluated_by_registry": 29,
+            "support_if_k_at_most": 0,
+            "refute_if_k_at_least": 8,
+            "support_values_of_k": 1,
+            "refute_values_of_k": 1248
+          }
+        }
+      ],
+      "sum_of_levels": {
+        "output": 0.075,
+        "steps": [
+          {
+            "name": "run1_level",
+            "function": {
+              "name": "ratio",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.05,
+              1
+            ],
+            "params": {},
+            "output": 0.05
+          },
+          {
+            "name": "run2_level",
+            "function": {
+              "name": "ratio",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.05,
+              2
+            ],
+            "params": {},
+            "output": 0.025
+          },
+          {
+            "name": "levels_up_to_run2_negated_term",
+            "function": {
+              "name": "difference",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              0.025
+            ],
+            "params": {},
+            "output": -0.025
+          },
+          {
+            "name": "levels_up_to_run2",
+            "function": {
+              "name": "difference",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.05,
+              -0.025
+            ],
+            "params": {},
+            "output": 0.075
+          }
+        ]
+      },
+      "sum_of_levels_not_above_alpha": false,
+      "values_of_M_enumerated": 9501,
+      "claim_true": {
+        "M_from": 0,
+        "M_to": 25,
+        "values_of_M": 26,
+        "wrong_status": "refuted",
+        "argmax_M": 25,
+        "max_probability": {
+          "output": 0.05469743663320557,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                3,
+                25
+              ],
+              "params": {},
+              "output": 0.042927637627111444
+            },
+            {
+              "name": "run1_correct",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0
+              ],
+              "params": {},
+              "output": 0.0
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.042927637627111444,
+                0.0
+              ],
+              "params": {},
+              "output": 0.042927637627111444
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.042927637627111444
+              ],
+              "params": {},
+              "output": 0.9570723623728885
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1255,
+                8,
+                25
+              ],
+              "params": {},
+              "output": 0.01229771067353051
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.01229771067353051
+              ],
+              "params": {},
+              "output": 81.31594786600336
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9570723623728885,
+                81.31594786600336
+              ],
+              "params": {},
+              "output": 0.011769799006094131
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.011769799006094131
+              ],
+              "params": {},
+              "output": -0.011769799006094131
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.042927637627111444,
+                -0.011769799006094131
+              ],
+              "params": {},
+              "output": 0.05469743663320557
+            }
+          ]
+        }
+      },
+      "claim_false": {
+        "M_from": 26,
+        "M_to": 9500,
+        "values_of_M": 9475,
+        "wrong_status": "supported_within_limits",
+        "argmax_M": 26,
+        "max_probability": {
+          "output": 0.023810847987453303,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_correct",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                3,
+                26
+              ],
+              "params": {},
+              "output": 0.047429105563583644
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.047429105563583644
+              ],
+              "params": {},
+              "output": -0.047429105563583644
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                -0.047429105563583644
+              ],
+              "params": {},
+              "output": 0.047429105563583644
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.047429105563583644
+              ],
+              "params": {},
+              "output": 0.9525708944364164
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_support_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1255,
+                0,
+                25
+              ],
+              "params": {},
+              "output": 0.02499640512482892
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.02499640512482892
+              ],
+              "params": {},
+              "output": 40.00575262747284
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9525708944364164,
+                40.00575262747284
+              ],
+              "params": {},
+              "output": 0.023810847987453303
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.023810847987453303
+              ],
+              "params": {},
+              "output": -0.023810847987453303
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                -0.023810847987453303
+              ],
+              "params": {},
+              "output": 0.023810847987453303
+            }
+          ]
+        }
+      },
+      "max_wrong_definite": {
+        "argmax_M": 25,
+        "wrong_status": "refuted",
+        "probability": {
+          "output": 0.05469743663320557,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                3,
+                25
+              ],
+              "params": {},
+              "output": 0.042927637627111444
+            },
+            {
+              "name": "run1_correct",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0
+              ],
+              "params": {},
+              "output": 0.0
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.042927637627111444,
+                0.0
+              ],
+              "params": {},
+              "output": 0.042927637627111444
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.042927637627111444
+              ],
+              "params": {},
+              "output": 0.9570723623728885
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1255,
+                8,
+                25
+              ],
+              "params": {},
+              "output": 0.01229771067353051
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.01229771067353051
+              ],
+              "params": {},
+              "output": 81.31594786600336
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9570723623728885,
+                81.31594786600336
+              ],
+              "params": {},
+              "output": 0.011769799006094131
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.011769799006094131
+              ],
+              "params": {},
+              "output": -0.011769799006094131
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.042927637627111444,
+                -0.011769799006094131
+              ],
+              "params": {},
+              "output": 0.05469743663320557
+            }
+          ]
+        }
+      },
+      "max_not_above_alpha": false,
+      "selected_M": [
+        {
+          "M": 24,
+          "wrong_status": "refuted",
+          "probability": {
+            "output": 0.04771891597515389,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  24
+                ],
+                "params": {},
+                "output": 0.03865227305942478
+              },
+              {
+                "name": "run1_correct",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0
+                ],
+                "params": {},
+                "output": 0.0
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.03865227305942478,
+                  0.0
+                ],
+                "params": {},
+                "output": 0.03865227305942478
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.03865227305942478
+                ],
+                "params": {},
+                "output": 0.9613477269405752
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  8,
+                  24
+                ],
+                "params": {},
+                "output": 0.009431179438664818
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.009431179438664818
+                ],
+                "params": {},
+                "output": 106.03127705325169
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9613477269405752,
+                  106.03127705325169
+                ],
+                "params": {},
+                "output": 0.009066642915729112
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.009066642915729112
+                ],
+                "params": {},
+                "output": -0.009066642915729112
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.03865227305942478,
+                  -0.009066642915729112
+                ],
+                "params": {},
+                "output": 0.04771891597515389
+              }
+            ]
+          }
+        },
+        {
+          "M": 25,
+          "wrong_status": "refuted",
+          "probability": {
+            "output": 0.05469743663320557,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  25
+                ],
+                "params": {},
+                "output": 0.042927637627111444
+              },
+              {
+                "name": "run1_correct",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0
+                ],
+                "params": {},
+                "output": 0.0
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.042927637627111444,
+                  0.0
+                ],
+                "params": {},
+                "output": 0.042927637627111444
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.042927637627111444
+                ],
+                "params": {},
+                "output": 0.9570723623728885
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  8,
+                  25
+                ],
+                "params": {},
+                "output": 0.01229771067353051
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.01229771067353051
+                ],
+                "params": {},
+                "output": 81.31594786600336
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9570723623728885,
+                  81.31594786600336
+                ],
+                "params": {},
+                "output": 0.011769799006094131
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.011769799006094131
+                ],
+                "params": {},
+                "output": -0.011769799006094131
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.042927637627111444,
+                  -0.011769799006094131
+                ],
+                "params": {},
+                "output": 0.05469743663320557
+              }
+            ]
+          }
+        },
+        {
+          "M": 26,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.023810847987453303,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  26
+                ],
+                "params": {},
+                "output": 0.047429105563583644
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.047429105563583644
+                ],
+                "params": {},
+                "output": -0.047429105563583644
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.047429105563583644
+                ],
+                "params": {},
+                "output": 0.047429105563583644
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.047429105563583644
+                ],
+                "params": {},
+                "output": 0.9525708944364164
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  0,
+                  25
+                ],
+                "params": {},
+                "output": 0.02499640512482892
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.02499640512482892
+                ],
+                "params": {},
+                "output": 40.00575262747284
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9525708944364164,
+                  40.00575262747284
+                ],
+                "params": {},
+                "output": 0.023810847987453303
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.023810847987453303
+                ],
+                "params": {},
+                "output": -0.023810847987453303
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.023810847987453303
+                ],
+                "params": {},
+                "output": 0.023810847987453303
+              }
+            ]
+          }
+        },
+        {
+          "M": 27,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.020554242557567198,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  27
+                ],
+                "params": {},
+                "output": 0.05215281981916973
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.05215281981916973
+                ],
+                "params": {},
+                "output": -0.05215281981916973
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.05215281981916973
+                ],
+                "params": {},
+                "output": 0.05215281981916973
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.05215281981916973
+                ],
+                "params": {},
+                "output": 0.9478471801808303
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  0,
+                  26
+                ],
+                "params": {},
+                "output": 0.021685186164341237
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.021685186164341237
+                ],
+                "params": {},
+                "output": 46.114430027093036
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9478471801808303,
+                  46.114430027093036
+                ],
+                "params": {},
+                "output": 0.020554242557567198
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.020554242557567198
+                ],
+                "params": {},
+                "output": -0.020554242557567198
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.020554242557567198
+                ],
+                "params": {},
+                "output": 0.020554242557567198
+              }
+            ]
+          }
+        },
+        {
+          "M": 40,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.002965198126082448,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  40
+                ],
+                "params": {},
+                "output": 0.13140888881377777
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.13140888881377777
+                ],
+                "params": {},
+                "output": -0.13140888881377777
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.13140888881377777
+                ],
+                "params": {},
+                "output": 0.13140888881377777
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.13140888881377777
+                ],
+                "params": {},
+                "output": 0.8685911111862222
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  0,
+                  39
+                ],
+                "params": {},
+                "output": 0.003413802061631647
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.003413802061631647
+                ],
+                "params": {},
+                "output": 292.9285242513575
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.8685911111862222,
+                  292.9285242513575
+                ],
+                "params": {},
+                "output": 0.002965198126082448
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.002965198126082448
+                ],
+                "params": {},
+                "output": -0.002965198126082448
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.002965198126082448
+                ],
+                "params": {},
+                "output": 0.002965198126082448
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "variant": "both_runs_at_full_alpha",
+      "what": "процедура первых двух поставок: оба прогона с family_size = 1, повторный объёмом 1033 (находка независимой проверки W7)",
+      "population": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "alpha": 0.05
+      },
+      "m_star": {
+        "function": {
+          "name": "fnr_threshold_count",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          100
+        ],
+        "params": {
+          "tau": 0.2
+        },
+        "output": 25
+      },
+      "runs": [
+        {
+          "run": 1,
+          "n": 300,
+          "family_size": 1,
+          "decision_sets": {
+            "values_of_k": 301,
+            "k_evaluated_by_registry": 29,
+            "support_if_k_at_most": null,
+            "refute_if_k_at_least": 3,
+            "support_values_of_k": 0,
+            "refute_values_of_k": 298
+          }
+        },
+        {
+          "run": 2,
+          "n": 1033,
+          "family_size": 1,
+          "decision_sets": {
+            "values_of_k": 1034,
+            "k_evaluated_by_registry": 29,
+            "support_if_k_at_most": 0,
+            "refute_if_k_at_least": 6,
+            "support_values_of_k": 1,
+            "refute_values_of_k": 1028
+          }
+        }
+      ],
+      "sum_of_levels": {
+        "output": 0.1,
+        "steps": [
+          {
+            "name": "run1_level",
+            "function": {
+              "name": "ratio",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.05,
+              1
+            ],
+            "params": {},
+            "output": 0.05
+          },
+          {
+            "name": "run2_level",
+            "function": {
+              "name": "ratio",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.05,
+              1
+            ],
+            "params": {},
+            "output": 0.05
+          },
+          {
+            "name": "levels_up_to_run2_negated_term",
+            "function": {
+              "name": "difference",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              0.05
+            ],
+            "params": {},
+            "output": -0.05
+          },
+          {
+            "name": "levels_up_to_run2",
+            "function": {
+              "name": "difference",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0.05,
+              -0.05
+            ],
+            "params": {},
+            "output": 0.1
+          }
+        ]
+      },
+      "sum_of_levels_not_above_alpha": false,
+      "values_of_M_enumerated": 9501,
+      "claim_true": {
+        "M_from": 0,
+        "M_to": 25,
+        "values_of_M": 26,
+        "wrong_status": "refuted",
+        "argmax_M": 25,
+        "max_probability": {
+          "output": 0.08823630008072732,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                3,
+                25
+              ],
+              "params": {},
+              "output": 0.042927637627111444
+            },
+            {
+              "name": "run1_correct",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0
+              ],
+              "params": {},
+              "output": 0.0
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.042927637627111444,
+                0.0
+              ],
+              "params": {},
+              "output": 0.042927637627111444
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.042927637627111444
+              ],
+              "params": {},
+              "output": 0.9570723623728885
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1033,
+                6,
+                25
+              ],
+              "params": {},
+              "output": 0.04734089524984423
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.04734089524984423
+              ],
+              "params": {},
+              "output": 21.12338591660432
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9570723623728885,
+                21.12338591660432
+              ],
+              "params": {},
+              "output": 0.045308662453615874
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.045308662453615874
+              ],
+              "params": {},
+              "output": -0.045308662453615874
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.042927637627111444,
+                -0.045308662453615874
+              ],
+              "params": {},
+              "output": 0.08823630008072732
+            }
+          ]
+        }
+      },
+      "claim_false": {
+        "M_from": 26,
+        "M_to": 9500,
+        "values_of_M": 9475,
+        "wrong_status": "supported_within_limits",
+        "argmax_M": 26,
+        "max_probability": {
+          "output": 0.04755936217324351,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_correct",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                3,
+                26
+              ],
+              "params": {},
+              "output": 0.047429105563583644
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.047429105563583644
+              ],
+              "params": {},
+              "output": -0.047429105563583644
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                -0.047429105563583644
+              ],
+              "params": {},
+              "output": 0.047429105563583644
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.047429105563583644
+              ],
+              "params": {},
+              "output": 0.9525708944364164
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_support_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1033,
+                0,
+                25
+              ],
+              "params": {},
+              "output": 0.049927372808699716
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.049927372808699716
+              ],
+              "params": {},
+              "output": 20.02909313557457
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9525708944364164,
+                20.02909313557457
+              ],
+              "params": {},
+              "output": 0.04755936217324351
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.04755936217324351
+              ],
+              "params": {},
+              "output": -0.04755936217324351
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                -0.04755936217324351
+              ],
+              "params": {},
+              "output": 0.04755936217324351
+            }
+          ]
+        }
+      },
+      "max_wrong_definite": {
+        "argmax_M": 25,
+        "wrong_status": "refuted",
+        "probability": {
+          "output": 0.08823630008072732,
+          "formula": "w1 + (1 - w1 - c1) * w2",
+          "steps": [
+            {
+              "name": "run1_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                300,
+                3,
+                25
+              ],
+              "params": {},
+              "output": 0.042927637627111444
+            },
+            {
+              "name": "run1_correct",
+              "empty_event": "ни при одном k такой вердикт не выдаётся",
+              "output": 0
+            },
+            {
+              "name": "run1_definite_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0
+              ],
+              "params": {},
+              "output": 0.0
+            },
+            {
+              "name": "run1_definite",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.042927637627111444,
+                0.0
+              ],
+              "params": {},
+              "output": 0.042927637627111444
+            },
+            {
+              "name": "run1_refusal",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.042927637627111444
+              ],
+              "params": {},
+              "output": 0.9570723623728885
+            },
+            {
+              "name": "run2_wrong",
+              "function": {
+                "name": "hypergeom_refute_pvalue",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                9500,
+                1033,
+                6,
+                25
+              ],
+              "params": {},
+              "output": 0.04734089524984423
+            },
+            {
+              "name": "run2_reached_and_wrong_inverse_factor",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                0.04734089524984423
+              ],
+              "params": {},
+              "output": 21.12338591660432
+            },
+            {
+              "name": "run2_reached_and_wrong",
+              "function": {
+                "name": "ratio",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.9570723623728885,
+                21.12338591660432
+              ],
+              "params": {},
+              "output": 0.045308662453615874
+            },
+            {
+              "name": "wrong_up_to_run2_negated_term",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                0.045308662453615874
+              ],
+              "params": {},
+              "output": -0.045308662453615874
+            },
+            {
+              "name": "wrong_up_to_run2",
+              "function": {
+                "name": "difference",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0.042927637627111444,
+                -0.045308662453615874
+              ],
+              "params": {},
+              "output": 0.08823630008072732
+            }
+          ]
+        }
+      },
+      "max_not_above_alpha": false,
+      "selected_M": [
+        {
+          "M": 24,
+          "wrong_status": "refuted",
+          "probability": {
+            "output": 0.0766069315139223,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  24
+                ],
+                "params": {},
+                "output": 0.03865227305942478
+              },
+              {
+                "name": "run1_correct",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0
+                ],
+                "params": {},
+                "output": 0.0
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.03865227305942478,
+                  0.0
+                ],
+                "params": {},
+                "output": 0.03865227305942478
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.03865227305942478
+                ],
+                "params": {},
+                "output": 0.9613477269405752
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1033,
+                  6,
+                  24
+                ],
+                "params": {},
+                "output": 0.03948067633683982
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.03948067633683982
+                ],
+                "params": {},
+                "output": 25.328846736774107
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9613477269405752,
+                  25.328846736774107
+                ],
+                "params": {},
+                "output": 0.03795465845449752
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.03795465845449752
+                ],
+                "params": {},
+                "output": -0.03795465845449752
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.03865227305942478,
+                  -0.03795465845449752
+                ],
+                "params": {},
+                "output": 0.0766069315139223
+              }
+            ]
+          }
+        },
+        {
+          "M": 25,
+          "wrong_status": "refuted",
+          "probability": {
+            "output": 0.08823630008072732,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  25
+                ],
+                "params": {},
+                "output": 0.042927637627111444
+              },
+              {
+                "name": "run1_correct",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0
+                ],
+                "params": {},
+                "output": 0.0
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.042927637627111444,
+                  0.0
+                ],
+                "params": {},
+                "output": 0.042927637627111444
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.042927637627111444
+                ],
+                "params": {},
+                "output": 0.9570723623728885
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1033,
+                  6,
+                  25
+                ],
+                "params": {},
+                "output": 0.04734089524984423
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.04734089524984423
+                ],
+                "params": {},
+                "output": 21.12338591660432
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9570723623728885,
+                  21.12338591660432
+                ],
+                "params": {},
+                "output": 0.045308662453615874
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.045308662453615874
+                ],
+                "params": {},
+                "output": -0.045308662453615874
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.042927637627111444,
+                  -0.045308662453615874
+                ],
+                "params": {},
+                "output": 0.08823630008072732
+              }
+            ]
+          }
+        },
+        {
+          "M": 26,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.04755936217324351,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  26
+                ],
+                "params": {},
+                "output": 0.047429105563583644
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.047429105563583644
+                ],
+                "params": {},
+                "output": -0.047429105563583644
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.047429105563583644
+                ],
+                "params": {},
+                "output": 0.047429105563583644
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.047429105563583644
+                ],
+                "params": {},
+                "output": 0.9525708944364164
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1033,
+                  0,
+                  25
+                ],
+                "params": {},
+                "output": 0.049927372808699716
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.049927372808699716
+                ],
+                "params": {},
+                "output": 20.02909313557457
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9525708944364164,
+                  20.02909313557457
+                ],
+                "params": {},
+                "output": 0.04755936217324351
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.04755936217324351
+                ],
+                "params": {},
+                "output": -0.04755936217324351
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.04755936217324351
+                ],
+                "params": {},
+                "output": 0.04755936217324351
+              }
+            ]
+          }
+        },
+        {
+          "M": 27,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.04216358754037186,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  27
+                ],
+                "params": {},
+                "output": 0.05215281981916973
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.05215281981916973
+                ],
+                "params": {},
+                "output": -0.05215281981916973
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.05215281981916973
+                ],
+                "params": {},
+                "output": 0.05215281981916973
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.05215281981916973
+                ],
+                "params": {},
+                "output": 0.9478471801808303
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1033,
+                  0,
+                  26
+                ],
+                "params": {},
+                "output": 0.0444835290139576
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.0444835290139576
+                ],
+                "params": {},
+                "output": 22.480230821754944
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.9478471801808303,
+                  22.480230821754944
+                ],
+                "params": {},
+                "output": 0.04216358754037186
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.04216358754037186
+                ],
+                "params": {},
+                "output": -0.04216358754037186
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.04216358754037186
+                ],
+                "params": {},
+                "output": 0.04216358754037186
+              }
+            ]
+          }
+        },
+        {
+          "M": 40,
+          "wrong_status": "supported_within_limits",
+          "probability": {
+            "output": 0.008603800945828936,
+            "formula": "w1 + (1 - w1 - c1) * w2",
+            "steps": [
+              {
+                "name": "run1_wrong",
+                "empty_event": "ни при одном k такой вердикт не выдаётся",
+                "output": 0
+              },
+              {
+                "name": "run1_correct",
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  40
+                ],
+                "params": {},
+                "output": 0.13140888881377777
+              },
+              {
+                "name": "run1_definite_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.13140888881377777
+                ],
+                "params": {},
+                "output": -0.13140888881377777
+              },
+              {
+                "name": "run1_definite",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.13140888881377777
+                ],
+                "params": {},
+                "output": 0.13140888881377777
+              },
+              {
+                "name": "run1_refusal",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.13140888881377777
+                ],
+                "params": {},
+                "output": 0.8685911111862222
+              },
+              {
+                "name": "run2_wrong",
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1033,
+                  0,
+                  39
+                ],
+                "params": {},
+                "output": 0.009905467411563597
+              },
+              {
+                "name": "run2_reached_and_wrong_inverse_factor",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  1,
+                  0.009905467411563597
+                ],
+                "params": {},
+                "output": 100.95434757905565
+              },
+              {
+                "name": "run2_reached_and_wrong",
+                "function": {
+                  "name": "ratio",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0.8685911111862222,
+                  100.95434757905565
+                ],
+                "params": {},
+                "output": 0.008603800945828936
+              },
+              {
+                "name": "wrong_up_to_run2_negated_term",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  0.008603800945828936
+                ],
+                "params": {},
+                "output": -0.008603800945828936
+              },
+              {
+                "name": "wrong_up_to_run2",
+                "function": {
+                  "name": "difference",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  0,
+                  -0.008603800945828936
+                ],
+                "params": {},
+                "output": 0.008603800945828936
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "finding": {
+    "class": "High",
+    "what": "если первый прогон проведён с family_size = 1, сумма уровней двух прогонов больше alpha и вероятность неверного определённого вердикта по семейству превышает alpha при числе пропусков на пороге; поправка только повторного прогона этого не исправляет",
+    "variants_above_alpha": [
+      "first_run_at_full_alpha",
+      "both_runs_at_full_alpha"
+    ],
+    "resolution": "оба прогона демонстрации пересобраны с family_size = 2; при прежнем прогоне, израсходовавшем уровень, BLINDSPOT отказывается выдавать вердикт повторного прогона (правило S2 контрактов 0.3.0)"
+  }
+}

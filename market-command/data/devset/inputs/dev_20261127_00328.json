@@ -1,0 +1,500 @@
+{
+  "schema_version": "0.3.0",
+  "stream": "w3",
+  "direction": "in",
+  "note": "сценарий dev_20261127_00328",
+  "case": {
+    "id": "case_dev_20261127_00328",
+    "title": "Синтетический сценарий dev_20261127_00328",
+    "questions": [
+      {
+        "id": "q_conduct",
+        "text": "Изменилось ли поведение продавцов между периодами?",
+        "answers": [
+          {
+            "label": "conduct_changed",
+            "text": "Поведение продавцов изменилось",
+            "hypothesis_ids": [
+              "hyp_conduct_up",
+              "hyp_conduct_up_demand_up",
+              "hyp_conduct_up_demand_down",
+              "hyp_conduct_down",
+              "hyp_conduct_down_demand_up",
+              "hyp_conduct_down_demand_down",
+              "hyp_cost_up_conduct_up",
+              "hyp_cost_up_conduct_up_demand_up",
+              "hyp_cost_up_conduct_up_demand_down",
+              "hyp_cost_up_conduct_down",
+              "hyp_cost_up_conduct_down_demand_up",
+              "hyp_cost_up_conduct_down_demand_down",
+              "hyp_cost_down_conduct_up",
+              "hyp_cost_down_conduct_up_demand_up",
+              "hyp_cost_down_conduct_up_demand_down",
+              "hyp_cost_down_conduct_down",
+              "hyp_cost_down_conduct_down_demand_up",
+              "hyp_cost_down_conduct_down_demand_down"
+            ]
+          },
+          {
+            "label": "conduct_unchanged",
+            "text": "Поведение продавцов не менялось",
+            "hypothesis_ids": [
+              "hyp_none",
+              "hyp_demand_up",
+              "hyp_demand_down",
+              "hyp_cost_up",
+              "hyp_cost_up_demand_up",
+              "hyp_cost_up_demand_down",
+              "hyp_cost_down",
+              "hyp_cost_down_demand_up",
+              "hyp_cost_down_demand_down"
+            ]
+          }
+        ]
+      }
+    ],
+    "market_object": {
+      "product": "товар X (синтетика)",
+      "regions": [
+        "region_a"
+      ],
+      "unit": "UZS/кг"
+    },
+    "period": {
+      "start": "2026-09-01",
+      "end": "2026-10-31"
+    },
+    "declared_families": [
+      {
+        "id": "fam_linear_conduct",
+        "name": "Линейный спрос с параметром поведения",
+        "description": "P = a - b*Q, постоянные предельные издержки, параметр поведения theta."
+      },
+      {
+        "id": "fam_ces",
+        "name": "Спрос с постоянной эластичностью",
+        "description": "Q = A*P**(-eps), постоянные предельные издержки, параметр поведения theta."
+      }
+    ],
+    "budget": {
+      "amount": 15.0,
+      "unit": "условных единиц"
+    },
+    "created_at": "2026-11-12T08:00:00Z",
+    "synthetic": true
+  },
+  "records": [
+    {
+      "type": "observation",
+      "id": "obs_retail_price_t0",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 43.121406120135504,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/dev_20261127_00328/obs_retail_price_t0",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:26d55a6443332b26cf5fafe91767814554d52c8b13089f6f155454076b4cecb6",
+        "locator": "scenario/dev_20261127_00328/obs_retail_price_t0"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:2b7f63fedb67b6cb77d9589662db67afeca73d0323aae93de07db696798fcd46"
+    },
+    {
+      "type": "observation",
+      "id": "obs_retail_price_t1",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 43.121406120135504,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/dev_20261127_00328/obs_retail_price_t1",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:1d46e688d31e85e2ca8a3b0152d2279cb88cd54a0f998bb597bd7c83a89a3095",
+        "locator": "scenario/dev_20261127_00328/obs_retail_price_t1"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:fce297feae0b6970cd4ba7efb0c9580c9a4191eb54bd011b4a4845a3e2b2d611"
+    },
+    {
+      "type": "observation",
+      "id": "obs_upstream_cost_t0",
+      "variable": "upstream_cost",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 39.07986623351854,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/dev_20261127_00328/obs_upstream_cost_t0",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:98e87c4434a93113695c4fb1033c6dfe943e7d7f757f84696fcff084eae51504",
+        "locator": "scenario/dev_20261127_00328/obs_upstream_cost_t0"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:f798099496abdfdee0b3a4f2f4f4ece25d6d4d4ddc63ebec0b0f5dabe191f119"
+    },
+    {
+      "type": "observation",
+      "id": "obs_upstream_cost_t1",
+      "variable": "upstream_cost",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 38.1047716681552,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/dev_20261127_00328/obs_upstream_cost_t1",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:eb9bea745c5dc48255fe05b6b53806133cc8dc677b35e85f6dea4361bb1be1ab",
+        "locator": "scenario/dev_20261127_00328/obs_upstream_cost_t1"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:0607f6f2e3d954364b822983b7c27e013d702b08989e4f1be0ce767218a0903c"
+    },
+    {
+      "type": "observation",
+      "id": "obs_sales_volume_t0",
+      "variable": "sales_volume",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 0.0023100813793492333,
+      "category": null,
+      "unit": "тонн",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/dev_20261127_00328/obs_sales_volume_t0",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:ac85deb894727a3d7bad3fd8ee70afe0d15dfb1beaa531ad1c0f2ec0508592c5",
+        "locator": "scenario/dev_20261127_00328/obs_sales_volume_t0"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:13b575ffe6026b5b6333a0624df5f2fef4e33d9722bad53d440f862b96363577"
+    },
+    {
+      "type": "observation",
+      "id": "obs_sales_volume_t1",
+      "variable": "sales_volume",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 0.001945841616612204,
+      "category": null,
+      "unit": "тонн",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/dev_20261127_00328/obs_sales_volume_t1",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:6dc9ee684a6d49eac8271cbb7cadfcadfeab9076411e64c759724d18daef5979",
+        "locator": "scenario/dev_20261127_00328/obs_sales_volume_t1"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:460750a887f70a63b3ff469e3fc4bf6450656a154a0d27c5eb0518a8a148efbb"
+    },
+    {
+      "type": "observation",
+      "id": "obs_margin_share_t0",
+      "variable": "margin_share",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 0.09372467760808414,
+      "category": null,
+      "unit": "доля",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/dev_20261127_00328/obs_margin_share_t0",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:0707eea920d34ef8db8b251cb06d0839db99edef48215d4d2ce6a4c427be9c71",
+        "locator": "scenario/dev_20261127_00328/obs_margin_share_t0"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:9e193785ea14cda6e681a6c7101d78547e57c825f26d0dd4511158d2721f5af7"
+    },
+    {
+      "type": "observation",
+      "id": "obs_margin_share_t1",
+      "variable": "margin_share",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 0.09372467760808414,
+      "category": null,
+      "unit": "доля",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/dev_20261127_00328/obs_margin_share_t1",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:2c86e438195c251b06bb3413f785c4c6059755e896436e5ae9a5bd949cbcc48c",
+        "locator": "scenario/dev_20261127_00328/obs_margin_share_t1"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:0c1868bda27c96d2d40100f94b61221a4dab0fca177afcbb6588fd49ff288d9f"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_retail_price",
+      "variable": "retail_price",
+      "description": "Изменение переменной retail_price между t0 и t1 (pct_change).",
+      "cost": {
+        "amount": 0,
+        "unit": "условных единиц",
+        "basis": "объявлено в сценарии"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:215fe17e79e639a4844e35b6617733e8834026fc7da6d05a808338c426e0e8ce"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_upstream_cost",
+      "variable": "upstream_cost",
+      "description": "Изменение переменной upstream_cost между t0 и t1 (pct_change).",
+      "cost": {
+        "amount": 2,
+        "unit": "условных единиц",
+        "basis": "объявлено в сценарии"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:c0727a1d3c7100725c42b9d5a0c6c40faa2cc9162323a407d1012aa84f72773b"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_sales_volume",
+      "variable": "sales_volume",
+      "description": "Изменение переменной sales_volume между t0 и t1 (pct_change).",
+      "cost": {
+        "amount": 5,
+        "unit": "условных единиц",
+        "basis": "объявлено в сценарии"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:e7bb8bdf224955c57e6811342c2c0878463c0cf6acf315aed5002dfcbf920a42"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_margin_share",
+      "variable": "margin_share",
+      "description": "Изменение переменной margin_share между t0 и t1 (difference).",
+      "cost": {
+        "amount": 8,
+        "unit": "условных единиц",
+        "basis": "объявлено в сценарии"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 0.005,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:f1c66ba540397f24999d086138b7d78c73d8b1b2a39102f74197e0d4d90e8af0"
+    }
+  ]
+}

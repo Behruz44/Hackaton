@@ -1,0 +1,2503 @@
+{
+ "case_empty": {
+  "head": "{\n \"function\": \"F7\",\n \"refusal_reason\": \"в деле нет шагов\",\n \"schema\": \"mc_mvp.case_file/0.1\",\n \"status\": \"refused\"\n}\n",
+  "http": 200
+ },
+ "checks": [
+  {
+   "check": "дело без шагов: выгрузка не отдаёт дело (400/404 либо пустой статус)",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "каталог: проверки",
+   "group": "chain",
+   "pass": true
+  },
+  {
+   "check": "F3 bread_flour1: страница = мой пересчёт и запись W9",
+   "group": "chain",
+   "pass": true
+  },
+  {
+   "check": "F4 bread_flour1 с введёнными volume и margin: цены и исходы = мой пересчёт",
+   "detail": [
+    {
+     "check": "p3_raw_values",
+     "expected": 6282.9,
+     "inv": "I1_bread_12m_end_2026-10",
+     "shown": null,
+     "src": "obs_retail_price_t0",
+     "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+    },
+    {
+     "check": "p3_raw_values",
+     "expected": 6403.2,
+     "inv": "I1_bread_12m_end_2026-10",
+     "shown": null,
+     "src": "obs_retail_price_t1",
+     "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+    },
+    {
+     "check": "p3_change",
+     "expected": 1.914720909134317,
+     "inv": "I1_bread_12m_end_2026-10",
+     "shown": null,
+     "src": "calc_retail_price_change",
+     "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+    }
+   ],
+   "group": "chain",
+   "pass": false
+  },
+  {
+   "check": "F4: на странице видны изменения введённых данных: объём -8,33 % и маржа 0,1",
+   "group": "E8",
+   "pass": true
+  },
+  {
+   "check": "F5 пример supported: страница 200 и вердикт «подтверждено» без других формулировок",
+   "group": "chain",
+   "pass": true
+  },
+  {
+   "check": "F5: пересчёт = 0.15484960818356716 (мой, из сырого файла)",
+   "group": "chain",
+   "pass": true
+  },
+  {
+   "check": "F3: ссылка «Добавить в дело» есть",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "F4: ссылка «Добавить в дело» есть",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "F5: ссылка «Добавить в дело» есть",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "F6: страница отдана и есть ссылка «Добавить в дело»",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "каталог: есть переход в обзор (w.fn=overview)",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "F4: есть «Проверить утверждение по этой паре» с товаром и периодами окна",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "ссылка F4 -> F5 несёт товар пары и месяцы окна",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "страница дела: 200",
+   "group": "case",
+   "pass": true
+  },
+  {
+   "check": "выгрузки /case.json и /case.html: 200",
+   "group": "case",
+   "pass": true
+  },
+  {
+   "check": "R10: повторный запрос выгрузок даёт те же байты",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "в деле ровно 3 шага в порядке F3, F4, F5",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3 в деле: p и p с Холмом = запись W9 (мой разбор)",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3 в деле: CPT вверх/вниз и асимметрия = запись W9",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3 в деле: число месяцев окна 70, пригодных 66, роста входа 24, падения 13",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3 в деле: размер семьи 7",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F4 в деле: введённые изменения объём -8.3333, маржа 0.1 и исходы down/up",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F4 в деле: цены t0/t1 и проценты товара и входа = мой пересчёт из сырого файла",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F5 в деле: пересчёт 0.15484960818356716 и вердикт supported_within_limits",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3: hash шага в деле показан на странице шага",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F3: hash шага показан в /case.html",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F4: hash шага в деле показан на странице шага",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F4: hash шага показан в /case.html",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F5: hash шага в деле показан на странице шага",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F5: hash шага показан в /case.html",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "ключевые числа и значения шагов из JSON найдены в HTML (36)",
+   "group": "E3",
+   "pass": true
+  },
+  {
+   "check": "provenance: sha256 входов-файлов = sha256 файлов на диске (11 входов)",
+   "group": "E5",
+   "pass": true
+  },
+  {
+   "check": "сырой файл набора не входит в дело (нет его имени и sha256)",
+   "group": "E5",
+   "pass": false
+  },
+  {
+   "check": "R8: в /case.html нет script/iframe/object/embed/img/link/form, on*, внешних адресов, url(, @import",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "R8: ссылки в /case.html только якорные",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "R12: строка о неправовой квалификации сверху и снизу",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "case.json с параметром: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "case.html с параметром: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.add=abc: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.add вне журнала 99999: 400/404 либо страница дела с отказом шага",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.add на другой странице: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.add со скриптом: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "неизвестный параметр: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "повторное добавление шага не дублирует его в деле",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.drop убирает шаг: в деле 2 шага",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "враждебный текст в деле: нет сырого script в /case.html и /case.json",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "враждебный текст в деле: R8 не нарушен",
+   "group": "E4",
+   "pass": true
+  }
+ ],
+ "journal_lines": 101,
+ "journal_start": null,
+ "special": [
+  {
+   "fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "unit": "percent"
+   },
+   "http": 200,
+   "id": "ru-no-product",
+   "pass": true
+  },
+  {
+   "fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "unit": "percent"
+   },
+   "http": 200,
+   "id": "ru-ambiguous-flour",
+   "pass": true
+  },
+  {
+   "fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "unit": "percent"
+   },
+   "http": 200,
+   "id": "ru-unknown-product",
+   "pass": true
+  },
+  {
+   "fields": {
+    "magnitude": "3",
+    "unit": "percent"
+   },
+   "http": 200,
+   "id": "uz-unknown-product",
+   "pass": true
+  },
+  {
+   "fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "product": "Картофель",
+    "unit": "percent"
+   },
+   "http": 200,
+   "id": "ru-no-period",
+   "pass": true
+  },
+  {
+   "fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "unit": "percent"
+   },
+   "http": 200,
+   "id": "hostile-script-ru",
+   "pass": true,
+   "raw_bad": false
+  },
+  {
+   "fields": {
+    "magnitude": "3",
+    "unit": "percent"
+   },
+   "http": 200,
+   "id": "hostile-attr-uz",
+   "pass": true,
+   "raw_bad": false
+  },
+  {
+   "fields": {
+    "period_a": "2026-10",
+    "product": "Картофель"
+   },
+   "http": 200,
+   "id": "hostile-html-entity",
+   "pass": true,
+   "raw_bad": false
+  },
+  {
+   "fields": {
+    "direction": "up",
+    "product": "Картофель"
+   },
+   "http": 200,
+   "id": "len-500",
+   "pass": true
+  },
+  {
+   "echo": false,
+   "http": 400,
+   "id": "len-501",
+   "pass": true
+  },
+  {
+   "echo": false,
+   "http": 414,
+   "id": "len-5000",
+   "pass": false
+  },
+  {
+   "fields": {},
+   "http": 200,
+   "id": "empty",
+   "pass": true
+  },
+  {
+   "echo": false,
+   "http": 400,
+   "id": "nul-and-controls",
+   "pass": true
+  }
+ ],
+ "texts": [
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "6",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-картофель-at_least-6",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈6,21063",
+    "≈6,21063"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "8",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-картофель-at_least-8",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈6,21063",
+    "≈6,21063"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "8",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-картофель-at_most-8",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈6,21063",
+    "≈6,21063"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-картофель-wrong_direction",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈6,21063",
+    "≈6,21063"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "6",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-kartoshka-at_least-6",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈6,21063",
+    "≈6,21063"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "8",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-kartoshka-at_least-8",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈6,21063",
+    "≈6,21063"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "8",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-kartoshka-at_most-8",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈6,21063",
+    "≈6,21063"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-kartoshka-wrong_direction",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈6,21063",
+    "≈6,21063"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-лук-at_least-1",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈1,31792",
+    "≈1,31792"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-лук-at_least-3",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈1,31792",
+    "≈1,31792"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-лук-at_most-3",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈1,31792",
+    "≈1,31792"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-лук-wrong_direction",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈1,31792",
+    "≈1,31792"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-piyoz-at_least-1",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈1,31792",
+    "≈1,31792"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-piyoz-at_least-3",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈1,31792",
+    "≈1,31792"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-piyoz-at_most-3",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈1,31792",
+    "≈1,31792"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-piyoz-wrong_direction",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈1,31792",
+    "≈1,31792"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-рис-at_least-1",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−0,139621",
+    "≈−0,139621"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "2",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-рис-at_least-2",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−0,139621",
+    "≈−0,139621"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "2",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-рис-at_most-2",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−0,139621",
+    "≈−0,139621"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-рис-wrong_direction",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−0,139621",
+    "≈−0,139621"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-guruch-at_least-1",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−0,139621",
+    "≈−0,139621"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "2",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-guruch-at_least-2",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−0,139621",
+    "≈−0,139621"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "2",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-guruch-at_most-2",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−0,139621",
+    "≈−0,139621"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-guruch-wrong_direction",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−0,139621",
+    "≈−0,139621"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "2",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-сахар-at_least-2",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−2,30739",
+    "≈−2,30739"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "4",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-сахар-at_least-4",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−2,30739",
+    "≈−2,30739"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "4",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-сахар-at_most-4",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−2,30739",
+    "≈−2,30739"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-сахар-wrong_direction",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−2,30739",
+    "≈−2,30739"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "2",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-shakar-at_least-2",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−2,30739",
+    "≈−2,30739"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "4",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-shakar-at_least-4",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−2,30739",
+    "≈−2,30739"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "4",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-shakar-at_most-4",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−2,30739",
+    "≈−2,30739"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-shakar-wrong_direction",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−2,30739",
+    "≈−2,30739"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "4",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яйца-at_least-4",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈4,60398",
+    "≈4,60398"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "6",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яйца-at_least-6",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈4,60398",
+    "≈4,60398"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "6",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-яйца-at_most-6",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈4,60398",
+    "≈4,60398"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яйца-wrong_direction",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈4,60398",
+    "≈4,60398"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "4",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-tuxum-at_least-4",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈4,60398",
+    "≈4,60398"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "6",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-tuxum-at_least-6",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈4,60398",
+    "≈4,60398"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "6",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-tuxum-at_most-6",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈4,60398",
+    "≈4,60398"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-tuxum-wrong_direction",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈4,60398",
+    "≈4,60398"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Говядина",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-говядину-at_least-1",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈0,900966",
+    "≈0,900966"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "2",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Говядина",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-говядину-at_least-2",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈0,900966",
+    "≈0,900966"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "2",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Говядина",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-говядину-at_most-2",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈0,900966",
+    "≈0,900966"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Говядина",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-говядину-wrong_direction",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈0,900966",
+    "≈0,900966"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "13",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-помидоры-at_least-13",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈13,0334",
+    "≈13,0334"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "15",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-помидоры-at_least-15",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈13,0334",
+    "≈13,0334"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "15",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-помидоры-at_most-15",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈13,0334",
+    "≈13,0334"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-помидоры-wrong_direction",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈13,0334",
+    "≈13,0334"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "13",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-pomidor-at_least-13",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈13,0334",
+    "≈13,0334"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "15",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-pomidor-at_least-15",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈13,0334",
+    "≈13,0334"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "15",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-pomidor-at_most-15",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈13,0334",
+    "≈13,0334"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-pomidor-wrong_direction",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈13,0334",
+    "≈13,0334"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яблоки-at_least-3",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−3,2323",
+    "≈−3,2323"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "5",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яблоки-at_least-5",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−3,2323",
+    "≈−3,2323"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "5",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-яблоки-at_most-5",
+   "lang": "ru",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−3,2323",
+    "≈−3,2323"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яблоки-wrong_direction",
+   "lang": "ru",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−3,2323",
+    "≈−3,2323"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "3",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-olma-at_least-3",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−3,2323",
+    "≈−3,2323"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "5",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-olma-at_least-5",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−3,2323",
+    "≈−3,2323"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "down",
+    "magnitude": "5",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-olma-at_most-5",
+   "lang": "uz",
+   "my_verdict": "supported",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": false,
+    "supported": true
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−3,2323",
+    "≈−3,2323"
+   ],
+   "verdict_ok": true
+  },
+  {
+   "fields_ok": {
+    "direction": true,
+    "magnitude": true,
+    "period_a": true,
+    "period_b": true,
+    "product": true,
+    "qualifier": true,
+    "unit": true
+   },
+   "got_fields": {
+    "direction": "up",
+    "magnitude": "1",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-olma-wrong_direction",
+   "lang": "uz",
+   "my_verdict": "refuted",
+   "pass": true,
+   "phrases": {
+    "non_identifiable": false,
+    "refuted": true,
+    "supported": false
+   },
+   "recomputed_ok": true,
+   "recomputed_shown": [
+    "≈−3,2323",
+    "≈−3,2323"
+   ],
+   "verdict_ok": true
+  }
+ ]
+}

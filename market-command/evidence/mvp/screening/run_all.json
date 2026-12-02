@@ -1,0 +1,951 @@
+{
+  "command": "python -m mc_mvp.screening_live --overview evidence/mvp/screening/run_all.json",
+  "overview": {
+    "calibration": {
+      "author_self_assessment": {
+        "summary": {
+          "path": "docs/benchmark.md",
+          "section": "Скрининг: собственные испытания автора метода"
+        },
+        "what": "Собственные испытания автора метода (W9) — самооценка, не независимая проверка"
+      },
+      "bound": "односторонняя верхняя 95% граница Клоппера–Пирсона — как записана в файле",
+      "conditions": {
+        "family_size": 7,
+        "note": "Доли относятся к мирам этой длины; при другой длине окна они не измерены.",
+        "source": "mc_devsim/screening/DESIGN.md",
+        "window_in_measured_range": true,
+        "window_months": 70,
+        "world_months": [
+          58,
+          70
+        ],
+        "world_months_null_long": [
+          155,
+          165
+        ]
+      },
+      "false_signals": {
+        "by_world": [
+          {
+            "denominator": 420,
+            "insufficient_data": 416,
+            "numerator": 0,
+            "upper_95": 0.007107318586130684,
+            "world": "null_few_down"
+          },
+          {
+            "denominator": 420,
+            "insufficient_data": 0,
+            "numerator": 5,
+            "upper_95": 0.024867040961756365,
+            "world": "null_linear"
+          },
+          {
+            "denominator": 420,
+            "insufficient_data": 0,
+            "numerator": 4,
+            "upper_95": 0.021660651885055487,
+            "world": "null_long"
+          },
+          {
+            "denominator": 420,
+            "insufficient_data": 0,
+            "numerator": 0,
+            "upper_95": 0.007107318586130684,
+            "world": "null_meas_noise"
+          },
+          {
+            "denominator": 420,
+            "insufficient_data": 111,
+            "numerator": 0,
+            "upper_95": 0.007107318586130684,
+            "world": "null_missing"
+          },
+          {
+            "denominator": 420,
+            "insufficient_data": 1,
+            "numerator": 2,
+            "upper_95": 0.014913509318850628,
+            "world": "null_nonlinear"
+          },
+          {
+            "denominator": 420,
+            "insufficient_data": 0,
+            "numerator": 4,
+            "upper_95": 0.021660651885055487,
+            "world": "null_regime"
+          },
+          {
+            "denominator": 420,
+            "insufficient_data": 0,
+            "numerator": 3,
+            "upper_95": 0.018356846737790474,
+            "world": "null_season"
+          },
+          {
+            "denominator": 420,
+            "insufficient_data": 46,
+            "numerator": 0,
+            "upper_95": 0.007107318586130684,
+            "world": "null_trend"
+          }
+        ],
+        "insufficient_data_on_null": {
+          "denominator": 3780,
+          "numerator": 574,
+          "upper_95": 0.16178437319155925
+        },
+        "per_family_any": {
+          "denominator": 540,
+          "numerator": 18,
+          "upper_95": 0.0490304460806943,
+          "what": "семей из 7 пар хотя бы с одним ложным сигналом, все типы симметричных миров"
+        },
+        "per_pair": {
+          "denominator": 3780,
+          "numerator": 18,
+          "upper_95": 0.0070531937549845975,
+          "what": "пар с ложным сигналом, все типы симметричных миров"
+        }
+      },
+      "power": {
+        "by_effect": [
+          {
+            "asymmetry_mean": 0.5763661772088063,
+            "denominator": 280,
+            "numerator": 131,
+            "upper_95": 0.518770819311498,
+            "world": "alt_mag_large"
+          },
+          {
+            "asymmetry_mean": 0.2892410385632905,
+            "denominator": 280,
+            "numerator": 35,
+            "upper_95": 0.1622961640372562,
+            "world": "alt_mag_medium"
+          },
+          {
+            "asymmetry_mean": 0.2861648767463237,
+            "denominator": 280,
+            "numerator": 4,
+            "upper_95": 0.032391197945142815,
+            "world": "alt_mag_medium_noisy"
+          },
+          {
+            "asymmetry_mean": 0.14508567424988927,
+            "denominator": 280,
+            "numerator": 4,
+            "upper_95": 0.032391197945142815,
+            "world": "alt_mag_small"
+          },
+          {
+            "asymmetry_mean": 0.3047552915929825,
+            "denominator": 280,
+            "numerator": 15,
+            "upper_95": 0.08129364212193599,
+            "world": "alt_speed"
+          }
+        ],
+        "what": "доля обнаружения на парах с заданной асимметрией CPT⁺ − CPT⁻ (среднее по мирам — из файла), поправка Холма по семье из 7 пар"
+      },
+      "source": {
+        "path": "evidence/w2/screening_open.json",
+        "sha256": "2b56e9cf496d44d543b16b0b75eb678bf7061295654254801abb237d86ea215d"
+      },
+      "status": "открытая часть бенчмарка; метод W9 процедуры 0.1.1 (коммит b765b4d) через CLI с объявленной конфигурацией W9 (mc_screen/declared.json, sha256 файла 03d7fe2d…); не финальная оценка, PASS/FAIL не выносится (пороги не утверждены, закрытая часть не запускалась)",
+      "summary": {
+        "path": "docs/benchmark.md",
+        "section": "Скрининг переноса издержек: открытая часть бенчмарка независимого оценщика",
+        "sha256": "29f45df2b24101797b45c641ded8cd385acbb3dce9792554bb6c89c2fada4852"
+      },
+      "what": "Независимый оценщик W2, открытая часть бенчмарка: синтетические семьи из 7 пар, метод запущен как чёрный ящик с объявленной конфигурацией. Миры открыты (автор метода мог их видеть) — это не финальная оценка; на реальных рядах доли ложных сигналов и мощность не измерены."
+    },
+    "counts": {
+      "no_signal": 7,
+      "refused": 9,
+      "signal": 1
+    },
+    "families": [
+      {
+        "alpha": 0.05,
+        "id": "w9_declared",
+        "members": [
+          "bread_flour1",
+          "flour1_wheat",
+          "flour_high_wheat",
+          "beef_feed",
+          "poultry_feed",
+          "eggs_feed",
+          "milk_feed"
+        ],
+        "method": "holm",
+        "selection": "объявлены 25.11.2026 до прогона W9; ряды просмотрены до объявления процедуры — применение метода, а не его проверка",
+        "size": 7,
+        "source": "mc_model/real_pairs.json"
+      },
+      {
+        "alpha": 0.05,
+        "declared_in_file": 10,
+        "id": "econ_declared",
+        "members": [
+          "feed_corn",
+          "feed_meal",
+          "feed_barley",
+          "feed_bran",
+          "poultry_corn",
+          "eggs_corn",
+          "beef_meal",
+          "milk_meal",
+          "milk_husk",
+          "butter_milk"
+        ],
+        "method": "holm",
+        "note": null,
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "size": 10,
+        "source": "mc_mvp/econ/pairs.json"
+      }
+    ],
+    "family_definition": "Семья для поправки Холма — все пары одного входного документа (SPEC, раздел 9). F3 строит документ на выбранное окно из объявленной семьи пары: (1) 7 пар mc_model/real_pairs.json в объявленном порядке (объявлены до прогона W9, тот же состав, что у записанного прогона W9); (2) пары экономиста mc_mvp/econ/pairs.json — отдельная семья, объявленная до их скрининга, в порядке каталога; (3) пара другого происхождения (файл испытаний tidy_path, новый источник каталога) добавляется к семье (1) восьмой. Пары с недостатком данных на этом окне занимают место в семье. p-значение пары от состава семьи не зависит (SPEC 8.2), от семьи зависят p с поправкой и статус. Обзор run_all показывает обе семьи и справочно — поправку Холма по всем парам таблицы.",
+    "function": "F3",
+    "limits": [
+      "Окно и пару выбирает специалист. Каждый запуск с другим окном или другой парой — ещё одна проверка: поправка Холма учитывает только семью одного запуска, а не все запуски сессии (SPEC 13.1), поэтому при переборе окон и пар вероятность хотя бы одного ложного сигнала растёт.",
+      "Ряды набора 1329 просмотрены до объявления процедуры: результат на любом окне — применение метода, а не его проверка.",
+      "Доли ложных сигналов и мощность (поле calibration) измерены независимым оценщиком на синтетических открытых мирах — семьях из 7 пар длиной 58–70 месяцев (один тип симметричных миров — 155–165); на реальных рядах и при другой длине окна они не измерены.",
+      "Цена входа — показатель-заместитель издержек: по ней нет категорического вывода о поведении продавцов. Сигнал — повод для исследования, не доказательство нарушения.",
+      "Статус строки — по поправке Холма внутри её объявленной семьи. Семей две, поэтому вероятность хотя бы одного ложного сигнала во всей таблице — до суммы уровней семей (до 0,10, если метод держит свой уровень). Столбец p_holm_table — поправка Холма по всем парам таблицы: если вся таблица читается как одна проверка, опираться нужно на него.",
+      "Пары с общим рядом (например, несколько пар с рядом «Комбикорм» или «Кукуруза») статистически зависимы. Поправка Холма верна при любой зависимости, но сигналы таких пар не являются независимыми подтверждениями друг друга."
+    ],
+    "notice": "Обзор — исследовательский скрининг: сигнал — повод для исследования, не доказательство нарушения.",
+    "provenance": {
+      "core_tag": "freeze-core-1.0",
+      "inputs": {
+        "benchmark": {
+          "path": "docs/benchmark.md",
+          "sha256": "29f45df2b24101797b45c641ded8cd385acbb3dce9792554bb6c89c2fada4852"
+        },
+        "build_manifest": {
+          "path": "evidence/w1/build_siat_1329.json",
+          "sha256": "68150572d4af3ac057c1c0817a2001b05a3f113c58e39331988dda29e507e69a"
+        },
+        "calibration_w2": {
+          "path": "evidence/w2/screening_open.json",
+          "sha256": "2b56e9cf496d44d543b16b0b75eb678bf7061295654254801abb237d86ea215d"
+        },
+        "config": {
+          "path": "mc_screen/declared.json",
+          "sha256": "03d7fe2da3b77ba7bfe43fb330e3c947408fa9d273982da3b123e5840f0156ad"
+        },
+        "declared_pairs": {
+          "path": "mc_model/real_pairs.json",
+          "sha256": "790f0b9a9cfe0b19ae4fada09f8b1643ce97a9121d83edfc2ff18300b6711cdb"
+        },
+        "econ_pairs": {
+          "path": "mc_mvp/econ/pairs.json",
+          "sha256": "4821dd779b9566242bf7f172d5c83d089f3fd36f8ea8481ab8b0ed2c0baecb35"
+        },
+        "snapshot_manifest": {
+          "path": "data/raw/siat_1329_20261125/manifest.json",
+          "sha256": "ca6d8f6a14d91fd84ee1f38160f7a3e2af6d9db305670ed29b0392aba163418d"
+        },
+        "tidy": {
+          "path": "data/tidy/siat_1329_20261125.csv",
+          "sha256": "04a27d453f6c69c20d5fd963e5bb7b6eb235081018f1255d474e7e13686be810"
+        }
+      },
+      "mvp_version": "mvp-0.2.2",
+      "params": {
+        "core_input_sha256": {
+          "econ_declared": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+          "w9_declared": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f"
+        },
+        "core_output_content_hash": {
+          "econ_declared": "sha256:b1f3991c6d2976f457ca6a09673d0bab2da8bb18cbe05289c4185880b4c745cf",
+          "w9_declared": "sha256:b51748b8429c905e7e131218e05980e09e60754741c43f0761a4dfacb1138682"
+        },
+        "families": {
+          "econ_declared": [
+            "feed_corn",
+            "feed_meal",
+            "feed_barley",
+            "feed_bran",
+            "poultry_corn",
+            "eggs_corn",
+            "beef_meal",
+            "milk_meal",
+            "milk_husk",
+            "butter_milk"
+          ],
+          "w9_declared": [
+            "bread_flour1",
+            "flour1_wheat",
+            "flour_high_wheat",
+            "beef_feed",
+            "poultry_feed",
+            "eggs_feed",
+            "milk_feed"
+          ]
+        },
+        "request": {
+          "end": "2026-10",
+          "start": "2021-01"
+        },
+        "series_ids_from": "mc_mvp.catalog.list_series() (значения — из снимка data/tidy/siat_1329_20261125.csv)",
+        "tidy_matches_build_manifest": true,
+        "window": [
+          "2021-01",
+          "2026-10"
+        ]
+      },
+      "procedure": {
+        "name": "pts_adl_asymmetry",
+        "version": "0.1.1"
+      }
+    },
+    "refusal_reason": null,
+    "request": {
+      "end": "2026-10",
+      "start": "2021-01"
+    },
+    "rows": [
+      {
+        "asymmetry": 1.441745693,
+        "core_status": "signal",
+        "cpt_down": -0.1674982079,
+        "cpt_up": 1.2742474851,
+        "family": "w9_declared",
+        "family_size": 7,
+        "input_id": "flour_first",
+        "input_name": "Мука пшеничная первого сорта",
+        "n_input_down": 13,
+        "n_input_up": 24,
+        "n_months_used": 66,
+        "origin": "mc_model/real_pairs.json",
+        "output_id": "bread_first",
+        "output_name": "Хлеб пшеничный из муки 1-го сорта",
+        "p_holm": 0.021,
+        "p_holm_table": 0.051,
+        "p_value": 0.003,
+        "pair_id": "bread_flour1",
+        "refusal": null,
+        "selection": "объявлены 25.11.2026 до прогона W9; ряды просмотрены до объявления процедуры — применение метода, а не его проверка",
+        "series_viewed_before_declaration": [
+          "Мука пшеничная первого сорта",
+          "Хлеб пшеничный из муки 1-го сорта"
+        ],
+        "status": "signal"
+      },
+      {
+        "asymmetry": 2.0662410218,
+        "core_status": "no_signal",
+        "cpt_down": -0.4421093557,
+        "cpt_up": 1.624131666,
+        "family": "w9_declared",
+        "family_size": 7,
+        "input_id": "wheat",
+        "input_name": "Пшеница",
+        "n_input_down": 17,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "origin": "mc_model/real_pairs.json",
+        "output_id": "flour_first",
+        "output_name": "Мука пшеничная первого сорта",
+        "p_holm": 0.06,
+        "p_holm_table": 0.16,
+        "p_value": 0.01,
+        "pair_id": "flour1_wheat",
+        "refusal": null,
+        "selection": "объявлены 25.11.2026 до прогона W9; ряды просмотрены до объявления процедуры — применение метода, а не его проверка",
+        "series_viewed_before_declaration": [
+          "Мука пшеничная первого сорта",
+          "Пшеница"
+        ],
+        "status": "no_signal"
+      },
+      {
+        "asymmetry": 0.9885810588,
+        "core_status": "no_signal",
+        "cpt_down": -0.0865024336,
+        "cpt_up": 0.9020786252,
+        "family": "w9_declared",
+        "family_size": 7,
+        "input_id": "wheat",
+        "input_name": "Пшеница",
+        "n_input_down": 17,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "origin": "mc_model/real_pairs.json",
+        "output_id": "flour_high",
+        "output_name": "Мука пшеничная высшего сорта",
+        "p_holm": 0.365,
+        "p_holm_table": 1.0,
+        "p_value": 0.073,
+        "pair_id": "flour_high_wheat",
+        "refusal": null,
+        "selection": "объявлены 25.11.2026 до прогона W9; ряды просмотрены до объявления процедуры — применение метода, а не его проверка",
+        "series_viewed_before_declaration": [
+          "Мука пшеничная высшего сорта",
+          "Пшеница"
+        ],
+        "status": "no_signal"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "w9_declared",
+        "family_size": 7,
+        "input_id": "compound_feed",
+        "input_name": "Комбикорм",
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "origin": "mc_model/real_pairs.json",
+        "output_id": "beef",
+        "output_name": "Говядина",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "beef_feed",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 11,
+            "input_up": 26,
+            "rows": 54
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "объявлены 25.11.2026 до прогона W9; ряды просмотрены до объявления процедуры — применение метода, а не его проверка",
+        "series_viewed_before_declaration": [
+          "Говядина",
+          "Комбикорм"
+        ],
+        "status": "refused"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "w9_declared",
+        "family_size": 7,
+        "input_id": "compound_feed",
+        "input_name": "Комбикорм",
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "origin": "mc_model/real_pairs.json",
+        "output_id": "poultry",
+        "output_name": "Мясо птицы",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "poultry_feed",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 11,
+            "input_up": 26,
+            "rows": 54
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "объявлены 25.11.2026 до прогона W9; ряды просмотрены до объявления процедуры — применение метода, а не его проверка",
+        "series_viewed_before_declaration": [
+          "Комбикорм",
+          "Мясо птицы"
+        ],
+        "status": "refused"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "w9_declared",
+        "family_size": 7,
+        "input_id": "compound_feed",
+        "input_name": "Комбикорм",
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "origin": "mc_model/real_pairs.json",
+        "output_id": "eggs",
+        "output_name": "Яйца (10 штук)",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "eggs_feed",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 11,
+            "input_up": 26,
+            "rows": 54
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "объявлены 25.11.2026 до прогона W9; ряды просмотрены до объявления процедуры — применение метода, а не его проверка",
+        "series_viewed_before_declaration": [
+          "Комбикорм",
+          "Яйца (10 штук)"
+        ],
+        "status": "refused"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "w9_declared",
+        "family_size": 7,
+        "input_id": "compound_feed",
+        "input_name": "Комбикорм",
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "origin": "mc_model/real_pairs.json",
+        "output_id": "milk",
+        "output_name": "Молоко свежее (1 литр)",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "milk_feed",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 11,
+            "input_up": 26,
+            "rows": 54
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "объявлены 25.11.2026 до прогона W9; ряды просмотрены до объявления процедуры — применение метода, а не его проверка",
+        "series_viewed_before_declaration": [
+          "Комбикорм",
+          "Молоко свежее (1 литр)"
+        ],
+        "status": "refused"
+      },
+      {
+        "asymmetry": 0.3603490112,
+        "core_status": "no_signal",
+        "cpt_down": 0.1470343517,
+        "cpt_up": 0.5073833629,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "maize",
+        "input_name": "Кукуруза",
+        "n_input_down": 23,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "compound_feed",
+        "output_name": "Комбикорм",
+        "p_holm": 1.0,
+        "p_holm_table": 1.0,
+        "p_value": 0.211,
+        "pair_id": "feed_corn",
+        "refusal": null,
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Комбикорм"
+        ],
+        "status": "no_signal"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "oilseed_meal",
+        "input_name": "Шрот",
+        "n_input_down": 10,
+        "n_input_up": 31,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "compound_feed",
+        "output_name": "Комбикорм",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "feed_meal",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 10,
+            "input_up": 31,
+            "rows": 54
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Комбикорм"
+        ],
+        "status": "refused"
+      },
+      {
+        "asymmetry": 1.4280754628,
+        "core_status": "no_signal",
+        "cpt_down": -0.0481885464,
+        "cpt_up": 1.3798869165,
+        "disclosure": "Исполнитель SCREEN видел p этой пары (0,016; окно 2021-01…2026-10; тогда в семье из 8) при отладке 29.11.2026 около 17:45 (+05), до объявления пар ECON в 17:58; в коммиты и сообщения это число не попадало.",
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "barley",
+        "input_name": "Ячмень",
+        "n_input_down": 14,
+        "n_input_up": 24,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "compound_feed",
+        "output_name": "Комбикорм",
+        "p_holm": 0.16,
+        "p_holm_table": 0.24,
+        "p_value": 0.016,
+        "pair_id": "feed_barley",
+        "refusal": null,
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Комбикорм"
+        ],
+        "status": "no_signal"
+      },
+      {
+        "asymmetry": 0.5900553814,
+        "core_status": "no_signal",
+        "cpt_down": 0.2571846255,
+        "cpt_up": 0.8472400069,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "bran",
+        "input_name": "Отруби",
+        "n_input_down": 15,
+        "n_input_up": 23,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "compound_feed",
+        "output_name": "Комбикорм",
+        "p_holm": 1.0,
+        "p_holm_table": 1.0,
+        "p_value": 0.212,
+        "pair_id": "feed_bran",
+        "refusal": null,
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Комбикорм"
+        ],
+        "status": "no_signal"
+      },
+      {
+        "asymmetry": -0.4846871597,
+        "core_status": "no_signal",
+        "cpt_down": 0.2371055777,
+        "cpt_up": -0.2475815821,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "maize",
+        "input_name": "Кукуруза",
+        "n_input_down": 23,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "poultry",
+        "output_name": "Мясо птицы",
+        "p_holm": 1.0,
+        "p_holm_table": 1.0,
+        "p_value": 0.879,
+        "pair_id": "poultry_corn",
+        "refusal": null,
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Мясо птицы"
+        ],
+        "status": "no_signal"
+      },
+      {
+        "asymmetry": 0.754860316,
+        "core_status": "no_signal",
+        "cpt_down": -0.968492729,
+        "cpt_up": -0.2136324131,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "maize",
+        "input_name": "Кукуруза",
+        "n_input_down": 23,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "eggs",
+        "output_name": "Яйца (10 штук)",
+        "p_holm": 1.0,
+        "p_holm_table": 1.0,
+        "p_value": 0.346,
+        "pair_id": "eggs_corn",
+        "refusal": null,
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Яйца (10 штук)"
+        ],
+        "status": "no_signal"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "oilseed_meal",
+        "input_name": "Шрот",
+        "n_input_down": 10,
+        "n_input_up": 31,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "beef",
+        "output_name": "Говядина",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "beef_meal",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 10,
+            "input_up": 31,
+            "rows": 54
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Говядина"
+        ],
+        "status": "refused"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "oilseed_meal",
+        "input_name": "Шрот",
+        "n_input_down": 10,
+        "n_input_up": 31,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "milk",
+        "output_name": "Молоко свежее (1 литр)",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "milk_meal",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 10,
+            "input_up": 31,
+            "rows": 54
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Молоко свежее (1 литр)"
+        ],
+        "status": "refused"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "husk",
+        "input_name": "Шелуха",
+        "n_input_down": 11,
+        "n_input_up": 30,
+        "n_months_used": 54,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "milk",
+        "output_name": "Молоко свежее (1 литр)",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "milk_husk",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 11,
+            "input_up": 30,
+            "rows": 54
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Молоко свежее (1 литр)"
+        ],
+        "status": "refused"
+      },
+      {
+        "asymmetry": null,
+        "core_status": "insufficient_data",
+        "cpt_down": null,
+        "cpt_up": null,
+        "family": "econ_declared",
+        "family_size": 10,
+        "input_id": "milk",
+        "input_name": "Молоко свежее (1 литр)",
+        "n_input_down": 11,
+        "n_input_up": 32,
+        "n_months_used": 66,
+        "origin": "mc_mvp/econ/pairs.json",
+        "output_id": "butter",
+        "output_name": "Масло сливочное",
+        "p_holm": null,
+        "p_holm_table": null,
+        "p_value": null,
+        "pair_id": "butter_milk",
+        "refusal": {
+          "code": "insufficient_data",
+          "have": {
+            "input_down": 11,
+            "input_up": 32,
+            "rows": 66
+          },
+          "need": {
+            "input_down": 12,
+            "input_up": 12,
+            "rows": 36
+          },
+          "reasons": [
+            "too_few_input_down"
+          ],
+          "text": "тест не выполнялся: на этом окне данных меньше минимумов (SPEC, раздел 6) или изменения цены входа не позволяют разделить лаги (SPEC 7.3)"
+        },
+        "selection": "выбраны по механизму, часть рядов просматривалась до объявления",
+        "series_viewed_before_declaration": [
+          "Молоко свежее (1 литр)"
+        ],
+        "status": "refused"
+      }
+    ],
+    "schema": "mc_mvp.screening_overview/0.1",
+    "status": "ok",
+    "table_wide": {
+      "alpha": 0.05,
+      "column": "p_holm_table",
+      "method": "holm",
+      "signals_at_alpha": 0,
+      "size": 17,
+      "what": "справочно: поправка Холма по всем парам таблицы; на статус строки не влияет"
+    },
+    "window": {
+      "end": "2026-10",
+      "is_recorded_w9_window": true,
+      "n_months": 70,
+      "start": "2021-01"
+    }
+  },
+  "timing": {
+    "cold_median": 0.2279,
+    "cold_seconds": [
+      0.291,
+      0.2279,
+      0.2274
+    ],
+    "conditions": "машина общая с другими исполнителями: замер с фоновой нагрузкой",
+    "machine": {
+      "cpu_count": 2,
+      "machine": "x86_64",
+      "python": "3.13.18"
+    },
+    "pairs": 17,
+    "repeat_identical": true,
+    "warm_median": 0.0179,
+    "warm_seconds": [
+      0.0171,
+      0.0179,
+      0.0182
+    ],
+    "what": "секунды на один вызов run_all(); холодный — без кэша (снимок и все семьи заново), повтор — то же окно, расчёт ядра из кэша по sha256 входа",
+    "window": [
+      "2021-01",
+      "2026-10"
+    ]
+  }
+}

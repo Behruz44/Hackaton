@@ -1,0 +1,170 @@
+{
+  "stream": "w2",
+  "task": "first_delivery (открытая часть: учебный набор, оракул, оценщик, измерение времени)",
+  "status": "подготовка; не конкурсное решение; закрытая часть (скрытые семейства, соль, финальный набор) не создавалась",
+  "branch": "w2/devsim-evaluator",
+  "commit": "не сделан: коммит делает координатор",
+  "checks": [
+    {
+      "what": "все тесты репозитория, включая mc_devsim/tests",
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "result": "231 passed"
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w2",
+      "result": {
+        "fixtures_reproducible": "PASS",
+        "contracts_frozen": "PASS",
+        "tests": "PASS",
+        "fixtures_validate": "PASS",
+        "handoffs_validate": "PASS",
+        "isolation": "PASS"
+      },
+      "overall": "PASS",
+      "note": "папка прогона вне репозитория по заданию координатора; прогон в evidence/ci/ — при коммите"
+    },
+    {
+      "what": "генератор воспроизводим по зерну",
+      "command": "pytest mc_devsim/tests/test_generate.py::test_reproducible_by_seed"
+    },
+    {
+      "what": "оракул совпадает с ручным разбором малых случаев",
+      "command": "pytest mc_devsim/tests/test_oracle.py",
+      "cases": [
+        "только издержки выросли",
+        "мир «только поведение» при бюджете 7 и 5",
+        "цена не изменилась",
+        "издержки flat и маржа up",
+        "розничная цена down = противоречие",
+        "нет открытых измерений",
+        "мир без шока: обманчивый единственный ответ"
+      ]
+    },
+    {
+      "what": "оценщик на заглушках и на эталонных выходах W3 с вручную заданной истиной",
+      "command": "pytest mc_devsim/tests/test_evaluate.py"
+    },
+    {
+      "what": "все 600 входов учебного набора проходят валидатор",
+      "command": "python -m mc_devsim.generate --seed 20261120 --n 600 --out data/devset (генератор проверяет каждый вход mc_contracts.validate)"
+    },
+    {
+      "what": "оценщик на заглушках по data/devset",
+      "command": "см. evidence/w2/evaluator_selfcheck.json",
+      "result": {
+        "wrong": 114,
+        "wrong_counted_as_wrong_or_missed": 114,
+        "refuse": 28,
+        "refuse_counted_unnecessary": 28,
+        "fault": 30
+      }
+    }
+  ],
+  "inputs": {
+    "seed": 20261120,
+    "n": 600,
+    "design": "mc_devsim/DESIGN.md (devsim-0.1.0)",
+    "fixtures": "fixtures/streams/w3.in.*.json, w3.out.*.json"
+  },
+  "devset": {
+    "by_stratum": {
+      "contradiction": 90,
+      "in_family": 420,
+      "no_shock": 90
+    },
+    "by_noise_level": {
+      "0": 240,
+      "1": 180,
+      "2": 180
+    },
+    "by_stratum_noise": {
+      "contradiction|0": 36,
+      "contradiction|1": 27,
+      "contradiction|2": 27,
+      "in_family|0": 168,
+      "in_family|1": 126,
+      "in_family|2": 126,
+      "no_shock|0": 36,
+      "no_shock|1": 27,
+      "no_shock|2": 27
+    },
+    "sha256_inputs": "ca727b9aa230abe2cd0bb9dfe24e77e70e8d2a7df5609c288e980dc781cdcca4",
+    "sha256_truth": "438c6f3e18992a94077c81355e5d6005f4b2fa5d251b9c741910d8fa2dd7ecb7"
+  },
+  "oracle_resolvable": {
+    "overall": {
+      "numerator": 72,
+      "denominator": 600,
+      "upper_95": 0.14405943566494658
+    },
+    "noise=0": {
+      "numerator": 28,
+      "denominator": 240,
+      "upper_95": 0.15644355368179358
+    },
+    "noise=1": {
+      "numerator": 21,
+      "denominator": 180,
+      "upper_95": 0.16364305359356107
+    },
+    "noise=2": {
+      "numerator": 23,
+      "denominator": 180,
+      "upper_95": 0.17614621693984972
+    },
+    "stratum=contradiction": {
+      "numerator": 0,
+      "denominator": 90,
+      "upper_95": 0.03273803383353464
+    },
+    "stratum=in_family": {
+      "numerator": 48,
+      "denominator": 420,
+      "upper_95": 0.14306682844330004
+    },
+    "stratum=in_family|noise=0": {
+      "numerator": 18,
+      "denominator": 168,
+      "upper_95": 0.1547356448574496
+    },
+    "stratum=no_shock": {
+      "numerator": 24,
+      "denominator": 90,
+      "upper_95": 0.35405839689370355
+    }
+  },
+  "outputs_sha256": {
+    "mc_devsim/DESIGN.md": "4fbc93d4beb663f8bec0b931439ecc3495c8e3b020931ef7604dad7a67e227b4",
+    "mc_devsim/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_devsim/benchmark.py": "b63f52a03913566cfb8cd96f3d680fbebca2886356bb3cae32d213d23a72aba3",
+    "mc_devsim/evaluate.py": "7e4efc95aac73009a76199e1a1fc7bff4d59546a5370368884c3c0b5d0027b18",
+    "mc_devsim/generate.py": "132baed02fa1c7312e66ecf2d7b80db033bba2e1e6cbe44f4074c79271bb289b",
+    "mc_devsim/manifest.py": "5d2babca21c8016f0ad3222d092d868a9eb5699948c6d54009b3bb91602c3616",
+    "mc_devsim/oracle.py": "da7af3464f265f184477b390d661daadc192414aa1632f35de094180b5bcc1d0",
+    "mc_devsim/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_devsim/tests/conftest.py": "1655bf0f399ba041e0a6b6271213aff6c2e83565478693d219a8c07b47b70f6a",
+    "mc_devsim/tests/stub_lib.py": "e6cbff578cb777d84480ce3578f67bb551893e6793f3fe2844bba1694e9c1878",
+    "mc_devsim/tests/stub_peek.py": "d13688befd9b0d6a65175fe0f685f5e99d2bfa2d1b6c5b6236a1fa70c6fa2210",
+    "mc_devsim/tests/stub_refuse.py": "b4ee609788f08d72b0ce4d28473160c6d1d867bd708bc419c441a39d3d96fab8",
+    "mc_devsim/tests/stub_wrong.py": "8aed908e8940db10b06868fe6b06527496cbe39d31984389c04d8d8ddb10b375",
+    "mc_devsim/tests/test_benchmark.py": "e9c54a5aa8144fbbb51fe8a6f9cd2869ad485a3f8fc40988b29d7798cd6ef4e9",
+    "mc_devsim/tests/test_evaluate.py": "478779004fba7bcfca1fc5337024edad7a90558cc8ea333ec43e38663fcc054d",
+    "mc_devsim/tests/test_generate.py": "5859ef8a018514db158d4a1671f452b1488c44a6e1ccd2bf752c086d635685a4",
+    "mc_devsim/tests/test_oracle.py": "2a11edc07da2ad0867332b4b85e740493cc6de47d3cedb8ca22b8ff48f6114e3",
+    "evidence/w2/oracle_summary.json": "4f0bb1fcfeaa98dca7774ac27332e05b5a1178f7ded9720d1b948e4174a60531",
+    "evidence/w2/evaluator_selfcheck.json": "57abdbb7e2468107c537811c45f0057298bcca67d670f6e2cffdfbdc04f6f28e",
+    "evidence/w2/benchmark_stub.json": "33a3b07e9fdd294e080c6ebd475ae1191a3d3aac7eb1dbe3ddab9b796940212e",
+    "evidence/w2/questions.md": "0e5ba187654726f14cbaec6ec614116ba60847e6636594107bc96773cd923de6",
+    "evidence/w2/self_review.md": "18a906564b2d5b50c7813b9c403472ed2b17693ab92097e8a9c648d637d4bb06",
+    "evidence/w2/deferred.md": "94d3712e9ef7b0d73c5b2981bb010ff583ddde38b6d28596929b008071400432",
+    "data/devset/MANIFEST.json": "6eef1ff86782378e136021be56a2d6e0d55c7914048607d54fc0ea73f45dd72c"
+  },
+  "not_verified": [
+    "работа с настоящим ядром (mc_core в ветке нет); evidence/w2/benchmark.json не создан — запуск координатором",
+    "независимый пересчёт классов и долей по сырым результатам (W7)",
+    "множества исходов оракула выведены сеткой и проверены случайными мирами, аналитически не доказаны",
+    "передача в handoffs/w2/ не создавалась: задание ограничивает изменения каталогами mc_devsim/, data/devset/, evidence/w2/",
+    "w5.out.*.json оценщиком не разбираются"
+  ]
+}

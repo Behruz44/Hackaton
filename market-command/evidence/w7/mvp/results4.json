@@ -1,0 +1,526 @@
+{
+ "block": {
+  "checks": [
+   {
+    "check": "R10: повторная сборка той же сессии: html и bundle побайтно те же",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R10: сессия после JSON-копии: тот же bundle_sha256 и html",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R10: обратный порядок ключей: тот же bundle_sha256 и html",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R10: отдельный процесс, два значения PYTHONHASHSEED: тот же bundle_sha256",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R10: число на последний знак float другое -> другой bundle_sha256",
+    "n": 1,
+    "pass": true
+   },
+   {
+    "check": "R10: перестановка шагов -> другой session_sha256",
+    "n": 1,
+    "pass": true
+   },
+   {
+    "check": "R1: сессия собрана (status ok, step_count = числу шагов)",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "HTML разбирается без лишних закрывающих тегов",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R2: bundle_sha256 = мой sha256 bundle без этого поля",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R2: session_sha256 = мой sha256 списка {fn, request, result_sha256}",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R4: bundle_sha256 в шапке и подвале HTML = bundle",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R12: предупреждение сверху и снизу",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R4: число разделов шагов и таблица шагов",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R1: шаг: fn, request, result (глубокое равенство), статус, result_sha256 = мой sha256 результата",
+    "n": 26,
+    "pass": true
+   },
+   {
+    "check": "R6: хеш шага в bundle = content_hash/verdict.content_hash результата, иначе мой sha256",
+    "n": 26,
+    "pass": true
+   },
+   {
+    "check": "R3: каждое ключевое число в bundle = полю результата по своему пути",
+    "n": 144,
+    "pass": true
+   },
+   {
+    "check": "R3: обязательные поля результата есть среди ключевых чисел (включая все изменения F4 и поля разбора F5)",
+    "n": 26,
+    "pass": true
+   },
+   {
+    "check": "R4: строка таблицы шагов: номер, название, статус, хеш",
+    "n": 26,
+    "pass": true
+   },
+   {
+    "check": "R4: запрос в HTML (JSON в pre) = запрос шага",
+    "n": 26,
+    "pass": true
+   },
+   {
+    "check": "R5: таблица ключевых чисел в HTML: подпись, значение (10 значащих цифр), путь; отличие от полного значения не более 5e-10",
+    "n": 144,
+    "pass": true
+   },
+   {
+    "check": "R6: хеш шага в HTML = тот же",
+    "n": 26,
+    "pass": true
+   },
+   {
+    "check": "R7: sha256 входов-файлов в provenance = sha256 файлов на диске (мой подсчёт)",
+    "n": 66,
+    "pass": false
+   },
+   {
+    "check": "R7: пути и sha256 входов в HTML = provenance результата",
+    "n": 67,
+    "pass": true
+   },
+   {
+    "check": "R7: версия mc_mvp в HTML = provenance результата",
+    "n": 18,
+    "pass": true
+   },
+   {
+    "check": "R12: ограничения результатов шагов сохранены в деле",
+    "n": 26,
+    "pass": true
+   },
+   {
+    "check": "R8: в HTML только допустимые теги (нет script, img, iframe, svg, link, form)",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R8: только допустимые атрибуты (нет on*, src)",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R8: нет внешних ссылок и url()/@import",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R12: слов о нарушении или сговоре нет, кроме текста самой сессии и предупреждения",
+    "n": 4,
+    "pass": true
+   },
+   {
+    "check": "R9: все враждебные строки есть в тексте дела как текст",
+    "n": 14,
+    "pass": true
+   },
+   {
+    "check": "R9: в HTML нет сырых тегов script, img, svg, iframe",
+    "n": 1,
+    "pass": true
+   },
+   {
+    "check": "R13: изменение цены товара и входа в деле (bundle и HTML) = мой пересчёт из сырого файла",
+    "n": 6,
+    "pass": true
+   },
+   {
+    "check": "R11: плохие сессии: refused с причиной, пустой html и номером шага; допустимые (100 шагов, кортежи, множества, числовые ключи) собираются; исключений нет",
+    "n": 20,
+    "pass": false
+   }
+  ],
+  "function": "F7 case_file.build",
+  "mismatches": [
+   {
+    "check": "R7_disk_sha",
+    "disk": "75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937",
+    "fn": "investigate.run",
+    "listed": null,
+    "path": "handoffs/w1/siat_1329_observations.json",
+    "session": "C_refusals",
+    "step": 2
+   },
+   {
+    "check": "R7_disk_sha",
+    "disk": "75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937",
+    "fn": "investigate.run",
+    "listed": null,
+    "path": "handoffs/w1/siat_1329_observations.json",
+    "session": "D_hostile",
+    "step": 3
+   },
+   {
+    "case": "fn_not_str",
+    "check": "R11_refusals",
+    "exception": "TypeError: unhashable type: 'list'",
+    "expected": "refused",
+    "got": null,
+    "reason": null,
+    "step_index": null
+   }
+  ],
+  "recorded": {
+   "bad_sessions": [
+    {
+     "case": "empty_list",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "session: ожидается непустой список шагов",
+     "step_index": null
+    },
+    {
+     "case": "not_list_str",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "session: ожидается непустой список шагов",
+     "step_index": null
+    },
+    {
+     "case": "not_list_none",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "session: ожидается непустой список шагов",
+     "step_index": null
+    },
+    {
+     "case": "not_list_dict",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "session: ожидается непустой список шагов",
+     "step_index": null
+    },
+    {
+     "case": "step_not_dict",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 1: ожидается словарь {fn, request, result}",
+     "step_index": 1
+    },
+    {
+     "case": "unknown_fn",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: неизвестная функция 'no.such'; допустимы: blindspot_live.check, blindspot_live.plan, claims_live.check, claims_text.parse, econ.note, investigate.run, screening_live.run",
+     "step_index": 0
+    },
+    {
+     "case": "fn_none",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: неизвестная функция None; допустимы: blindspot_live.check, blindspot_live.plan, claims_live.check, claims_text.parse, econ.note, investigate.run, screening_live.run",
+     "step_index": 0
+    },
+    {
+     "case": "fn_not_str",
+     "exception": "TypeError: unhashable type: 'list'",
+     "expected": "refused",
+     "got": null,
+     "reason": null,
+     "step_index": null
+    },
+    {
+     "case": "request_not_dict",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: request и result должны быть словарями",
+     "step_index": 0
+    },
+    {
+     "case": "result_not_dict",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: request и result должны быть словарями",
+     "step_index": 0
+    },
+    {
+     "case": "result_missing",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: request и result должны быть словарями",
+     "step_index": 0
+    },
+    {
+     "case": "nan_in_result",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: result.x: нечисловое значение (NaN или бесконечность) не входит в дело",
+     "step_index": 0
+    },
+    {
+     "case": "inf_in_request",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: request.x: нечисловое значение (NaN или бесконечность) не входит в дело",
+     "step_index": 0
+    },
+    {
+     "case": "bytes_in_result",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: result.x: значение типа bytes не сериализуется в JSON",
+     "step_index": 0
+    },
+    {
+     "case": "object_in_result",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "шаг 0: result.x: значение типа object не сериализуется в JSON",
+     "step_index": 0
+    },
+    {
+     "case": "over_100_steps",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "session: не более 100 шагов",
+     "step_index": null
+    },
+    {
+     "case": "exactly_100_steps",
+     "exception": null,
+     "expected": "ok",
+     "got": "ok",
+     "reason": null,
+     "step_index": null
+    },
+    {
+     "case": "huge_result_25MB",
+     "exception": null,
+     "expected": "refused",
+     "got": "refused",
+     "reason": "session: слишком большой объём результатов",
+     "step_index": null
+    },
+    {
+     "case": "tuple_and_set_values",
+     "exception": null,
+     "expected": "ok",
+     "got": "ok",
+     "reason": null,
+     "step_index": null
+    },
+    {
+     "case": "int_keys",
+     "exception": null,
+     "expected": "ok",
+     "got": "ok",
+     "reason": null,
+     "step_index": null
+    }
+   ],
+   "counters_other": {
+    "steps_with_function_hash": [
+     26,
+     4
+    ]
+   },
+   "d10": {
+    "entered_field": [
+     "margin",
+     "volume"
+    ],
+    "has_numbers": false,
+    "keys": [
+     "available",
+     "core_input_sha256",
+     "core_output_sha256",
+     "core_tag",
+     "core_version",
+     "entered",
+     "function",
+     "limits",
+     "mvp_version",
+     "output",
+     "pair",
+     "plan",
+     "provenance",
+     "refusal_kind",
+     "refusal_reason",
+     "status",
+     "summary",
+     "verdict",
+     "window"
+    ],
+    "refusal_kind": "not_expressible",
+    "status": "refused"
+   },
+   "hash_kinds": {
+    "blindspot_live.check": {
+     "sha256 канонического JSON результата": 1
+    },
+    "blindspot_live.plan": {
+     "sha256 канонического JSON результата": 3
+    },
+    "claims_live.check": {
+     "content_hash вердикта": 1,
+     "sha256 канонического JSON результата": 1
+    },
+    "claims_text.parse": {
+     "sha256 канонического JSON результата": 5
+    },
+    "econ.note": {
+     "sha256 канонического JSON результата": 5
+    },
+    "investigate.run": {
+     "content_hash вердикта": 3,
+     "sha256 канонического JSON результата": 3
+    },
+    "screening_live.run": {
+     "sha256 канонического JSON результата": 4
+    }
+   },
+   "sessions": {
+    "A_demo": {
+     "bundle_sha256": "cc47c65b370b6e156ea93b6f23a383110e341cbcd7d9d439114a68038e363b3f",
+     "functions": [
+      "screening_live.run",
+      "investigate.run",
+      "claims_text.parse",
+      "claims_live.check",
+      "blindspot_live.plan",
+      "econ.note"
+     ],
+     "html_bytes": 35911,
+     "result_statuses": [
+      "signal",
+      "ok",
+      "parsed",
+      "checked",
+      "plan",
+      "ok"
+     ],
+     "status": "ok",
+     "steps": 6
+    },
+    "B_other": {
+     "bundle_sha256": "85541ea008bcc0c7200b06d24d8d1e7d6021d66d3a7486f57906e30e692bf032",
+     "functions": [
+      "screening_live.run",
+      "screening_live.run",
+      "investigate.run",
+      "investigate.run",
+      "claims_text.parse",
+      "claims_live.check",
+      "blindspot_live.check",
+      "blindspot_live.plan",
+      "econ.note"
+     ],
+     "html_bytes": 45926,
+     "result_statuses": [
+      "refused",
+      "no_signal",
+      "ok",
+      "ok",
+      "partial",
+      "refused",
+      "refused",
+      "plan",
+      "ok"
+     ],
+     "status": "ok",
+     "steps": 9
+    },
+    "C_refusals": {
+     "bundle_sha256": "0f987fdc793839c67b80086a8bfa83182148a8ed93813d1af353c2e697b4966d",
+     "functions": [
+      "screening_live.run",
+      "investigate.run",
+      "claims_text.parse",
+      "econ.note",
+      "blindspot_live.plan"
+     ],
+     "html_bytes": 19112,
+     "result_statuses": [
+      "refused",
+      "refused",
+      "partial",
+      "refused",
+      "refused"
+     ],
+     "status": "ok",
+     "steps": 5
+    },
+    "D_hostile": {
+     "bundle_sha256": "dd2083287ccaed6fe0bf9e38b2c09e717904ca966510c4ae556e5b241caae220",
+     "functions": [
+      "claims_text.parse",
+      "claims_text.parse",
+      "investigate.run",
+      "econ.note",
+      "econ.note",
+      "investigate.run"
+     ],
+     "html_bytes": 18932,
+     "result_statuses": [
+      "partial",
+      "partial",
+      "refused",
+      "refused",
+      "<script>alert(1)</script>",
+      "<svg/onload=alert(5)>"
+     ],
+     "status": "ok",
+     "steps": 6
+    }
+   }
+  },
+  "verdict": "FAIL"
+ },
+ "product": {
+  "case_file_sha256": "f5d21882795c7975a7b1a6b99445b2fb4d9930a0a903c33b4b38b8d93a9c07b7",
+  "git_head": "c428c8befdb8e178dec00c275e283e9162f51032",
+  "mc_mvp_version": "mvp-0.1.0"
+ }
+}

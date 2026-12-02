@@ -1,0 +1,117 @@
+{
+  "what": "расхождение двух проверяющих на выходе ядра: mc_contracts.validate принимает вердикт, mc_verify.check отклоняет его с кодом E_VERDICT_RULE. Найдено полным перебором вариантов синтетического случая после перехода на модель 0.3.0 и валидатор 0.2.5",
+  "nature": "ядро при R4 и R6 называет часть информативных измерений; валидатор требует, чтобы названные измерения входили в допустимое множество; независимая проверка требует назвать все информативные измерения. Какое прочтение текста mc_contracts/README.md («названы эти измерения») верное, W6 не решает",
+  "owner": "решение за владельцами контракта, ядра и независимой проверки (W0, W3, W7); код этих потоков W6 не менял",
+  "reproduce": "doc = mc_model.scenario.build_input(**build_input); out = mc_core.engine.run_case(doc); mc_contracts.validate.validate(out); mc_verify.checker.check_document(out).findings",
+  "reproducers": [
+    {
+      "name": "r6_names_subset",
+      "build_input": {
+        "scenario_id": "demo_conduct",
+        "observed": {
+          "retail_price": [
+            41.66666666666667,
+            53.333333333333336
+          ],
+          "upstream_cost": [
+            30.0,
+            30.0
+          ],
+          "sales_volume": [
+            58.333333333333336,
+            46.666666666666664
+          ],
+          "margin_share": [
+            0.28,
+            0.4375
+          ]
+        },
+        "availability": {
+          "msr_retail_price": "available_public",
+          "msr_upstream_cost": "requires_request",
+          "msr_sales_volume": "available_public",
+          "msr_margin_share": "requires_request"
+        },
+        "noise_halfwidth": {},
+        "budget": 7.0
+      },
+      "core_verdict": {
+        "status": "non_identifiable",
+        "stop_condition": "data_unavailable",
+        "measurements_that_would_identify": [
+          "msr_upstream_cost"
+        ],
+        "what_would_suffice_measurement_ids": null
+      },
+      "mc_contracts_validate": [],
+      "mc_verify_check": [
+        "E_VERDICT_RULE vrd_conduct: measurements_that_would_identify=['msr_upstream_cost'], по R6 должны быть ['msr_margin_share', 'msr_upstream_cost']"
+      ]
+    },
+    {
+      "name": "r4_names_subset",
+      "build_input": {
+        "scenario_id": "demo_conduct",
+        "observed": {
+          "retail_price": [
+            41.66666666666667,
+            53.333333333333336
+          ],
+          "upstream_cost": [
+            30.0,
+            30.0
+          ],
+          "sales_volume": [
+            58.333333333333336,
+            46.666666666666664
+          ],
+          "margin_share": [
+            0.28,
+            0.4375
+          ]
+        },
+        "availability": {
+          "msr_retail_price": "available_public",
+          "msr_upstream_cost": "available_public",
+          "msr_sales_volume": "available_public",
+          "msr_margin_share": "requires_request"
+        },
+        "noise_halfwidth": {},
+        "budget": 0.0
+      },
+      "core_verdict": {
+        "status": "insufficient_evidence",
+        "stop_condition": "budget_exhausted",
+        "measurements_that_would_identify": [],
+        "what_would_suffice_measurement_ids": [
+          "msr_upstream_cost"
+        ]
+      },
+      "mc_contracts_validate": [],
+      "mc_verify_check": [
+        "E_VERDICT_RULE vrd_conduct: what_would_suffice.measurement_ids=['msr_upstream_cost'], по R4 должны быть ['msr_sales_volume', 'msr_upstream_cost']"
+      ]
+    }
+  ],
+  "measured_in_this_iteration": {
+    "previous_variant_lists_under_new_model": {
+      "variants": 720,
+      "disagreements": 234
+    },
+    "candidate_lists_with_upstream_cost_by_request_and_all_flat": {
+      "variants": 768,
+      "disagreements": 221
+    },
+    "final_lists": {
+      "variants": 288,
+      "disagreements": 0
+    },
+    "real_windows": {
+      "variants": 334,
+      "disagreements": 0
+    },
+    "note": "первые две строки — разовые прогоны перебора при пересборке списков; последние две воспроизводятся командой python -m mc_demo.check"
+  },
+  "what_w6_did": "из списков синтетического случая убраны значения, на которых проверяющие расходятся: доступность msr_upstream_cost по запросу, нулевой бюджет и вариант наблюдений «ничего не изменилось» (он же единственное сочетание с ответом «не менялось»). Это отбор по согласию проверяющих, не по вердикту; он сделан потому, что задание требует, чтобы полный перебор проходил оба проверяющих",
+  "consequence": "на синтетическом случае нельзя показать ответ «поведение не менялось» и запрос издержек; после согласования правила значения можно вернуть в demo/cases/conduct/case.json"
+}

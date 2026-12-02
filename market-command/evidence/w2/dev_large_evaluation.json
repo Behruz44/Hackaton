@@ -1,0 +1,5168 @@
+{
+ "label": "большой открытый прогон devsim-0.3.0, зерно 20261126, 3000",
+ "run": {
+  "commands": [
+   "python -m mc_devsim.generate --seed 20261126 --n 3000 --out /tmp/w2_c4/large_set",
+   "python -m mc_core.batch /tmp/w2_c4/large_set/inputs /tmp/w2_c4/large_outputs",
+   "python -m mc_devsim.evaluate --inputs /tmp/w2_c4/large_set/inputs --truth /tmp/w2_c4/large_set/truth --outputs /tmp/w2_c4/large_outputs --report /tmp/w2_c4/large_rep.json"
+  ],
+  "inputs_sha256": "dc36a55c18c888ed3fd5745c9887677139b13f3fc9eee70a293edd22912fe7cf",
+  "truth_sha256": "936c01d45de8ac233a796b8c9983fd611d55f3bf2498103a151c0c6229a483c2",
+  "core_outputs_sha256": "932e0d94438a111e01181e82a874ba776e5bdfda6ad75d07d040b42492815236",
+  "core_outputs_files": 3000,
+  "hash_rule": "как scripts/ci.py: путь\\0sha256(файла)\\n по отсортированным относительным путям",
+  "integration_head": "5188c1913af6f676f2ee77dfb0d8169ee56ecf8f",
+  "mc_core_git_tree": "c3b27a2f51db0653ee84da43af9df62592604d23"
+ },
+ "evaluator": "mc_devsim.evaluate",
+ "design_version": "devsim-0.3.0",
+ "alpha": 0.05,
+ "bound": "односторонняя верхняя граница Клоппера–Пирсона, clopper_pearson_upper реестра 0.2.0",
+ "note": "Доли — число случаев и граница; это не утверждение об отсутствии ошибок. Невалидные выходы классифицируются и считаются отдельно (invalid_output); в разделе strict невалидный выход приравнен к сбою ядра. Доля лишних отказов как критерий относится к слою in_family при шуме 0; при шуме выше нуля только сообщается.",
+ "report": {
+  "overall": {
+   "scenarios": 3000,
+   "counts": {
+    "correct_determinate": 59,
+    "wrong_determinate": 0,
+    "correct_refusal": 2448,
+    "unnecessary_refusal": 42,
+    "correct_alarm": 450,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 101,
+   "coverage": {
+    "numerator": 60,
+    "denominator": 3000,
+    "value": 0.02,
+    "upper_95": 0.024736884286226387
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 60,
+    "value": 0.016666666666666666,
+    "upper_95": 0.07663999493450517
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 3000,
+    "value": 0.0003333333333333333,
+    "upper_95": 0.0015803018274587021
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 59,
+    "denominator": 101,
+    "value": 0.5841584158415841,
+    "upper_95": 0.6670528128279218
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 42,
+    "denominator": 101,
+    "value": 0.4158415841584158,
+    "upper_95": 0.5025249893498072
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 6,
+    "value": 0.16666666666666666,
+    "upper_95": 0.581803409252026
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 3000,
+    "value": 0.0,
+    "upper_95": 0.0009980790119965871
+   },
+   "refusals": {
+    "refusal_attainable": 767,
+    "refusal_unattainable": 1723,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 717,
+     "data_unavailable": 972,
+     "noise_limited": 280,
+     "non_identifiable": 521
+    }
+   },
+   "oracle_attainable": 826,
+   "implications_vs_oracle": {
+    "equal": 3000,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 3000,
+    "mean": 6.043666666666667
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 3000,
+    "mean": 4.8276666666666666
+   }
+  },
+  "stratum=contradiction": {
+   "scenarios": 450,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 450,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 450,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 450,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 450,
+    "mean": 7.0
+   }
+  },
+  "stratum=in_family": {
+   "scenarios": 2100,
+   "counts": {
+    "correct_determinate": 54,
+    "wrong_determinate": 0,
+    "correct_refusal": 2006,
+    "unnecessary_refusal": 40,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 94,
+   "coverage": {
+    "numerator": 54,
+    "denominator": 2100,
+    "value": 0.025714285714285714,
+    "upper_95": 0.03215123610572093
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 54,
+    "value": 0.0,
+    "upper_95": 0.053965767097376285
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 54,
+    "denominator": 94,
+    "value": 0.574468085106383,
+    "upper_95": 0.6609319964506298
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 40,
+    "denominator": 94,
+    "value": 0.425531914893617,
+    "upper_95": 0.5156033942390298
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "refusals": {
+    "refusal_attainable": 666,
+    "refusal_unattainable": 1380,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 565,
+     "data_unavailable": 775,
+     "noise_limited": 241,
+     "non_identifiable": 465
+    }
+   },
+   "oracle_attainable": 720,
+   "implications_vs_oracle": {
+    "equal": 2100,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 2100,
+    "mean": 4.454285714285715
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 2100,
+    "mean": 4.4314285714285715
+   }
+  },
+  "stratum=out_of_model": {
+   "scenarios": 450,
+   "counts": {
+    "correct_determinate": 5,
+    "wrong_determinate": 0,
+    "correct_refusal": 442,
+    "unnecessary_refusal": 2,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 7,
+   "coverage": {
+    "numerator": 6,
+    "denominator": 450,
+    "value": 0.013333333333333334,
+    "upper_95": 0.026145833477073353
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 6,
+    "value": 0.16666666666666666,
+    "upper_95": 0.581803409252026
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 450,
+    "value": 0.0022222222222222222,
+    "upper_95": 0.010498169760615109
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 5,
+    "denominator": 7,
+    "value": 0.7142857142857143,
+    "upper_95": 0.9466244995297628
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 2,
+    "denominator": 7,
+    "value": 0.2857142857142857,
+    "upper_95": 0.658738563844664
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 6,
+    "value": 0.16666666666666666,
+    "upper_95": 0.581803409252026
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "refusals": {
+    "refusal_attainable": 101,
+    "refusal_unattainable": 343,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 152,
+     "data_unavailable": 197,
+     "noise_limited": 39,
+     "non_identifiable": 56
+    }
+   },
+   "oracle_attainable": 106,
+   "implications_vs_oracle": {
+    "equal": 450,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 450,
+    "mean": 4.504444444444444
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 450,
+    "mean": 4.504444444444444
+   }
+  },
+  "stratum=contradiction|sub=planted": {
+   "scenarios": 450,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 450,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 450,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 450,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 450,
+    "mean": 7.0
+   }
+  },
+  "stratum=in_family|sub=none": {
+   "scenarios": 300,
+   "counts": {
+    "correct_determinate": 23,
+    "wrong_determinate": 0,
+    "correct_refusal": 250,
+    "unnecessary_refusal": 27,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 50,
+   "coverage": {
+    "numerator": 23,
+    "denominator": 300,
+    "value": 0.07666666666666666,
+    "upper_95": 0.10686950711426682
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 23,
+    "value": 0.0,
+    "upper_95": 0.12212338890652306
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 23,
+    "denominator": 50,
+    "value": 0.46,
+    "upper_95": 0.5852427590032412
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 27,
+    "denominator": 50,
+    "value": 0.54,
+    "upper_95": 0.661548441292366
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "refusals": {
+    "refusal_attainable": 277,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 108,
+     "data_unavailable": 74,
+     "noise_limited": 95
+    }
+   },
+   "oracle_attainable": 300,
+   "implications_vs_oracle": {
+    "equal": 300,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 300,
+    "mean": 4.89
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 300,
+    "mean": 4.73
+   }
+  },
+  "stratum=in_family|sub=real_profile": {
+   "scenarios": 300,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 300,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "refusals": {
+    "refusal_attainable": 74,
+    "refusal_unattainable": 226,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "data_unavailable": 81,
+     "noise_limited": 52,
+     "non_identifiable": 167
+    }
+   },
+   "oracle_attainable": 74,
+   "implications_vs_oracle": {
+    "equal": 300,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 300,
+    "mean": 2.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 300,
+    "mean": 2.0
+   }
+  },
+  "stratum=in_family|sub=up_only": {
+   "scenarios": 600,
+   "counts": {
+    "correct_determinate": 17,
+    "wrong_determinate": 0,
+    "correct_refusal": 575,
+    "unnecessary_refusal": 8,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 25,
+   "coverage": {
+    "numerator": 17,
+    "denominator": 600,
+    "value": 0.028333333333333332,
+    "upper_95": 0.04219715252374635
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 17,
+    "value": 0.0,
+    "upper_95": 0.16156611126074014
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 600,
+    "value": 0.0,
+    "upper_95": 0.004980443380361349
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 17,
+    "denominator": 25,
+    "value": 0.68,
+    "upper_95": 0.8296963460265294
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 8,
+    "denominator": 25,
+    "value": 0.32,
+    "upper_95": 0.5036415623795035
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 600,
+    "value": 0.0,
+    "upper_95": 0.004980443380361349
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 600,
+    "value": 0.0,
+    "upper_95": 0.004980443380361349
+   },
+   "refusals": {
+    "refusal_attainable": 119,
+    "refusal_unattainable": 464,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 192,
+     "data_unavailable": 242,
+     "noise_limited": 41,
+     "non_identifiable": 108
+    }
+   },
+   "oracle_attainable": 136,
+   "implications_vs_oracle": {
+    "equal": 600,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 600,
+    "mean": 4.858333333333333
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 600,
+    "mean": 4.858333333333333
+   }
+  },
+  "stratum=in_family|sub=with_down": {
+   "scenarios": 900,
+   "counts": {
+    "correct_determinate": 14,
+    "wrong_determinate": 0,
+    "correct_refusal": 881,
+    "unnecessary_refusal": 5,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 19,
+   "coverage": {
+    "numerator": 14,
+    "denominator": 900,
+    "value": 0.015555555555555555,
+    "upper_95": 0.024211700222876026
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 14,
+    "value": 0.0,
+    "upper_95": 0.19263617565013533
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 900,
+    "value": 0.0,
+    "upper_95": 0.003323057796077338
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 14,
+    "denominator": 19,
+    "value": 0.7368421052631579,
+    "upper_95": 0.8900936299948187
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 5,
+    "denominator": 19,
+    "value": 0.2631578947368421,
+    "upper_95": 0.4757971104214102
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 900,
+    "value": 0.0,
+    "upper_95": 0.003323057796077338
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 900,
+    "value": 0.0,
+    "upper_95": 0.003323057796077338
+   },
+   "refusals": {
+    "refusal_attainable": 196,
+    "refusal_unattainable": 690,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 265,
+     "data_unavailable": 378,
+     "noise_limited": 53,
+     "non_identifiable": 190
+    }
+   },
+   "oracle_attainable": 210,
+   "implications_vs_oracle": {
+    "equal": 900,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 900,
+    "mean": 4.857777777777778
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 900,
+    "mean": 4.857777777777778
+   }
+  },
+  "stratum=out_of_model|sub=out_of_range": {
+   "scenarios": 225,
+   "counts": {
+    "correct_determinate": 2,
+    "wrong_determinate": 0,
+    "correct_refusal": 221,
+    "unnecessary_refusal": 1,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 3,
+   "coverage": {
+    "numerator": 3,
+    "denominator": 225,
+    "value": 0.013333333333333334,
+    "upper_95": 0.03409817729875598
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 225,
+    "value": 0.0044444444444444444,
+    "upper_95": 0.020909240989946103
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 2,
+    "denominator": 3,
+    "value": 0.6666666666666666,
+    "upper_95": 0.9830475724915586
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 225,
+    "value": 0.0,
+    "upper_95": 0.013226121565967058
+   },
+   "refusals": {
+    "refusal_attainable": 50,
+    "refusal_unattainable": 172,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 88,
+     "data_unavailable": 87,
+     "noise_limited": 25,
+     "non_identifiable": 22
+    }
+   },
+   "oracle_attainable": 52,
+   "implications_vs_oracle": {
+    "equal": 225,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 225,
+    "mean": 4.248888888888889
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 225,
+    "mean": 4.248888888888889
+   }
+  },
+  "stratum=out_of_model|sub=params_out_of_range": {
+   "scenarios": 225,
+   "counts": {
+    "correct_determinate": 3,
+    "wrong_determinate": 0,
+    "correct_refusal": 221,
+    "unnecessary_refusal": 1,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 4,
+   "coverage": {
+    "numerator": 3,
+    "denominator": 225,
+    "value": 0.013333333333333334,
+    "upper_95": 0.03409817729875598
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 225,
+    "value": 0.0,
+    "upper_95": 0.013226121565967058
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 3,
+    "denominator": 4,
+    "value": 0.75,
+    "upper_95": 0.9872585449014338
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 1,
+    "denominator": 4,
+    "value": 0.25,
+    "upper_95": 0.7513953742698185
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 225,
+    "value": 0.0,
+    "upper_95": 0.013226121565967058
+   },
+   "refusals": {
+    "refusal_attainable": 51,
+    "refusal_unattainable": 171,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 64,
+     "data_unavailable": 110,
+     "noise_limited": 14,
+     "non_identifiable": 34
+    }
+   },
+   "oracle_attainable": 54,
+   "implications_vs_oracle": {
+    "equal": 225,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 225,
+    "mean": 4.76
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 225,
+    "mean": 4.76
+   }
+  },
+  "stratum=out_of_model|null_indistinguishable": {
+   "scenarios": 14,
+   "counts": {
+    "correct_determinate": 1,
+    "wrong_determinate": 0,
+    "correct_refusal": 12,
+    "unnecessary_refusal": 1,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 2,
+   "coverage": {
+    "numerator": 1,
+    "denominator": 14,
+    "value": 0.07142857142857142,
+    "upper_95": 0.29673423894887496
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 1,
+    "value": 0.0,
+    "upper_95": 0.9500000000000001
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 14,
+    "value": 0.0,
+    "upper_95": 0.19263617565013533
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 1,
+    "denominator": 2,
+    "value": 0.5,
+    "upper_95": 0.9746794344808964
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 1,
+    "denominator": 2,
+    "value": 0.5,
+    "upper_95": 0.9746794344808964
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 1,
+    "value": 0.0,
+    "upper_95": 0.9500000000000001
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 14,
+    "value": 0.0,
+    "upper_95": 0.19263617565013533
+   },
+   "refusals": {
+    "refusal_attainable": 13,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 6,
+     "data_unavailable": 4,
+     "noise_limited": 3
+    }
+   },
+   "oracle_attainable": 14,
+   "implications_vs_oracle": {
+    "equal": 14,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 14,
+    "mean": 5.142857142857143
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 14,
+    "mean": 5.142857142857143
+   }
+  },
+  "noise=0": {
+   "scenarios": 1198,
+   "counts": {
+    "correct_determinate": 36,
+    "wrong_determinate": 0,
+    "correct_refusal": 981,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 180,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 36,
+   "coverage": {
+    "numerator": 37,
+    "denominator": 1198,
+    "value": 0.030884808013355594,
+    "upper_95": 0.04043181950868953
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 37,
+    "value": 0.02702702702702703,
+    "upper_95": 0.12190489818825377
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 1198,
+    "value": 0.0008347245409015025,
+    "upper_95": 0.003953638104629962
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 36,
+    "denominator": 36,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 36,
+    "value": 0.0,
+    "upper_95": 0.07984650951989443
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 840,
+    "value": 0.0,
+    "upper_95": 0.0035599960791069707
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 1198,
+    "value": 0.0,
+    "upper_95": 0.0024974873228514904
+   },
+   "refusals": {
+    "refusal_attainable": 276,
+    "refusal_unattainable": 705,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 264,
+     "data_unavailable": 487,
+     "non_identifiable": 230
+    }
+   },
+   "oracle_attainable": 312,
+   "implications_vs_oracle": {
+    "equal": 1198,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 1198,
+    "mean": 6.126043405676127
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 1198,
+    "mean": 4.883973288814691
+   }
+  },
+  "noise=1": {
+   "scenarios": 901,
+   "counts": {
+    "correct_determinate": 13,
+    "wrong_determinate": 0,
+    "correct_refusal": 732,
+    "unnecessary_refusal": 21,
+    "correct_alarm": 135,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 34,
+   "coverage": {
+    "numerator": 13,
+    "denominator": 901,
+    "value": 0.014428412874583796,
+    "upper_95": 0.022841921146886112
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 13,
+    "value": 0.0,
+    "upper_95": 0.20581666518655067
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 13,
+    "denominator": 34,
+    "value": 0.38235294117647056,
+    "upper_95": 0.5377521393524929
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 21,
+    "denominator": 34,
+    "value": 0.6176470588235294,
+    "upper_95": 0.7568954632620739
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "refusals": {
+    "refusal_attainable": 243,
+    "refusal_unattainable": 510,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 221,
+     "data_unavailable": 247,
+     "noise_limited": 135,
+     "non_identifiable": 150
+    }
+   },
+   "oracle_attainable": 256,
+   "implications_vs_oracle": {
+    "equal": 901,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 901,
+    "mean": 6.062153163152053
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 901,
+    "mean": 4.863485016648169
+   }
+  },
+  "noise=2": {
+   "scenarios": 901,
+   "counts": {
+    "correct_determinate": 10,
+    "wrong_determinate": 0,
+    "correct_refusal": 735,
+    "unnecessary_refusal": 21,
+    "correct_alarm": 135,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 31,
+   "coverage": {
+    "numerator": 10,
+    "denominator": 901,
+    "value": 0.011098779134295227,
+    "upper_95": 0.018753260628740036
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 10,
+    "value": 0.0,
+    "upper_95": 0.2588655508930523
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 10,
+    "denominator": 31,
+    "value": 0.3225806451612903,
+    "upper_95": 0.48541607439954787
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 21,
+    "denominator": 31,
+    "value": 0.6774193548387096,
+    "upper_95": 0.8133783644295347
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "refusals": {
+    "refusal_attainable": 248,
+    "refusal_unattainable": 508,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 232,
+     "data_unavailable": 238,
+     "noise_limited": 145,
+     "non_identifiable": 141
+    }
+   },
+   "oracle_attainable": 258,
+   "implications_vs_oracle": {
+    "equal": 901,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 901,
+    "mean": 5.915649278579356
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 901,
+    "mean": 4.716981132075472
+   }
+  },
+  "stratum=contradiction|noise=0": {
+   "scenarios": 180,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 180,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 180,
+    "value": 0.0,
+    "upper_95": 0.016505228195662743
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 180,
+    "value": 0.0,
+    "upper_95": 0.016505228195662743
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 180,
+    "value": 0.0,
+    "upper_95": 0.016505228195662743
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 180,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 180,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 180,
+    "mean": 7.0
+   }
+  },
+  "stratum=contradiction|noise=1": {
+   "scenarios": 135,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 135,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 135,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 135,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 135,
+    "mean": 7.0
+   }
+  },
+  "stratum=contradiction|noise=2": {
+   "scenarios": 135,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 135,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 135,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 135,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 135,
+    "mean": 7.0
+   }
+  },
+  "stratum=in_family|noise=0": {
+   "scenarios": 840,
+   "counts": {
+    "correct_determinate": 34,
+    "wrong_determinate": 0,
+    "correct_refusal": 806,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 34,
+   "coverage": {
+    "numerator": 34,
+    "denominator": 840,
+    "value": 0.04047619047619048,
+    "upper_95": 0.05352440750325899
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 34,
+    "value": 0.0,
+    "upper_95": 0.08433964335062541
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 840,
+    "value": 0.0,
+    "upper_95": 0.0035599960791069707
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 34,
+    "denominator": 34,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 34,
+    "value": 0.0,
+    "upper_95": 0.08433964335062541
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 840,
+    "value": 0.0,
+    "upper_95": 0.0035599960791069707
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 840,
+    "value": 0.0,
+    "upper_95": 0.0035599960791069707
+   },
+   "refusals": {
+    "refusal_attainable": 242,
+    "refusal_unattainable": 564,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 213,
+     "data_unavailable": 391,
+     "non_identifiable": 202
+    }
+   },
+   "oracle_attainable": 276,
+   "implications_vs_oracle": {
+    "equal": 840,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 840,
+    "mean": 4.5928571428571425
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 840,
+    "mean": 4.535714285714286
+   }
+  },
+  "stratum=in_family|noise=1": {
+   "scenarios": 630,
+   "counts": {
+    "correct_determinate": 10,
+    "wrong_determinate": 0,
+    "correct_refusal": 599,
+    "unnecessary_refusal": 21,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 31,
+   "coverage": {
+    "numerator": 10,
+    "denominator": 630,
+    "value": 0.015873015873015872,
+    "upper_95": 0.026775398332151562
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 10,
+    "value": 0.0,
+    "upper_95": 0.2588655508930523
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 10,
+    "denominator": 31,
+    "value": 0.3225806451612903,
+    "upper_95": 0.48541607439954787
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 21,
+    "denominator": 31,
+    "value": 0.6774193548387096,
+    "upper_95": 0.8133783644295347
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "refusals": {
+    "refusal_attainable": 216,
+    "refusal_unattainable": 404,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 168,
+     "data_unavailable": 196,
+     "noise_limited": 120,
+     "non_identifiable": 136
+    }
+   },
+   "oracle_attainable": 226,
+   "implications_vs_oracle": {
+    "equal": 630,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 630,
+    "mean": 4.487301587301587
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 630,
+    "mean": 4.487301587301587
+   }
+  },
+  "stratum=in_family|noise=2": {
+   "scenarios": 630,
+   "counts": {
+    "correct_determinate": 10,
+    "wrong_determinate": 0,
+    "correct_refusal": 601,
+    "unnecessary_refusal": 19,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 29,
+   "coverage": {
+    "numerator": 10,
+    "denominator": 630,
+    "value": 0.015873015873015872,
+    "upper_95": 0.026775398332151562
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 10,
+    "value": 0.0,
+    "upper_95": 0.2588655508930523
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 10,
+    "denominator": 29,
+    "value": 0.3448275862068966,
+    "upper_95": 0.5142701977352465
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 19,
+    "denominator": 29,
+    "value": 0.6551724137931034,
+    "upper_95": 0.7995043023505004
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "refusals": {
+    "refusal_attainable": 208,
+    "refusal_unattainable": 412,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 184,
+     "data_unavailable": 188,
+     "noise_limited": 121,
+     "non_identifiable": 127
+    }
+   },
+   "oracle_attainable": 218,
+   "implications_vs_oracle": {
+    "equal": 630,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 630,
+    "mean": 4.2365079365079366
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 630,
+    "mean": 4.2365079365079366
+   }
+  },
+  "stratum=out_of_model|noise=0": {
+   "scenarios": 178,
+   "counts": {
+    "correct_determinate": 2,
+    "wrong_determinate": 0,
+    "correct_refusal": 175,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 2,
+   "coverage": {
+    "numerator": 3,
+    "denominator": 178,
+    "value": 0.016853932584269662,
+    "upper_95": 0.04298126755608458
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 178,
+    "value": 0.0056179775280898875,
+    "upper_95": 0.026372284802072953
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0,
+    "upper_95": 0.7763932022500211
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 178,
+    "value": 0.0,
+    "upper_95": 0.01668912404889681
+   },
+   "refusals": {
+    "refusal_attainable": 34,
+    "refusal_unattainable": 141,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 51,
+     "data_unavailable": 96,
+     "non_identifiable": 28
+    }
+   },
+   "oracle_attainable": 36,
+   "implications_vs_oracle": {
+    "equal": 178,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 178,
+    "mean": 4.387640449438202
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 178,
+    "mean": 4.387640449438202
+   }
+  },
+  "stratum=out_of_model|noise=1": {
+   "scenarios": 136,
+   "counts": {
+    "correct_determinate": 3,
+    "wrong_determinate": 0,
+    "correct_refusal": 133,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 3,
+   "coverage": {
+    "numerator": 3,
+    "denominator": 136,
+    "value": 0.022058823529411766,
+    "upper_95": 0.056022629279310544
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 3,
+    "denominator": 3,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "refusals": {
+    "refusal_attainable": 27,
+    "refusal_unattainable": 106,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 53,
+     "data_unavailable": 51,
+     "noise_limited": 15,
+     "non_identifiable": 14
+    }
+   },
+   "oracle_attainable": 30,
+   "implications_vs_oracle": {
+    "equal": 136,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 136,
+    "mean": 4.485294117647059
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 136,
+    "mean": 4.485294117647059
+   }
+  },
+  "stratum=out_of_model|noise=2": {
+   "scenarios": 136,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 134,
+    "unnecessary_refusal": 2,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 2,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0,
+    "upper_95": 0.7763932022500211
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "refusals": {
+    "refusal_attainable": 40,
+    "refusal_unattainable": 96,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 48,
+     "data_unavailable": 50,
+     "noise_limited": 24,
+     "non_identifiable": 14
+    }
+   },
+   "oracle_attainable": 40,
+   "implications_vs_oracle": {
+    "equal": 136,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 136,
+    "mean": 4.676470588235294
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 136,
+    "mean": 4.676470588235294
+   }
+  }
+ },
+ "report_strict": {
+  "overall": {
+   "scenarios": 3000,
+   "counts": {
+    "correct_determinate": 59,
+    "wrong_determinate": 0,
+    "correct_refusal": 2448,
+    "unnecessary_refusal": 42,
+    "correct_alarm": 450,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 101,
+   "coverage": {
+    "numerator": 60,
+    "denominator": 3000,
+    "value": 0.02,
+    "upper_95": 0.024736884286226387
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 60,
+    "value": 0.016666666666666666,
+    "upper_95": 0.07663999493450517
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 3000,
+    "value": 0.0003333333333333333,
+    "upper_95": 0.0015803018274587021
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 59,
+    "denominator": 101,
+    "value": 0.5841584158415841,
+    "upper_95": 0.6670528128279218
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 42,
+    "denominator": 101,
+    "value": 0.4158415841584158,
+    "upper_95": 0.5025249893498072
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 6,
+    "value": 0.16666666666666666,
+    "upper_95": 0.581803409252026
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 3000,
+    "value": 0.0,
+    "upper_95": 0.0009980790119965871
+   },
+   "refusals": {
+    "refusal_attainable": 767,
+    "refusal_unattainable": 1723,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 717,
+     "data_unavailable": 972,
+     "noise_limited": 280,
+     "non_identifiable": 521
+    }
+   },
+   "oracle_attainable": 826,
+   "implications_vs_oracle": {
+    "equal": 3000,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 3000,
+    "mean": 6.043666666666667
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 3000,
+    "mean": 4.8276666666666666
+   }
+  },
+  "stratum=contradiction": {
+   "scenarios": 450,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 450,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 450,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 450,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 450,
+    "mean": 7.0
+   }
+  },
+  "stratum=in_family": {
+   "scenarios": 2100,
+   "counts": {
+    "correct_determinate": 54,
+    "wrong_determinate": 0,
+    "correct_refusal": 2006,
+    "unnecessary_refusal": 40,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 94,
+   "coverage": {
+    "numerator": 54,
+    "denominator": 2100,
+    "value": 0.025714285714285714,
+    "upper_95": 0.03215123610572093
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 54,
+    "value": 0.0,
+    "upper_95": 0.053965767097376285
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 54,
+    "denominator": 94,
+    "value": 0.574468085106383,
+    "upper_95": 0.6609319964506298
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 40,
+    "denominator": 94,
+    "value": 0.425531914893617,
+    "upper_95": 0.5156033942390298
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "refusals": {
+    "refusal_attainable": 666,
+    "refusal_unattainable": 1380,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 565,
+     "data_unavailable": 775,
+     "noise_limited": 241,
+     "non_identifiable": 465
+    }
+   },
+   "oracle_attainable": 720,
+   "implications_vs_oracle": {
+    "equal": 2100,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 2100,
+    "mean": 4.454285714285715
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 2100,
+    "mean": 4.4314285714285715
+   }
+  },
+  "stratum=out_of_model": {
+   "scenarios": 450,
+   "counts": {
+    "correct_determinate": 5,
+    "wrong_determinate": 0,
+    "correct_refusal": 442,
+    "unnecessary_refusal": 2,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 7,
+   "coverage": {
+    "numerator": 6,
+    "denominator": 450,
+    "value": 0.013333333333333334,
+    "upper_95": 0.026145833477073353
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 6,
+    "value": 0.16666666666666666,
+    "upper_95": 0.581803409252026
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 450,
+    "value": 0.0022222222222222222,
+    "upper_95": 0.010498169760615109
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 5,
+    "denominator": 7,
+    "value": 0.7142857142857143,
+    "upper_95": 0.9466244995297628
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 2,
+    "denominator": 7,
+    "value": 0.2857142857142857,
+    "upper_95": 0.658738563844664
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 6,
+    "value": 0.16666666666666666,
+    "upper_95": 0.581803409252026
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "refusals": {
+    "refusal_attainable": 101,
+    "refusal_unattainable": 343,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 152,
+     "data_unavailable": 197,
+     "noise_limited": 39,
+     "non_identifiable": 56
+    }
+   },
+   "oracle_attainable": 106,
+   "implications_vs_oracle": {
+    "equal": 450,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 450,
+    "mean": 4.504444444444444
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 450,
+    "mean": 4.504444444444444
+   }
+  },
+  "stratum=contradiction|sub=planted": {
+   "scenarios": 450,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 450,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 450,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 450,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 450,
+    "mean": 7.0
+   }
+  },
+  "stratum=in_family|sub=none": {
+   "scenarios": 300,
+   "counts": {
+    "correct_determinate": 23,
+    "wrong_determinate": 0,
+    "correct_refusal": 250,
+    "unnecessary_refusal": 27,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 50,
+   "coverage": {
+    "numerator": 23,
+    "denominator": 300,
+    "value": 0.07666666666666666,
+    "upper_95": 0.10686950711426682
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 23,
+    "value": 0.0,
+    "upper_95": 0.12212338890652306
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 23,
+    "denominator": 50,
+    "value": 0.46,
+    "upper_95": 0.5852427590032412
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 27,
+    "denominator": 50,
+    "value": 0.54,
+    "upper_95": 0.661548441292366
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "refusals": {
+    "refusal_attainable": 277,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 108,
+     "data_unavailable": 74,
+     "noise_limited": 95
+    }
+   },
+   "oracle_attainable": 300,
+   "implications_vs_oracle": {
+    "equal": 300,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 300,
+    "mean": 4.89
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 300,
+    "mean": 4.73
+   }
+  },
+  "stratum=in_family|sub=real_profile": {
+   "scenarios": 300,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 300,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "refusals": {
+    "refusal_attainable": 74,
+    "refusal_unattainable": 226,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "data_unavailable": 81,
+     "noise_limited": 52,
+     "non_identifiable": 167
+    }
+   },
+   "oracle_attainable": 74,
+   "implications_vs_oracle": {
+    "equal": 300,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 300,
+    "mean": 2.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 300,
+    "mean": 2.0
+   }
+  },
+  "stratum=in_family|sub=up_only": {
+   "scenarios": 600,
+   "counts": {
+    "correct_determinate": 17,
+    "wrong_determinate": 0,
+    "correct_refusal": 575,
+    "unnecessary_refusal": 8,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 25,
+   "coverage": {
+    "numerator": 17,
+    "denominator": 600,
+    "value": 0.028333333333333332,
+    "upper_95": 0.04219715252374635
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 17,
+    "value": 0.0,
+    "upper_95": 0.16156611126074014
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 600,
+    "value": 0.0,
+    "upper_95": 0.004980443380361349
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 17,
+    "denominator": 25,
+    "value": 0.68,
+    "upper_95": 0.8296963460265294
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 8,
+    "denominator": 25,
+    "value": 0.32,
+    "upper_95": 0.5036415623795035
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 600,
+    "value": 0.0,
+    "upper_95": 0.004980443380361349
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 600,
+    "value": 0.0,
+    "upper_95": 0.004980443380361349
+   },
+   "refusals": {
+    "refusal_attainable": 119,
+    "refusal_unattainable": 464,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 192,
+     "data_unavailable": 242,
+     "noise_limited": 41,
+     "non_identifiable": 108
+    }
+   },
+   "oracle_attainable": 136,
+   "implications_vs_oracle": {
+    "equal": 600,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 600,
+    "mean": 4.858333333333333
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 600,
+    "mean": 4.858333333333333
+   }
+  },
+  "stratum=in_family|sub=with_down": {
+   "scenarios": 900,
+   "counts": {
+    "correct_determinate": 14,
+    "wrong_determinate": 0,
+    "correct_refusal": 881,
+    "unnecessary_refusal": 5,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 19,
+   "coverage": {
+    "numerator": 14,
+    "denominator": 900,
+    "value": 0.015555555555555555,
+    "upper_95": 0.024211700222876026
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 14,
+    "value": 0.0,
+    "upper_95": 0.19263617565013533
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 900,
+    "value": 0.0,
+    "upper_95": 0.003323057796077338
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 14,
+    "denominator": 19,
+    "value": 0.7368421052631579,
+    "upper_95": 0.8900936299948187
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 5,
+    "denominator": 19,
+    "value": 0.2631578947368421,
+    "upper_95": 0.4757971104214102
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 900,
+    "value": 0.0,
+    "upper_95": 0.003323057796077338
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 900,
+    "value": 0.0,
+    "upper_95": 0.003323057796077338
+   },
+   "refusals": {
+    "refusal_attainable": 196,
+    "refusal_unattainable": 690,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 265,
+     "data_unavailable": 378,
+     "noise_limited": 53,
+     "non_identifiable": 190
+    }
+   },
+   "oracle_attainable": 210,
+   "implications_vs_oracle": {
+    "equal": 900,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 900,
+    "mean": 4.857777777777778
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 900,
+    "mean": 4.857777777777778
+   }
+  },
+  "stratum=out_of_model|sub=out_of_range": {
+   "scenarios": 225,
+   "counts": {
+    "correct_determinate": 2,
+    "wrong_determinate": 0,
+    "correct_refusal": 221,
+    "unnecessary_refusal": 1,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 3,
+   "coverage": {
+    "numerator": 3,
+    "denominator": 225,
+    "value": 0.013333333333333334,
+    "upper_95": 0.03409817729875598
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 225,
+    "value": 0.0044444444444444444,
+    "upper_95": 0.020909240989946103
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 2,
+    "denominator": 3,
+    "value": 0.6666666666666666,
+    "upper_95": 0.9830475724915586
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 225,
+    "value": 0.0,
+    "upper_95": 0.013226121565967058
+   },
+   "refusals": {
+    "refusal_attainable": 50,
+    "refusal_unattainable": 172,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 88,
+     "data_unavailable": 87,
+     "noise_limited": 25,
+     "non_identifiable": 22
+    }
+   },
+   "oracle_attainable": 52,
+   "implications_vs_oracle": {
+    "equal": 225,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 225,
+    "mean": 4.248888888888889
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 225,
+    "mean": 4.248888888888889
+   }
+  },
+  "stratum=out_of_model|sub=params_out_of_range": {
+   "scenarios": 225,
+   "counts": {
+    "correct_determinate": 3,
+    "wrong_determinate": 0,
+    "correct_refusal": 221,
+    "unnecessary_refusal": 1,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 4,
+   "coverage": {
+    "numerator": 3,
+    "denominator": 225,
+    "value": 0.013333333333333334,
+    "upper_95": 0.03409817729875598
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 225,
+    "value": 0.0,
+    "upper_95": 0.013226121565967058
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 3,
+    "denominator": 4,
+    "value": 0.75,
+    "upper_95": 0.9872585449014338
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 1,
+    "denominator": 4,
+    "value": 0.25,
+    "upper_95": 0.7513953742698185
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 225,
+    "value": 0.0,
+    "upper_95": 0.013226121565967058
+   },
+   "refusals": {
+    "refusal_attainable": 51,
+    "refusal_unattainable": 171,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 64,
+     "data_unavailable": 110,
+     "noise_limited": 14,
+     "non_identifiable": 34
+    }
+   },
+   "oracle_attainable": 54,
+   "implications_vs_oracle": {
+    "equal": 225,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 225,
+    "mean": 4.76
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 225,
+    "mean": 4.76
+   }
+  },
+  "stratum=out_of_model|null_indistinguishable": {
+   "scenarios": 14,
+   "counts": {
+    "correct_determinate": 1,
+    "wrong_determinate": 0,
+    "correct_refusal": 12,
+    "unnecessary_refusal": 1,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 2,
+   "coverage": {
+    "numerator": 1,
+    "denominator": 14,
+    "value": 0.07142857142857142,
+    "upper_95": 0.29673423894887496
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 1,
+    "value": 0.0,
+    "upper_95": 0.9500000000000001
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 14,
+    "value": 0.0,
+    "upper_95": 0.19263617565013533
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 1,
+    "denominator": 2,
+    "value": 0.5,
+    "upper_95": 0.9746794344808964
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 1,
+    "denominator": 2,
+    "value": 0.5,
+    "upper_95": 0.9746794344808964
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 1,
+    "value": 0.0,
+    "upper_95": 0.9500000000000001
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 14,
+    "value": 0.0,
+    "upper_95": 0.19263617565013533
+   },
+   "refusals": {
+    "refusal_attainable": 13,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 6,
+     "data_unavailable": 4,
+     "noise_limited": 3
+    }
+   },
+   "oracle_attainable": 14,
+   "implications_vs_oracle": {
+    "equal": 14,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 14,
+    "mean": 5.142857142857143
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 14,
+    "mean": 5.142857142857143
+   }
+  },
+  "noise=0": {
+   "scenarios": 1198,
+   "counts": {
+    "correct_determinate": 36,
+    "wrong_determinate": 0,
+    "correct_refusal": 981,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 180,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 36,
+   "coverage": {
+    "numerator": 37,
+    "denominator": 1198,
+    "value": 0.030884808013355594,
+    "upper_95": 0.04043181950868953
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 37,
+    "value": 0.02702702702702703,
+    "upper_95": 0.12190489818825377
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 1198,
+    "value": 0.0008347245409015025,
+    "upper_95": 0.003953638104629962
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 36,
+    "denominator": 36,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 36,
+    "value": 0.0,
+    "upper_95": 0.07984650951989443
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 840,
+    "value": 0.0,
+    "upper_95": 0.0035599960791069707
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 1198,
+    "value": 0.0,
+    "upper_95": 0.0024974873228514904
+   },
+   "refusals": {
+    "refusal_attainable": 276,
+    "refusal_unattainable": 705,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 264,
+     "data_unavailable": 487,
+     "non_identifiable": 230
+    }
+   },
+   "oracle_attainable": 312,
+   "implications_vs_oracle": {
+    "equal": 1198,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 1198,
+    "mean": 6.126043405676127
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 1198,
+    "mean": 4.883973288814691
+   }
+  },
+  "noise=1": {
+   "scenarios": 901,
+   "counts": {
+    "correct_determinate": 13,
+    "wrong_determinate": 0,
+    "correct_refusal": 732,
+    "unnecessary_refusal": 21,
+    "correct_alarm": 135,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 34,
+   "coverage": {
+    "numerator": 13,
+    "denominator": 901,
+    "value": 0.014428412874583796,
+    "upper_95": 0.022841921146886112
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 13,
+    "value": 0.0,
+    "upper_95": 0.20581666518655067
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 13,
+    "denominator": 34,
+    "value": 0.38235294117647056,
+    "upper_95": 0.5377521393524929
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 21,
+    "denominator": 34,
+    "value": 0.6176470588235294,
+    "upper_95": 0.7568954632620739
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "refusals": {
+    "refusal_attainable": 243,
+    "refusal_unattainable": 510,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 221,
+     "data_unavailable": 247,
+     "noise_limited": 135,
+     "non_identifiable": 150
+    }
+   },
+   "oracle_attainable": 256,
+   "implications_vs_oracle": {
+    "equal": 901,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 901,
+    "mean": 6.062153163152053
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 901,
+    "mean": 4.863485016648169
+   }
+  },
+  "noise=2": {
+   "scenarios": 901,
+   "counts": {
+    "correct_determinate": 10,
+    "wrong_determinate": 0,
+    "correct_refusal": 735,
+    "unnecessary_refusal": 21,
+    "correct_alarm": 135,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 31,
+   "coverage": {
+    "numerator": 10,
+    "denominator": 901,
+    "value": 0.011098779134295227,
+    "upper_95": 0.018753260628740036
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 10,
+    "value": 0.0,
+    "upper_95": 0.2588655508930523
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 10,
+    "denominator": 31,
+    "value": 0.3225806451612903,
+    "upper_95": 0.48541607439954787
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 21,
+    "denominator": 31,
+    "value": 0.6774193548387096,
+    "upper_95": 0.8133783644295347
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "refusals": {
+    "refusal_attainable": 248,
+    "refusal_unattainable": 508,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 232,
+     "data_unavailable": 238,
+     "noise_limited": 145,
+     "non_identifiable": 141
+    }
+   },
+   "oracle_attainable": 258,
+   "implications_vs_oracle": {
+    "equal": 901,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 901,
+    "mean": 5.915649278579356
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 901,
+    "mean": 4.716981132075472
+   }
+  },
+  "stratum=contradiction|noise=0": {
+   "scenarios": 180,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 180,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 180,
+    "value": 0.0,
+    "upper_95": 0.016505228195662743
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 180,
+    "value": 0.0,
+    "upper_95": 0.016505228195662743
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 180,
+    "value": 0.0,
+    "upper_95": 0.016505228195662743
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 180,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 180,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 180,
+    "mean": 7.0
+   }
+  },
+  "stratum=contradiction|noise=1": {
+   "scenarios": 135,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 135,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 135,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 135,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 135,
+    "mean": 7.0
+   }
+  },
+  "stratum=contradiction|noise=2": {
+   "scenarios": 135,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 0,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 135,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 0,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 135,
+    "value": 0.0,
+    "upper_95": 0.0219462089964865
+   },
+   "refusals": {
+    "refusal_attainable": 0,
+    "refusal_unattainable": 0,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {}
+   },
+   "oracle_attainable": 0,
+   "implications_vs_oracle": {
+    "equal": 135,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 135,
+    "mean": 15.0
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 135,
+    "mean": 7.0
+   }
+  },
+  "stratum=in_family|noise=0": {
+   "scenarios": 840,
+   "counts": {
+    "correct_determinate": 34,
+    "wrong_determinate": 0,
+    "correct_refusal": 806,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 34,
+   "coverage": {
+    "numerator": 34,
+    "denominator": 840,
+    "value": 0.04047619047619048,
+    "upper_95": 0.05352440750325899
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 34,
+    "value": 0.0,
+    "upper_95": 0.08433964335062541
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 840,
+    "value": 0.0,
+    "upper_95": 0.0035599960791069707
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 34,
+    "denominator": 34,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 34,
+    "value": 0.0,
+    "upper_95": 0.08433964335062541
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 840,
+    "value": 0.0,
+    "upper_95": 0.0035599960791069707
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 840,
+    "value": 0.0,
+    "upper_95": 0.0035599960791069707
+   },
+   "refusals": {
+    "refusal_attainable": 242,
+    "refusal_unattainable": 564,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 213,
+     "data_unavailable": 391,
+     "non_identifiable": 202
+    }
+   },
+   "oracle_attainable": 276,
+   "implications_vs_oracle": {
+    "equal": 840,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 840,
+    "mean": 4.5928571428571425
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 840,
+    "mean": 4.535714285714286
+   }
+  },
+  "stratum=in_family|noise=1": {
+   "scenarios": 630,
+   "counts": {
+    "correct_determinate": 10,
+    "wrong_determinate": 0,
+    "correct_refusal": 599,
+    "unnecessary_refusal": 21,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 31,
+   "coverage": {
+    "numerator": 10,
+    "denominator": 630,
+    "value": 0.015873015873015872,
+    "upper_95": 0.026775398332151562
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 10,
+    "value": 0.0,
+    "upper_95": 0.2588655508930523
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 10,
+    "denominator": 31,
+    "value": 0.3225806451612903,
+    "upper_95": 0.48541607439954787
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 21,
+    "denominator": 31,
+    "value": 0.6774193548387096,
+    "upper_95": 0.8133783644295347
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "refusals": {
+    "refusal_attainable": 216,
+    "refusal_unattainable": 404,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 168,
+     "data_unavailable": 196,
+     "noise_limited": 120,
+     "non_identifiable": 136
+    }
+   },
+   "oracle_attainable": 226,
+   "implications_vs_oracle": {
+    "equal": 630,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 630,
+    "mean": 4.487301587301587
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 630,
+    "mean": 4.487301587301587
+   }
+  },
+  "stratum=in_family|noise=2": {
+   "scenarios": 630,
+   "counts": {
+    "correct_determinate": 10,
+    "wrong_determinate": 0,
+    "correct_refusal": 601,
+    "unnecessary_refusal": 19,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 29,
+   "coverage": {
+    "numerator": 10,
+    "denominator": 630,
+    "value": 0.015873015873015872,
+    "upper_95": 0.026775398332151562
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 10,
+    "value": 0.0,
+    "upper_95": 0.2588655508930523
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 10,
+    "denominator": 29,
+    "value": 0.3448275862068966,
+    "upper_95": 0.5142701977352465
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 19,
+    "denominator": 29,
+    "value": 0.6551724137931034,
+    "upper_95": 0.7995043023505004
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 630,
+    "value": 0.0,
+    "upper_95": 0.004743842858103433
+   },
+   "refusals": {
+    "refusal_attainable": 208,
+    "refusal_unattainable": 412,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 184,
+     "data_unavailable": 188,
+     "noise_limited": 121,
+     "non_identifiable": 127
+    }
+   },
+   "oracle_attainable": 218,
+   "implications_vs_oracle": {
+    "equal": 630,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 630,
+    "mean": 4.2365079365079366
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 630,
+    "mean": 4.2365079365079366
+   }
+  },
+  "stratum=out_of_model|noise=0": {
+   "scenarios": 178,
+   "counts": {
+    "correct_determinate": 2,
+    "wrong_determinate": 0,
+    "correct_refusal": 175,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 1,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 2,
+   "coverage": {
+    "numerator": 3,
+    "denominator": 178,
+    "value": 0.016853932584269662,
+    "upper_95": 0.04298126755608458
+   },
+   "wrong_among_determinate": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "wrong_among_all": {
+    "numerator": 1,
+    "denominator": 178,
+    "value": 0.0056179775280898875,
+    "upper_95": 0.026372284802072953
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0,
+    "upper_95": 0.7763932022500211
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 1,
+    "denominator": 3,
+    "value": 0.3333333333333333,
+    "upper_95": 0.8646496378284163
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 178,
+    "value": 0.0,
+    "upper_95": 0.01668912404889681
+   },
+   "refusals": {
+    "refusal_attainable": 34,
+    "refusal_unattainable": 141,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 51,
+     "data_unavailable": 96,
+     "non_identifiable": 28
+    }
+   },
+   "oracle_attainable": 36,
+   "implications_vs_oracle": {
+    "equal": 178,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 178,
+    "mean": 4.387640449438202
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 178,
+    "mean": 4.387640449438202
+   }
+  },
+  "stratum=out_of_model|noise=1": {
+   "scenarios": 136,
+   "counts": {
+    "correct_determinate": 3,
+    "wrong_determinate": 0,
+    "correct_refusal": 133,
+    "unnecessary_refusal": 0,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 3,
+   "coverage": {
+    "numerator": 3,
+    "denominator": 136,
+    "value": 0.022058823529411766,
+    "upper_95": 0.056022629279310544
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 3,
+    "denominator": 3,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0,
+    "upper_95": 0.6315968501359613
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "refusals": {
+    "refusal_attainable": 27,
+    "refusal_unattainable": 106,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 53,
+     "data_unavailable": 51,
+     "noise_limited": 15,
+     "non_identifiable": 14
+    }
+   },
+   "oracle_attainable": 30,
+   "implications_vs_oracle": {
+    "equal": 136,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 136,
+    "mean": 4.485294117647059
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 136,
+    "mean": 4.485294117647059
+   }
+  },
+  "stratum=out_of_model|noise=2": {
+   "scenarios": 136,
+   "counts": {
+    "correct_determinate": 0,
+    "wrong_determinate": 0,
+    "correct_refusal": 134,
+    "unnecessary_refusal": 2,
+    "correct_alarm": 0,
+    "false_alarm": 0,
+    "missed_alarm": 0,
+    "core_failure": 0,
+    "no_verdict": 0,
+    "case_mismatch": 0
+   },
+   "invalid_output": 0,
+   "oracle_resolvable": 2,
+   "coverage": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "wrong_among_determinate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "wrong_among_all": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "correct_determinate_among_resolvable": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0,
+    "upper_95": 0.7763932022500211
+   },
+   "unnecessary_refusal_among_resolvable": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "missed_alarm_among_determinate_alarm_strata": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_alarm_among_in_family": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "core_failure_among_all": {
+    "numerator": 0,
+    "denominator": 136,
+    "value": 0.0,
+    "upper_95": 0.021786610611001903
+   },
+   "refusals": {
+    "refusal_attainable": 40,
+    "refusal_unattainable": 96,
+    "refusal_attainability_unknown": 0,
+    "by_stop_condition": {
+     "budget_exhausted": 48,
+     "data_unavailable": 50,
+     "noise_limited": 24,
+     "non_identifiable": 14
+    }
+   },
+   "oracle_attainable": 40,
+   "implications_vs_oracle": {
+    "equal": 136,
+    "wider": 0,
+    "narrower": 0,
+    "mixed": 0,
+    "absent": 0,
+    "unreadable": 0
+   },
+   "mean_executed_cost": {
+    "n": 136,
+    "mean": 4.676470588235294
+   },
+   "baseline_cheapest_first_mean_cost": {
+    "n": 136,
+    "mean": 4.676470588235294
+   }
+  }
+ },
+ "answer_direction": {
+  "noise=0": {
+   "determinate": 37,
+   "answered_changed": 12,
+   "answered_unchanged": 25,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 12,
+    "value": 0.0,
+    "upper_95": 0.2209221919455559
+   },
+   "unchanged_wrong": {
+    "numerator": 1,
+    "denominator": 25,
+    "value": 0.04,
+    "upper_95": 0.17612071060451798
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 1198,
+    "value": 0.0,
+    "upper_95": 0.0024974873228514904
+   },
+   "true_changed_worlds": 655,
+   "changed_detected_among_true_changed": {
+    "numerator": 12,
+    "denominator": 655,
+    "value": 0.0183206106870229,
+    "upper_95": 0.02951460294970753
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 24,
+    "denominator": 543,
+    "value": 0.04419889502762431,
+    "upper_95": 0.06159844367884738
+   }
+  },
+  "noise=1": {
+   "determinate": 13,
+   "answered_changed": 13,
+   "answered_unchanged": 0,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 13,
+    "value": 0.0,
+    "upper_95": 0.20581666518655067
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "true_changed_worlds": 466,
+   "changed_detected_among_true_changed": {
+    "numerator": 13,
+    "denominator": 466,
+    "value": 0.027896995708154508,
+    "upper_95": 0.04398787257451373
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 0,
+    "denominator": 435,
+    "value": 0.0,
+    "upper_95": 0.006863081601795807
+   }
+  },
+  "noise=2": {
+   "determinate": 10,
+   "answered_changed": 10,
+   "answered_unchanged": 0,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 10,
+    "value": 0.0,
+    "upper_95": 0.2588655508930523
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 901,
+    "value": 0.0,
+    "upper_95": 0.0033193757356539838
+   },
+   "true_changed_worlds": 468,
+   "changed_detected_among_true_changed": {
+    "numerator": 10,
+    "denominator": 468,
+    "value": 0.021367521367521368,
+    "upper_95": 0.03597449306464705
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 0,
+    "denominator": 433,
+    "value": 0.0,
+    "upper_95": 0.006894672215262319
+   }
+  },
+  "overall": {
+   "determinate": 60,
+   "answered_changed": 35,
+   "answered_unchanged": 25,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 35,
+    "value": 0.0,
+    "upper_95": 0.08203163585667048
+   },
+   "unchanged_wrong": {
+    "numerator": 1,
+    "denominator": 25,
+    "value": 0.04,
+    "upper_95": 0.17612071060451798
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 3000,
+    "value": 0.0,
+    "upper_95": 0.0009980790119965871
+   },
+   "true_changed_worlds": 1589,
+   "changed_detected_among_true_changed": {
+    "numerator": 35,
+    "denominator": 1589,
+    "value": 0.022026431718061675,
+    "upper_95": 0.02909826581253773
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 24,
+    "denominator": 1411,
+    "value": 0.01700921332388377,
+    "upper_95": 0.02383810373234668
+   }
+  },
+  "stratum=contradiction": {
+   "determinate": 0,
+   "answered_changed": 0,
+   "answered_unchanged": 0,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "true_changed_worlds": 257,
+   "changed_detected_among_true_changed": {
+    "numerator": 0,
+    "denominator": 257,
+    "value": 0.0,
+    "upper_95": 0.011588871486215702
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 0,
+    "denominator": 193,
+    "value": 0.0,
+    "upper_95": 0.015402084613079046
+   }
+  },
+  "stratum=contradiction|sub=planted": {
+   "determinate": 0,
+   "answered_changed": 0,
+   "answered_unchanged": 0,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "true_changed_worlds": 257,
+   "changed_detected_among_true_changed": {
+    "numerator": 0,
+    "denominator": 257,
+    "value": 0.0,
+    "upper_95": 0.011588871486215702
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 0,
+    "denominator": 193,
+    "value": 0.0,
+    "upper_95": 0.015402084613079046
+   }
+  },
+  "stratum=in_family": {
+   "determinate": 54,
+   "answered_changed": 31,
+   "answered_unchanged": 23,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 31,
+    "value": 0.0,
+    "upper_95": 0.09211405994732375
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 23,
+    "value": 0.0,
+    "upper_95": 0.12212338890652306
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 2100,
+    "value": 0.0,
+    "upper_95": 0.001425522154535204
+   },
+   "true_changed_worlds": 1074,
+   "changed_detected_among_true_changed": {
+    "numerator": 31,
+    "denominator": 1074,
+    "value": 0.028864059590316574,
+    "upper_95": 0.03875773534641875
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 23,
+    "denominator": 1026,
+    "value": 0.022417153996101363,
+    "upper_95": 0.031610960309869214
+   }
+  },
+  "stratum=in_family|sub=none": {
+   "determinate": 23,
+   "answered_changed": 0,
+   "answered_unchanged": 23,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 23,
+    "value": 0.0,
+    "upper_95": 0.12212338890652306
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "true_changed_worlds": 0,
+   "changed_detected_among_true_changed": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 23,
+    "denominator": 300,
+    "value": 0.07666666666666666,
+    "upper_95": 0.10686950711426682
+   }
+  },
+  "stratum=in_family|sub=real_profile": {
+   "determinate": 0,
+   "answered_changed": 0,
+   "answered_unchanged": 0,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 300,
+    "value": 0.0,
+    "upper_95": 0.009936081944457713
+   },
+   "true_changed_worlds": 161,
+   "changed_detected_among_true_changed": {
+    "numerator": 0,
+    "denominator": 161,
+    "value": 0.0,
+    "upper_95": 0.018434990637976184
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 0,
+    "denominator": 139,
+    "value": 0.0,
+    "upper_95": 0.021321445229927023
+   }
+  },
+  "stratum=in_family|sub=up_only": {
+   "determinate": 17,
+   "answered_changed": 17,
+   "answered_unchanged": 0,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 17,
+    "value": 0.0,
+    "upper_95": 0.16156611126074014
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 600,
+    "value": 0.0,
+    "upper_95": 0.004980443380361349
+   },
+   "true_changed_worlds": 334,
+   "changed_detected_among_true_changed": {
+    "numerator": 17,
+    "denominator": 334,
+    "value": 0.05089820359281437,
+    "upper_95": 0.07537031863538084
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 0,
+    "denominator": 266,
+    "value": 0.0,
+    "upper_95": 0.011198970782884914
+   }
+  },
+  "stratum=in_family|sub=with_down": {
+   "determinate": 14,
+   "answered_changed": 14,
+   "answered_unchanged": 0,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 14,
+    "value": 0.0,
+    "upper_95": 0.19263617565013533
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "upper_95": null,
+    "note": "знаменатель 0"
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 900,
+    "value": 0.0,
+    "upper_95": 0.003323057796077338
+   },
+   "true_changed_worlds": 579,
+   "changed_detected_among_true_changed": {
+    "numerator": 14,
+    "denominator": 579,
+    "value": 0.024179620034542316,
+    "upper_95": 0.037542791134049125
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 0,
+    "denominator": 321,
+    "value": 0.0,
+    "upper_95": 0.009289086677389253
+   }
+  },
+  "stratum=out_of_model": {
+   "determinate": 6,
+   "answered_changed": 4,
+   "answered_unchanged": 2,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 4,
+    "value": 0.0,
+    "upper_95": 0.5271291954984122
+   },
+   "unchanged_wrong": {
+    "numerator": 1,
+    "denominator": 2,
+    "value": 0.5,
+    "upper_95": 0.9746794344808964
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 450,
+    "value": 0.0,
+    "upper_95": 0.0066350728790386055
+   },
+   "true_changed_worlds": 258,
+   "changed_detected_among_true_changed": {
+    "numerator": 4,
+    "denominator": 258,
+    "value": 0.015503875968992248,
+    "upper_95": 0.03512557121278233
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 1,
+    "denominator": 192,
+    "value": 0.005208333333333333,
+    "upper_95": 0.02446803967495529
+   }
+  },
+  "stratum=out_of_model|sub=out_of_range": {
+   "determinate": 3,
+   "answered_changed": 2,
+   "answered_unchanged": 1,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0,
+    "upper_95": 0.7763932022500211
+   },
+   "unchanged_wrong": {
+    "numerator": 1,
+    "denominator": 1,
+    "value": 1.0,
+    "upper_95": 1.0
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 225,
+    "value": 0.0,
+    "upper_95": 0.013226121565967058
+   },
+   "true_changed_worlds": 134,
+   "changed_detected_among_true_changed": {
+    "numerator": 2,
+    "denominator": 134,
+    "value": 0.014925373134328358,
+    "upper_95": 0.0462360693522931
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 0,
+    "denominator": 91,
+    "value": 0.0,
+    "upper_95": 0.03238416473643445
+   }
+  },
+  "stratum=out_of_model|sub=params_out_of_range": {
+   "determinate": 3,
+   "answered_changed": 2,
+   "answered_unchanged": 1,
+   "changed_wrong": {
+    "numerator": 0,
+    "denominator": 2,
+    "value": 0.0,
+    "upper_95": 0.7763932022500211
+   },
+   "unchanged_wrong": {
+    "numerator": 0,
+    "denominator": 1,
+    "value": 0.0,
+    "upper_95": 0.9500000000000001
+   },
+   "false_changed_among_all": {
+    "numerator": 0,
+    "denominator": 225,
+    "value": 0.0,
+    "upper_95": 0.013226121565967058
+   },
+   "true_changed_worlds": 124,
+   "changed_detected_among_true_changed": {
+    "numerator": 2,
+    "denominator": 124,
+    "value": 0.016129032258064516,
+    "upper_95": 0.049900171228312966
+   },
+   "unchanged_confirmed_among_true_unchanged": {
+    "numerator": 1,
+    "denominator": 101,
+    "value": 0.009900990099009901,
+    "upper_95": 0.04610734992488924
+   }
+  }
+ },
+ "oracle_vs_core": {
+  "noise=0|contradiction|planted|oracle=alarm_detectable|correct_alarm|stop=model_rejected": 180,
+  "noise=0|in_family|none|oracle=attainable|correct_refusal|stop=budget_exhausted": 43,
+  "noise=0|in_family|none|oracle=attainable|correct_refusal|stop=data_unavailable": 54,
+  "noise=0|in_family|none|oracle=resolvable|correct_determinate|stop=protocol_complete": 23,
+  "noise=0|in_family|real_profile|oracle=attainable|correct_refusal|stop=data_unavailable": 26,
+  "noise=0|in_family|real_profile|oracle=unattainable|correct_refusal|stop=data_unavailable": 25,
+  "noise=0|in_family|real_profile|oracle=unattainable|correct_refusal|stop=non_identifiable": 69,
+  "noise=0|in_family|up_only|oracle=attainable|correct_refusal|stop=budget_exhausted": 13,
+  "noise=0|in_family|up_only|oracle=attainable|correct_refusal|stop=data_unavailable": 26,
+  "noise=0|in_family|up_only|oracle=resolvable|correct_determinate|stop=protocol_complete": 5,
+  "noise=0|in_family|up_only|oracle=unattainable|correct_refusal|stop=budget_exhausted": 55,
+  "noise=0|in_family|up_only|oracle=unattainable|correct_refusal|stop=data_unavailable": 93,
+  "noise=0|in_family|up_only|oracle=unattainable|correct_refusal|stop=non_identifiable": 48,
+  "noise=0|in_family|with_down|oracle=attainable|correct_refusal|stop=budget_exhausted": 32,
+  "noise=0|in_family|with_down|oracle=attainable|correct_refusal|stop=data_unavailable": 48,
+  "noise=0|in_family|with_down|oracle=resolvable|correct_determinate|stop=protocol_complete": 6,
+  "noise=0|in_family|with_down|oracle=unattainable|correct_refusal|stop=budget_exhausted": 70,
+  "noise=0|in_family|with_down|oracle=unattainable|correct_refusal|stop=data_unavailable": 119,
+  "noise=0|in_family|with_down|oracle=unattainable|correct_refusal|stop=non_identifiable": 85,
+  "noise=0|out_of_model|out_of_range|oracle=attainable|correct_refusal|stop=budget_exhausted": 8,
+  "noise=0|out_of_model|out_of_range|oracle=attainable|correct_refusal|stop=data_unavailable": 8,
+  "noise=0|out_of_model|out_of_range|oracle=misleading|missed_alarm|stop=protocol_complete": 1,
+  "noise=0|out_of_model|out_of_range|oracle=resolvable|correct_determinate|stop=protocol_complete": 1,
+  "noise=0|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=budget_exhausted": 25,
+  "noise=0|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=data_unavailable": 36,
+  "noise=0|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=non_identifiable": 10,
+  "noise=0|out_of_model|params_out_of_range|oracle=attainable|correct_refusal|stop=budget_exhausted": 4,
+  "noise=0|out_of_model|params_out_of_range|oracle=attainable|correct_refusal|stop=data_unavailable": 14,
+  "noise=0|out_of_model|params_out_of_range|oracle=resolvable|correct_determinate|stop=protocol_complete": 1,
+  "noise=0|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=budget_exhausted": 14,
+  "noise=0|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=data_unavailable": 38,
+  "noise=0|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=non_identifiable": 18,
+  "noise=1|contradiction|planted|oracle=alarm_detectable|correct_alarm|stop=model_rejected": 135,
+  "noise=1|in_family|none|oracle=attainable|correct_refusal|stop=budget_exhausted": 28,
+  "noise=1|in_family|none|oracle=attainable|correct_refusal|stop=data_unavailable": 15,
+  "noise=1|in_family|none|oracle=attainable|correct_refusal|stop=noise_limited": 33,
+  "noise=1|in_family|none|oracle=resolvable|unnecessary_refusal|stop=budget_exhausted": 3,
+  "noise=1|in_family|none|oracle=resolvable|unnecessary_refusal|stop=noise_limited": 11,
+  "noise=1|in_family|real_profile|oracle=attainable|correct_refusal|stop=data_unavailable": 11,
+  "noise=1|in_family|real_profile|oracle=attainable|correct_refusal|stop=noise_limited": 16,
+  "noise=1|in_family|real_profile|oracle=unattainable|correct_refusal|stop=data_unavailable": 5,
+  "noise=1|in_family|real_profile|oracle=unattainable|correct_refusal|stop=noise_limited": 9,
+  "noise=1|in_family|real_profile|oracle=unattainable|correct_refusal|stop=non_identifiable": 49,
+  "noise=1|in_family|up_only|oracle=attainable|correct_refusal|stop=budget_exhausted": 18,
+  "noise=1|in_family|up_only|oracle=attainable|correct_refusal|stop=data_unavailable": 12,
+  "noise=1|in_family|up_only|oracle=attainable|correct_refusal|stop=noise_limited": 6,
+  "noise=1|in_family|up_only|oracle=resolvable|correct_determinate|stop=protocol_complete": 6,
+  "noise=1|in_family|up_only|oracle=resolvable|unnecessary_refusal|stop=noise_limited": 6,
+  "noise=1|in_family|up_only|oracle=unattainable|correct_refusal|stop=budget_exhausted": 42,
+  "noise=1|in_family|up_only|oracle=unattainable|correct_refusal|stop=data_unavailable": 50,
+  "noise=1|in_family|up_only|oracle=unattainable|correct_refusal|stop=noise_limited": 10,
+  "noise=1|in_family|up_only|oracle=unattainable|correct_refusal|stop=non_identifiable": 30,
+  "noise=1|in_family|with_down|oracle=attainable|correct_refusal|stop=budget_exhausted": 18,
+  "noise=1|in_family|with_down|oracle=attainable|correct_refusal|stop=data_unavailable": 27,
+  "noise=1|in_family|with_down|oracle=attainable|correct_refusal|stop=noise_limited": 11,
+  "noise=1|in_family|with_down|oracle=resolvable|correct_determinate|stop=protocol_complete": 4,
+  "noise=1|in_family|with_down|oracle=resolvable|unnecessary_refusal|stop=budget_exhausted": 1,
+  "noise=1|in_family|with_down|oracle=unattainable|correct_refusal|stop=budget_exhausted": 58,
+  "noise=1|in_family|with_down|oracle=unattainable|correct_refusal|stop=data_unavailable": 76,
+  "noise=1|in_family|with_down|oracle=unattainable|correct_refusal|stop=noise_limited": 18,
+  "noise=1|in_family|with_down|oracle=unattainable|correct_refusal|stop=non_identifiable": 57,
+  "noise=1|out_of_model|out_of_range|oracle=attainable|correct_refusal|stop=budget_exhausted": 7,
+  "noise=1|out_of_model|out_of_range|oracle=attainable|correct_refusal|stop=data_unavailable": 6,
+  "noise=1|out_of_model|out_of_range|oracle=attainable|correct_refusal|stop=noise_limited": 3,
+  "noise=1|out_of_model|out_of_range|oracle=resolvable|correct_determinate|stop=protocol_complete": 1,
+  "noise=1|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=budget_exhausted": 20,
+  "noise=1|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=data_unavailable": 17,
+  "noise=1|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=noise_limited": 6,
+  "noise=1|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=non_identifiable": 8,
+  "noise=1|out_of_model|params_out_of_range|oracle=attainable|correct_refusal|stop=budget_exhausted": 6,
+  "noise=1|out_of_model|params_out_of_range|oracle=attainable|correct_refusal|stop=data_unavailable": 3,
+  "noise=1|out_of_model|params_out_of_range|oracle=attainable|correct_refusal|stop=noise_limited": 2,
+  "noise=1|out_of_model|params_out_of_range|oracle=resolvable|correct_determinate|stop=protocol_complete": 2,
+  "noise=1|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=budget_exhausted": 20,
+  "noise=1|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=data_unavailable": 25,
+  "noise=1|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=noise_limited": 4,
+  "noise=1|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=non_identifiable": 6,
+  "noise=2|contradiction|planted|oracle=alarm_detectable|correct_alarm|stop=model_rejected": 135,
+  "noise=2|in_family|none|oracle=attainable|correct_refusal|stop=budget_exhausted": 29,
+  "noise=2|in_family|none|oracle=attainable|correct_refusal|stop=data_unavailable": 5,
+  "noise=2|in_family|none|oracle=attainable|correct_refusal|stop=noise_limited": 43,
+  "noise=2|in_family|none|oracle=resolvable|unnecessary_refusal|stop=budget_exhausted": 5,
+  "noise=2|in_family|none|oracle=resolvable|unnecessary_refusal|stop=noise_limited": 8,
+  "noise=2|in_family|real_profile|oracle=attainable|correct_refusal|stop=data_unavailable": 6,
+  "noise=2|in_family|real_profile|oracle=attainable|correct_refusal|stop=noise_limited": 15,
+  "noise=2|in_family|real_profile|oracle=unattainable|correct_refusal|stop=data_unavailable": 8,
+  "noise=2|in_family|real_profile|oracle=unattainable|correct_refusal|stop=noise_limited": 12,
+  "noise=2|in_family|real_profile|oracle=unattainable|correct_refusal|stop=non_identifiable": 49,
+  "noise=2|in_family|up_only|oracle=attainable|correct_refusal|stop=budget_exhausted": 13,
+  "noise=2|in_family|up_only|oracle=attainable|correct_refusal|stop=data_unavailable": 16,
+  "noise=2|in_family|up_only|oracle=attainable|correct_refusal|stop=noise_limited": 7,
+  "noise=2|in_family|up_only|oracle=resolvable|correct_determinate|stop=protocol_complete": 6,
+  "noise=2|in_family|up_only|oracle=resolvable|unnecessary_refusal|stop=budget_exhausted": 1,
+  "noise=2|in_family|up_only|oracle=resolvable|unnecessary_refusal|stop=noise_limited": 1,
+  "noise=2|in_family|up_only|oracle=unattainable|correct_refusal|stop=budget_exhausted": 50,
+  "noise=2|in_family|up_only|oracle=unattainable|correct_refusal|stop=data_unavailable": 45,
+  "noise=2|in_family|up_only|oracle=unattainable|correct_refusal|stop=noise_limited": 11,
+  "noise=2|in_family|up_only|oracle=unattainable|correct_refusal|stop=non_identifiable": 30,
+  "noise=2|in_family|with_down|oracle=attainable|correct_refusal|stop=budget_exhausted": 25,
+  "noise=2|in_family|with_down|oracle=attainable|correct_refusal|stop=data_unavailable": 21,
+  "noise=2|in_family|with_down|oracle=attainable|correct_refusal|stop=noise_limited": 9,
+  "noise=2|in_family|with_down|oracle=resolvable|correct_determinate|stop=protocol_complete": 4,
+  "noise=2|in_family|with_down|oracle=resolvable|unnecessary_refusal|stop=budget_exhausted": 1,
+  "noise=2|in_family|with_down|oracle=resolvable|unnecessary_refusal|stop=noise_limited": 3,
+  "noise=2|in_family|with_down|oracle=unattainable|correct_refusal|stop=budget_exhausted": 60,
+  "noise=2|in_family|with_down|oracle=unattainable|correct_refusal|stop=data_unavailable": 87,
+  "noise=2|in_family|with_down|oracle=unattainable|correct_refusal|stop=noise_limited": 12,
+  "noise=2|in_family|with_down|oracle=unattainable|correct_refusal|stop=non_identifiable": 48,
+  "noise=2|out_of_model|out_of_range|oracle=attainable|correct_refusal|stop=budget_exhausted": 8,
+  "noise=2|out_of_model|out_of_range|oracle=attainable|correct_refusal|stop=data_unavailable": 4,
+  "noise=2|out_of_model|out_of_range|oracle=attainable|correct_refusal|stop=noise_limited": 5,
+  "noise=2|out_of_model|out_of_range|oracle=resolvable|unnecessary_refusal|stop=budget_exhausted": 1,
+  "noise=2|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=budget_exhausted": 19,
+  "noise=2|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=data_unavailable": 16,
+  "noise=2|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=noise_limited": 11,
+  "noise=2|out_of_model|out_of_range|oracle=unattainable|correct_refusal|stop=non_identifiable": 4,
+  "noise=2|out_of_model|params_out_of_range|oracle=attainable|correct_refusal|stop=budget_exhausted": 10,
+  "noise=2|out_of_model|params_out_of_range|oracle=attainable|correct_refusal|stop=data_unavailable": 8,
+  "noise=2|out_of_model|params_out_of_range|oracle=attainable|correct_refusal|stop=noise_limited": 3,
+  "noise=2|out_of_model|params_out_of_range|oracle=resolvable|unnecessary_refusal|stop=noise_limited": 1,
+  "noise=2|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=budget_exhausted": 10,
+  "noise=2|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=data_unavailable": 22,
+  "noise=2|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=noise_limited": 4,
+  "noise=2|out_of_model|params_out_of_range|oracle=unattainable|correct_refusal|stop=non_identifiable": 10
+ },
+ "cost_pairing_vs_cheapest_first": {
+  "equal": 2544,
+  "core_higher": 456
+ }
+}

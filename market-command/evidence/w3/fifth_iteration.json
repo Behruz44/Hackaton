@@ -1,0 +1,813 @@
+{
+  "task": "W3, пятая итерация: описания выполненных измерений и предел вывода в вердикте, версия ядра 0.3.0, два реальных входа «хлеб — мука первого сорта»",
+  "status": "подготовка: прототип и его проверки; готовым конкурсным решением не является. Это инженерная проверка: отказ на двух реальных входах — применение объявленного метода, а не проверка его правильности",
+  "date": "2026-11-26",
+  "core_version": "0.3.0",
+  "validator_version": "0.2.5",
+  "calc_registry": "0.2.0",
+  "model_declared_version": "0.3.0",
+  "selection_rule": "mc_core.select_v1 (этап различения: наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных)",
+  "selection_rule_changed": false,
+  "supersedes": "evidence/w3/fourth_iteration.json в части выходов handoffs/w3 (хеши файлов, тексты вердиктов, версия ядра) и хешей файлов ядра; таблица следствий, структура модели, испытания и скорость четвёртой итерации заново не пересчитывались и остаются записью той итерации",
+  "changes": [
+    "verdict.assumptions: для каждого выполненного измерения в порядке выполнения добавлена строка «измерение <id>: <description>»; description берётся из записи измерения во входе дословно, текст не разбирается",
+    "verdict.limits: для case.synthetic = false добавлен предел «вывод сделан в рамках объявленной модели и описанных допущений об измерениях; причин изменения цен и поведения конкретных продавцов не устанавливает»; пометка о синтетике «синтетические данные: вердикт относится к сценарию, а не к реальному рынку» ставится по прежнему условию; общий предел «противоречие обнаруживается только по выполненным измерениям: истина вне объявленных семейств, повторяющая следствия оставшихся гипотез, не обнаруживается» на месте",
+    "verdict.axes.coverage_match.note: уточнено, что сверяются поля entity и observed_period записей наблюдений, а соответствие объявленного измеренному на деле ядро не проверяет (в реальном входе наблюдения показателя-заместителя объявлены с товаром кейса); результат оси прежний",
+    "версия ядра 0.3.0 (была 0.1.0): записывается в verdict.computed_by.version и в note передачи",
+    "правила R1–R7, N1, правило выбора измерения, таблица следствий и достижимость не менялись"
+  ],
+  "checked": [
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "result": "389 passed in 106.76s (0:01:46)"
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w3_5",
+      "run": "20261125T200109Z",
+      "ok": true,
+      "validator_version": "0.2.5",
+      "steps": {
+        "fixtures_reproducible": true,
+        "contracts_frozen": true,
+        "tests": true,
+        "fixtures_validate": true,
+        "handoffs_validate": true,
+        "isolation": true
+      },
+      "tests": "389 passed in 97.98s (0:01:37)",
+      "handoff_files": 8,
+      "note": "прогон сделан до записи этого файла; после записи сборка запускалась повторно, итог в отчёте исполнителя"
+    },
+    {
+      "what": "пять эталонов: статус и условие остановки против fixtures/streams/expected.json",
+      "command": "python -m pytest -q mc_core/tests/test_vectors.py",
+      "result": {
+        "base": {
+          "expected": [
+            "non_identifiable",
+            "data_unavailable"
+          ],
+          "got": [
+            "non_identifiable",
+            "data_unavailable"
+          ],
+          "match": true
+        },
+        "contradiction": {
+          "expected": [
+            "model_rejected",
+            "model_rejected"
+          ],
+          "got": [
+            "model_rejected",
+            "model_rejected"
+          ],
+          "match": true
+        },
+        "noise": {
+          "expected": [
+            "insufficient_evidence",
+            "noise_limited"
+          ],
+          "got": [
+            "insufficient_evidence",
+            "noise_limited"
+          ],
+          "match": true
+        },
+        "budget": {
+          "expected": [
+            "insufficient_evidence",
+            "budget_exhausted"
+          ],
+          "got": [
+            "insufficient_evidence",
+            "budget_exhausted"
+          ],
+          "match": true
+        },
+        "unattainable": {
+          "expected": [
+            "non_identifiable",
+            "non_identifiable"
+          ],
+          "got": [
+            "non_identifiable",
+            "non_identifiable"
+          ],
+          "match": true
+        }
+      }
+    },
+    {
+      "what": "шесть прежних выходов пересозданы: статус, условие остановки и ответ те же, что в коммите 560aec0",
+      "result": {
+        "handoffs/w3/base.json": true,
+        "handoffs/w3/contradiction.json": true,
+        "handoffs/w3/noise.json": true,
+        "handoffs/w3/budget.json": true,
+        "handoffs/w3/unattainable.json": true,
+        "handoffs/w3/example_model.json": true
+      }
+    },
+    {
+      "what": "два реальных входа: ожидаемый исход выведен вручную из значений наблюдений и таблицы следствий и записан в комментарии к тестам; описания измерений в assumptions дословно; предел несинтетического кейса есть; пометки о синтетике нет",
+      "command": "python -m pytest -q mc_core/tests/test_real_inputs.py"
+    },
+    {
+      "what": "тесты этой итерации ловят семь намеренных поломок ядра (описания не добавляются; описание обрезается; порядок по идентификатору вместо порядка выполнения; предел и для синтетических кейсов; предел по наблюдениям вместо признака кейса; пометка о синтетике всегда; описание пропущено через подстановку шаблона)",
+      "how": "ручная правка mc_core/engine.py, прогон mc_core/tests/test_real_inputs.py и test_vectors.py, восстановление файла",
+      "result": "каждая поломка даёт от 1 до 5 упавших тестов; исходный файл — 26 пройдено"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "handoffs/w3/base.json",
+      "sha256": "sha256:24f765d341cf0bf9a0befe665ec2c446af952715f6df5a1839fc0055fff5e172",
+      "input": "fixtures/streams/w3.in.base.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/base.json",
+      "validator_issues": [],
+      "status": "non_identifiable",
+      "stop_condition": "data_unavailable",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "non_identifiable",
+        "stop_condition": "data_unavailable"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "previous": {
+        "commit": "560aec0",
+        "status": "non_identifiable",
+        "stop_condition": "data_unavailable",
+        "answer": null,
+        "core_version": "0.1.0"
+      },
+      "status_and_stop_unchanged": true,
+      "fields_changed_since_fourth_iteration": [
+        "/note",
+        "/records[vrd_cost_only]/assumptions",
+        "/records[vrd_cost_only]/axes/coverage_match/note",
+        "/records[vrd_cost_only]/computed_by/version",
+        "/records[vrd_cost_only]/content_hash"
+      ]
+    },
+    {
+      "file": "handoffs/w3/contradiction.json",
+      "sha256": "sha256:06cbaf7916fad7cb3e7f89ef803101e4be38accc69d7ee8f83286a6daf35287f",
+      "input": "fixtures/streams/w3.in.contradiction.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/contradiction.json",
+      "validator_issues": [],
+      "status": "model_rejected",
+      "stop_condition": "model_rejected",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "model_rejected",
+        "stop_condition": "model_rejected"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "previous": {
+        "commit": "560aec0",
+        "status": "model_rejected",
+        "stop_condition": "model_rejected",
+        "answer": null,
+        "core_version": "0.1.0"
+      },
+      "status_and_stop_unchanged": true,
+      "fields_changed_since_fourth_iteration": [
+        "/note",
+        "/records[vrd_cost_only]/assumptions",
+        "/records[vrd_cost_only]/axes/coverage_match/note",
+        "/records[vrd_cost_only]/computed_by/version",
+        "/records[vrd_cost_only]/content_hash"
+      ]
+    },
+    {
+      "file": "handoffs/w3/noise.json",
+      "sha256": "sha256:5898b98418cab8d77a136c788b9b5b2440d9789bce6ef0f6f80ef916901f4344",
+      "input": "fixtures/streams/w3.in.noise.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/noise.json",
+      "validator_issues": [],
+      "status": "insufficient_evidence",
+      "stop_condition": "noise_limited",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "insufficient_evidence",
+        "stop_condition": "noise_limited"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "previous": {
+        "commit": "560aec0",
+        "status": "insufficient_evidence",
+        "stop_condition": "noise_limited",
+        "answer": null,
+        "core_version": "0.1.0"
+      },
+      "status_and_stop_unchanged": true,
+      "fields_changed_since_fourth_iteration": [
+        "/note",
+        "/records[vrd_cost_only]/assumptions",
+        "/records[vrd_cost_only]/axes/coverage_match/note",
+        "/records[vrd_cost_only]/computed_by/version",
+        "/records[vrd_cost_only]/content_hash"
+      ]
+    },
+    {
+      "file": "handoffs/w3/budget.json",
+      "sha256": "sha256:a9a250a9de26170ac9d782852f27a9aa78ccbeea3605c84ae9560ac12b95c74b",
+      "input": "fixtures/streams/w3.in.budget.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/budget.json",
+      "validator_issues": [],
+      "status": "insufficient_evidence",
+      "stop_condition": "budget_exhausted",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "insufficient_evidence",
+        "stop_condition": "budget_exhausted"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "previous": {
+        "commit": "560aec0",
+        "status": "insufficient_evidence",
+        "stop_condition": "budget_exhausted",
+        "answer": null,
+        "core_version": "0.1.0"
+      },
+      "status_and_stop_unchanged": true,
+      "fields_changed_since_fourth_iteration": [
+        "/note",
+        "/records[vrd_cost_only]/assumptions",
+        "/records[vrd_cost_only]/axes/coverage_match/note",
+        "/records[vrd_cost_only]/computed_by/version",
+        "/records[vrd_cost_only]/content_hash"
+      ]
+    },
+    {
+      "file": "handoffs/w3/unattainable.json",
+      "sha256": "sha256:c9ca368ebeae906fec5f726dac9a99c21e0cae093a00d89bc8d7c89b853d0910",
+      "input": "fixtures/streams/w3.in.unattainable.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/unattainable.json",
+      "validator_issues": [],
+      "status": "non_identifiable",
+      "stop_condition": "non_identifiable",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "non_identifiable",
+        "stop_condition": "non_identifiable"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "previous": {
+        "commit": "560aec0",
+        "status": "non_identifiable",
+        "stop_condition": "non_identifiable",
+        "answer": null,
+        "core_version": "0.1.0"
+      },
+      "status_and_stop_unchanged": true,
+      "fields_changed_since_fourth_iteration": [
+        "/note",
+        "/records[vrd_cost_only]/assumptions",
+        "/records[vrd_cost_only]/axes/coverage_match/note",
+        "/records[vrd_cost_only]/computed_by/version",
+        "/records[vrd_cost_only]/content_hash"
+      ]
+    },
+    {
+      "file": "handoffs/w3/example_model.json",
+      "sha256": "sha256:e4ec9e6557756f3dc910fcf2f864345f5a5b51a1163533c0964717e255c02122",
+      "input": "python -m mc_model.scenario --example <файл>",
+      "command": "python -m mc_core.run <вход> handoffs/w3/example_model.json",
+      "validator_issues": [],
+      "status": "resolved_within_limits",
+      "stop_condition": "protocol_complete",
+      "answer": "conduct_changed",
+      "executed_measurements": [
+        "msr_retail_price",
+        "msr_sales_volume",
+        "msr_upstream_cost"
+      ],
+      "expected": null,
+      "matches_expected": null,
+      "matches_current_engine": true,
+      "previous": {
+        "commit": "560aec0",
+        "status": "resolved_within_limits",
+        "stop_condition": "protocol_complete",
+        "answer": "conduct_changed",
+        "core_version": "0.1.0"
+      },
+      "status_and_stop_unchanged": true,
+      "fields_changed_since_fourth_iteration": [
+        "/note",
+        "/records[vrd_conduct]/assumptions",
+        "/records[vrd_conduct]/axes/coverage_match/note",
+        "/records[vrd_conduct]/computed_by/version",
+        "/records[vrd_conduct]/content_hash"
+      ]
+    }
+  ],
+  "outputs_note": "у шести прежних выходов изменились только note передачи, verdict.assumptions, verdict.axes.coverage_match.note, verdict.computed_by.version и verdict.content_hash",
+  "real_cases": [
+    {
+      "input": {
+        "file": "evidence/w3/inputs/real_bread_flour1_202110_202210.json",
+        "sha256": "sha256:e6ea8508cfc9815926c321aabf95ab197cad4a0297aeba3453546547dc30131a",
+        "validator_issues": [],
+        "case_id": "case_real_bread_flour1_202110_202210",
+        "case_synthetic": false,
+        "budget": 7.0,
+        "availability": {
+          "msr_margin_share": "requires_request",
+          "msr_retail_price": "available_public",
+          "msr_sales_volume": "requires_request",
+          "msr_upstream_cost": "available_public"
+        },
+        "origin": "файл положен координатором; собран владельцем модели сборщиком mc_model/real_case.py из наблюдений W1"
+      },
+      "derived_from_input_and_table_without_engine": {
+        "measurements": {
+          "msr_retail_price": {
+            "t0": 3205.9,
+            "t1": 5142.5,
+            "unit": "сум/кг",
+            "change_percent": {
+              "function": "pct_change@0.2.0",
+              "inputs": [
+                5142.5,
+                3205.9
+              ],
+              "value": 60.40737390436383
+            },
+            "outcome": {
+              "function": "outcome_set_sign@0.2.0",
+              "params": {
+                "dead_zone": 1.0,
+                "noise_halfwidth": 1.0
+              },
+              "labels": [
+                "up"
+              ]
+            },
+            "hypotheses_left_after": 19
+          },
+          "msr_upstream_cost": {
+            "t0": 4405.5,
+            "t1": 6844.6,
+            "unit": "сум/кг",
+            "change_percent": {
+              "function": "pct_change@0.2.0",
+              "inputs": [
+                6844.6,
+                4405.5
+              ],
+              "value": 55.36488480308705
+            },
+            "outcome": {
+              "function": "outcome_set_sign@0.2.0",
+              "params": {
+                "dead_zone": 1.0,
+                "noise_halfwidth": 1.0
+              },
+              "labels": [
+                "up"
+              ]
+            },
+            "hypotheses_left_after": 9
+          }
+        },
+        "hypotheses_left": [
+          "hyp_cost_up",
+          "hyp_cost_up_conduct_down",
+          "hyp_cost_up_conduct_down_demand_down",
+          "hyp_cost_up_conduct_down_demand_up",
+          "hyp_cost_up_conduct_up",
+          "hyp_cost_up_conduct_up_demand_down",
+          "hyp_cost_up_conduct_up_demand_up",
+          "hyp_cost_up_demand_down",
+          "hyp_cost_up_demand_up"
+        ],
+        "answers_left": {
+          "conduct_unchanged": 3,
+          "conduct_changed": 6
+        },
+        "answers_by_outcomes_of_remaining_measurements": {
+          "sales_volume=down margin_share=down": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=down margin_share=flat": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=down margin_share=up": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=flat margin_share=down": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=flat margin_share=flat": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=flat margin_share=up": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=up margin_share=down": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=up margin_share=flat": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=up margin_share=up": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ]
+        },
+        "answer_attainable": false,
+        "expected": "non_identifiable / non_identifiable (R7), список измерений пуст"
+      },
+      "output": {
+        "file": "handoffs/w3/real_bread_flour1_202110_202210.json",
+        "sha256": "sha256:8c12d6b923a698f06d0d1228bf9809192eda08eea9a64b19f41c3ef8d8abcdf4",
+        "command": "python -m mc_core.run evidence/w3/inputs/real_bread_flour1_202110_202210.json handoffs/w3/real_bread_flour1_202110_202210.json",
+        "validator_issues": [],
+        "matches_current_engine": true,
+        "status": "non_identifiable",
+        "stop_condition": "non_identifiable",
+        "answer": null,
+        "executed_measurements_in_order": [
+          "msr_retail_price",
+          "msr_upstream_cost"
+        ],
+        "hypotheses_not_eliminated": [
+          "hyp_cost_up",
+          "hyp_cost_up_conduct_down",
+          "hyp_cost_up_conduct_down_demand_down",
+          "hyp_cost_up_conduct_down_demand_up",
+          "hyp_cost_up_conduct_up",
+          "hyp_cost_up_conduct_up_demand_down",
+          "hyp_cost_up_conduct_up_demand_up",
+          "hyp_cost_up_demand_down",
+          "hyp_cost_up_demand_up"
+        ],
+        "measurements_that_would_identify": [],
+        "what_would_suffice": null,
+        "data_basis": "real",
+        "computed_by": {
+          "engine": "discrimination",
+          "version": "0.3.0"
+        },
+        "issued_at": "2026-11-25T19:15:00Z",
+        "axes": {
+          "source_authenticity": "not_assessed",
+          "data_quality": "pass",
+          "formula_correctness": "pass",
+          "statistical_sufficiency": "not_applicable",
+          "coverage_match": "pass",
+          "causal_interpretation": "fail"
+        },
+        "assumptions": [
+          "истинный механизм принадлежит объединению объявленных семейств: fam_linear_conduct, fam_ces",
+          "набор гипотез ограничен объявленными: hyp_conduct_down, hyp_conduct_down_demand_down, hyp_conduct_down_demand_up, hyp_conduct_up, hyp_conduct_up_demand_down, hyp_conduct_up_demand_up, hyp_cost_down, hyp_cost_down_conduct_down, hyp_cost_down_conduct_down_demand_down, hyp_cost_down_conduct_down_demand_up, hyp_cost_down_conduct_up, hyp_cost_down_conduct_up_demand_down, hyp_cost_down_conduct_up_demand_up, hyp_cost_down_demand_down, hyp_cost_down_demand_up, hyp_cost_up, hyp_cost_up_conduct_down, hyp_cost_up_conduct_down_demand_down, hyp_cost_up_conduct_down_demand_up, hyp_cost_up_conduct_up, hyp_cost_up_conduct_up_demand_down, hyp_cost_up_conduct_up_demand_up, hyp_cost_up_demand_down, hyp_cost_up_demand_up, hyp_demand_down, hyp_demand_up, hyp_none",
+          "шум каждого измерения не превышает объявленной полуширины noise_halfwidth",
+          "следствия гипотез выведены ядром перебором объявленных семейств (mc_core.signatures) для объявленных порогов dead_zone",
+          "измерение msr_retail_price: Изменение средней цены «Хлеб пшеничный из муки 1-го сорта» в магазинах, 2022-10 к 2021-10, в процентах. Объявленная полуширина шума 1.0 п.п. — допущение.",
+          "измерение msr_upstream_cost: Изменение розничной цены «Мука пшеничная первого сорта», 2022-10 к 2021-10, в процентах — показатель-заместитель издержек производства «Хлеб пшеничный из муки 1-го сорта». Закупочная цена производителя и прочие издержки не наблюдаются. Объявленная полуширина шума 1.0 п.п. — допущение."
+        ],
+        "limits": [
+          "вывод сделан в рамках объявленной модели и описанных допущений об измерениях; причин изменения цен и поведения конкретных продавцов не устанавливает",
+          "противоречие обнаруживается только по выполненным измерениям: истина вне объявленных семейств, повторяющая следствия оставшихся гипотез, не обнаруживается"
+        ],
+        "blocking_reason": "Объявленными измерениями вопрос неразрешим: ни при каком сочетании исходов оставшихся измерений (msr_margin_share, msr_sales_volume) неисключённые гипотезы не дают один ответ. Измерения msr_margin_share, msr_sales_volume различают отдельные пары гипотез, но ответа не определяют ни при каком исходе. Гипотезы hyp_cost_up_conduct_down_demand_up и hyp_cost_up_demand_up дают разные ответы и имеют одинаковые следствия по всем оставшимся измерениям. Неисключённые гипотезы перечислены в записях гипотез (состояние не eliminated)."
+      },
+      "agreement": {
+        "hypotheses_left": true,
+        "status_and_stop": true,
+        "descriptions_verbatim": true,
+        "declared_model_limit_present": true,
+        "synthetic_note_absent": true
+      }
+    },
+    {
+      "input": {
+        "file": "evidence/w3/inputs/real_bread_flour1_202210_202310.json",
+        "sha256": "sha256:69f76a2e978c408ef4ecdb036bd729c320384d9b0d2fc4bf0ff66486b990ff11",
+        "validator_issues": [],
+        "case_id": "case_real_bread_flour1_202210_202310",
+        "case_synthetic": false,
+        "budget": 7.0,
+        "availability": {
+          "msr_margin_share": "requires_request",
+          "msr_retail_price": "available_public",
+          "msr_sales_volume": "requires_request",
+          "msr_upstream_cost": "available_public"
+        },
+        "origin": "файл положен координатором; собран владельцем модели сборщиком mc_model/real_case.py из наблюдений W1"
+      },
+      "derived_from_input_and_table_without_engine": {
+        "measurements": {
+          "msr_retail_price": {
+            "t0": 5142.5,
+            "t1": 6072.2,
+            "unit": "сум/кг",
+            "change_percent": {
+              "function": "pct_change@0.2.0",
+              "inputs": [
+                6072.2,
+                5142.5
+              ],
+              "value": 18.0787554691298
+            },
+            "outcome": {
+              "function": "outcome_set_sign@0.2.0",
+              "params": {
+                "dead_zone": 1.0,
+                "noise_halfwidth": 1.0
+              },
+              "labels": [
+                "up"
+              ]
+            },
+            "hypotheses_left_after": 19
+          },
+          "msr_upstream_cost": {
+            "t0": 6844.6,
+            "t1": 7122.1,
+            "unit": "сум/кг",
+            "change_percent": {
+              "function": "pct_change@0.2.0",
+              "inputs": [
+                7122.1,
+                6844.6
+              ],
+              "value": 4.054290973906437
+            },
+            "outcome": {
+              "function": "outcome_set_sign@0.2.0",
+              "params": {
+                "dead_zone": 1.0,
+                "noise_halfwidth": 1.0
+              },
+              "labels": [
+                "up"
+              ]
+            },
+            "hypotheses_left_after": 9
+          }
+        },
+        "hypotheses_left": [
+          "hyp_cost_up",
+          "hyp_cost_up_conduct_down",
+          "hyp_cost_up_conduct_down_demand_down",
+          "hyp_cost_up_conduct_down_demand_up",
+          "hyp_cost_up_conduct_up",
+          "hyp_cost_up_conduct_up_demand_down",
+          "hyp_cost_up_conduct_up_demand_up",
+          "hyp_cost_up_demand_down",
+          "hyp_cost_up_demand_up"
+        ],
+        "answers_left": {
+          "conduct_unchanged": 3,
+          "conduct_changed": 6
+        },
+        "answers_by_outcomes_of_remaining_measurements": {
+          "sales_volume=down margin_share=down": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=down margin_share=flat": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=down margin_share=up": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=flat margin_share=down": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=flat margin_share=flat": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=flat margin_share=up": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=up margin_share=down": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=up margin_share=flat": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ],
+          "sales_volume=up margin_share=up": [
+            "conduct_changed",
+            "conduct_unchanged"
+          ]
+        },
+        "answer_attainable": false,
+        "expected": "non_identifiable / non_identifiable (R7), список измерений пуст"
+      },
+      "output": {
+        "file": "handoffs/w3/real_bread_flour1_202210_202310.json",
+        "sha256": "sha256:3ed402875a5c636d53113a38007fb5f49b6c7b7fc3420844f9f927df5aac2fb2",
+        "command": "python -m mc_core.run evidence/w3/inputs/real_bread_flour1_202210_202310.json handoffs/w3/real_bread_flour1_202210_202310.json",
+        "validator_issues": [],
+        "matches_current_engine": true,
+        "status": "non_identifiable",
+        "stop_condition": "non_identifiable",
+        "answer": null,
+        "executed_measurements_in_order": [
+          "msr_retail_price",
+          "msr_upstream_cost"
+        ],
+        "hypotheses_not_eliminated": [
+          "hyp_cost_up",
+          "hyp_cost_up_conduct_down",
+          "hyp_cost_up_conduct_down_demand_down",
+          "hyp_cost_up_conduct_down_demand_up",
+          "hyp_cost_up_conduct_up",
+          "hyp_cost_up_conduct_up_demand_down",
+          "hyp_cost_up_conduct_up_demand_up",
+          "hyp_cost_up_demand_down",
+          "hyp_cost_up_demand_up"
+        ],
+        "measurements_that_would_identify": [],
+        "what_would_suffice": null,
+        "data_basis": "real",
+        "computed_by": {
+          "engine": "discrimination",
+          "version": "0.3.0"
+        },
+        "issued_at": "2026-11-25T19:15:00Z",
+        "axes": {
+          "source_authenticity": "not_assessed",
+          "data_quality": "pass",
+          "formula_correctness": "pass",
+          "statistical_sufficiency": "not_applicable",
+          "coverage_match": "pass",
+          "causal_interpretation": "fail"
+        },
+        "assumptions": [
+          "истинный механизм принадлежит объединению объявленных семейств: fam_linear_conduct, fam_ces",
+          "набор гипотез ограничен объявленными: hyp_conduct_down, hyp_conduct_down_demand_down, hyp_conduct_down_demand_up, hyp_conduct_up, hyp_conduct_up_demand_down, hyp_conduct_up_demand_up, hyp_cost_down, hyp_cost_down_conduct_down, hyp_cost_down_conduct_down_demand_down, hyp_cost_down_conduct_down_demand_up, hyp_cost_down_conduct_up, hyp_cost_down_conduct_up_demand_down, hyp_cost_down_conduct_up_demand_up, hyp_cost_down_demand_down, hyp_cost_down_demand_up, hyp_cost_up, hyp_cost_up_conduct_down, hyp_cost_up_conduct_down_demand_down, hyp_cost_up_conduct_down_demand_up, hyp_cost_up_conduct_up, hyp_cost_up_conduct_up_demand_down, hyp_cost_up_conduct_up_demand_up, hyp_cost_up_demand_down, hyp_cost_up_demand_up, hyp_demand_down, hyp_demand_up, hyp_none",
+          "шум каждого измерения не превышает объявленной полуширины noise_halfwidth",
+          "следствия гипотез выведены ядром перебором объявленных семейств (mc_core.signatures) для объявленных порогов dead_zone",
+          "измерение msr_retail_price: Изменение средней цены «Хлеб пшеничный из муки 1-го сорта» в магазинах, 2023-10 к 2022-10, в процентах. Объявленная полуширина шума 1.0 п.п. — допущение.",
+          "измерение msr_upstream_cost: Изменение розничной цены «Мука пшеничная первого сорта», 2023-10 к 2022-10, в процентах — показатель-заместитель издержек производства «Хлеб пшеничный из муки 1-го сорта». Закупочная цена производителя и прочие издержки не наблюдаются. Объявленная полуширина шума 1.0 п.п. — допущение."
+        ],
+        "limits": [
+          "вывод сделан в рамках объявленной модели и описанных допущений об измерениях; причин изменения цен и поведения конкретных продавцов не устанавливает",
+          "противоречие обнаруживается только по выполненным измерениям: истина вне объявленных семейств, повторяющая следствия оставшихся гипотез, не обнаруживается"
+        ],
+        "blocking_reason": "Объявленными измерениями вопрос неразрешим: ни при каком сочетании исходов оставшихся измерений (msr_margin_share, msr_sales_volume) неисключённые гипотезы не дают один ответ. Измерения msr_margin_share, msr_sales_volume различают отдельные пары гипотез, но ответа не определяют ни при каком исходе. Гипотезы hyp_cost_up_conduct_down_demand_up и hyp_cost_up_demand_up дают разные ответы и имеют одинаковые следствия по всем оставшимся измерениям. Неисключённые гипотезы перечислены в записях гипотез (состояние не eliminated)."
+      },
+      "agreement": {
+        "hypotheses_left": true,
+        "status_and_stop": true,
+        "descriptions_verbatim": true,
+        "declared_model_limit_present": true,
+        "synthetic_note_absent": true
+      }
+    }
+  ],
+  "regression_against_previous_build": {
+    "what": "прежняя сборка ядра и текущая на одних входах: выходы, отличающиеся чем-либо сверх разрешённого этой итерацией",
+    "previous": {
+      "commit": "560aec0",
+      "core_version": "0.1.0",
+      "how": "git archive 560aec0 mc_core во временный каталог; mc_contracts и mc_model — из рабочего каталога (относительно этого коммита не менялись)"
+    },
+    "allowed_differences": [
+      "note передачи (номер версии ядра)",
+      "verdict.computed_by.version",
+      "verdict.assumptions: прежние допущения и за ними строки «измерение <id>: <description>» выполненных измерений",
+      "verdict.limits: только для case.synthetic = false — добавлен предел несинтетического кейса, прежние пределы на месте",
+      "verdict.axes.coverage_match.note (уточнён текст)",
+      "verdict.content_hash"
+    ],
+    "inputs": {
+      "generated_scenarios": 300,
+      "random_hypothesis_tables": 300,
+      "generated_scenarios_marked_non_synthetic": 100,
+      "reference_vectors": 5,
+      "model_example": 1,
+      "real_inputs": 2,
+      "sampling": "mc_core.tests.inputs.make_inputs(300, зерно 20261119); random_table_input, зерно 20261127; первые 100 сценариев с case.synthetic = false и несинтетическими наблюдениями; это собственные входы W3, не учебный набор"
+    },
+    "command": "python -m mc_core.tests.fifth_iteration --ci <каталог> --pytest <строка> --date <дата>",
+    "batch_summary": {
+      "previous": "сценариев 708, выходов 703, сбоев 5",
+      "current": "сценариев 708, выходов 703, сбоев 5"
+    },
+    "outputs_compared": 703,
+    "outputs_with_measurement_lines": 616,
+    "outputs_with_declared_model_limit": 97,
+    "statuses_of_compared_outputs": {
+      "insufficient_evidence / budget_exhausted": 227,
+      "insufficient_evidence / noise_limited": 82,
+      "model_rejected / model_rejected": 13,
+      "non_identifiable / data_unavailable": 172,
+      "non_identifiable / non_identifiable": 144,
+      "resolved_within_limits / protocol_complete": 65
+    },
+    "failures_identical_in_both_builds": {
+      "not_expressible": 5
+    },
+    "failures_note": "сбой not_expressible — определённый ответ по несинтетическим данным, который контракт не позволяет выразить; обе сборки отказывают одинаковым сообщением",
+    "unexpected_difference": {
+      "cases": 708,
+      "events": 0,
+      "upper_bound": {
+        "function": "clopper_pearson_upper@0.2.0",
+        "inputs": [
+          0,
+          708
+        ],
+        "params": {
+          "alpha": 0.05
+        },
+        "confidence": 0.95,
+        "value": 0.00422232110405919
+      }
+    },
+    "examples_of_unexpected": [],
+    "wall_seconds_single_run": {
+      "previous": 16.573,
+      "current": 15.907,
+      "scenarios_per_second": {
+        "function": "ratio@0.2.0",
+        "previous": 42.720086888312316,
+        "current": 44.5087068586157
+      },
+      "note": "по одному прогону каждой сборки подряд на общей машине, вместе с запуском интерпретатора; это попутный замер, а не измерение скорости с повторами"
+    }
+  },
+  "core_files_sha256": {
+    "mc_core/__init__.py": "sha256:d59d4d9c25f8184f2cf0449547335009b2c9c3758aea5324271b542bdbfae22c",
+    "mc_core/attainability.py": "sha256:70ca949101e17d106cd73b87abfd1b3d24adfab14fdf44f9d0eda58f7828337d",
+    "mc_core/batch.py": "sha256:d8f89f861d96e29d58df801a785c669b53c81d1e7aa028cbe3a50805252a85ce",
+    "mc_core/engine.py": "sha256:6712ac8307c02f32b2935ba896085a85098813f9c0c6b9dad6a59bc8adbea03d",
+    "mc_core/files.py": "sha256:b88ae6444be839ade732493e975f206032b6045dddb05b3153a41cfd507e6a91",
+    "mc_core/run.py": "sha256:16607df08f6534a9acf99cde51ea4f625b297c4f0026d0adea5d9be51672b557",
+    "mc_core/signature_table.json": "sha256:13c497063a73bd1699cce9d9de69e00b03863136226c9ae5590a84d703dbdaee",
+    "mc_core/signatures.py": "sha256:bebb4fdbb02ec8ae95e5ac13ba4be8a3e6294fc61eda985669996ea0b549e278",
+    "mc_core/tests/__init__.py": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_core/tests/exhaustive.py": "sha256:3b8b38c441393de6b4a10879720d0dcb72d292da5d8a8057511795f9021ae57d",
+    "mc_core/tests/fifth_iteration.py": "sha256:c133ca1b548abd2b7c2fc9fae81aa47caa9bc0a7d9b08d848b8683808c4514f8",
+    "mc_core/tests/first_delivery.py": "sha256:ba9823c873519ba6fb8ca52756a795191f8b95d59cd6add9fb24e4926e4fada7",
+    "mc_core/tests/fourth_iteration.py": "sha256:9b59e76d92568eef9b64ea5522fb7f641c8a7f5b0b4af74dae706a7ed54eca39",
+    "mc_core/tests/helpers.py": "sha256:5d170f750919e217f805d45c1cdc7b319c7e2bfa3d7272fd06b26f9219ab459a",
+    "mc_core/tests/inputs.py": "sha256:dc1d010a16894133e2eba7c59da6540a18611a23e6f10216139892c2ed16ab58",
+    "mc_core/tests/test_cli.py": "sha256:5ec9108650fc64d505912f2be031289a5b44ada95be02c92a10910c638175912",
+    "mc_core/tests/test_engine.py": "sha256:e3aa182fd3a3fd5f3ce47a3e58c49feb53e1ad9f1c58291e45d5f514317af8e3",
+    "mc_core/tests/test_model_inputs.py": "sha256:eb38e16c3c4240bc5a132627cac0a8bcf56df7d70dabafed6469f556080ebb54",
+    "mc_core/tests/test_properties.py": "sha256:cbc85851414f82e1d8800b03092ee3db54bd55efecdc3ce0bc68a7d2c7cfc0d4",
+    "mc_core/tests/test_real_inputs.py": "sha256:54461cb689b5c007465ec8170ee4a44e5cc93463ec0ac50bffde17eac938305e",
+    "mc_core/tests/test_signatures.py": "sha256:839396528ac50d690a42c5b5f481cea4c319f0d7418384f63423352e9de31004",
+    "mc_core/tests/test_vectors.py": "sha256:a2b15be0fb0cb8ef87ac87672b5e69e74b0e3643b769a2eaca54baeed2637c1a",
+    "mc_core/tests/third_iteration.py": "sha256:88ba50ff678c5ec65b1cdab1ab0e4d0b658f7231e8a49a638b0d4b4543acfaf9"
+  },
+  "not_verified": [
+    "правильность отказа на реальных входах по существу: вывод верен в рамках объявленной модели и таблицы следствий; соответствие рынка хлеба объявленным семействам ядро не проверяет и проверить не может",
+    "цена муки как показатель-заместитель издержек и полуширина шума 1.0 п.п. — допущения входа; ядро переносит их описание в вердикт дословно, но не оценивает, насколько они обоснованы",
+    "ядро не разбирает текст описаний: если вход не объявит, что измерение — заместитель, в вердикте этого не будет",
+    "подлинность источника (ось source_authenticity) ядро не оценивает: на реальных входах она not_assessed, и определённый ответ по таким данным ядро выдать не может (явная ошибка not_expressible)",
+    "реальные входы собраны не ядром: соответствие их значений файлам Статкомитета исполнитель не сверял (сырые файлы и сеть исполнителю недоступны)",
+    "сочетания «кейс несинтетический, наблюдения синтетические» и обратное проверены только на собственных входах; контракт их не запрещает и не описывает",
+    "учебный набор и материалы оценщика не читались и для настройки не использовались",
+    "скорость с тремя повторами заново не измерялась: в этой итерации менялись только тексты вердикта; попутный замер одного прогона — в regression_against_previous_build",
+    "доля пропущенных тревог при истине вне объявленных семейств не измерялась",
+    "команда /code-review ultra в среде недоступна: вместо неё собственный разбор дифа в evidence/w3/self_review.md",
+    "независимая проверка другим исполнителем не проводилась"
+  ]
+}

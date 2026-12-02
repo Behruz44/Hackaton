@@ -1,0 +1,1903 @@
+{
+  "task": "W3, четвёртая итерация: достижимость ответа (валидатор 0.2.5) и модель 0.3.0 с шоками обоих знаков",
+  "status": "подготовка: прототип и его проверки; готовым конкурсным решением не является. Это инженерная проверка: корректность на реальных данных ею не доказана",
+  "date": "2026-11-26",
+  "core_version": "0.1.0",
+  "validator_version": "0.2.5",
+  "calc_registry": "0.2.0",
+  "selection_rule": "mc_core.select_v1 (этап различения: наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных)",
+  "selection_rule_changed": false,
+  "model": {
+    "declared_version": "0.3.0",
+    "mc_model_MODEL_VERSION_constant": "0.3.0",
+    "hypotheses": 27,
+    "by_answer": {
+      "conduct_changed": 18,
+      "conduct_unchanged": 9
+    }
+  },
+  "supersedes": "evidence/w3/third_iteration.json в части таблицы следствий, выходов, испытаний и скорости",
+  "table": {
+    "file": "mc_core/signature_table.json",
+    "sha256": "sha256:13c497063a73bd1699cce9d9de69e00b03863136226c9ae5590a84d703dbdaee",
+    "command": "python -m mc_core.signatures --freeze --evidence evidence/w3/signatures/table.json --grid 9 --jobs 2",
+    "trace": "evidence/w3/signatures/table.json",
+    "trace_sha256": "sha256:ab62e1335508d684b0ab43b6bbebe86a0618ab3b2561907651fcf21a700eebc7",
+    "model_fingerprint": "sha256:73e43af8c916e37d4c63922c8296750e36ad3c0c820a95a10a5a8835187ae8fa",
+    "grid_points_per_axis": 9,
+    "grid_nodes_evaluated": 90003798,
+    "grid_nodes_outside_model_skipped": 24996798,
+    "pairs_without_valid_points": [],
+    "domain_of_hypotheses_with_skipped_nodes": {
+      "hyp_demand_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 59049,
+          "valid_nodes": 58968,
+          "skipped_nodes": 81
+        },
+        "fam_ces": {
+          "grid_nodes": 59049,
+          "valid_nodes": 59049,
+          "skipped_nodes": 0
+        }
+      },
+      "hyp_conduct_up_demand_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 531441,
+          "valid_nodes": 530712,
+          "skipped_nodes": 729
+        },
+        "fam_ces": {
+          "grid_nodes": 531441,
+          "valid_nodes": 531441,
+          "skipped_nodes": 0
+        }
+      },
+      "hyp_conduct_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 59049,
+          "valid_nodes": 24786,
+          "skipped_nodes": 34263
+        },
+        "fam_ces": {
+          "grid_nodes": 59049,
+          "valid_nodes": 24786,
+          "skipped_nodes": 34263
+        }
+      },
+      "hyp_conduct_down_demand_up": {
+        "fam_linear_conduct": {
+          "grid_nodes": 531441,
+          "valid_nodes": 223074,
+          "skipped_nodes": 308367
+        },
+        "fam_ces": {
+          "grid_nodes": 531441,
+          "valid_nodes": 223074,
+          "skipped_nodes": 308367
+        }
+      },
+      "hyp_conduct_down_demand_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 531441,
+          "valid_nodes": 222768,
+          "skipped_nodes": 308673
+        },
+        "fam_ces": {
+          "grid_nodes": 531441,
+          "valid_nodes": 223074,
+          "skipped_nodes": 308367
+        }
+      },
+      "hyp_cost_up_demand_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 531441,
+          "valid_nodes": 512730,
+          "skipped_nodes": 18711
+        },
+        "fam_ces": {
+          "grid_nodes": 531441,
+          "valid_nodes": 531441,
+          "skipped_nodes": 0
+        }
+      },
+      "hyp_cost_up_conduct_up_demand_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 4614570,
+          "skipped_nodes": 168399
+        },
+        "fam_ces": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 4782969,
+          "skipped_nodes": 0
+        }
+      },
+      "hyp_cost_up_conduct_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 531441,
+          "valid_nodes": 223074,
+          "skipped_nodes": 308367
+        },
+        "fam_ces": {
+          "grid_nodes": 531441,
+          "valid_nodes": 223074,
+          "skipped_nodes": 308367
+        }
+      },
+      "hyp_cost_up_conduct_down_demand_up": {
+        "fam_linear_conduct": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 2007666,
+          "skipped_nodes": 2775303
+        },
+        "fam_ces": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 2007666,
+          "skipped_nodes": 2775303
+        }
+      },
+      "hyp_cost_up_conduct_down_demand_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 1936980,
+          "skipped_nodes": 2845989
+        },
+        "fam_ces": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 2007666,
+          "skipped_nodes": 2775303
+        }
+      },
+      "hyp_cost_down_conduct_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 531441,
+          "valid_nodes": 223074,
+          "skipped_nodes": 308367
+        },
+        "fam_ces": {
+          "grid_nodes": 531441,
+          "valid_nodes": 223074,
+          "skipped_nodes": 308367
+        }
+      },
+      "hyp_cost_down_conduct_down_demand_up": {
+        "fam_linear_conduct": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 2007666,
+          "skipped_nodes": 2775303
+        },
+        "fam_ces": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 2007666,
+          "skipped_nodes": 2775303
+        }
+      },
+      "hyp_cost_down_conduct_down_demand_down": {
+        "fam_linear_conduct": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 2007666,
+          "skipped_nodes": 2775303
+        },
+        "fam_ces": {
+          "grid_nodes": 4782969,
+          "valid_nodes": 2007666,
+          "skipped_nodes": 2775303
+        }
+      }
+    },
+    "guard_fraction": 0.05,
+    "added_by_caution": [],
+    "cells_with_extreme_within_guard_of_threshold": [
+      {
+        "family": "fam_linear_conduct",
+        "hypothesis": "hyp_cost_up",
+        "variable": "sales_volume",
+        "where": [
+          "max у порога -dead_zone"
+        ],
+        "labels": [
+          "down",
+          "flat"
+        ]
+      },
+      {
+        "family": "fam_linear_conduct",
+        "hypothesis": "hyp_cost_down",
+        "variable": "sales_volume",
+        "where": [
+          "min у порога +dead_zone"
+        ],
+        "labels": [
+          "flat",
+          "up"
+        ]
+      }
+    ],
+    "answer_of_hypothesis": {
+      "hyp_conduct_up": "conduct_changed",
+      "hyp_conduct_up_demand_up": "conduct_changed",
+      "hyp_conduct_up_demand_down": "conduct_changed",
+      "hyp_conduct_down": "conduct_changed",
+      "hyp_conduct_down_demand_up": "conduct_changed",
+      "hyp_conduct_down_demand_down": "conduct_changed",
+      "hyp_cost_up_conduct_up": "conduct_changed",
+      "hyp_cost_up_conduct_up_demand_up": "conduct_changed",
+      "hyp_cost_up_conduct_up_demand_down": "conduct_changed",
+      "hyp_cost_up_conduct_down": "conduct_changed",
+      "hyp_cost_up_conduct_down_demand_up": "conduct_changed",
+      "hyp_cost_up_conduct_down_demand_down": "conduct_changed",
+      "hyp_cost_down_conduct_up": "conduct_changed",
+      "hyp_cost_down_conduct_up_demand_up": "conduct_changed",
+      "hyp_cost_down_conduct_up_demand_down": "conduct_changed",
+      "hyp_cost_down_conduct_down": "conduct_changed",
+      "hyp_cost_down_conduct_down_demand_up": "conduct_changed",
+      "hyp_cost_down_conduct_down_demand_down": "conduct_changed",
+      "hyp_none": "conduct_unchanged",
+      "hyp_demand_up": "conduct_unchanged",
+      "hyp_demand_down": "conduct_unchanged",
+      "hyp_cost_up": "conduct_unchanged",
+      "hyp_cost_up_demand_up": "conduct_unchanged",
+      "hyp_cost_up_demand_down": "conduct_unchanged",
+      "hyp_cost_down": "conduct_unchanged",
+      "hyp_cost_down_demand_up": "conduct_unchanged",
+      "hyp_cost_down_demand_down": "conduct_unchanged"
+    },
+    "union_of_declared_families": {
+      "hyp_none": {
+        "retail_price": [
+          "flat"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "flat"
+        ],
+        "margin_share": [
+          "flat"
+        ]
+      },
+      "hyp_demand_up": {
+        "retail_price": [
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "up"
+        ],
+        "margin_share": [
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_demand_down": {
+        "retail_price": [
+          "down",
+          "flat"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "down"
+        ],
+        "margin_share": [
+          "down",
+          "flat"
+        ]
+      },
+      "hyp_conduct_up": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "down"
+        ],
+        "margin_share": [
+          "up"
+        ]
+      },
+      "hyp_conduct_up_demand_up": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "up"
+        ]
+      },
+      "hyp_conduct_up_demand_down": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "down"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_conduct_down": {
+        "retail_price": [
+          "down"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "up"
+        ],
+        "margin_share": [
+          "down"
+        ]
+      },
+      "hyp_conduct_down_demand_up": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_conduct_down_demand_down": {
+        "retail_price": [
+          "down"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down"
+        ]
+      },
+      "hyp_cost_up": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat"
+        ],
+        "margin_share": [
+          "down",
+          "flat"
+        ]
+      },
+      "hyp_cost_up_demand_up": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_up_demand_down": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down"
+        ],
+        "margin_share": [
+          "down",
+          "flat"
+        ]
+      },
+      "hyp_cost_up_conduct_up": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_up_conduct_up_demand_up": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_up_conduct_up_demand_down": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_up_conduct_down": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down"
+        ]
+      },
+      "hyp_cost_up_conduct_down_demand_up": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_up_conduct_down_demand_down": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down"
+        ]
+      },
+      "hyp_cost_down": {
+        "retail_price": [
+          "down"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_down_demand_up": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "up"
+        ],
+        "margin_share": [
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_down_demand_down": {
+        "retail_price": [
+          "down"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_down_conduct_up": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "up"
+        ]
+      },
+      "hyp_cost_down_conduct_up_demand_up": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "up"
+        ]
+      },
+      "hyp_cost_down_conduct_up_demand_down": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_down_conduct_down": {
+        "retail_price": [
+          "down"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_down_conduct_down_demand_up": {
+        "retail_price": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_down_conduct_down_demand_down": {
+        "retail_price": [
+          "down"
+        ],
+        "upstream_cost": [
+          "down"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      }
+    },
+    "groups_with_identical_sets": [
+      {
+        "hypotheses": [
+          "hyp_cost_up_demand_up",
+          "hyp_cost_up_conduct_up_demand_up"
+        ],
+        "answers": [
+          "conduct_changed",
+          "conduct_unchanged"
+        ],
+        "answers_differ": true
+      },
+      {
+        "hypotheses": [
+          "hyp_cost_up_conduct_down",
+          "hyp_cost_up_conduct_down_demand_down"
+        ],
+        "answers": [
+          "conduct_changed"
+        ],
+        "answers_differ": false
+      },
+      {
+        "hypotheses": [
+          "hyp_cost_down_demand_down",
+          "hyp_cost_down_conduct_down_demand_down"
+        ],
+        "answers": [
+          "conduct_changed",
+          "conduct_unchanged"
+        ],
+        "answers_differ": true
+      },
+      {
+        "hypotheses": [
+          "hyp_cost_down_conduct_up",
+          "hyp_cost_down_conduct_up_demand_up"
+        ],
+        "answers": [
+          "conduct_changed"
+        ],
+        "answers_differ": false
+      }
+    ],
+    "linear_family_equals_union": true
+  },
+  "structure": {
+    "what": "81 сочетание одиночных исходов четырёх измерений (цена, издержки, объём, маржа) по таблице, без ядра",
+    "command": "python -m pytest -q mc_core/tests/test_properties.py -k 81",
+    "summary": {
+      "combinations": 81,
+      "determinate": 41,
+      "by_answer": {
+        "conduct_changed": 40,
+        "conduct_unchanged": 1
+      },
+      "refusal": 34,
+      "contradiction": 6
+    },
+    "resolve_to_conduct_unchanged": [
+      "retail_price=flat upstream_cost=flat sales_volume=flat margin_share=flat"
+    ],
+    "resolve_to_conduct_changed": [
+      "retail_price=down upstream_cost=flat sales_volume=down margin_share=up",
+      "retail_price=down upstream_cost=flat sales_volume=flat margin_share=down",
+      "retail_price=down upstream_cost=flat sales_volume=up margin_share=down",
+      "retail_price=down upstream_cost=flat sales_volume=up margin_share=flat",
+      "retail_price=down upstream_cost=flat sales_volume=up margin_share=up",
+      "retail_price=down upstream_cost=up sales_volume=down margin_share=up",
+      "retail_price=down upstream_cost=up sales_volume=flat margin_share=down",
+      "retail_price=down upstream_cost=up sales_volume=flat margin_share=flat",
+      "retail_price=down upstream_cost=up sales_volume=flat margin_share=up",
+      "retail_price=down upstream_cost=up sales_volume=up margin_share=down",
+      "retail_price=down upstream_cost=up sales_volume=up margin_share=flat",
+      "retail_price=down upstream_cost=up sales_volume=up margin_share=up",
+      "retail_price=flat upstream_cost=down sales_volume=down margin_share=down",
+      "retail_price=flat upstream_cost=down sales_volume=down margin_share=flat",
+      "retail_price=flat upstream_cost=down sales_volume=down margin_share=up",
+      "retail_price=flat upstream_cost=down sales_volume=flat margin_share=down",
+      "retail_price=flat upstream_cost=down sales_volume=flat margin_share=flat",
+      "retail_price=flat upstream_cost=down sales_volume=flat margin_share=up",
+      "retail_price=flat upstream_cost=down sales_volume=up margin_share=down",
+      "retail_price=flat upstream_cost=flat sales_volume=down margin_share=up",
+      "retail_price=flat upstream_cost=flat sales_volume=up margin_share=down",
+      "retail_price=flat upstream_cost=up sales_volume=down margin_share=up",
+      "retail_price=flat upstream_cost=up sales_volume=flat margin_share=down",
+      "retail_price=flat upstream_cost=up sales_volume=flat margin_share=flat",
+      "retail_price=flat upstream_cost=up sales_volume=flat margin_share=up",
+      "retail_price=flat upstream_cost=up sales_volume=up margin_share=down",
+      "retail_price=flat upstream_cost=up sales_volume=up margin_share=flat",
+      "retail_price=flat upstream_cost=up sales_volume=up margin_share=up",
+      "retail_price=up upstream_cost=down sales_volume=down margin_share=down",
+      "retail_price=up upstream_cost=down sales_volume=down margin_share=flat",
+      "retail_price=up upstream_cost=down sales_volume=down margin_share=up",
+      "retail_price=up upstream_cost=down sales_volume=flat margin_share=down",
+      "retail_price=up upstream_cost=down sales_volume=flat margin_share=flat",
+      "retail_price=up upstream_cost=down sales_volume=flat margin_share=up",
+      "retail_price=up upstream_cost=down sales_volume=up margin_share=down",
+      "retail_price=up upstream_cost=flat sales_volume=down margin_share=down",
+      "retail_price=up upstream_cost=flat sales_volume=down margin_share=flat",
+      "retail_price=up upstream_cost=flat sales_volume=down margin_share=up",
+      "retail_price=up upstream_cost=flat sales_volume=flat margin_share=up",
+      "retail_price=up upstream_cost=flat sales_volume=up margin_share=down"
+    ],
+    "refusal": [
+      "retail_price=down upstream_cost=down sales_volume=down margin_share=down",
+      "retail_price=down upstream_cost=down sales_volume=down margin_share=flat",
+      "retail_price=down upstream_cost=down sales_volume=down margin_share=up",
+      "retail_price=down upstream_cost=down sales_volume=flat margin_share=down",
+      "retail_price=down upstream_cost=down sales_volume=flat margin_share=flat",
+      "retail_price=down upstream_cost=down sales_volume=flat margin_share=up",
+      "retail_price=down upstream_cost=down sales_volume=up margin_share=down",
+      "retail_price=down upstream_cost=down sales_volume=up margin_share=flat",
+      "retail_price=down upstream_cost=down sales_volume=up margin_share=up",
+      "retail_price=down upstream_cost=flat sales_volume=down margin_share=down",
+      "retail_price=down upstream_cost=flat sales_volume=down margin_share=flat",
+      "retail_price=down upstream_cost=up sales_volume=down margin_share=down",
+      "retail_price=down upstream_cost=up sales_volume=down margin_share=flat",
+      "retail_price=flat upstream_cost=down sales_volume=up margin_share=flat",
+      "retail_price=flat upstream_cost=down sales_volume=up margin_share=up",
+      "retail_price=flat upstream_cost=flat sales_volume=down margin_share=down",
+      "retail_price=flat upstream_cost=flat sales_volume=down margin_share=flat",
+      "retail_price=flat upstream_cost=flat sales_volume=up margin_share=flat",
+      "retail_price=flat upstream_cost=flat sales_volume=up margin_share=up",
+      "retail_price=flat upstream_cost=up sales_volume=down margin_share=down",
+      "retail_price=flat upstream_cost=up sales_volume=down margin_share=flat",
+      "retail_price=up upstream_cost=down sales_volume=up margin_share=flat",
+      "retail_price=up upstream_cost=down sales_volume=up margin_share=up",
+      "retail_price=up upstream_cost=flat sales_volume=up margin_share=flat",
+      "retail_price=up upstream_cost=flat sales_volume=up margin_share=up",
+      "retail_price=up upstream_cost=up sales_volume=down margin_share=down",
+      "retail_price=up upstream_cost=up sales_volume=down margin_share=flat",
+      "retail_price=up upstream_cost=up sales_volume=down margin_share=up",
+      "retail_price=up upstream_cost=up sales_volume=flat margin_share=down",
+      "retail_price=up upstream_cost=up sales_volume=flat margin_share=flat",
+      "retail_price=up upstream_cost=up sales_volume=flat margin_share=up",
+      "retail_price=up upstream_cost=up sales_volume=up margin_share=down",
+      "retail_price=up upstream_cost=up sales_volume=up margin_share=flat",
+      "retail_price=up upstream_cost=up sales_volume=up margin_share=up"
+    ],
+    "contradiction": [
+      "retail_price=down upstream_cost=flat sales_volume=flat margin_share=flat",
+      "retail_price=down upstream_cost=flat sales_volume=flat margin_share=up",
+      "retail_price=flat upstream_cost=flat sales_volume=flat margin_share=down",
+      "retail_price=flat upstream_cost=flat sales_volume=flat margin_share=up",
+      "retail_price=up upstream_cost=flat sales_volume=flat margin_share=down",
+      "retail_price=up upstream_cost=flat sales_volume=flat margin_share=flat"
+    ],
+    "per_hypothesis": {
+      "hyp_none": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 1,
+        "of_them_resolve_to_its_answer": 1
+      },
+      "hyp_demand_up": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 4,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_demand_down": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 4,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_conduct_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 1,
+        "of_them_resolve_to_its_answer": 1
+      },
+      "hyp_conduct_up_demand_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 3,
+        "of_them_resolve_to_its_answer": 2
+      },
+      "hyp_conduct_up_demand_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 5
+      },
+      "hyp_conduct_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 1,
+        "of_them_resolve_to_its_answer": 1
+      },
+      "hyp_conduct_down_demand_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 5
+      },
+      "hyp_conduct_down_demand_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 3,
+        "of_them_resolve_to_its_answer": 2
+      },
+      "hyp_cost_up": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 4,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_up_demand_up": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_up_demand_down": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 6,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_up_conduct_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 3,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_up_conduct_up_demand_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_up_conduct_up_demand_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 2
+      },
+      "hyp_cost_up_conduct_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 4
+      },
+      "hyp_cost_up_conduct_down_demand_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 27,
+        "of_them_resolve_to_its_answer": 14
+      },
+      "hyp_cost_up_conduct_down_demand_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 4
+      },
+      "hyp_cost_down": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 4,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_down_demand_up": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 6,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_down_demand_down": {
+        "answer": "conduct_unchanged",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_down_conduct_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 4
+      },
+      "hyp_cost_down_conduct_up_demand_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 4
+      },
+      "hyp_cost_down_conduct_up_demand_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 27,
+        "of_them_resolve_to_its_answer": 14
+      },
+      "hyp_cost_down_conduct_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 3,
+        "of_them_resolve_to_its_answer": 0
+      },
+      "hyp_cost_down_conduct_down_demand_up": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 2
+      },
+      "hyp_cost_down_conduct_down_demand_down": {
+        "answer": "conduct_changed",
+        "combinations_consistent": 9,
+        "of_them_resolve_to_its_answer": 0
+      }
+    },
+    "hypotheses_never_resolved_when_true": [
+      "hyp_cost_down",
+      "hyp_cost_down_conduct_down",
+      "hyp_cost_down_conduct_down_demand_down",
+      "hyp_cost_down_demand_down",
+      "hyp_cost_down_demand_up",
+      "hyp_cost_up",
+      "hyp_cost_up_conduct_up",
+      "hyp_cost_up_conduct_up_demand_up",
+      "hyp_cost_up_demand_down",
+      "hyp_cost_up_demand_up",
+      "hyp_demand_down",
+      "hyp_demand_up"
+    ],
+    "engine_agrees_on_all_combinations": "проверяет тест test_engine_agrees_with_table_on_all_81_outcome_combinations"
+  },
+  "attainability": {
+    "implementation": "mc_core/attainability.py — по тексту mc_contracts/README.md; изменения mc_contracts/validate.py версии 0.2.5 исполнитель не читал ни до, ни после реализации",
+    "cross_check": {
+      "what": "случайные таблицы следствий: выход ядра (достижимость реализована по тексту README) отклонён валидатором 0.2.5",
+      "command": "python -m pytest -q mc_core/tests/test_engine.py -k random_hypothesis_tables",
+      "stop_conditions": {
+        "budget_exhausted": 394,
+        "data_unavailable": 273,
+        "model_rejected": 33,
+        "noise_limited": 315,
+        "non_identifiable": 221,
+        "protocol_complete": 264
+      },
+      "rejected_by_validator": {
+        "cases": 1500,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            1500
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.001995161862278986
+        }
+      }
+    }
+  },
+  "checked": [
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "result": "369 passed in 105.49s (0:01:45)"
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w3_4",
+      "run": "20261125T191337Z",
+      "ok": true,
+      "validator_version": "0.2.5",
+      "steps": {
+        "fixtures_reproducible": true,
+        "contracts_frozen": true,
+        "tests": true,
+        "fixtures_validate": true,
+        "handoffs_validate": true,
+        "isolation": true
+      },
+      "tests": "369 passed in 134.77s (0:02:14)",
+      "note": "прогон сделан до записи этого файла; после записи сборка запускалась повторно, итог в отчёте исполнителя"
+    },
+    {
+      "what": "пять эталонов: статус и условие остановки против fixtures/streams/expected.json",
+      "command": "python -m pytest -q mc_core/tests/test_vectors.py",
+      "result": {
+        "base": {
+          "expected": [
+            "non_identifiable",
+            "data_unavailable"
+          ],
+          "got": [
+            "non_identifiable",
+            "data_unavailable"
+          ],
+          "match": true
+        },
+        "contradiction": {
+          "expected": [
+            "model_rejected",
+            "model_rejected"
+          ],
+          "got": [
+            "model_rejected",
+            "model_rejected"
+          ],
+          "match": true
+        },
+        "noise": {
+          "expected": [
+            "insufficient_evidence",
+            "noise_limited"
+          ],
+          "got": [
+            "insufficient_evidence",
+            "noise_limited"
+          ],
+          "match": true
+        },
+        "budget": {
+          "expected": [
+            "insufficient_evidence",
+            "budget_exhausted"
+          ],
+          "got": [
+            "insufficient_evidence",
+            "budget_exhausted"
+          ],
+          "match": true
+        },
+        "unattainable": {
+          "expected": [
+            "non_identifiable",
+            "non_identifiable"
+          ],
+          "got": [
+            "non_identifiable",
+            "non_identifiable"
+          ],
+          "match": true
+        }
+      }
+    },
+    {
+      "what": "рисунки исходов из задания: ожидаемые значения выведены вручную из таблицы и записаны в комментариях к тестам",
+      "command": "python -m pytest -q mc_core/tests/test_engine.py",
+      "cases": {
+        "цена up, издержки up, объём и маржа по запросу": "non_identifiable / non_identifiable (R7), список измерений пуст",
+        "цена up, издержки flat, объём и маржа по запросу": "non_identifiable / data_unavailable (R6): названы объём и маржа; ответ conduct_changed может определиться при объёме down или flat либо марже down; conduct_unchanged недостижим",
+        "цена up, издержки down, объём и маржа по запросу": "не model_rejected: non_identifiable / data_unavailable (R6), названы объём и маржа; при открытых объёме и марже и объёме down — resolved_within_limits, conduct_changed",
+        "цена down, издержки flat, объём и маржа по запросу": "non_identifiable / data_unavailable (R6): названы объём и маржа; conduct_changed может определиться при объёме flat или up либо марже up",
+        "мир без шоков, все измерения открыты": "resolved_within_limits, conduct_unchanged (и при бюджете 7: цена, издержки, объём)",
+        "мир без шоков, цена закрыта или с шумом, бюджет 7": "insufficient_evidence / budget_exhausted (R4), названа маржа"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "file": "handoffs/w3/base.json",
+      "sha256": "sha256:3a5e5442ee7e25f504efcaa4cb2cd7d9d507761a20978b5d613d800ed4f6de34",
+      "input": "fixtures/streams/w3.in.base.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/base.json",
+      "validator_issues": [],
+      "status": "non_identifiable",
+      "stop_condition": "data_unavailable",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "non_identifiable",
+        "stop_condition": "data_unavailable"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "fields_changed_since_third_iteration": [
+        "/records[vrd_cost_only]/blocking_reason",
+        "/records[vrd_cost_only]/content_hash"
+      ]
+    },
+    {
+      "file": "handoffs/w3/contradiction.json",
+      "sha256": "sha256:a5167b60bc506676a45d9b7c81100f038a87a7b5f9298545e8ee027ccbd1b70d",
+      "input": "fixtures/streams/w3.in.contradiction.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/contradiction.json",
+      "validator_issues": [],
+      "status": "model_rejected",
+      "stop_condition": "model_rejected",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "model_rejected",
+        "stop_condition": "model_rejected"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "fields_changed_since_third_iteration": []
+    },
+    {
+      "file": "handoffs/w3/noise.json",
+      "sha256": "sha256:b1ea498571c479c18fdf4af0c7d541451d1d2e112723aeb795763dae7385f579",
+      "input": "fixtures/streams/w3.in.noise.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/noise.json",
+      "validator_issues": [],
+      "status": "insufficient_evidence",
+      "stop_condition": "noise_limited",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "insufficient_evidence",
+        "stop_condition": "noise_limited"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "fields_changed_since_third_iteration": [
+        "/records[vrd_cost_only]/content_hash",
+        "/records[vrd_cost_only]/what_would_suffice/description"
+      ]
+    },
+    {
+      "file": "handoffs/w3/budget.json",
+      "sha256": "sha256:5c610960f07aa17e07fdce5801885acf9b825041dcb2c1711e2ca19a60ddeb79",
+      "input": "fixtures/streams/w3.in.budget.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/budget.json",
+      "validator_issues": [],
+      "status": "insufficient_evidence",
+      "stop_condition": "budget_exhausted",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "insufficient_evidence",
+        "stop_condition": "budget_exhausted"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "fields_changed_since_third_iteration": [
+        "/records[vrd_cost_only]/content_hash",
+        "/records[vrd_cost_only]/what_would_suffice/description"
+      ]
+    },
+    {
+      "file": "handoffs/w3/unattainable.json",
+      "sha256": "sha256:fff34097ba270cec774e432f24f2ba2ee1aba3440ede901ed19e15ff301b68a2",
+      "input": "fixtures/streams/w3.in.unattainable.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/unattainable.json",
+      "validator_issues": [],
+      "status": "non_identifiable",
+      "stop_condition": "non_identifiable",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "non_identifiable",
+        "stop_condition": "non_identifiable"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "fields_changed_since_third_iteration": "файла не было"
+    },
+    {
+      "file": "handoffs/w3/example_model.json",
+      "sha256": "sha256:803e0465af63e0cf58c9df6e204143d2e5dccda363f9366c96e36b8b3d4ea7cc",
+      "input": "python -m mc_model.scenario --example <файл>",
+      "command": "python -m mc_core.run <вход> handoffs/w3/example_model.json",
+      "validator_issues": [],
+      "status": "resolved_within_limits",
+      "stop_condition": "protocol_complete",
+      "answer": "conduct_changed",
+      "executed_measurements": [
+        "msr_retail_price",
+        "msr_sales_volume",
+        "msr_upstream_cost"
+      ],
+      "expected": null,
+      "matches_expected": null,
+      "matches_current_engine": true,
+      "fields_changed_since_third_iteration": [
+        "/case/questions[q_conduct]/answers[0]/hypothesis_ids",
+        "/case/questions[q_conduct]/answers[1]/hypothesis_ids",
+        "/records"
+      ]
+    }
+  ],
+  "outputs_note": "contradiction.json побайтно прежний; в base.json, noise.json и budget.json изменился только текст вердикта (blocking_reason или what_would_suffice.description) и его content_hash: этого требует задание о правдивых текстах при R4–R6. Статусы, условия остановки, названные измерения, состояния гипотез и расчёты прежние",
+  "trials": {
+    "signature_table_random_points": {
+      "cases": 20000,
+      "events": 0,
+      "upper_bound": {
+        "function": "clopper_pearson_upper@0.2.0",
+        "inputs": [
+          0,
+          20000
+        ],
+        "params": {
+          "alpha": 0.05
+        },
+        "confidence": 0.95,
+        "value": 0.00014977539622296288
+      },
+      "what": "допустимые точки области модели, где истинный исход хотя бы одной из четырёх переменных вне множества истинной гипотезы",
+      "sampling": "равномерно по семействам, гипотезам, параметрам и шокам; точки вне области отбрасываются; зерно 20261119",
+      "points_rejected_as_outside_model": 10358,
+      "command": "python -m pytest -q mc_core/tests/test_signatures.py"
+    },
+    "generated_inputs": {
+      "what": "входы, построенные через mc_model.scenario.build_input: истина внутри объявленных семейств, шум в пределах объявленной полуширины",
+      "sampling": "mc_core.tests.inputs.make_inputs(300, зерно 20261119); это собственные входы W3, не учебный набор W2",
+      "command": "python -m pytest -q mc_core/tests/test_model_inputs.py",
+      "statuses": {
+        "insufficient_evidence / budget_exhausted": 115,
+        "insufficient_evidence / noise_limited": 14,
+        "non_identifiable / data_unavailable": 86,
+        "non_identifiable / non_identifiable": 70,
+        "resolved_within_limits / protocol_complete": 15
+      },
+      "output_fails_validator": {
+        "cases": 300,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            300
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.009936081944457713
+        }
+      },
+      "model_rejected_in_family": {
+        "cases": 300,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            300
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.009936081944457713
+        }
+      },
+      "wrong_among_determinate": {
+        "cases": 15,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            15
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.18103627252208468
+        }
+      }
+    },
+    "worlds_without_shocks": {
+      "what": "собственные миры без шоков: случайные доступности, бюджет, стоимости, шум в пределах полуширины",
+      "command": "python -m pytest -q mc_core/tests/test_model_inputs.py -k without_shocks",
+      "statuses": {
+        "insufficient_evidence / budget_exhausted": 144,
+        "insufficient_evidence / noise_limited": 30,
+        "non_identifiable / data_unavailable": 62,
+        "resolved_within_limits / protocol_complete": 64
+      },
+      "answered_conduct_changed": {
+        "cases": 300,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            300
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.009936081944457713
+        }
+      },
+      "model_rejected": {
+        "cases": 300,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            300
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.009936081944457713
+        }
+      }
+    },
+    "family_addition_enumeration": {
+      "what": "добавление семейства превращает отказ в определённый ответ: число таких случаев",
+      "command": "python -m mc_core.tests.exhaustive",
+      "enumerated": "6 множеств исходов на каждое из 4 измерений x доступность открыто/по запросу x бюджет (нет, 7); fam_ces против двух объявленных семейств; стоимости по умолчанию",
+      "cases": 41472,
+      "violations": 0,
+      "transitions": {
+        "insufficient_evidence -> insufficient_evidence": 24824,
+        "insufficient_evidence -> non_identifiable": 316,
+        "model_rejected -> insufficient_evidence": 176,
+        "model_rejected -> model_rejected": 10,
+        "model_rejected -> non_identifiable": 76,
+        "model_rejected -> resolved_within_limits": 194,
+        "non_identifiable -> insufficient_evidence": 288,
+        "non_identifiable -> non_identifiable": 8016,
+        "resolved_within_limits -> insufficient_evidence": 3953,
+        "resolved_within_limits -> non_identifiable": 2854,
+        "resolved_within_limits -> resolved_within_limits": 765
+      }
+    }
+  },
+  "performance": {
+    "generated_inputs": {
+      "inputs": 300,
+      "repeats": 3,
+      "command": "python -m mc_core.tests.inputs <каталог входов> --n 300 && python -m mc_core.batch <каталог входов> <каталог выходов>",
+      "machine": {
+        "cpu_count": 2,
+        "load_average_at_start": [
+          1.271484375,
+          1.91748046875,
+          2.5078125
+        ],
+        "note": "машина общая; время по часам зависит от её загрузки в момент замера, поэтому приведены все три повтора"
+      },
+      "variants": {
+        "default": {
+          "flags": [],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            8.34,
+            8.472,
+            8.211
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 8.341
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              8.341
+            ],
+            "value": 35.966910442393
+          }
+        },
+        "no_input_check": {
+          "flags": [
+            "--no-input-check"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            6.238,
+            7.234,
+            6.313
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 6.595
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              6.595
+            ],
+            "value": 45.489006823351026
+          }
+        },
+        "no_checks": {
+          "flags": [
+            "--no-input-check",
+            "--no-self-check"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            0.872,
+            0.922,
+            1.006
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 0.9333333333333333
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              0.9333333333333333
+            ],
+            "value": 321.42857142857144
+          }
+        },
+        "with_discriminates": {
+          "flags": [
+            "--with-discriminates"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            16.422,
+            15.706,
+            15.019
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 15.715666666666667
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              15.715666666666667
+            ],
+            "value": 19.08923155237873
+          }
+        }
+      }
+    },
+    "example_copies": {
+      "inputs": 300,
+      "repeats": 3,
+      "command": "300 копий входа python -m mc_model.scenario --example под разными именами; python -m mc_core.batch <каталог входов> <каталог выходов>",
+      "machine": {
+        "cpu_count": 2,
+        "load_average_at_start": [
+          1.853515625,
+          1.9443359375,
+          2.4521484375
+        ],
+        "note": "машина общая; время по часам зависит от её загрузки в момент замера, поэтому приведены все три повтора"
+      },
+      "variants": {
+        "default": {
+          "flags": [],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            9.331,
+            9.358,
+            9.06
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 9.249666666666666
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              9.249666666666666
+            ],
+            "value": 32.43360121085445
+          }
+        },
+        "no_input_check": {
+          "flags": [
+            "--no-input-check"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            7.342,
+            7.925,
+            7.397
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 7.554666666666667
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              7.554666666666667
+            ],
+            "value": 39.71055418284504
+          }
+        },
+        "no_checks": {
+          "flags": [
+            "--no-input-check",
+            "--no-self-check"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            0.883,
+            0.861,
+            0.907
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 0.8836666666666667
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              0.8836666666666667
+            ],
+            "value": 339.49453036589966
+          }
+        },
+        "with_discriminates": {
+          "flags": [
+            "--with-discriminates"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            16.041,
+            15.841,
+            16.952
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 16.278
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              16.278
+            ],
+            "value": 18.429782528566165
+          }
+        }
+      }
+    },
+    "earlier_measurement_same_code": {
+      "note": "первый замер этой же сборки ядра, сделан сразу после сборки при большей загрузке общей машины",
+      "generated_inputs": {
+        "inputs": 300,
+        "repeats": 3,
+        "command": "python -m mc_core.tests.inputs <каталог входов> --n 300 && python -m mc_core.batch <каталог входов> <каталог выходов>",
+        "machine": {
+          "cpu_count": 2,
+          "load_average_at_start": [
+            2.7041015625,
+            2.45458984375,
+            2.9306640625
+          ],
+          "note": "машина общая; время по часам зависит от её загрузки в момент замера, поэтому приведены все три повтора"
+        },
+        "variants": {
+          "default": {
+            "flags": [],
+            "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+            "wall_seconds": [
+              11.875,
+              13.034,
+              11.85
+            ],
+            "mean_wall_seconds": {
+              "function": "mean@0.2.0",
+              "value": 12.253
+            },
+            "scenarios_per_second": {
+              "function": "ratio@0.2.0",
+              "inputs": [
+                300,
+                12.253
+              ],
+              "value": 24.48379988574227
+            }
+          },
+          "no_input_check": {
+            "flags": [
+              "--no-input-check"
+            ],
+            "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+            "wall_seconds": [
+              6.559,
+              6.769,
+              6.422
+            ],
+            "mean_wall_seconds": {
+              "function": "mean@0.2.0",
+              "value": 6.583333333333333
+            },
+            "scenarios_per_second": {
+              "function": "ratio@0.2.0",
+              "inputs": [
+                300,
+                6.583333333333333
+              ],
+              "value": 45.56962025316456
+            }
+          },
+          "no_checks": {
+            "flags": [
+              "--no-input-check",
+              "--no-self-check"
+            ],
+            "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+            "wall_seconds": [
+              0.786,
+              0.774,
+              0.784
+            ],
+            "mean_wall_seconds": {
+              "function": "mean@0.2.0",
+              "value": 0.7813333333333333
+            },
+            "scenarios_per_second": {
+              "function": "ratio@0.2.0",
+              "inputs": [
+                300,
+                0.7813333333333333
+              ],
+              "value": 383.9590443686007
+            }
+          },
+          "with_discriminates": {
+            "flags": [
+              "--with-discriminates"
+            ],
+            "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+            "wall_seconds": [
+              19.163,
+              22.514,
+              21.267
+            ],
+            "mean_wall_seconds": {
+              "function": "mean@0.2.0",
+              "value": 20.981333333333332
+            },
+            "scenarios_per_second": {
+              "function": "ratio@0.2.0",
+              "inputs": [
+                300,
+                20.981333333333332
+              ],
+              "value": 14.298423995932893
+            }
+          }
+        }
+      },
+      "example_copies": {
+        "inputs": 300,
+        "repeats": 3,
+        "command": "300 копий входа python -m mc_model.scenario --example под разными именами; python -m mc_core.batch <каталог входов> <каталог выходов>",
+        "machine": {
+          "cpu_count": 2,
+          "load_average_at_start": [
+            2.82080078125,
+            2.56689453125,
+            2.90966796875
+          ],
+          "note": "машина общая; время по часам зависит от её загрузки в момент замера, поэтому приведены все три повтора"
+        },
+        "variants": {
+          "default": {
+            "flags": [],
+            "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+            "wall_seconds": [
+              12.556,
+              13.003,
+              12.61
+            ],
+            "mean_wall_seconds": {
+              "function": "mean@0.2.0",
+              "value": 12.723
+            },
+            "scenarios_per_second": {
+              "function": "ratio@0.2.0",
+              "inputs": [
+                300,
+                12.723
+              ],
+              "value": 23.57934449422306
+            }
+          },
+          "no_input_check": {
+            "flags": [
+              "--no-input-check"
+            ],
+            "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+            "wall_seconds": [
+              10.216,
+              11.114,
+              10.963
+            ],
+            "mean_wall_seconds": {
+              "function": "mean@0.2.0",
+              "value": 10.764333333333333
+            },
+            "scenarios_per_second": {
+              "function": "ratio@0.2.0",
+              "inputs": [
+                300,
+                10.764333333333333
+              ],
+              "value": 27.86981698820178
+            }
+          },
+          "no_checks": {
+            "flags": [
+              "--no-input-check",
+              "--no-self-check"
+            ],
+            "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+            "wall_seconds": [
+              0.933,
+              1.096,
+              1.233
+            ],
+            "mean_wall_seconds": {
+              "function": "mean@0.2.0",
+              "value": 1.0873333333333333
+            },
+            "scenarios_per_second": {
+              "function": "ratio@0.2.0",
+              "inputs": [
+                300,
+                1.0873333333333333
+              ],
+              "value": 275.9043531575721
+            }
+          },
+          "with_discriminates": {
+            "flags": [
+              "--with-discriminates"
+            ],
+            "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+            "wall_seconds": [
+              17.227,
+              15.82,
+              16.298
+            ],
+            "mean_wall_seconds": {
+              "function": "mean@0.2.0",
+              "value": 16.448333333333334
+            },
+            "scenarios_per_second": {
+              "function": "ratio@0.2.0",
+              "inputs": [
+                300,
+                16.448333333333334
+              ],
+              "value": 18.238929982774344
+            }
+          }
+        }
+      }
+    },
+    "cpu_time_per_scenario": "в процессе, без запуска интерпретатора: проверка входа валидатором около 5 мс, цикл ядра около 1,4 мс, проверка выхода валидатором около 19 мс (замер исполнителя, не функция реестра)",
+    "third_iteration_reference": {
+      "source": "evidence/w3/third_iteration.json: 8 гипотез, валидатор 0.2.3, поле discriminates заполнялось",
+      "scenarios_per_second": {
+        "default": 54.057300738783105,
+        "no_input_check": 74.0618828176432,
+        "no_checks": 445.76523031203567
+      }
+    },
+    "default_mode_relative_to_third_iteration": {
+      "function": "ratio@0.2.0",
+      "inputs": [
+        35.966910442393,
+        54.057300738783105
+      ],
+      "value": 0.6653478799504456,
+      "note": "сравнение неточное: изменились число гипотез, валидатор, состав входов и загрузка общей машины"
+    },
+    "note": "по умолчанию поле discriminates для сценариев модели больше не заполняется; вариант with_discriminates показывает цену его заполнения при 27 гипотезах"
+  },
+  "core_files_sha256": {
+    "mc_core/__init__.py": "sha256:ffa3903367da0225937194889b0c26c3368d9f3a5e69a844dab68b4faf283914",
+    "mc_core/attainability.py": "sha256:70ca949101e17d106cd73b87abfd1b3d24adfab14fdf44f9d0eda58f7828337d",
+    "mc_core/batch.py": "sha256:d8f89f861d96e29d58df801a785c669b53c81d1e7aa028cbe3a50805252a85ce",
+    "mc_core/engine.py": "sha256:96d7383f94b06061a7a884ffb73c4115f187afdc3a436368bd36fab1bf65037a",
+    "mc_core/files.py": "sha256:b88ae6444be839ade732493e975f206032b6045dddb05b3153a41cfd507e6a91",
+    "mc_core/run.py": "sha256:16607df08f6534a9acf99cde51ea4f625b297c4f0026d0adea5d9be51672b557",
+    "mc_core/signature_table.json": "sha256:13c497063a73bd1699cce9d9de69e00b03863136226c9ae5590a84d703dbdaee",
+    "mc_core/signatures.py": "sha256:bebb4fdbb02ec8ae95e5ac13ba4be8a3e6294fc61eda985669996ea0b549e278",
+    "mc_core/tests/__init__.py": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_core/tests/exhaustive.py": "sha256:3b8b38c441393de6b4a10879720d0dcb72d292da5d8a8057511795f9021ae57d",
+    "mc_core/tests/first_delivery.py": "sha256:ba9823c873519ba6fb8ca52756a795191f8b95d59cd6add9fb24e4926e4fada7",
+    "mc_core/tests/fourth_iteration.py": "sha256:9b59e76d92568eef9b64ea5522fb7f641c8a7f5b0b4af74dae706a7ed54eca39",
+    "mc_core/tests/helpers.py": "sha256:5d170f750919e217f805d45c1cdc7b319c7e2bfa3d7272fd06b26f9219ab459a",
+    "mc_core/tests/inputs.py": "sha256:dc1d010a16894133e2eba7c59da6540a18611a23e6f10216139892c2ed16ab58",
+    "mc_core/tests/test_cli.py": "sha256:5ec9108650fc64d505912f2be031289a5b44ada95be02c92a10910c638175912",
+    "mc_core/tests/test_engine.py": "sha256:e3aa182fd3a3fd5f3ce47a3e58c49feb53e1ad9f1c58291e45d5f514317af8e3",
+    "mc_core/tests/test_model_inputs.py": "sha256:eb38e16c3c4240bc5a132627cac0a8bcf56df7d70dabafed6469f556080ebb54",
+    "mc_core/tests/test_properties.py": "sha256:cbc85851414f82e1d8800b03092ee3db54bd55efecdc3ce0bc68a7d2c7cfc0d4",
+    "mc_core/tests/test_signatures.py": "sha256:839396528ac50d690a42c5b5f481cea4c319f0d7418384f63423352e9de31004",
+    "mc_core/tests/test_vectors.py": "sha256:65363b27555427cec0b4373f1f18827ccc7437a11e4b04a3ae91c766f92a13d7",
+    "mc_core/tests/third_iteration.py": "sha256:88ba50ff678c5ec65b1cdab1ab0e4d0b658f7231e8a49a638b0d4b4543acfaf9"
+  },
+  "not_verified": [
+    "реальные цены Статкомитета ядро не видело: всё проверено на синтетических входах; корректность на реальных данных не доказана",
+    "учебный набор и материалы оценщика не читались и для настройки не использовались",
+    "изменения mc_contracts/validate.py версии 0.2.5 не читались: совпадение с валидатором проверено эталонами и случайными таблицами, а не сравнением кода",
+    "связность области модели (нужна, чтобы множество исходов выводить по наименьшему и наибольшему изменению) обоснована рассуждением, счётом не проверена",
+    "глобальность крайних значений в таблице следствий не доказана: сетка, поиск по одной и двум координатам, случайные точки",
+    "доля пропущенных тревог при истине вне объявленных семейств не измерялась",
+    "свойство о добавлении семейства проверено перебором и выборкой для модели 0.3.0 и стоимостей по умолчанию; теоремой не является",
+    "скорость измерена на общей машине, три повтора; сравнение с третьей итерацией неточное",
+    "команда /code-review ultra в среде недоступна: вместо неё собственный разбор дифа в evidence/w3/self_review.md",
+    "независимая проверка другим исполнителем не проводилась"
+  ]
+}

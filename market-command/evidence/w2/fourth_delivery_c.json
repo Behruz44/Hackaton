@@ -1,0 +1,181 @@
+{
+  "stream": "w2",
+  "task": "четвёртая итерация, часть C: ядро W3 (27 гипотез) на devsim-0.3.0 и пробная оценка комплекта hidden-0.3.0",
+  "status": "подготовка; ядро не заморожено, пороги не зафиксированы; пробная оценка — не финальная, PASS/FAIL не выносится",
+  "where": {
+    "integration_head": "5188c1913af6f676f2ee77dfb0d8169ee56ecf8f",
+    "mc_core_git_tree": "c3b27a2f51db0653ee84da43af9df62592604d23"
+  },
+  "code_changes": "mc_devsim в части C не менялся; дополнительные строки собраны внешним сценарием /tmp/w2_c4/tools/build.py из отчёта оценщика",
+  "cross_check_with_w3": {
+    "claim": "из 81 сочетания исходов: определённый 41 (40 изменилось, 1 не менялось), отказ 34, противоречие 6; 12 гипотез из 27 не разрешаются никогда",
+    "oracle": "совпадает полностью: 40 / 1 / 34 / 6; 12 гипотез: demand_up, demand_down, cost_up, cost_up_demand_up, cost_up_demand_down, cost_up_conduct_up, cost_up_conduct_up_demand_up, cost_down, cost_down_demand_up, cost_down_demand_down, cost_down_conduct_down, cost_down_conduct_down_demand_down"
+  },
+  "checks": [
+    {
+      "what": "1. учебный набор 600",
+      "commands": [
+        "python -m mc_core.batch data/devset/inputs /tmp/w2_c4/dev_outputs",
+        "python -m mc_devsim.evaluate --inputs data/devset/inputs --truth data/devset/truth --outputs /tmp/w2_c4/dev_outputs --report /tmp/w2_c4/dev_rep.json"
+      ],
+      "inputs_sha256": "941cd4bb23997e0b0b9e8846228a4c41ed7d4cc499053d23795aa9a629d4d63c",
+      "raw_outputs": "/tmp/w2_c4/dev_outputs (600 файлов)",
+      "raw_outputs_sha256": "bbd4959b0fffe0bc7d00bab295e132fddafc5e1fcf5290a35e9345df2d798567",
+      "hash_rule": "как scripts/ci.py: путь\\0sha256(файла)\\n по отсортированным относительным путям",
+      "core_failures": 0,
+      "invalid_outputs": 0
+    },
+    {
+      "what": "2. большой открытый прогон 3000, зерно 20261126",
+      "commands": [
+        "python -m mc_devsim.generate --seed 20261126 --n 3000 --out /tmp/w2_c4/large_set",
+        "python -m mc_core.batch /tmp/w2_c4/large_set/inputs /tmp/w2_c4/large_outputs",
+        "python -m mc_devsim.evaluate --inputs /tmp/w2_c4/large_set/inputs --truth /tmp/w2_c4/large_set/truth --outputs /tmp/w2_c4/large_outputs --report /tmp/w2_c4/large_rep.json"
+      ],
+      "inputs_sha256": "dc36a55c18c888ed3fd5745c9887677139b13f3fc9eee70a293edd22912fe7cf",
+      "raw_outputs_sha256": "932e0d94438a111e01181e82a874ba776e5bdfda6ad75d07d040b42492815236",
+      "row_level": "/tmp/w2_c4/large_rep.json (в репозиторий не кладётся)",
+      "core_failures": 0,
+      "invalid_outputs": 0
+    },
+    {
+      "what": "3. направление определённых ответов",
+      "devset": {
+        "determinate": 10,
+        "answered_changed": 8,
+        "answered_unchanged": 2,
+        "changed_wrong": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0,
+          "upper_95": 0.31234397806636793
+        },
+        "unchanged_wrong": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "upper_95": 0.7763932022500211
+        },
+        "false_changed_among_all": {
+          "numerator": 0,
+          "denominator": 600,
+          "value": 0.0,
+          "upper_95": 0.004980443380361349
+        },
+        "true_changed_worlds": 325,
+        "changed_detected_among_true_changed": {
+          "numerator": 8,
+          "denominator": 325,
+          "value": 0.024615384615384615,
+          "upper_95": 0.043975091220928596
+        },
+        "unchanged_confirmed_among_true_unchanged": {
+          "numerator": 2,
+          "denominator": 275,
+          "value": 0.007272727272727273,
+          "upper_95": 0.022715636617255883
+        }
+      },
+      "large": {
+        "determinate": 60,
+        "answered_changed": 35,
+        "answered_unchanged": 25,
+        "changed_wrong": {
+          "numerator": 0,
+          "denominator": 35,
+          "value": 0.0,
+          "upper_95": 0.08203163585667048
+        },
+        "unchanged_wrong": {
+          "numerator": 1,
+          "denominator": 25,
+          "value": 0.04,
+          "upper_95": 0.17612071060451798
+        },
+        "false_changed_among_all": {
+          "numerator": 0,
+          "denominator": 3000,
+          "value": 0.0,
+          "upper_95": 0.0009980790119965871
+        },
+        "true_changed_worlds": 1589,
+        "changed_detected_among_true_changed": {
+          "numerator": 35,
+          "denominator": 1589,
+          "value": 0.022026431718061675,
+          "upper_95": 0.02909826581253773
+        },
+        "unchanged_confirmed_among_true_unchanged": {
+          "numerator": 24,
+          "denominator": 1411,
+          "value": 0.01700921332388377,
+          "upper_95": 0.02383810373234668
+        }
+      }
+    },
+    {
+      "what": "4. ПРОБНАЯ оценка hidden-0.3.0, 1000 сценариев, два режима",
+      "result_file": "evidence/w2/pilot_out_of_family.json"
+    },
+    {
+      "what": "5. скорость, 3 повтора",
+      "scenarios_per_second_median": 37.594245205975874,
+      "estimated_seconds_median": {
+        "10000": 265.9981586333439,
+        "2000": 53.199631726668784
+      },
+      "note": "линейная экстраполяция по медиане и по худшему из трёх повторов; не измерение. Время включает запуск интерпретатора. Параллельно в том же дереве шёл фоновый прогон координатора по реальным окнам — машина была нагружена."
+    },
+    {
+      "what": "5. парное сравнение стоимости",
+      "devset": {
+        "equal": 510,
+        "core_higher": 90
+      },
+      "large": {
+        "equal": 2544,
+        "core_higher": 456
+      }
+    },
+    {
+      "what": "тесты mc_devsim в интеграции",
+      "command": "python -m pytest -q -p no:cacheprovider mc_devsim",
+      "result": "41 passed"
+    }
+  ],
+  "comparison_with_model_0_2_0": {
+    "better": [
+      "подложенные противоречия: 450 из 450 тревог (было 444 из 450)",
+      "лишние отказы при шуме 0: 0 из 36 разрешимых (было 3 из 143 в целом при шуме 0)"
+    ],
+    "same": [
+      "внутри семейств 0 неверных определённых (0 из 54, граница 0,054; было 0 из 239) и 0 ложных тревог",
+      "сбоев и невалидных выходов 0"
+    ],
+    "worse": [
+      "coverage внутри семейств 54 из 2100 (было 239 из 2100) — следствие модели: разрешимо по оракулу только 94 из 2100",
+      "скорость 37,6 сценария/с против 60 (27 гипотез вместо 8 и фоновая нагрузка машины — разделить не могу)",
+      "ядро дороже базовой стратегии в 456 из 3000 (было 200 из 3000)"
+    ],
+    "incomparable": [
+      "«внутри семейств» означает другое множество миров (27 гипотез со снижениями против 8)",
+      "открытый слой «вне модели» другой: обратный знак стал частью модели, добавлены параметры вне областей",
+      "слой противоречий устроен иначе (все измерения открыты, бюджет 15/∞) — 450 из 450 нельзя сравнивать с 444 из 450 как улучшение ядра",
+      "закрытый комплект другой (hidden-0.3.0); пилоты разных комплектов не сравниваются"
+    ]
+  },
+  "outputs_sha256": {
+    "evidence/w2/dev_evaluation.json": "5d224cf4ad5f6ed9d0fae09448245f041698f306bbc0d239fd6528b977c4c414",
+    "evidence/w2/dev_large_evaluation.json": "911aa64305c08b1467276fa2b28344d5ef138a3e050662ec052b3d5695928872",
+    "evidence/w2/pilot_out_of_family.json": "df3b54fcaf4c479269d67f91131c7650056c46a2928b6df03ddbf16994c551d2",
+    "evidence/w2/benchmark.json": "bc375245434926228d55c6c0fdde245d8ee7b3c689f19e83ff999676ff19c501"
+  },
+  "not_verified": [
+    "независимый пересчёт W7 по /tmp/w2_c4/dev_outputs",
+    "финальный набор не генерировался",
+    "пилот: одно зерно, ядро не заморожено",
+    "исходники mc_core не читались",
+    "скорость — три повтора на нагруженной машине; оценки — экстраполяция",
+    "в закрытом комплекте нет поля достижимости ответа, поэтому отказы пилота по достижимости не разделены"
+  ]
+}

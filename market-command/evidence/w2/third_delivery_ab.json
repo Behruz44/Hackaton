@@ -1,0 +1,145 @@
+{
+  "stream": "w2",
+  "task": "третья итерация, части A и B: devsim-0.2.0 под модель 0.2.0; новый закрытый комплект",
+  "status": "подготовка; прогонов ядра нет (часть C)",
+  "branch": "w2/devsim-evaluator от b793089, не закоммичено",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "result": "247 passed"
+    },
+    {
+      "command": "python scripts/ci.py --out /tmp/ci_w2_3",
+      "result": "PASS по всем шагам"
+    },
+    {
+      "command": "python -m mc_devsim.generate --seed 20261122 --n 600 --out data/devset",
+      "result": "600 входов, все проходят валидатор"
+    },
+    {
+      "command": "python scripts/seal.py commit-sealed eval_kit ... generator families salt.txt",
+      "result": "19f9e07169c318b467b84d70d1b7de9d21857026e3c1c15b83fcbf56aba89033"
+    }
+  ],
+  "devset": {
+    "by_substratum": {
+      "contradiction|planted": 90,
+      "in_family|none": 60,
+      "in_family|shock": 360,
+      "out_of_model|out_of_range": 45,
+      "out_of_model|reverse_sign": 45
+    },
+    "by_noise_level": {
+      "0": 238,
+      "1": 181,
+      "2": 181
+    },
+    "sha256": {
+      "inputs": "f2d80785fed86c9a9fa7d210d9c20b25ef0a15e9be6a5e21e4d73585093c4733",
+      "truth": "80811d9cda7027c70512631a93e0b6e361c1a76ca25c4a5ab2bb390b747b2a9f"
+    }
+  },
+  "oracle_resolvable": {
+    "overall": {
+      "numerator": 74,
+      "denominator": 600,
+      "upper_95": 0.14763752633423707
+    },
+    "noise=0": {
+      "numerator": 29,
+      "denominator": 238,
+      "upper_95": 0.16240440667999678
+    },
+    "noise=1": {
+      "numerator": 24,
+      "denominator": 181,
+      "upper_95": 0.18138197982002469
+    },
+    "noise=2": {
+      "numerator": 21,
+      "denominator": 181,
+      "upper_95": 0.16276318279564503
+    },
+    "stratum=contradiction": {
+      "numerator": 0,
+      "denominator": 90,
+      "upper_95": 0.03273803383353459
+    },
+    "stratum=contradiction|sub=planted": {
+      "numerator": 0,
+      "denominator": 90,
+      "upper_95": 0.03273803383353459
+    },
+    "stratum=in_family": {
+      "numerator": 66,
+      "denominator": 420,
+      "upper_95": 0.18933306287375945
+    },
+    "stratum=in_family|sub=none": {
+      "numerator": 34,
+      "denominator": 60,
+      "upper_95": 0.675782032488718
+    },
+    "stratum=in_family|sub=none|noise=0": {
+      "numerator": 13,
+      "denominator": 24,
+      "upper_95": 0.717644473427124
+    },
+    "stratum=in_family|sub=shock": {
+      "numerator": 32,
+      "denominator": 360,
+      "upper_95": 0.11755387102674757
+    },
+    "stratum=in_family|sub=shock|noise=0": {
+      "numerator": 12,
+      "denominator": 144,
+      "upper_95": 0.1315211714395605
+    },
+    "stratum=out_of_model": {
+      "numerator": 8,
+      "denominator": 90,
+      "upper_95": 0.15467147328341316
+    },
+    "stratum=out_of_model|sub=out_of_range": {
+      "numerator": 6,
+      "denominator": 45,
+      "upper_95": 0.2462980660228804
+    },
+    "stratum=out_of_model|sub=reverse_sign": {
+      "numerator": 2,
+      "denominator": 45,
+      "upper_95": 0.1333756460919286
+    }
+  },
+  "outputs_sha256": {
+    "mc_devsim/DESIGN.md": "cf15c4ed59bf855a16428774d988b48cb5221b9d72945613c3db866dd4ea708b",
+    "mc_devsim/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_devsim/benchmark.py": "b63f52a03913566cfb8cd96f3d680fbebca2886356bb3cae32d213d23a72aba3",
+    "mc_devsim/evaluate.py": "5a5d7193cd51d5c4c11acae48fa5a2aa12248d2dca5c7e02877017354453c6a4",
+    "mc_devsim/generate.py": "c3e5f43b6a94dea1438be76d35febcf3a229a5f6a3b27772d14e48b73865d69b",
+    "mc_devsim/manifest.py": "fa2a523793054991fb44ef3e8227e9b80f28aace4eb23fa029b89a5a00ec454b",
+    "mc_devsim/oracle.py": "76603d451ee87fe45543decf7b1cfbe11bf0d79b014a967c68ec4ee5d2962951",
+    "mc_devsim/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_devsim/tests/conftest.py": "1655bf0f399ba041e0a6b6271213aff6c2e83565478693d219a8c07b47b70f6a",
+    "mc_devsim/tests/stub_lib.py": "61db348e92a7bf6dd53b7fb674bd18308da394ed0161d473d8b5b122001e0ca4",
+    "mc_devsim/tests/stub_peek.py": "d13688befd9b0d6a65175fe0f685f5e99d2bfa2d1b6c5b6236a1fa70c6fa2210",
+    "mc_devsim/tests/stub_refuse.py": "b4ee609788f08d72b0ce4d28473160c6d1d867bd708bc419c441a39d3d96fab8",
+    "mc_devsim/tests/stub_wrong.py": "8aed908e8940db10b06868fe6b06527496cbe39d31984389c04d8d8ddb10b375",
+    "mc_devsim/tests/test_benchmark.py": "e9c54a5aa8144fbbb51fe8a6f9cd2869ad485a3f8fc40988b29d7798cd6ef4e9",
+    "mc_devsim/tests/test_evaluate.py": "720028fd7aadf39095ea0791f458ba3eefb74629feb2b2343489314b44500806",
+    "mc_devsim/tests/test_generate.py": "fe753076b44c901270f2c0ad1851237d3dcfaffb36011d90152a2450d003b5f4",
+    "mc_devsim/tests/test_oracle.py": "05670f6bca7ae00c664b7f65ea099930f3e9e44b4129fa3d56cf3a3ea0c6bce6",
+    "data/devset/MANIFEST.json": "95e4408a207d52b4dfd64303f326942f2fe03d85e953f6a36df8b901fd9843f4",
+    "evidence/w2/oracle_summary.json": "e1fb887d2bce29f5af1e6c72fdb52dcbe07dc3f935d2cfeb30f137e1e491eda1",
+    "evidence/w2/evaluator_selfcheck.json": "913816d2c38d993754d32e22205ed8af9deb90273524236d130a4e8a5f8a6f16",
+    "evidence/w2/benchmark_stub.json": "a336c13473f1deb6c7355cc29e586c25af82c8d06ee6dd882a48c5838fcd9e1f",
+    "evidence/w2/kit_history.json": "68a1ef3d1eb78a97fe72d514b37a5f46ad399b4543a9b2688c52a398d898b682",
+    "protocol/freeze/eval_kit.json": "54887c43e0e14196e1dd18b1cf1d66e149408688185f0d424f68a1780d3de2e4"
+  },
+  "not_verified": [
+    "ядро на devsim-0.2.0 (часть C)",
+    "пилот нового закрытого комплекта на ядре",
+    "независимый пересчёт W7",
+    "множества исходов оракула для hyp_none выведены сеткой и вручную (тривиально), для остальных — сеткой"
+  ]
+}

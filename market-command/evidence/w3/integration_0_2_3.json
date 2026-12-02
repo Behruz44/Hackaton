@@ -1,0 +1,142 @@
+{
+  "task": "W3, вторая итерация: интеграция с валидатором контрактов 0.2.3",
+  "status": "подготовка: прототип и его проверки; готовым конкурсным решением не является",
+  "date": "2026-11-20",
+  "failure": {
+    "test": "mc_core/tests/test_engine.py::test_given_hypotheses_must_cover_question_and_be_open",
+    "cause": "тест удалял запись гипотезы hyp_demand, но оставлял ссылки на неё в discriminates двух измерений; валидатор 0.2.1 (вопрос W7 Q8) требует самодостаточной передачи и отклоняет такой вход кодом E_REF на проверке входа, до собственной проверки ядра. Ядро и раньше, и теперь отвечает ошибкой входа; тест требовал текста собственной проверки ядра",
+    "defect_in": "тест; поведение ядра на этом входе корректно"
+  },
+  "changes": [
+    {
+      "file": "mc_core/tests/test_engine.py",
+      "what": "исправлен упавший тест: проверяются отказ валидатора (E_REF) и собственная проверка ядра для ссылки, оставшейся только в ответе вопроса; добавлены тесты на два следствия для одной переменной (Q16) и на NaN и бесконечность (0.2.3)"
+    },
+    {
+      "file": "mc_core/engine.py",
+      "what": "явная ошибка входа, если у заданной гипотезы несколько следствий для одной переменной; раньше бралось первое. Правило выбора, цикл и содержание выходов не менялись"
+    },
+    {
+      "file": "evidence/w3/questions.md",
+      "what": "записаны решения координатора по пунктам 1 и 7"
+    },
+    {
+      "file": "evidence/w3/self_review.md",
+      "what": "добавлен раздел второй итерации"
+    }
+  ],
+  "changed_files_git_status": [
+    " M evidence/w3/questions.md",
+    " M evidence/w3/self_review.md",
+    " M mc_core/engine.py",
+    " M mc_core/tests/test_engine.py"
+  ],
+  "checked": [
+    {
+      "what": "тесты ядра",
+      "command": "python -m pytest -q mc_core",
+      "before_fix": "1 failed, 111 passed",
+      "after_fix": "114 passed"
+    },
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "result": "322 passed in 75.07s (0:01:15)"
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w3_2",
+      "run": "20261119T193710Z",
+      "ok": true,
+      "validator_version": "0.2.3",
+      "steps": {
+        "fixtures_reproducible": true,
+        "contracts_frozen": true,
+        "tests": true,
+        "fixtures_validate": true,
+        "handoffs_validate": true,
+        "isolation": true
+      },
+      "tests": "322 passed in 145.06s (0:02:25)",
+      "note": "прогон сделан до записи этого файла; после записи сборка запускалась повторно, итог в отчёте исполнителя"
+    },
+    {
+      "what": "пять выходов пересчитаны текущим ядром и побайтно сравнены с файлами handoffs/w3",
+      "command": "python -m mc_core.run <вход> <временный файл>; cmp <временный файл> handoffs/w3/<имя>.json",
+      "result": "все пять совпали; файлы handoffs/w3 не пересоздавались"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "handoffs/w3/base.json",
+      "sha256": "sha256:73471a98d5c150d59ea993d37ff69630ec4598f2022774d5424b1fcb04ac36bf",
+      "same_bytes_as_first_delivery": true,
+      "validator_0_2_3": "OK",
+      "status": "non_identifiable",
+      "stop_condition": "data_unavailable",
+      "matches_expected": true
+    },
+    {
+      "file": "handoffs/w3/contradiction.json",
+      "sha256": "sha256:a5167b60bc506676a45d9b7c81100f038a87a7b5f9298545e8ee027ccbd1b70d",
+      "same_bytes_as_first_delivery": true,
+      "validator_0_2_3": "OK",
+      "status": "model_rejected",
+      "stop_condition": "model_rejected",
+      "matches_expected": true
+    },
+    {
+      "file": "handoffs/w3/noise.json",
+      "sha256": "sha256:cc99f2902a526bbaab4f9727c9fd9ea70445c1f43b594be5f771298794051034",
+      "same_bytes_as_first_delivery": true,
+      "validator_0_2_3": "OK",
+      "status": "insufficient_evidence",
+      "stop_condition": "noise_limited",
+      "matches_expected": true
+    },
+    {
+      "file": "handoffs/w3/budget.json",
+      "sha256": "sha256:bddcf2be9855444534cf5c9b7a438012ba42e5e7dc3dda40641d8c0ccdf3b01f",
+      "same_bytes_as_first_delivery": true,
+      "validator_0_2_3": "OK",
+      "status": "insufficient_evidence",
+      "stop_condition": "budget_exhausted",
+      "matches_expected": true
+    },
+    {
+      "file": "handoffs/w3/example_model.json",
+      "sha256": "sha256:0ebf6b6a6ce3c24df5669984a5e4093f32ce7ba91a6d8fe633e598a463f6c30d",
+      "same_bytes_as_first_delivery": true,
+      "validator_0_2_3": "OK",
+      "status": "resolved_within_limits",
+      "stop_condition": "protocol_complete",
+      "matches_expected": null
+    }
+  ],
+  "core_files_sha256": {
+    "mc_core/__init__.py": "sha256:ffa3903367da0225937194889b0c26c3368d9f3a5e69a844dab68b4faf283914",
+    "mc_core/batch.py": "sha256:d8f89f861d96e29d58df801a785c669b53c81d1e7aa028cbe3a50805252a85ce",
+    "mc_core/engine.py": "sha256:77d66e63d094277041fb1f59858a95827de3c87691f43f50ef9761602132999c",
+    "mc_core/files.py": "sha256:66131acaca2e81689460190e8dcc8352fcf7c75b0e76ed717f28b0e12055422e",
+    "mc_core/run.py": "sha256:16607df08f6534a9acf99cde51ea4f625b297c4f0026d0adea5d9be51672b557",
+    "mc_core/signature_table.json": "sha256:5d0c4fb0c9a2229e15e8ab91ffabf762b10993d1e092d2ae1ccb7762d719a927",
+    "mc_core/signatures.py": "sha256:78ba998f939b098b87a8c647b9884aba8c7fdee34da744a401e25d5de565b5fb",
+    "mc_core/tests/__init__.py": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_core/tests/exhaustive.py": "sha256:b9851e8a8a4bc517c534e196b47137f3f211683268629974212d34b7d0b39fa2",
+    "mc_core/tests/first_delivery.py": "sha256:7fc2ea9cf599a8ce97bbc4a0c247146c654219dcfb6ffb0d0f98c2f8da53eb31",
+    "mc_core/tests/helpers.py": "sha256:72c1af663fc4c80acd8114b131a0511fd8fc9563effadbf2b047ca7c50d153e1",
+    "mc_core/tests/inputs.py": "sha256:3d35be8680538ba90d7120f42407eac543360786429334dacd445b3bbcbbec31",
+    "mc_core/tests/test_cli.py": "sha256:a2be43ab6c3b4d9d03f7cde97ffa35f81eb91531ccfcd1f4ef76ade748c36a1f",
+    "mc_core/tests/test_engine.py": "sha256:f8214f55d1ac3e2767280b58023c128e4ca552b3ffc8c514589c2a0a22c6adea",
+    "mc_core/tests/test_model_inputs.py": "sha256:76342316688d1b406275c7250d32251bb51ec221ccd6ce15e652e8f84a97fa48",
+    "mc_core/tests/test_properties.py": "sha256:ba2d4537c618e90c3e5712dd42fe3eb3da1db09dc3316c25c36001789aa1d02e",
+    "mc_core/tests/test_signatures.py": "sha256:f3aef1dd029e7ed058a831d44f953501589ef998f11cabe6f1bda75fe28d7afd",
+    "mc_core/tests/test_vectors.py": "sha256:0f7fb8624c62e70ae7add85ea61e29ce5ae4aa5e50c35c5c71f760ab72b59625"
+  },
+  "not_verified": [
+    "всё, что перечислено в evidence/w3/first_delivery.json как непроверенное, остаётся непроверенным",
+    "evidence/w3/first_delivery.json не пересобирался: хеши файлов ядра в нём относятся к первой поставке, замеры скорости сделаны с валидатором 0.2.0",
+    "скорость пакетного режима с валидатором 0.2.3 не измерялась",
+    "учебный набор и закрытые материалы не читались, настройка по результатам оценки не проводилась"
+  ]
+}

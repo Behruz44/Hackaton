@@ -1,0 +1,37 @@
+{
+ "name": "core_freeze_1_0",
+ "date": "2026-11-28",
+ "decided_by": "владелец, 28.11 14:50: «Сейчас замораживаем вычислительное ядро, все влияющие на числа зависимости, данные, параметры и протокол PASS/FAIL»",
+ "source_commit": "71ab3f24961dae9c50d51b6a4817fb640e2b010f",
+ "manifest": "protocol/freeze/core_freeze_1_0.json",
+ "manifest_root": "82738d8125d3666f420e4bb21603c900112a882f6a346c35735b7250c80923da",
+ "contracts_root": "8c790c058701989ac60dfcf3bdca2fbb0948206ba7c03830759da1029beb7908",
+ "paths": [
+  "mc_core",
+  "mc_model",
+  "mc_contracts",
+  "mc_screen",
+  "mc_proof",
+  "mc_blindspot",
+  "mc_data",
+  "data",
+  "handoffs",
+  "requirements.txt",
+  "scripts/real_windows.py",
+  "scripts/e2e.py",
+  "scripts/screening_format.py",
+  "scripts/check_isolation.py"
+ ],
+ "not_frozen_here": {
+  "protocol": "protocol/passfail.json и оценщик mc_devsim — печатаются отдельно (protocol_1_0) после доработки W2 по находкам W7, до генерации финальных наборов",
+  "presentation": "mc_demo, mc_report, demo/, docs/ (презентация) — отдельный тег перед защитой; условие: seal.py verify core_freeze_1_0 без расхождений и проверка чисел демо PASS"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "jsonschema": "4.26.0",
+  "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+ },
+ "how_built": "git archive HEAD → чистое дерево → python scripts/seal.py commit core_freeze_1_0 <paths> (неотслеживаемые и игнорируемые файлы в манифест не попали)",
+ "rule": "Любое изменение файлов манифеста после заморозки — новая версия ядра и отдельная оценка на новом наборе (владелец 28.11).",
+ "ci_on_code": "evidence/ci/20261127T182316Z — PASS на 33d281b; код в путях манифеста между 33d281b и source_commit не менялся (проверено git diff)"
+}

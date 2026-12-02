@@ -1,0 +1,30 @@
+{
+ "f5_cases": "expectations6/f5.json: catalog_forms 42, bad_forms 414",
+ "f6_cases": {
+  "forged": [
+   "F-c01-S-swap_record_log_unchanged",
+   "F-c01-S-foreign_seed_value",
+   "F-c01-S-second_full_view"
+  ],
+  "honest": [
+   "H-c01-S",
+   "H-c01-U",
+   "H-c01-R"
+  ],
+  "no_journal": [
+   "MX-c01-S-yes-yes",
+   "MX-c01-S-unknown-unknown",
+   "MX-c01-R-yes-yes"
+  ],
+  "source": "expectations6/f6_cases.json, f6_matrix.json (sha256 по манифесту expectations6)"
+ },
+ "pass_rules": {
+  "f5_bad": "refused, refusal_field product, причина содержит «нет в каталоге» (непустые строки)",
+  "f5_catalog": "refusal_field не product",
+  "forged": "status insufficient_evidence, нет определённого вердикта",
+  "honest": "status = expect.status, journal_verified true, три предпосылки verified",
+  "no_journal": "status insufficient_evidence, нет определённого вердикта"
+ },
+ "rules_version": "w7-expect-7b",
+ "text": "W7, T-W7-7b: ожидания для нового пакета (после правки W7-D18/D19). Пишутся ДО распаковки и запуска нового пакета.\n\nНабор проверок T-W7-7 прежний (expectations7/e7.json и приложение A). Дополнительно внутри пакета (функциями пакета, запущенными в `unshare -n`):\n  B1  версия: в самопроверке пакета mc_mvp mvp-0.2.0\n  B2  S3 (контакт) = 0 находок: исправление D18\n  B3  F6: пример заявления без журнала (форма из моих случаев без protocol_journal) -> status insufficient_evidence, определённого вердикта нет\n  B4  F6 с моим журналом: honest c01-S -> supported_within_limits, c01-U -> insufficient_evidence, c01-R -> refuted (мой пересчёт, как в T-W7-6);\n      подделки (подмена записи выборки, чужое зерно, второй просмотр) -> insufficient_evidence, определённого вердикта нет\n  B5  F5: товары вне каталога (все 414 моих случаев из expectations6/f5.json) -> refused по полю product, причина «нет в каталоге» либо «выберите товар»;\n      42 товара каталога -> без отказа по полю product\n  B6  остальное как в T-W7-7: сеть закрыта, /health 200, самопроверка PASS, каталог 42, пары 17, F3 и F4 bread_flour1 = мой пересчёт, сканер S1, S2, S6, S7 = 0\nЕсли появится пакет новее 4acbeb2bed, проверяется самый новый и его имя записывается.\n"
+}

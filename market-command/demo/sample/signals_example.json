@@ -1,0 +1,142 @@
+{
+  "schema": "mc_screen.signal/0.1",
+  "procedure": {
+    "name": "pts_adl_asymmetry",
+    "version": "format-example",
+    "config_sha256": null
+  },
+  "synthetic": true,
+  "source": {
+    "name": "пример формата (W6): значения вымышлены",
+    "ref": "demo/sample/signals_example.json",
+    "sha256": null,
+    "viewed_before_declaration": false
+  },
+  "input_sha256": null,
+  "family": {
+    "alpha": 0.05,
+    "method": "holm",
+    "size": 3
+  },
+  "not_a_legal_finding": true,
+  "signals": [
+    {
+      "pair_id": "example_pair_a",
+      "status": "signal",
+      "n_months_used": 48,
+      "n_input_up": 21,
+      "n_input_down": 17,
+      "lag_k": 3,
+      "cpt_up": 0.82,
+      "cpt_down": 0.31,
+      "asymmetry": 0.51,
+      "p_value": 0.004,
+      "p_adjusted": 0.012,
+      "explanation": {
+        "by_lag": [
+          {
+            "lag": 0,
+            "b_up": 0.41,
+            "b_down": 0.12
+          },
+          {
+            "lag": 1,
+            "b_up": 0.23,
+            "b_down": 0.1
+          },
+          {
+            "lag": 2,
+            "b_up": 0.11,
+            "b_down": 0.06
+          },
+          {
+            "lag": 3,
+            "b_up": 0.07,
+            "b_down": 0.03
+          }
+        ],
+        "episodes": [
+          {
+            "month": "2030-03",
+            "input_change": -0.06,
+            "output_change": 0.0
+          },
+          {
+            "month": "2030-09",
+            "input_change": 0.05,
+            "output_change": 0.04
+          }
+        ],
+        "text": "Пример текста объяснения: рост цены входа переносился в цену товара сильнее, чем снижение."
+      },
+      "limits": [
+        "Пример формата: значение вымышлено и ничего не говорит о рынке.",
+        "Пример ограничения: ряд короткий, лаги длиннее объявленного не проверялись."
+      ],
+      "needed_data": [
+        "Пример: закупочные цены производителя за те же месяцы."
+      ],
+      "details": {}
+    },
+    {
+      "pair_id": "example_pair_b",
+      "status": "no_signal",
+      "n_months_used": 52,
+      "n_input_up": 24,
+      "n_input_down": 20,
+      "lag_k": 3,
+      "cpt_up": 0.44,
+      "cpt_down": 0.47,
+      "asymmetry": -0.03,
+      "p_value": 0.61,
+      "p_adjusted": 1.0,
+      "explanation": {
+        "by_lag": [
+          {
+            "lag": 0,
+            "b_up": 0.3,
+            "b_down": 0.29
+          },
+          {
+            "lag": 1,
+            "b_up": 0.14,
+            "b_down": 0.18
+          }
+        ],
+        "episodes": [],
+        "text": "Пример текста объяснения: асимметрии не видно."
+      },
+      "limits": [
+        "Пример формата: значение вымышлено и ничего не говорит о рынке."
+      ],
+      "needed_data": [],
+      "details": {}
+    },
+    {
+      "pair_id": "example_pair_c",
+      "status": "insufficient_data",
+      "n_months_used": 9,
+      "n_input_up": 6,
+      "n_input_down": 1,
+      "lag_k": 3,
+      "cpt_up": null,
+      "cpt_down": null,
+      "asymmetry": null,
+      "p_value": null,
+      "p_adjusted": null,
+      "explanation": {
+        "by_lag": [],
+        "episodes": [],
+        "text": "Пример текста объяснения: месяцев со снижением цены входа меньше объявленного минимума."
+      },
+      "limits": [
+        "Пример формата: значение вымышлено и ничего не говорит о рынке."
+      ],
+      "needed_data": [
+        "Пример: более длинный ряд цен входа."
+      ],
+      "details": {}
+    }
+  ],
+  "content_hash": "sha256:41f4a7af6dc0e976e537b49d48ead371e5bf582c0e6f501c08de9ab39a5c3516"
+}

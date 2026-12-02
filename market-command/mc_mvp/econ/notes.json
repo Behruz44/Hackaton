@@ -1,0 +1,535 @@
+{
+  "schema": "mc_mvp.econ.notes/0.1",
+  "version": "0.1.0",
+  "compiled_at": "2026-11-29",
+  "compiled_by": "команда ECON, задача T-ECON-1 (функция F8)",
+  "status_ru": "Рабочая справка, дополняется. Каждое утверждение помечено видом: fact — по источнику (номер в sources.json), reasoning — рассуждение составителя, не из источника, его нужно проверить, gap — в открытых источниках не найдено, project — документ проекта.",
+  "status_uz": "Ishchi ma’lumotnoma, to‘ldirib boriladi. Har bir da’vo turi bilan belgilangan: fact — manba bo‘yicha, reasoning — tuzuvchining mulohazasi (manbadan emas, tekshirish kerak), gap — ochiq manbalarda topilmadi, project — loyiha hujjati.",
+  "disclaimer_ru": "Справка описывает устройство рынка и данные. Она не содержит выводов о нарушениях, сговоре или поведении конкретных продавцов. Сигнал скрининга по паре — повод для исследования, а не доказательство.",
+  "disclaimer_uz": "Ma’lumotnoma bozor tuzilishi va ma’lumotlarni tavsiflaydi. Unda qoidabuzarlik, til biriktirish yoki aniq sotuvchilarning xatti-harakati haqida xulosa yo‘q. Juftlik bo‘yicha skrining signali — tekshiruv uchun asos, isbot emas.",
+  "uz_review": "не вычитано носителем",
+  "quote_rule_ru": "Пересказ; прямые цитаты не длиннее 15 слов.",
+  "sources_file": "mc_mvp/econ/sources.json",
+  "section_titles": {
+    "market": {"ru": "Устройство рынка в Узбекистане", "uz": "O‘zbekistonda bozor tuzilishi"},
+    "transmission": {"ru": "Как цена входа передаётся в цену товара и типичные лаги", "uz": "Kirish narxi tovar narxiga qanday o‘tadi va odatiy kechikishlar"},
+    "why_proxy": {"ru": "Почему розничная цена входа — лишь заместитель издержек", "uz": "Nega kirishning chakana narxi xarajatlarning faqat o‘rinbosari"},
+    "direct_cost_data": {"ru": "Какие официальные данные дали бы прямые издержки", "uz": "Qaysi rasmiy ma’lumotlar to‘g‘ridan-to‘g‘ri xarajatlarni ko‘rsatadi"},
+    "alt_explanations": {"ru": "Другие объяснения сигнала, которые нужно проверить первыми", "uz": "Signalning avval tekshirilishi kerak bo‘lgan boshqa izohlari"}
+  },
+  "kind_labels": {
+    "fact": {"ru": "по источнику", "uz": "manba bo‘yicha"},
+    "reasoning": {"ru": "рассуждение составителя, проверить", "uz": "tuzuvchining mulohazasi, tekshirish kerak"},
+    "gap": {"ru": "в открытых источниках не найдено", "uz": "ochiq manbalarda topilmadi"},
+    "project": {"ru": "документ проекта", "uz": "loyiha hujjati"}
+  },
+  "availability_labels": {
+    "open": {"ru": "открыто", "uz": "ochiq"},
+    "on_request": {"ru": "по запросу", "uz": "so‘rov bo‘yicha"},
+    "not_found_open": {"ru": "в открытом доступе не найдено", "uz": "ochiq manbada topilmadi"}
+  },
+  "blocks": {
+    "grain_regime": [
+      {"kind": "fact", "sources": ["S01", "S02"],
+       "ru": "Цены на муку административно регулировались с 1994 г. Регулирование цен на формовой хлеб снято с 15 сентября 2019 г.; решением Кабмина от 14.10.2019 мука и хлеб «Уздонмахсулот» исключены из перечня товаров с регулируемыми ценами.",
+       "uz": "Un narxlari 1994 yildan ma’muriy tartibga solingan. Qolip noni narxini tartibga solish 2019 yil 15 sentyabrdan bekor qilingan; Vazirlar Mahkamasining 14.10.2019 qarori bilan «O‘zdonmahsulot» uni va noni narxi tartibga solinadigan tovarlar ro‘yxatidan chiqarilgan."},
+      {"kind": "fact", "sources": ["S01", "S02"],
+       "ru": "С октября 2019 г. пшеницу покупают через биржевые торги без ограничения круга покупателей; пшеница урожая 2019 г. для муки была оставлена под временным контролем цен.",
+       "uz": "2019 yil oktyabridan bug‘doy birja savdolari orqali xaridorlar doirasi cheklanmagan holda sotiladi; un uchun 2019 yil hosilidan bug‘doy narxi vaqtincha nazoratda qoldirilgan."},
+      {"kind": "fact", "sources": ["S03", "S40"],
+       "ru": "С 1 июня 2022 г. государство прекратило закупки зерна по субсидируемым ценам и перешло на рыночные цены. До этого «Уздонмахсулот» закупал около 4 млн т урожая по субсидируемым ценам.",
+       "uz": "2022 yil 1 iyundan davlat donni subsidiyalangan narxlarda xarid qilishni to‘xtatib, bozor narxlariga o‘tgan. Bungacha «O‘zdonmahsulot» hosilning taxminan 4 mln tonnasini subsidiyalangan narxlarda xarid qilgan."},
+      {"kind": "fact", "sources": ["S06"],
+       "ru": "Фермеры и кластеры продают пшеницу на бирже по ежегодным постановлениям Кабмина; автор записки ЦБ (2025) рекомендует хокимиятам не устанавливать обязательных сроков и объёмов продаж.",
+       "uz": "Fermerlar va klasterlar bug‘doyni har yilgi Vazirlar Mahkamasi qarorlari asosida birjada sotadi; Markaziy bank tahlili muallifi (2025) hokimliklarga sotuv muddati va hajmini majburan belgilamaslikni tavsiya qiladi."},
+      {"kind": "fact", "sources": ["S03"],
+       "ru": "Мукомолье (данные около 2022 г.): в госхолдинге «Уздонмахсулот» 43 мельницы; частные мельницы дали 54% из 3,5 млн т муки за год; за три года начали работу около 160 частных переработчиков зерна.",
+       "uz": "Un sanoati (taxminan 2022 yil ma’lumotlari): «O‘zdonmahsulot» davlat xoldingida 43 ta tegirmon; yil davomida ishlab chiqarilgan 3,5 mln t unning 54 foizi xususiy tegirmonlarga to‘g‘ri kelgan; uch yilda 160 ga yaqin xususiy don qayta ishlovchi ish boshlagan."}
+    ],
+    "grain_imports": [
+      {"kind": "fact", "sources": ["S06", "S05"],
+       "ru": "Импорт пшеницы вырос примерно с 2,6 млн т (2020) до 3,6 млн т (2024); на Казахстан приходится более 99% импорта пшеницы и 88–98% импорта муки (2021–2024).",
+       "uz": "Bug‘doy importi taxminan 2,6 mln t (2020) dan 3,6 mln t (2024) gacha oshgan; bug‘doy importining 99 foizdan ortig‘i va un importining 88–98 foizi Qozog‘istonga to‘g‘ri keladi (2021–2024)."},
+      {"kind": "fact", "sources": ["S04"],
+       "ru": "Импорт муки в 2025 г. — 422,6 тыс. т на 124,6 млн долл., из них 399,8 тыс. т из Казахстана (данные Нацкомстата в пересказе Kun.uz).",
+       "uz": "2025 yilda un importi — 124,6 mln dollarlik 422,6 ming t, shundan 399,8 ming t Qozog‘istondan (Milliy statistika qo‘mitasi ma’lumoti, Kun.uz bayoni)."},
+      {"kind": "fact", "sources": ["S06", "S05"],
+       "ru": "Биржевые цены пшеницы внутри страны тесно следуют за мировыми: корреляция 0,94 по месячным данным с августа 2021 по май 2025 г. (записка ЦБ).",
+       "uz": "Mamlakat ichidagi bug‘doy birja narxlari jahon narxlariga yaqin ergashadi: 2021 yil avgust – 2025 yil may oylik ma’lumotlari bo‘yicha korrelyatsiya 0,94 (Markaziy bank tahlili)."},
+      {"kind": "fact", "sources": ["S06"],
+       "ru": "В 2022 г. экспорт зерна ограничивали Россия, Украина, Казахстан, Беларусь и Кыргызстан, что осложняло поставки в регион.",
+       "uz": "2022 yilda Rossiya, Ukraina, Qozog‘iston, Belarus va Qirg‘iziston don eksportini cheklagan, bu mintaqaga yetkazib berishni qiyinlashtirgan."}
+    ],
+    "livestock_structure": [
+      {"kind": "fact", "sources": ["S10"],
+       "ru": "По данным Нацкомстата за январь–сентябрь 2025 г. дехканские (личные подсобные) хозяйства дали 85,2% мяса, 91,7% молока и 53,5% яиц; на 1.10.2025 у них 90,5% КРС и 46,5% птицы. У сельхозорганизаций — 36,7% птицы и 30,1% яиц.",
+       "uz": "Milliy statistika qo‘mitasi ma’lumotiga ko‘ra, 2025 yil yanvar–sentyabrda dehqon (tomorqa) xo‘jaliklari go‘shtning 85,2, sutning 91,7, tuxumning 53,5 foizini bergan; 01.10.2025 holatiga ularda qoramolning 90,5 va parrandaning 46,5 foizi. Qishloq xo‘jaligi tashkilotlarida — parrandaning 36,7 va tuxumning 30,1 foizi."},
+      {"kind": "fact", "sources": ["S34", "S11"],
+       "ru": "Доля дехканских хозяйств во всей продукции животноводства в 2024 г. — 87,5% (siat 1492); исследование IAMO (2019) тоже пишет, что более 90% продукции животноводства дают мелкие дехканские хозяйства.",
+       "uz": "2024 yilda chorvachilik mahsulotlarining umumiy hajmida dehqon xo‘jaliklari ulushi — 87,5% (siat 1492); IAMO tadqiqoti (2019) ham chorvachilik mahsulotining 90 foizdan ortig‘ini kichik dehqon xo‘jaliklari berishini yozadi."},
+      {"kind": "reasoning", "sources": ["S10"],
+       "ru": "Рынок раздроблен: множество мелких хозяйств продают скот, молоко и яйца на рынках и перекупщикам. Для такого рынка доля отдельного продавца в среднем ряде по стране мала, и средняя цена в магазинах отражает прежде всего общую конъюнктуру.",
+       "uz": "Bozor tarqoq: ko‘plab kichik xo‘jaliklar chorva, sut va tuxumni bozorlarda va qayta sotuvchilarga sotadi. Bunday bozorda alohida sotuvchining mamlakat bo‘yicha o‘rtacha qatordagi ulushi kichik, do‘konlardagi o‘rtacha narx esa avvalo umumiy kon’yunkturani aks ettiradi."}
+    ],
+    "feed_base": [
+      {"kind": "fact", "sources": ["S08"],
+       "ru": "Kun.uz (май 2025) со ссылкой на ведомства: корма покрывают лишь 35–40% потребности животноводства; с октября 2024 г. соевый шрот подорожал с 3 000 до 7 000 сумов, люцерна — с 25 000 до 45 000 сумов (данные Минсельхоза).",
+       "uz": "Kun.uz (2025 yil may) idoralarga tayanib: yem-xashak chorvachilik ehtiyojining atigi 35–40 foizini qoplaydi; 2024 yil oktyabridan soya shroti 3 000 dan 7 000 so‘mgacha, beda 25 000 dan 45 000 so‘mgacha qimmatlagan (Qishloq xo‘jaligi vazirligi ma’lumoti)."},
+      {"kind": "fact", "sources": ["S11"],
+       "ru": "IAMO (2019): основной рацион дойных коров — солома (пшеничная, кукурузная, ячменная), часто с бардой; комбикорм покупают 69% дехканских хозяйств, 73,6% покупателей берут его у частных продавцов или других фермеров; комбикорм, жмых и шрот названы очень дорогими.",
+       "uz": "IAMO (2019): sog‘in sigirlarning asosiy ratsioni — somon (bug‘doy, makkajo‘xori, arpa somoni), ko‘pincha barda bilan; kombikormni dehqon xo‘jaliklarining 69 foizi sotib oladi, xaridorlarning 73,6 foizi uni xususiy sotuvchilar yoki boshqa fermerlardan oladi; kombikorm, kunjara va shrot juda qimmat deb baholangan."},
+      {"kind": "fact", "sources": ["S11", "S22", "S23", "S18"],
+       "ru": "Хлопковый шрот — побочный продукт извлечения масла из семян хлопчатника; шрот и шелуха с 2003 г. продаются через биржу (IAMO), биржевая продажа подтверждена и в 2018 г.; в 2010 г. на них приходилось 89% предложения кормов на бирже.",
+       "uz": "Paxta shroti — chigitdan yog‘ ajratishning qo‘shimcha mahsuloti; shrot va shulxa 2003 yildan birja orqali sotiladi (IAMO), birjada sotilishi 2018 yilda ham tasdiqlangan; 2010 yilda birjadagi yem taklifining 89 foizi ularga to‘g‘ri kelgan."},
+      {"kind": "fact", "sources": ["S09"],
+       "ru": "Kun.uz (апрель 2025): цены кормов (шрот, жмых) волатильны; пастбищ становится меньше, а пастбищное содержание намного дешевле стойлового.",
+       "uz": "Kun.uz (2025 yil aprel): yem narxlari (shrot, kunjara) beqaror; yaylovlar qisqarmoqda, yaylovda boqish esa og‘ilda boqishdan ancha arzon."}
+    ],
+    "proxy_store": [
+      {"kind": "fact", "sources": ["S35"],
+       "ru": "Ряды набора 1329 — помесячные средние цены в магазинах по Республике Узбекистан по формам наблюдения Нацкомстата. Выборка магазинов, число точек и формула усреднения на странице набора не описаны; региональной разбивки нет.",
+       "uz": "1329 to‘plami qatorlari — Milliy statistika qo‘mitasi kuzatuv shakllari bo‘yicha O‘zbekiston Respublikasi do‘konlaridagi oylik o‘rtacha narxlar. Do‘konlar tanlovi, nuqtalar soni va o‘rtachalash formulasi to‘plam sahifasida tavsiflanmagan; hududlar kesimi yo‘q."},
+      {"kind": "project", "sources": [], "refs": ["mc_model/real_pairs.json"],
+       "ru": "Решение владельца проекта от 26.11.2026: розничная цена входа — показатель-заместитель издержек; по нему не выдаётся определённый вывод о поведении продавцов.",
+       "uz": "Loyiha egasining 26.11.2026 qarori: kirishning chakana narxi — xarajatlarning o‘rinbosar ko‘rsatkichi; u bo‘yicha sotuvchilar xatti-harakati haqida aniq xulosa berilmaydi."},
+      {"kind": "reasoning", "sources": [],
+       "ru": "Производитель товара покупает вход оптом, по договору или на бирже, а не в розничном магазине. Розничная цена входа включает торговую надбавку и издержки розницы и может меняться иначе, чем его закупочная цена. Остальные статьи себестоимости (энергия, труд, аренда, логистика, налоги) в наборе не наблюдаются совсем.",
+       "uz": "Tovar ishlab chiqaruvchisi kirishni chakana do‘kondan emas, ulgurji, shartnoma bo‘yicha yoki birjada sotib oladi. Kirishning chakana narxiga savdo ustamasi va chakana savdo xarajatlari kiradi, u xarid narxidan boshqacha o‘zgarishi mumkin. Tannarxning boshqa moddalari (energiya, mehnat, ijara, logistika, soliqlar) to‘plamda umuman kuzatilmaydi."},
+      {"kind": "fact", "sources": ["S32"],
+       "ru": "Закон «О конкуренции» (ЗРУ-850, ст. 11) описывает монопольно высокую цену через разницу между ценой реализации и расходами на производство и реализацию. Розничная цена сырья такую разницу не измеряет: для этого нужны прямые данные о расходах.",
+       "uz": "«Raqobat to‘g‘risida»gi Qonun (O‘RQ-850, 11-modda) monopol yuqori narxni sotish narxi bilan ishlab chiqarish va sotish xarajatlari o‘rtasidagi farq orqali tavsiflaydi. Xomashyoning chakana narxi bu farqni o‘lchamaydi: buning uchun xarajatlar to‘g‘risidagi bevosita ma’lumotlar kerak."}
+    ],
+    "official_data_general": [
+      {"kind": "fact", "availability": "open", "sources": ["S27", "S28"],
+       "dataset": {"name_ru": "ИЦП промышленной продукции по видам, годовой", "codes": ["siat 2960, 1.11.02.0022", "siat 2959, 1.11.02.0021"]},
+       "ru": "Нацкомстат публикует годовые индексы цен производителей промышленной продукции по видам деятельности, в том числе «производство пищевых продуктов». Это одна строка на все пищевые производства и один раз в год — для отдельного товара и помесячного анализа мало.",
+       "uz": "Milliy statistika qo‘mitasi sanoat mahsulotlari ishlab chiqaruvchilar narxlarining yillik indekslarini faoliyat turlari bo‘yicha, jumladan «oziq-ovqat mahsulotlari ishlab chiqarish» bo‘yicha e’lon qiladi. Bu barcha oziq-ovqat ishlab chiqarishlari uchun yilda bir marta bitta qator — alohida tovar va oylik tahlil uchun yetarli emas."},
+      {"kind": "fact", "availability": "open", "sources": ["S26"],
+       "dataset": {"name_ru": "ИЦП продукции сельского, лесного и рыбного хозяйства, квартальный", "codes": ["siat 2961, 1.11.02.0023"]},
+       "ru": "Квартальный индекс цен производителей сельского, лесного и рыбного хозяйства (с II кв. 2022 г.) — без разбивки по продуктам.",
+       "uz": "Qishloq, o‘rmon va baliqchilik xo‘jaligi mahsulotlari ishlab chiqaruvchilar narxlarining choraklik indeksi (2022 yil II choragidan) — mahsulotlar kesimisiz."},
+      {"kind": "fact", "availability": "open", "sources": ["S29", "S30"],
+       "dataset": {"name_ru": "Средние цены на дехканских рынках; на рынках и в магазинах", "codes": ["siat 1327, 1.11.03.0002", "siat 1308, 1.11.03.0001"]},
+       "ru": "Средние цены тех же товаров на дехканских рынках (с 2013 г.) и на рынках и в магазинах вместе (с 2021 г.). Это не издержки, а второй заместитель: позволяет проверить, не связан ли сигнал с форматом торговли.",
+       "uz": "Xuddi shu tovarlarning dehqon bozorlaridagi (2013 yildan) va bozor hamda do‘konlardagi (2021 yildan) o‘rtacha narxlari. Bu xarajat emas, balki ikkinchi o‘rinbosar: signal savdo shakli bilan bog‘liq emasligini tekshirish imkonini beradi."},
+      {"kind": "fact", "availability": "on_request", "sources": ["S31"],
+       "dataset": {"name_ru": "Средние цены производителей на отдельные виды промышленной продукции (сборник «Цены»)", "codes": []},
+       "ru": "В статсборнике «Цены» есть индексы цен производителей по видам деятельности и средние цены производителей на отдельные виды промышленной продукции. Помесячных открытых рядов по конкретным товарам (мука, хлеб, комбикорм, масло) я не нашёл: их нужно запросить у Нацкомстата.",
+       "uz": "«Narxlar» statistik to‘plamida faoliyat turlari bo‘yicha ishlab chiqaruvchilar narxlari indekslari va sanoat mahsulotlarining ayrim turlari bo‘yicha ishlab chiqaruvchilarning o‘rtacha narxlari bor. Aniq tovarlar (un, non, kombikorm, sariyog‘) bo‘yicha oylik ochiq qatorlarni topmadim: ularni Milliy statistika qo‘mitasidan so‘rash kerak."},
+      {"kind": "fact", "availability": "on_request", "sources": ["S32"],
+       "dataset": {"name_ru": "Себестоимость, договорные цены, запасы производителей", "codes": []},
+       "ru": "Себестоимость, структура затрат, договорные закупочные цены и запасы конкретных производителей в открытых данных отсутствуют. Комитет вправе получать сведения от органов исполнительной власти, организаций и хозяйствующих субъектов (ЗРУ-850, ст. 32); сведения, составляющие коммерческую тайну, не разглашаются.",
+       "uz": "Aniq ishlab chiqaruvchilarning tannarxi, xarajatlar tarkibi, shartnoma xarid narxlari va zaxiralari ochiq ma’lumotlarda yo‘q. Qo‘mita ijroiya hokimiyati organlari, tashkilotlar va xo‘jalik yurituvchi subyektlardan ma’lumot olish huquqiga ega (O‘RQ-850, 32-modda); tijorat siri hisoblangan ma’lumotlar oshkor etilmaydi."},
+      {"kind": "fact", "availability": "open", "sources": ["S33"],
+       "dataset": {"name_ru": "Индекс потребительских цен, помесячно", "codes": []},
+       "ru": "Помесячный ИПЦ Нацкомстата (по группам и регионам) — для пересчёта номинальных цен в реальные: без этого общая инфляция может выглядеть как неполный перенос снижения.",
+       "uz": "Milliy statistika qo‘mitasining oylik iste’mol narxlari indeksi (guruhlar va hududlar bo‘yicha) — nominal narxlarni real narxlarga qayta hisoblash uchun: busiz umumiy inflyatsiya pasayishning to‘liq o‘tmagani kabi ko‘rinishi mumkin."}
+    ],
+    "method_common": [
+      {"kind": "project", "sources": [], "refs": ["mc_screen/SPEC.md"],
+       "ru": "Общие для метода объяснения асимметрии: запасы, купленные по прежней цене; договорные цены; издержки смены цен; изменение иных статей себестоимости; номинальные цены без поправки на инфляцию; мало месяцев снижения цены входа (mc_screen/SPEC.md, разд. 11.4 и 13).",
+       "uz": "Assimetriyaning usulga xos umumiy izohlari: oldingi narxda sotib olingan zaxiralar; shartnoma narxlari; narxni o‘zgartirish xarajatlari; tannarxning boshqa moddalari o‘zgarishi; inflyatsiyaga tuzatilmagan nominal narxlar; kirish narxi pasaygan oylar kamligi (mc_screen/SPEC.md, 11.4 va 13-bo‘limlar)."},
+      {"kind": "project", "sources": [], "refs": ["mc_screen/SPEC.md"],
+       "ru": "Скрининг видит суммарный перенос за месяц изменения и три следующих (K = 3); перенос позже трёх месяцев не учитывается, а пропущенные лаги могут дать ложный сигнал (mc_screen/SPEC.md, разд. 4 и 13).",
+       "uz": "Skrining o‘zgarish oyi va keyingi uch oy (K = 3) davomidagi umumiy o‘tishni ko‘radi; uch oydan keyingi o‘tish hisobga olinmaydi, tushib qolgan kechikishlar esa yolg‘on signal berishi mumkin (mc_screen/SPEC.md, 4 va 13-bo‘limlar)."},
+      {"kind": "fact", "sources": ["S38"],
+       "ru": "Обзор исследований асимметричной передачи цен в аграрных цепочках (Meyer, von Cramon-Taubadel, 2004) классифицирует много типов и причин асимметрии и отмечает, что литература далека от единого вывода.",
+       "uz": "Agrar zanjirlarda narxlarning assimetrik o‘tishi bo‘yicha tadqiqotlar sharhi (Meyer, von Cramon-Taubadel, 2004) assimetriyaning ko‘plab turlari va sabablarini tasniflaydi va adabiyot yagona xulosadan uzoq ekanini qayd etadi."},
+      {"kind": "fact", "sources": ["S39"],
+       "ru": "OECD (2022): скрининг помогает открывать дела и расставлять приоритеты, но у скринингов бывают ложные срабатывания и пропуски, а на неполных данных они не работают.",
+       "uz": "OECD (2022): skrining ishlarni ochish va ustuvorliklarni belgilashga yordam beradi, ammo skriningda yolg‘on signallar va o‘tkazib yuborishlar bo‘ladi, to‘liq bo‘lmagan ma’lumotlarda esa ular ishlamaydi."}
+    ]
+  },
+  "notes": {
+    "bread_flour1": {
+      "product": "Хлеб пшеничный из муки 1-го сорта",
+      "input": "Мука пшеничная первого сорта",
+      "product_uz": "1-nav undan bug‘doy noni",
+      "input_uz": "1-navli bug‘doy uni",
+      "sections": {
+        "market": {"blocks": ["grain_regime", "grain_imports"], "claims": [
+          {"kind": "fact", "sources": ["S07"],
+           "ru": "В Ташкенте буханка в июне 2022 г. подорожала примерно вдвое, с 1 400–1 600 до 2 800 сумов; в апреле 2024 г. в части магазинов — 3 000 сумов. Минфин в 2022 г. связывал цену буханки с ценой пшеницы.",
+           "uz": "Toshkentda 2022 yil iyunida bir buxanka non narxi taxminan ikki baravar, 1 400–1 600 so‘mdan 2 800 so‘mgacha oshgan; 2024 yil aprelida ayrim do‘konlarda — 3 000 so‘m. Moliya vazirligi 2022 yilda buxanka narxini bug‘doy narxi bilan bog‘lagan."},
+          {"kind": "fact", "sources": ["S03"],
+           "ru": "Для тандырного нона пекари предпочитают казахстанскую муку и пшеницу: у местной пшеницы мало клейковины.",
+           "uz": "Tandir noni uchun novvoylar Qozog‘iston uni va bug‘doyini afzal ko‘radi: mahalliy bug‘doyda kleykovina kam."},
+          {"kind": "gap", "sources": [],
+           "ru": "Число пекарен, их доли на рынке и формы собственности в открытых источниках, которые я открыл, не найдены.",
+           "uz": "Novvoyxonalar soni, ularning bozordagi ulushlari va mulk shakllari men ochgan ochiq manbalarda topilmadi."}
+        ]},
+        "transmission": {"blocks": ["method_common"], "claims": [
+          {"kind": "fact", "sources": ["S05"],
+           "ru": "Записка ЦБ (2025): с 2020 по май 2025 г. хлеб из муки 1 сорта подорожал на 77,6%, мука 1 сорта — на 56,9%. Среди причин помимо муки названы энергия, коммунальные услуги и транспорт (с 2020 г. бензин +99,3%, сетевой газ +129%, холодная вода и канализация +294,9%).",
+           "uz": "Markaziy bank tahlili (2025): 2020 yildan 2025 yil maygacha 1-nav undan non 77,6%, 1-nav un 56,9% qimmatlagan. Undan tashqari sabablar sifatida energiya, kommunal xizmatlar va transport ko‘rsatilgan (2020 yildan benzin +99,3%, tarmoq gazi +129%, sovuq suv va kanalizatsiya +294,9%)."},
+          {"kind": "fact", "sources": ["S06"],
+           "ru": "Разложения себестоимости хлеба по статьям (доля муки, энергии, труда) в записке ЦБ нет; передачу мировых цен на внутренние автор называет быстрой и сильной, но лаг в месяцах не оценивает.",
+           "uz": "Markaziy bank tahlilida non tannarxi moddalar bo‘yicha (un, energiya, mehnat ulushi) ajratilmagan; muallif jahon narxlarining ichki narxlarga o‘tishini tez va kuchli deb ataydi, ammo oylardagi kechikishni baholamaydi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Мука — главное, но не единственное сырьё хлеба: есть ещё энергия для печей, труд, аренда, упаковка. Даже при полном переносе издержек муки процентное изменение цены хлеба меньше процентного изменения цены муки (примерно в долю муки в себестоимости). Поэтому CPT⁺ и CPT⁻ заметно меньше 1 сами по себе не говорят о неполном переносе.",
+           "uz": "Un — nonning asosiy, lekin yagona xomashyosi emas: tandir va pechlar uchun energiya, mehnat, ijara, qadoq ham bor. Un xarajati to‘liq o‘tganda ham non narxining foizli o‘zgarishi un narxining foizli o‘zgarishidan kichik (taxminan undagi tannarx ulushiga mutanosib). Shuning uchun 1 dan ancha kichik CPT⁺ va CPT⁻ o‘z-o‘zidan to‘liq o‘tmaganlikni bildirmaydi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Ожидаемый лаг — от недель до 1–3 месяцев: у пекарен небольшой запас муки и договоры с мельницами. Это оценка составителя, она не измерена.",
+           "uz": "Kutilayotgan kechikish — bir necha haftadan 1–3 oygacha: novvoyxonalarda un zaxirasi kichik, tegirmonlar bilan shartnomalar bor. Bu tuzuvchining bahosi, o‘lchanmagan."}
+        ]},
+        "why_proxy": {"blocks": ["proxy_store"], "claims": [
+          {"kind": "reasoning", "sources": [],
+           "ru": "Пекарня покупает муку у мельницы мешками или через биржу; ряд «Мука пшеничная первого сорта» — розничная цена фасованной муки в магазине. Расходы пекарни на энергию, труд и аренду в наборе 1329 не наблюдаются.",
+           "uz": "Novvoyxona unni tegirmondan qoplab yoki birja orqali sotib oladi; «1-navli bug‘doy uni» qatori — do‘kondagi qadoqlangan unning chakana narxi. Novvoyxonaning energiya, mehnat va ijara xarajatlari 1329 to‘plamida kuzatilmaydi."}
+        ]},
+        "direct_cost_data": {"blocks": ["official_data_general"], "claims": [
+          {"kind": "fact", "availability": "open", "sources": ["S25", "S24"],
+           "ru": "Биржа UZEX публикует еженедельные обзоры со средними ценами по зерну; биржевая цена ближе к закупочной цене мельницы, чем розничная мука или пшеница в магазине.",
+           "uz": "UZEX birjasi don bo‘yicha o‘rtacha narxlar bilan haftalik sharhlar e’lon qiladi; birja narxi tegirmonning xarid narxiga do‘kondagi chakana un yoki bug‘doydan yaqinroq."},
+          {"kind": "reasoning", "availability": "on_request", "sources": ["S04", "S06"],
+           "ru": "Таможенная статистика импорта муки и пшеницы (объём и стоимость) даёт среднюю цену импорта; годовые итоги публикуются, помесячные ряды по кодам товаров нужно запросить у Нацкомстата или таможенного комитета.",
+           "uz": "Un va bug‘doy importi bo‘yicha bojxona statistikasi (hajm va qiymat) o‘rtacha import narxini beradi; yillik yakunlar e’lon qilinadi, tovar kodlari bo‘yicha oylik qatorlarni Milliy statistika qo‘mitasi yoki bojxona qo‘mitasidan so‘rash kerak."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S32"],
+           "ru": "Договорные цены поставки муки пекарням, объёмы закупок, запасы муки и структура себестоимости хлеба — только запросом (ЗРУ-850, ст. 32).",
+           "uz": "Novvoyxonalarga un yetkazib berishning shartnoma narxlari, xarid hajmlari, un zaxiralari va non tannarxi tarkibi — faqat so‘rov orqali (O‘RQ-850, 32-modda)."}
+        ]},
+        "alt_explanations": {"blocks": [], "claims": [
+          {"kind": "fact", "sources": ["S03", "S07"],
+           "ru": "Смена режима 1 июня 2022 г. (рыночные цены зерна, буханка в Ташкенте подорожала вдвое): окно, захватывающее этот месяц, смешивает два режима ценообразования, и асимметрия может отражать разовый сдвиг.",
+           "uz": "2022 yil 1 iyundagi rejim o‘zgarishi (donning bozor narxlari, Toshkentda buxanka ikki baravar qimmatlagan): shu oyni qamrab olgan oyna ikki narx shakllanish rejimini aralashtiradi va assimetriya bir martalik siljishni aks ettirishi mumkin."},
+          {"kind": "fact", "sources": ["S05"],
+           "ru": "Рост тарифов на газ, воду и топливо поднимает цену хлеба при неизменной цене муки; при снижении муки эти издержки не снижаются.",
+           "uz": "Gaz, suv va yoqilg‘i tariflarining oshishi un narxi o‘zgarmasa ham non narxini ko‘taradi; un arzonlashganda bu xarajatlar kamaymaydi."},
+          {"kind": "fact", "sources": ["S06"],
+           "ru": "Экспортные ограничения соседних стран в 2022 г. и зависимость от казахстанской пшеницы делают цену муки чувствительной к внешним толчкам.",
+           "uz": "2022 yilda qo‘shni davlatlarning eksport cheklovlari va Qozog‘iston bug‘doyiga bog‘liqlik un narxini tashqi zarbalarga sezgir qiladi."}
+        ]}
+      }
+    },
+    "flour1_wheat": {
+      "product": "Мука пшеничная первого сорта",
+      "input": "Пшеница",
+      "product_uz": "1-navli bug‘doy uni",
+      "input_uz": "Bug‘doy",
+      "sections": {
+        "market": {"blocks": ["grain_regime", "grain_imports"], "claims": [
+          {"kind": "fact", "sources": ["S03"],
+           "ru": "Собственное производство пшеницы — около 6 млн т (2021/22) при потреблении около 8,5 млн т (оценка 2022/23); средний импорт за пять лет — 3,2 млн т.",
+           "uz": "O‘z bug‘doy ishlab chiqarish — taxminan 6 mln t (2021/22), iste’mol esa taxminan 8,5 mln t (2022/23 bahosi); besh yillik o‘rtacha import — 3,2 mln t."},
+          {"kind": "fact", "sources": ["S03", "S06"],
+           "ru": "Экспорт муки идёт почти полностью в Афганистан (около 1 млн т в 2021 г.).",
+           "uz": "Un eksporti deyarli to‘liq Afg‘onistonga yo‘naltiriladi (2021 yilda taxminan 1 mln t)."}
+        ]},
+        "transmission": {"blocks": ["method_common"], "claims": [
+          {"kind": "fact", "sources": ["S19"],
+           "ru": "Отруби — побочный продукт сухого помола пшеницы в муку.",
+           "uz": "Kepak — bug‘doyni quruq tortib un olishning qo‘shimcha mahsuloti."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Пшеница — главная статья себестоимости муки. Помол даёт и муку, и отруби: выручка от отрубей уменьшает чистые издержки муки, поэтому цена отрубей (ряд «Отруби» есть в снимке) тоже влияет на цену муки.",
+           "uz": "Bug‘doy — un tannarxining asosiy moddasi. Tortish ham un, ham kepak beradi: kepakdan tushum unning sof xarajatini kamaytiradi, shuning uchun kepak narxi («Kepak» qatori snimokda bor) ham un narxiga ta’sir qiladi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Мельницы закупают зерно партиями, часть — после уборки (июнь–июль) с хранением; перенос может растягиваться на несколько месяцев и зависеть от сезона. Оценка составителя, не измерена.",
+           "uz": "Tegirmonlar donni partiyalab, bir qismini o‘rimdan keyin (iyun–iyul) saqlash uchun sotib oladi; o‘tish bir necha oyga cho‘zilishi va mavsumga bog‘liq bo‘lishi mumkin. Tuzuvchining bahosi, o‘lchanmagan."}
+        ]},
+        "why_proxy": {"blocks": ["proxy_store"], "claims": [
+          {"kind": "fact", "sources": ["S06", "S35"],
+           "ru": "Мельница покупает пшеницу на бирже или по договору с кластером. Что именно продаётся в магазинах под позицией «Пшеница» (сорт, фасовка, продовольственная или фуражная), на странице набора не описано.",
+           "uz": "Tegirmon bug‘doyni birjada yoki klaster bilan shartnoma bo‘yicha sotib oladi. Do‘konlarda «Bug‘doy» pozitsiyasi ostida aynan nima sotilishi (navi, qadoqi, oziq-ovqat yoki yem uchun) to‘plam sahifasida tavsiflanmagan."},
+          {"kind": "fact", "sources": ["S03"],
+           "ru": "Местная и импортная пшеница различаются по качеству (клейковина), а цена муки зависит от смеси зерна; единый ряд «Пшеница» эту смесь не отражает.",
+           "uz": "Mahalliy va import bug‘doy sifati (kleykovina) bilan farq qiladi, un narxi esa don aralashmasiga bog‘liq; yagona «Bug‘doy» qatori bu aralashmani aks ettirmaydi."}
+        ]},
+        "direct_cost_data": {"blocks": ["official_data_general"], "claims": [
+          {"kind": "fact", "availability": "open", "sources": ["S25", "S24"],
+           "ru": "Средние биржевые цены пшеницы UZEX (еженедельные обзоры биржи) — ближайший открытый заместитель закупочной цены мельницы.",
+           "uz": "UZEX bug‘doyining o‘rtacha birja narxlari (birjaning haftalik sharhlari) — tegirmon xarid narxining eng yaqin ochiq o‘rinbosari."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S06"],
+           "ru": "Цена и объём импортной пшеницы по месяцам (таможенная статистика) — средняя цена импорта из Казахстана.",
+           "uz": "Import bug‘doyning oylik narxi va hajmi (bojxona statistikasi) — Qozog‘istondan o‘rtacha import narxi."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S32"],
+           "ru": "Закупки и запасы зерна, выход муки и отрубей, себестоимость помола — запросом у мельниц (ЗРУ-850, ст. 32).",
+           "uz": "Don xaridi va zaxiralari, un va kepak chiqishi, tortish tannarxi — tegirmonlardan so‘rov orqali (O‘RQ-850, 32-modda)."}
+        ]},
+        "alt_explanations": {"blocks": [], "claims": [
+          {"kind": "fact", "sources": ["S03", "S40"],
+           "ru": "Смена режима 1 июня 2022 г. (отмена субсидируемых закупок зерна) — структурный сдвиг внутри окна наблюдения.",
+           "uz": "2022 yil 1 iyundagi rejim o‘zgarishi (donni subsidiyalangan xarid qilishning bekor qilinishi) — kuzatuv oynasi ichidagi tarkibiy siljish."},
+          {"kind": "reasoning", "sources": ["S06"],
+           "ru": "Экспортные ограничения соседей в 2022 г.: цена импортного зерна и муки менялась не из‑за издержек помола.",
+           "uz": "2022 yilda qo‘shnilarning eksport cheklovlari: import don va un narxi tortish xarajatlari tufayli emas, boshqa sabablarga ko‘ra o‘zgargan."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Сезон уборки: если товар и вход по-разному реагируют на сезон, это может дать асимметрию без связи с издержками. Оценка составителя.",
+           "uz": "O‘rim mavsumi: tovar va kirish mavsumga turlicha javob bersa, bu xarajatlarga bog‘liq bo‘lmagan assimetriya berishi mumkin. Tuzuvchining bahosi."}
+        ]}
+      }
+    },
+    "flour_high_wheat": {
+      "product": "Мука пшеничная высшего сорта",
+      "input": "Пшеница",
+      "product_uz": "Oliy navli bug‘doy uni",
+      "input_uz": "Bug‘doy",
+      "sections": {
+        "market": {"blocks": ["grain_regime", "grain_imports"], "claims": [
+          {"kind": "fact", "sources": ["S05"],
+           "ru": "С 2020 по май 2025 г. мука высшего сорта подорожала на 73,5%, первого сорта — на 56,9% (записка ЦБ).",
+           "uz": "2020 yildan 2025 yil maygacha oliy navli un 73,5%, 1-navli un 56,9% qimmatlagan (Markaziy bank tahlili)."}
+        ]},
+        "transmission": {"blocks": ["method_common"], "claims": [
+          {"kind": "fact", "sources": ["S03"],
+           "ru": "Для нона и выпечки нужна мука с высокой клейковиной; спрос на неё закрывают в основном казахстанская мука и пшеница.",
+           "uz": "Non va pishiriqlar uchun kleykovinasi yuqori un kerak; unga talab asosan Qozog‘iston uni va bug‘doyi bilan qoplanadi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Высший сорт получают с меньшим выходом из зерна и из более качественной (часто импортной) пшеницы. Поэтому доля зерна в себестоимости и зависимость от импортного зерна у высшего сорта, как правило, выше, чем у первого. Оценка составителя.",
+           "uz": "Oliy nav dondan kamroq chiqim bilan va sifatliroq (ko‘pincha import) bug‘doydan olinadi. Shuning uchun oliy navda donning tannarxdagi ulushi va import donga bog‘liqlik odatda 1-navdan yuqori. Tuzuvchining bahosi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Лаг — как у первого сорта: недели–месяцы, зависит от запасов зерна у мельниц. Не измерен.",
+           "uz": "Kechikish — 1-navdagi kabi: haftalar–oylar, tegirmonlardagi don zaxirasiga bog‘liq. O‘lchanmagan."}
+        ]},
+        "why_proxy": {"blocks": ["proxy_store"], "claims": [
+          {"kind": "fact", "sources": ["S06", "S35"],
+           "ru": "Мельница покупает пшеницу на бирже или по договору; ряд «Пшеница» в магазинах не описывает сорт и назначение зерна.",
+           "uz": "Tegirmon bug‘doyni birjada yoki shartnoma bo‘yicha sotib oladi; do‘kondagi «Bug‘doy» qatori don navi va maqsadini tavsiflamaydi."},
+          {"kind": "reasoning", "sources": ["S04"],
+           "ru": "Часть муки высшего сорта в магазинах — импортная (импорт муки 422,6 тыс. т в 2025 г.); её цена зависит от цены и курса поставщика, а не от цены пшеницы внутри страны.",
+           "uz": "Do‘konlardagi oliy navli unning bir qismi — import (2025 yilda un importi 422,6 ming t); uning narxi mamlakat ichidagi bug‘doy narxiga emas, yetkazib beruvchi narxi va valyuta kursiga bog‘liq."}
+        ]},
+        "direct_cost_data": {"blocks": ["official_data_general"], "claims": [
+          {"kind": "fact", "availability": "open", "sources": ["S25", "S24"],
+           "ru": "Средние биржевые цены пшеницы UZEX — ближайший открытый заместитель закупочной цены мельницы.",
+           "uz": "UZEX bug‘doyining o‘rtacha birja narxlari — tegirmon xarid narxining eng yaqin ochiq o‘rinbosari."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S04", "S06"],
+           "ru": "Помесячная средняя цена импорта муки и пшеницы по странам (таможенная статистика).",
+           "uz": "Mamlakatlar bo‘yicha un va bug‘doyning oylik o‘rtacha import narxi (bojxona statistikasi)."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S32"],
+           "ru": "Выход муки по сортам, смесь зерна и себестоимость высшего сорта на мельницах — запросом (ЗРУ-850, ст. 32).",
+           "uz": "Navlar bo‘yicha un chiqishi, don aralashmasi va oliy nav tannarxi tegirmonlarda — so‘rov orqali (O‘RQ-850, 32-modda)."}
+        ]},
+        "alt_explanations": {"blocks": [], "claims": [
+          {"kind": "fact", "sources": ["S03", "S40"],
+           "ru": "Смена режима 1 июня 2022 г. — структурный сдвиг внутри окна наблюдения.",
+           "uz": "2022 yil 1 iyundagi rejim o‘zgarishi — kuzatuv oynasi ichidagi tarkibiy siljish."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Сдвиг ассортимента: если в магазинах меняется доля импортной муки высшего сорта, средняя цена меняется без изменения издержек отечественных мельниц.",
+           "uz": "Assortiment siljishi: do‘konlarda import oliy navli un ulushi o‘zgarsa, o‘rtacha narx mahalliy tegirmonlar xarajati o‘zgarmasa ham o‘zgaradi."}
+        ]}
+      }
+    },
+    "beef_feed": {
+      "product": "Говядина",
+      "input": "Комбикорм",
+      "product_uz": "Mol go‘shti",
+      "input_uz": "Kombikorm (omuxta yem)",
+      "sections": {
+        "market": {"blocks": ["livestock_structure"], "claims": [
+          {"kind": "fact", "sources": ["S09"],
+           "ru": "Значительная часть мяса — от хозяйств, которые покупают молодняк, откармливают и продают его ради дополнительного дохода. Kun.uz отмечает, что мясо, в отличие от хлопка и зерна, не считается стратегическим товаром; регулирования розничных цен на говядину в открытых источниках я не нашёл.",
+           "uz": "Go‘shtning katta qismi yosh mollarni sotib olib, boqib, qo‘shimcha daromad uchun sotadigan xo‘jaliklardan keladi. Kun.uz go‘sht paxta va g‘alladan farqli ravishda strategik tovar hisoblanmasligini qayd etadi; mol go‘shtining chakana narxini tartibga solish ochiq manbalarda topilmadi."},
+          {"kind": "fact", "sources": ["S08"],
+           "ru": "Производство мяса (живой вес): 2,7 млн т (2022), 2,8 (2023), 2,9 (2024). Импорт говядины в январе–апреле 2025 г. — 38,3 тыс. т на 156,2 млн долл.; ЦБ связывает рост цен на мясо с ростом цен импорта и экспортными запретами соседних стран.",
+           "uz": "Go‘sht ishlab chiqarish (tirik vaznda): 2,7 mln t (2022), 2,8 (2023), 2,9 (2024). 2025 yil yanvar–aprelida mol go‘shti importi — 156,2 mln dollarlik 38,3 ming t; Markaziy bank go‘sht narxi oshishini import narxlari o‘sishi va qo‘shni davlatlarning eksport taqiqlari bilan bog‘laydi."}
+        ]},
+        "transmission": {"blocks": ["feed_base", "method_common"], "claims": [
+          {"kind": "reasoning", "sources": ["S11"],
+           "ru": "Комбикорм — лишь часть рациона КРС: основное — солома, сено, люцерна, пастбище. Поэтому даже полный перенос издержек корма даёт малое процентное изменение цены говядины.",
+           "uz": "Kombikorm — qoramol ratsionining faqat bir qismi: asosiysi somon, pichan, beda, yaylov. Shuning uchun yem xarajati to‘liq o‘tganda ham mol go‘shti narxining foizli o‘zgarishi kichik bo‘ladi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Лаг длинный и может менять знак: откорм длится месяцы; при дорогом корме хозяйства сначала продают скот (предложение мяса растёт, цена может снижаться), а нехватка наступает позже. Окно с лагами 0–3 месяца такой отклик видит не полностью. Оценка составителя.",
+           "uz": "Kechikish uzun va ishorani o‘zgartirishi mumkin: boqish oylab davom etadi; yem qimmatlaganda xo‘jaliklar avval mollarni sotadi (go‘sht taklifi oshadi, narx tushishi mumkin), tanqislik esa keyinroq keladi. 0–3 oylik kechikishli oyna bunday javobni to‘liq ko‘rmaydi. Tuzuvchining bahosi."}
+        ]},
+        "why_proxy": {"blocks": ["proxy_store"], "claims": [
+          {"kind": "fact", "sources": ["S11", "S09"],
+           "ru": "Комбикорм покупают в основном у частных продавцов или других фермеров; на рынке есть также шрот и жмых, цены которых волатильны и могут двигаться иначе, чем комбикорм в магазине.",
+           "uz": "Kombikorm asosan xususiy sotuvchilar yoki boshqa fermerlardan sotib olinadi; bozorda shrot va kunjara ham bor, ularning narxi beqaror va do‘kondagi kombikormdan boshqacha o‘zgarishi mumkin."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Цена говядины определяется ценой скота на скотных рынках, импортом и спросом; цена корма — лишь один из факторов.",
+           "uz": "Mol go‘shti narxi mol bozorlaridagi chorva narxi, import va talab bilan belgilanadi; yem narxi — omillardan faqat biri."}
+        ]},
+        "direct_cost_data": {"blocks": ["official_data_general"], "claims": [
+          {"kind": "fact", "availability": "open", "sources": ["S25", "S22"],
+           "ru": "Биржевые цены шрота UZEX (еженедельные обзоры) — открытый ряд по основному белковому корму.",
+           "uz": "UZEX shrotining birja narxlari (haftalik sharhlar) — asosiy oqsilli yem bo‘yicha ochiq qator."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S08"],
+           "ru": "Объёмы и стоимость импорта говядины и живого скота по месяцам (таможенная статистика) — цена импорта.",
+           "uz": "Mol go‘shti va tirik chorva importining oylik hajmi va qiymati (bojxona statistikasi) — import narxi."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S32"],
+           "ru": "Себестоимость откорма в фермерских хозяйствах и сельхозорганизациях, цены скота на скотных рынках — запросом у Нацкомстата и Минсельхоза (ЗРУ-850, ст. 32).",
+           "uz": "Fermer xo‘jaliklari va qishloq xo‘jaligi tashkilotlarida boqish tannarxi, mol bozorlaridagi chorva narxlari — Milliy statistika qo‘mitasi va Qishloq xo‘jaligi vazirligidan so‘rov orqali (O‘RQ-850, 32-modda)."}
+        ]},
+        "alt_explanations": {"blocks": [], "claims": [
+          {"kind": "fact", "sources": ["S08"],
+           "ru": "Экспортные запреты соседних стран и рост цен импорта (ЦБ, 2025); электроэнергия и ГСМ (Минсельхоз о росте цен в I кв. 2025 г.).",
+           "uz": "Qo‘shni davlatlarning eksport taqiqlari va import narxlarining oshishi (Markaziy bank, 2025); elektr energiyasi va yoqilg‘i-moylash materiallari (Qishloq xo‘jaligi vazirligi 2025 yil I chorakdagi narx o‘sishi haqida)."},
+          {"kind": "fact", "sources": ["S09"],
+           "ru": "Сокращение пастбищ: пастбищное содержание дешевле стойлового, поэтому издержки растут независимо от цены комбикорма.",
+           "uz": "Yaylovlar qisqarishi: yaylovda boqish og‘ilda boqishdan arzon, shuning uchun xarajatlar kombikorm narxidan qat’i nazar oshadi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Сезонный и праздничный спрос на мясо может создавать асимметрию без связи с кормом. В источниках не проверено.",
+           "uz": "Go‘shtga mavsumiy va bayram talabi yem bilan bog‘liq bo‘lmagan assimetriya yaratishi mumkin. Manbalarda tekshirilmagan."}
+        ]}
+      }
+    },
+    "poultry_feed": {
+      "product": "Мясо птицы",
+      "input": "Комбикорм",
+      "product_uz": "Parranda go‘shti",
+      "input_uz": "Kombikorm (omuxta yem)",
+      "sections": {
+        "market": {"blocks": ["livestock_structure"], "claims": [
+          {"kind": "fact", "sources": ["S14"],
+           "ru": "Число птицефабрик выросло с 813 (2017) до более чем 1 300 (2022).",
+           "uz": "Parrandachilik fabrikalari soni 813 tadan (2017) 1 300 tadan ortiqqa (2022) yetgan."},
+          {"kind": "fact", "sources": ["S12"],
+           "ru": "Импорт мяса птицы за 9 месяцев 2025 г. — 54,6 тыс. т (+14,2%), основные поставщики — Россия, Турция, Беларусь; ограничения экспорта мяса птицы сняты в июле 2024 г.",
+           "uz": "2025 yilning 9 oyida parranda go‘shti importi — 54,6 ming t (+14,2%), asosiy yetkazib beruvchilar — Rossiya, Turkiya, Belarus; parranda go‘shti eksportiga cheklovlar 2024 yil iyulida olib tashlangan."},
+          {"kind": "fact", "sources": ["S13", "S12"],
+           "ru": "Господдержка: с 1 июня 2021 г. плательщикам НДС субсидия 1 000 сумов за кг реализованного мяса птицы; с 1 апреля 2025 г. птицефабрикам возмещается 50% НДС.",
+           "uz": "Davlat yordami: 2021 yil 1 iyundan QQS to‘lovchilarga sotilgan har kg parranda go‘shti uchun 1 000 so‘m subsidiya; 2025 yil 1 apreldan parrandachilik fabrikalariga QQSning 50 foizi qaytariladi."},
+          {"kind": "fact", "sources": ["S41"],
+           "ru": "Около 3 млн цыплят в год ввозится, потому что нет собственной чистой родительской линии (2023).",
+           "uz": "Yiliga taxminan 3 mln jo‘ja import qilinadi, chunki o‘zining sof ota-ona liniyasi yo‘q (2023)."}
+        ]},
+        "transmission": {"blocks": ["method_common"], "claims": [
+          {"kind": "fact", "sources": ["S15", "S16"],
+           "ru": "FAO: корм — самая важная по стоимости статья интенсивного птицеводства; расходы на корм особенно значимы, когда компоненты импортные.",
+           "uz": "FAO: yem — intensiv parrandachilikning qiymat bo‘yicha eng muhim moddasi; komponentlar import bo‘lsa, yem xarajati ayniqsa sezilarli."},
+          {"kind": "fact", "sources": ["S20", "S13"],
+           "ru": "Основа рациона — кукуруза (главный источник энергии для бройлеров и несушек) и белковые шроты; постановление 2021 г. предусматривает резервирование кукурузы, сои, соевого и подсолнечного шрота для кормопроизводства.",
+           "uz": "Ratsion asosi — makkajo‘xori (broyler va tovuqlar uchun asosiy energiya manbai) va oqsilli shrotlar; 2021 yilgi qaror yem ishlab chiqarish uchun makkajo‘xori, soya, soya va kungaboqar shrotini zaxiralashni nazarda tutadi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Цикл выращивания бройлера короткий (порядка 1–2 месяцев — оценка составителя), поэтому перенос корма в цену мяса птицы ожидается в пределах лагов 0–3 месяца.",
+           "uz": "Broyler o‘stirish sikli qisqa (taxminan 1–2 oy — tuzuvchining bahosi), shuning uchun yem narxining parranda go‘shti narxiga o‘tishi 0–3 oylik kechikishlar ichida kutiladi."}
+        ]},
+        "why_proxy": {"blocks": ["proxy_store"], "claims": [
+          {"kind": "fact", "sources": ["S14"],
+           "ru": "Крупные производители делают комбикорм сами (пример — кластер полного цикла «Yetti Xazina» производит корм для несушек), остальные закупают оптом; розничный комбикорм в магазине ближе к цене для подворий.",
+           "uz": "Yirik ishlab chiqaruvchilar kombikormni o‘zlari tayyorlaydi (masalan, to‘liq siklli «Yetti Xazina» klasteri tovuqlar uchun yem ishlab chiqaradi), qolganlari ulgurji sotib oladi; do‘kondagi chakana kombikorm tomorqa xo‘jaliklari narxiga yaqinroq."},
+          {"kind": "reasoning", "sources": ["S13", "S12"],
+           "ru": "Субсидии и возврат НДС меняют чистую выручку производителя без изменения цены корма.",
+           "uz": "Subsidiyalar va QQS qaytarilishi yem narxi o‘zgarmasa ham ishlab chiqaruvchining sof tushumini o‘zgartiradi."}
+        ]},
+        "direct_cost_data": {"blocks": ["official_data_general"], "claims": [
+          {"kind": "reasoning", "availability": "on_request", "sources": ["S16", "S13"],
+           "ru": "Импорт кукурузы, сои и шротов по месяцам (объём и стоимость, таможенная статистика) — цена импортных компонентов корма.",
+           "uz": "Makkajo‘xori, soya va shrotlarning oylik importi (hajm va qiymat, bojxona statistikasi) — import yem komponentlari narxi."},
+          {"kind": "fact", "availability": "open", "sources": ["S25"],
+           "ru": "Биржевые цены шрота UZEX (еженедельно).",
+           "uz": "UZEX shrotining birja narxlari (haftalik)."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S32"],
+           "ru": "Рецептура и себестоимость корма, себестоимость 1 кг мяса на птицефабриках — запросом (ЗРУ-850, ст. 32).",
+           "uz": "Yem retsepti va tannarxi, parrandachilik fabrikalarida 1 kg go‘sht tannarxi — so‘rov orqali (O‘RQ-850, 32-modda)."}
+        ]},
+        "alt_explanations": {"blocks": [], "claims": [
+          {"kind": "fact", "sources": ["S12"],
+           "ru": "Снятие ограничений экспорта (июль 2024 г.) и рост импорта меняют баланс спроса и предложения независимо от корма.",
+           "uz": "Eksport cheklovlarining olib tashlanishi (2024 yil iyul) va importning o‘sishi yemdan qat’i nazar talab va taklif muvozanatini o‘zgartiradi."},
+          {"kind": "fact", "sources": ["S12", "S13"],
+           "ru": "Изменения господдержки (субсидии с 2021 г., возврат 50% НДС с апреля 2025 г.) — разовые сдвиги внутри окна.",
+           "uz": "Davlat yordamidagi o‘zgarishlar (2021 yildan subsidiyalar, 2025 yil apreldan QQSning 50 foizi qaytarilishi) — oyna ichidagi bir martalik siljishlar."}
+        ]}
+      }
+    },
+    "eggs_feed": {
+      "product": "Яйца (10 штук)",
+      "input": "Комбикорм",
+      "product_uz": "Tuxum (10 dona)",
+      "input_uz": "Kombikorm (omuxta yem)",
+      "sections": {
+        "market": {"blocks": ["livestock_structure"], "claims": [
+          {"kind": "fact", "sources": ["S10"],
+           "ru": "Производство яиц за январь–сентябрь 2025 г. — 6 723,8 млн шт.; 53,5% — дехканские хозяйства, 16,4% — фермерские, 30,1% — сельхозорганизации.",
+           "uz": "2025 yil yanvar–sentyabrda tuxum ishlab chiqarish — 6 723,8 mln dona; 53,5% — dehqon xo‘jaliklari, 16,4% — fermer xo‘jaliklari, 30,1% — qishloq xo‘jaligi tashkilotlari."},
+          {"kind": "fact", "sources": ["S14"],
+           "ru": "Производство яиц выросло втрое с 2017 г. до 8,1 млрд шт. в 2022 г.",
+           "uz": "Tuxum ishlab chiqarish 2017 yildan uch baravar oshib, 2022 yilda 8,1 mlrd donaga yetgan."},
+          {"kind": "fact", "sources": ["S13", "S12"],
+           "ru": "С 1 июня 2021 г. плательщикам НДС — субсидия 50 сумов за каждое реализованное яйцо; с 1 апреля 2025 г. птицефабрикам возмещается 50% НДС.",
+           "uz": "2021 yil 1 iyundan QQS to‘lovchilarga sotilgan har bir tuxum uchun 50 so‘m subsidiya; 2025 yil 1 apreldan parrandachilik fabrikalariga QQSning 50 foizi qaytariladi."}
+        ]},
+        "transmission": {"blocks": ["method_common"], "claims": [
+          {"kind": "fact", "sources": ["S15", "S20"],
+           "ru": "Корм — главная по стоимости статья интенсивного птицеводства; кукуруза — основной источник энергии в рационах несушек.",
+           "uz": "Yem — intensiv parrandachilikning qiymat bo‘yicha asosiy moddasi; makkajo‘xori — tovuqlar ratsionida asosiy energiya manbai."},
+          {"kind": "fact", "sources": ["S18"],
+           "ru": "Хлопковый шрот в рационах несушек ограничивают (около 10%) из‑за госсипола: белковая часть корма несушек — в основном другие шроты.",
+           "uz": "Tuxum beruvchi tovuqlar ratsionida paxta shroti gossipol sababli cheklanadi (taxminan 10%): ularning oqsilli yemi asosan boshqa shrotlardan iborat."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Несушка несёт яйца непрерывно, поэтому корм сразу меняет издержки, а предложение — через решения о размере стада (месяцы). Оценка составителя.",
+           "uz": "Tovuq uzluksiz tuxum qo‘yadi, shuning uchun yem xarajatni darhol o‘zgartiradi, taklifni esa — poda hajmi bo‘yicha qarorlar orqali (oylar). Tuzuvchining bahosi."}
+        ]},
+        "why_proxy": {"blocks": ["proxy_store"], "claims": [
+          {"kind": "fact", "sources": ["S14"],
+           "ru": "Крупные производители яиц часто делают комбикорм для несушек сами; розничный комбикорм в магазине ближе к цене для подворий, где производится больше половины яиц.",
+           "uz": "Yirik tuxum ishlab chiqaruvchilar ko‘pincha tovuqlar uchun kombikormni o‘zlari tayyorlaydi; do‘kondagi chakana kombikorm tuxumning yarmidan ko‘pi ishlab chiqariladigan tomorqa xo‘jaliklari narxiga yaqinroq."},
+          {"kind": "fact", "sources": ["S33"],
+           "ru": "Цена яиц сильно колеблется помесячно: в сентябре 2026 г. — +5,3% за месяц при общем ИПЦ 100,7%. Большой шум снижает мощность теста.",
+           "uz": "Tuxum narxi oyma-oy kuchli tebranadi: 2026 yil sentyabrida umumiy IIN 100,7% bo‘lganda bir oyda +5,3%. Katta shovqin test quvvatini pasaytiradi."}
+        ]},
+        "direct_cost_data": {"blocks": ["official_data_general"], "claims": [
+          {"kind": "reasoning", "availability": "on_request", "sources": ["S16", "S13"],
+           "ru": "Импорт кукурузы, сои и шротов по месяцам (таможенная статистика) — цена импортных компонентов корма.",
+           "uz": "Makkajo‘xori, soya va shrotlarning oylik importi (bojxona statistikasi) — import yem komponentlari narxi."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S32"],
+           "ru": "Себестоимость десятка яиц, рецептура корма, поголовье несушек на птицефабриках — запросом (ЗРУ-850, ст. 32).",
+           "uz": "O‘nta tuxum tannarxi, yem retsepti, fabrikalardagi tuxum beruvchi tovuqlar soni — so‘rov orqali (O‘RQ-850, 32-modda)."}
+        ]},
+        "alt_explanations": {"blocks": [], "claims": [
+          {"kind": "reasoning", "sources": [],
+           "ru": "Сезонность спроса и предложения яиц может давать асимметрию без связи с кормом. В источниках не проверено.",
+           "uz": "Tuxum talabi va taklifining mavsumiyligi yem bilan bog‘liq bo‘lmagan assimetriya berishi mumkin. Manbalarda tekshirilmagan."},
+          {"kind": "fact", "sources": ["S13", "S12"],
+           "ru": "Изменения субсидий и НДС (2021, 2025) — разовые сдвиги выручки внутри окна.",
+           "uz": "Subsidiya va QQSdagi o‘zgarishlar (2021, 2025) — oyna ichidagi tushumning bir martalik siljishlari."}
+        ]}
+      }
+    },
+    "milk_feed": {
+      "product": "Молоко свежее (1 литр)",
+      "input": "Комбикорм",
+      "product_uz": "Yangi sog‘ilgan sut (1 litr)",
+      "input_uz": "Kombikorm (omuxta yem)",
+      "sections": {
+        "market": {"blocks": ["livestock_structure"], "claims": [
+          {"kind": "fact", "sources": ["S10"],
+           "ru": "Молоко за январь–сентябрь 2025 г. — 9 002,4 тыс. т (+0,5%); 91,7% — дехканские хозяйства, 6,6% — фермерские, 1,7% — сельхозорганизации.",
+           "uz": "2025 yil yanvar–sentyabrda sut — 9 002,4 ming t (+0,5%); 91,7% — dehqon xo‘jaliklari, 6,6% — fermer xo‘jaliklari, 1,7% — qishloq xo‘jaligi tashkilotlari."},
+          {"kind": "fact", "sources": ["S11"],
+           "ru": "IAMO (2019): молоко производят в основном на подворьях и для себя; около 84% дехканских хозяйств производят молоко, около 20% продают; переработчик забирает молоко лишь у 14,3% опрошенных.",
+           "uz": "IAMO (2019): sut asosan tomorqada va o‘z ehtiyoji uchun ishlab chiqariladi; dehqon xo‘jaliklarining taxminan 84 foizi sut ishlab chiqaradi, taxminan 20 foizi sotadi; qayta ishlovchi so‘ralganlarning atigi 14,3 foizidan sut oladi."},
+          {"kind": "fact", "sources": ["S37"],
+           "ru": "Импорт молочной продукции из России в 2025 г. — 48 млн долл.; Узбекистан — третий покупатель российской молочной продукции.",
+           "uz": "2025 yilda Rossiyadan sut mahsulotlari importi — 48 mln dollar; O‘zbekiston Rossiya sut mahsulotlarining uchinchi yirik xaridori."}
+        ]},
+        "transmission": {"blocks": ["feed_base", "method_common"], "claims": [
+          {"kind": "fact", "sources": ["S18", "S17"],
+           "ru": "Хлопковый шрот — хороший источник белка для дойных коров; хлопковая шелуха — грубый корм для жвачных (в опытах 5–50% рациона).",
+           "uz": "Paxta shroti — sog‘in sigirlar uchun yaxshi oqsil manbai; paxta shulxasi — kavsh qaytaruvchilar uchun dag‘al yem (tajribalarda ratsionning 5–50 foizi)."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Комбикорм — подкормка к соломе и сену; при его подорожании хозяйства сокращают подкормку, надои падают через недели, а поголовье меняется за годы. Перенос в цену молока может быть слабым и растянутым. Оценка составителя.",
+           "uz": "Kombikorm — somon va pichanga qo‘shimcha ozuqa; u qimmatlaganda xo‘jaliklar qo‘shimcha ozuqani kamaytiradi, sut sog‘imi haftalar ichida tushadi, poda esa yillar davomida o‘zgaradi. Sut narxiga o‘tish kuchsiz va cho‘zilgan bo‘lishi mumkin. Tuzuvchining bahosi."}
+        ]},
+        "why_proxy": {"blocks": ["proxy_store"], "claims": [
+          {"kind": "fact", "sources": ["S11"],
+           "ru": "IAMO: летом 2018 г. переработчики платили около 1 800–1 900 сумов за литр сырого молока, а кефир у переработчика стоил 3 500–4 000 сумов: между ценой хозяйства и полкой магазина — переработка и торговля.",
+           "uz": "IAMO: 2018 yil yozida qayta ishlovchilar bir litr xom sut uchun taxminan 1 800–1 900 so‘m to‘lagan, kefir esa qayta ishlovchida 3 500–4 000 so‘m turgan: xo‘jalik narxi va do‘kon javoni o‘rtasida qayta ishlash va savdo bor."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Ряд «Молоко свежее (1 литр)» в магазинах — не та цена, которую получает хозяйство; комбикорм — малая и не главная часть его издержек.",
+           "uz": "Do‘kondagi «Yangi sog‘ilgan sut (1 litr)» qatori — xo‘jalik oladigan narx emas; kombikorm uning xarajatlarining kichik va asosiy bo‘lmagan qismi."}
+        ]},
+        "direct_cost_data": {"blocks": ["official_data_general"], "claims": [
+          {"kind": "fact", "availability": "not_found_open", "sources": ["S11"],
+           "ru": "Закупочные цены переработчиков на сырое молоко по месяцам и регионам — пример такой цены есть в исследовании IAMO, помесячного открытого ряда я не нашёл; запрос в Нацкомстат или Минсельхоз.",
+           "uz": "Qayta ishlovchilarning oylar va hududlar bo‘yicha xom sut xarid narxlari — bunday narx misoli IAMO tadqiqotida bor, oylik ochiq qatorni topmadim; Milliy statistika qo‘mitasi yoki Qishloq xo‘jaligi vazirligiga so‘rov."},
+          {"kind": "fact", "availability": "open", "sources": ["S25", "S22"],
+           "ru": "Биржевые цены шрота UZEX — открытый ряд по белковому корму дойных коров.",
+           "uz": "UZEX shrotining birja narxlari — sog‘in sigirlar oqsilli yemi bo‘yicha ochiq qator."},
+          {"kind": "fact", "availability": "on_request", "sources": ["S32"],
+           "ru": "Себестоимость литра молока у фермерских хозяйств и сельхозорганизаций, закупочные договоры переработчиков — запросом (ЗРУ-850, ст. 32).",
+           "uz": "Fermer xo‘jaliklari va qishloq xo‘jaligi tashkilotlarida bir litr sut tannarxi, qayta ishlovchilarning xarid shartnomalari — so‘rov orqali (O‘RQ-850, 32-modda)."}
+        ]},
+        "alt_explanations": {"blocks": [], "claims": [
+          {"kind": "fact", "sources": ["S08"],
+           "ru": "Люцерна и соевый шрот резко подорожали с октября 2024 г.: издержки молока растут и по кормам, которых нет в паре.",
+           "uz": "Beda va soya shroti 2024 yil oktyabridan keskin qimmatlagan: sut xarajatlari juftlikda bo‘lmagan yemlar hisobiga ham oshadi."},
+          {"kind": "reasoning", "sources": [],
+           "ru": "Сезонность надоев и пастбищного корма может давать асимметрию без связи с комбикормом. В источниках не проверено.",
+           "uz": "Sut sog‘imi va yaylov ozuqasining mavsumiyligi kombikorm bilan bog‘liq bo‘lmagan assimetriya berishi mumkin. Manbalarda tekshirilmagan."}
+        ]}
+      }
+    }
+  }
+}

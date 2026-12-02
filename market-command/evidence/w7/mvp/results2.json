@@ -1,0 +1,414 @@
+{
+ "blocks": {
+  "F3": {
+   "checks": [
+    {
+     "check": "вход, полученный ядром (core_input_sha256) = sha256 моего входа из сырого файла (окно, пары, порядок, значения, null)",
+     "detail": {
+      "совпало": 52
+     },
+     "n": 52,
+     "pass": true
+    },
+    {
+     "check": "семья: состав и порядок пар, размер m (7 для объявленных, 8 для пар экономиста)",
+     "detail": {
+      "совпало": 52
+     },
+     "n": 52,
+     "pass": true
+    },
+    {
+     "check": "окно: границы, число месяцев; месяцы использования, n_months_used, n_input_up, n_input_down = мой пересчёт (K=3, мёртвая зона из конфигурации)",
+     "detail": {
+      "окно": 52,
+      "статистики": 52
+     },
+     "n": 52,
+     "pass": true
+    },
+    {
+     "check": "нехватка данных: отказ и причины = мои (минимумы строк и роста/падения входа)",
+     "detail": {
+      "совпало": 52
+     },
+     "n": 52,
+     "pass": true
+    },
+    {
+     "check": "поправка Холма: p_adjusted всех членов семьи и статусы = моя арифметика на выданных p (допуск 1.5e-9; m включает пары без p)",
+     "detail": {
+      "совпало": 52
+     },
+     "n": 52,
+     "pass": true
+    },
+    {
+     "check": "p и p_adjusted выбранной пары = строка этой пары в holm.members",
+     "detail": {
+      "совпало": 52
+     },
+     "n": 52,
+     "pass": true
+    },
+    {
+     "check": "p-значения 7 объявленных пар не меняются при добавлении восьмой пары (SPEC 8.2); p_adjusted меняется по правилу Холма с m = 8",
+     "n": 10,
+     "pass": true
+    },
+    {
+     "check": "регрессия: 7 пар на окне 2021-01..2026-10 = записанный выход W9 (handoffs/w9/signals_1329.json): статус, p, p с Холмом, CPT, асимметрия, n, лаг — равенство",
+     "detail": {
+      "расхождений": 0
+     },
+     "n": 7,
+     "pass": true
+    },
+    {
+     "check": "вход на полном окне = вход записанного W9 (core_input_sha256 = input_sha256 W9 = sha256 handoffs/w1/screen_input_1329.json в каноническом виде)",
+     "detail": {
+      "core_output_content_hash = content_hash W9": true
+     },
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "ошибки пользователя и нехватка данных — status refused с ожидаемым кодом, не исключение",
+     "detail": {
+      "совпало": 11
+     },
+     "n": 11,
+     "pass": true
+    },
+    {
+     "check": "повторный запуск даёт тот же ответ побайтно",
+     "n": 2,
+     "pass": true
+    },
+    {
+     "check": "в notice и limits есть оговорка «не доказательство нарушения»",
+     "n": 1,
+     "pass": true
+    }
+   ],
+   "function": "F3 screening_live.run()",
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  "F8_local": {
+   "_forbidden_hits": [
+    {
+     "kind": "fact",
+     "lang": "ru",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "bread_flour1",
+     "sentence": "11) описывает монопольно высокую цену через разницу между ценой реализации и расходами на производство и реализацию.",
+     "sources": [
+      "S32"
+     ],
+     "word": "монопольно высок"
+    },
+    {
+     "kind": "fact",
+     "lang": "uz",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "bread_flour1",
+     "sentence": "«Raqobat to‘g‘risida»gi Qonun (O‘RQ-850, 11-modda) monopol yuqori narxni sotish narxi bilan ishlab chiqarish va sotish xarajatlari o‘rtasidagi farq orqali tavsiflaydi.",
+     "sources": [
+      "S32"
+     ],
+     "word": "monopol"
+    },
+    {
+     "kind": "fact",
+     "lang": "ru",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "flour1_wheat",
+     "sentence": "11) описывает монопольно высокую цену через разницу между ценой реализации и расходами на производство и реализацию.",
+     "sources": [
+      "S32"
+     ],
+     "word": "монопольно высок"
+    },
+    {
+     "kind": "fact",
+     "lang": "uz",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "flour1_wheat",
+     "sentence": "«Raqobat to‘g‘risida»gi Qonun (O‘RQ-850, 11-modda) monopol yuqori narxni sotish narxi bilan ishlab chiqarish va sotish xarajatlari o‘rtasidagi farq orqali tavsiflaydi.",
+     "sources": [
+      "S32"
+     ],
+     "word": "monopol"
+    },
+    {
+     "kind": "fact",
+     "lang": "ru",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "flour_high_wheat",
+     "sentence": "11) описывает монопольно высокую цену через разницу между ценой реализации и расходами на производство и реализацию.",
+     "sources": [
+      "S32"
+     ],
+     "word": "монопольно высок"
+    },
+    {
+     "kind": "fact",
+     "lang": "uz",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "flour_high_wheat",
+     "sentence": "«Raqobat to‘g‘risida»gi Qonun (O‘RQ-850, 11-modda) monopol yuqori narxni sotish narxi bilan ishlab chiqarish va sotish xarajatlari o‘rtasidagi farq orqali tavsiflaydi.",
+     "sources": [
+      "S32"
+     ],
+     "word": "monopol"
+    },
+    {
+     "kind": "fact",
+     "lang": "ru",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "beef_feed",
+     "sentence": "11) описывает монопольно высокую цену через разницу между ценой реализации и расходами на производство и реализацию.",
+     "sources": [
+      "S32"
+     ],
+     "word": "монопольно высок"
+    },
+    {
+     "kind": "fact",
+     "lang": "uz",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "beef_feed",
+     "sentence": "«Raqobat to‘g‘risida»gi Qonun (O‘RQ-850, 11-modda) monopol yuqori narxni sotish narxi bilan ishlab chiqarish va sotish xarajatlari o‘rtasidagi farq orqali tavsiflaydi.",
+     "sources": [
+      "S32"
+     ],
+     "word": "monopol"
+    },
+    {
+     "kind": "fact",
+     "lang": "ru",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "poultry_feed",
+     "sentence": "11) описывает монопольно высокую цену через разницу между ценой реализации и расходами на производство и реализацию.",
+     "sources": [
+      "S32"
+     ],
+     "word": "монопольно высок"
+    },
+    {
+     "kind": "fact",
+     "lang": "uz",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "poultry_feed",
+     "sentence": "«Raqobat to‘g‘risida»gi Qonun (O‘RQ-850, 11-modda) monopol yuqori narxni sotish narxi bilan ishlab chiqarish va sotish xarajatlari o‘rtasidagi farq orqali tavsiflaydi.",
+     "sources": [
+      "S32"
+     ],
+     "word": "monopol"
+    },
+    {
+     "kind": "fact",
+     "lang": "ru",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "eggs_feed",
+     "sentence": "11) описывает монопольно высокую цену через разницу между ценой реализации и расходами на производство и реализацию.",
+     "sources": [
+      "S32"
+     ],
+     "word": "монопольно высок"
+    },
+    {
+     "kind": "fact",
+     "lang": "uz",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "eggs_feed",
+     "sentence": "«Raqobat to‘g‘risida»gi Qonun (O‘RQ-850, 11-modda) monopol yuqori narxni sotish narxi bilan ishlab chiqarish va sotish xarajatlari o‘rtasidagi farq orqali tavsiflaydi.",
+     "sources": [
+      "S32"
+     ],
+     "word": "monopol"
+    },
+    {
+     "kind": "fact",
+     "lang": "ru",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "milk_feed",
+     "sentence": "11) описывает монопольно высокую цену через разницу между ценой реализации и расходами на производство и реализацию.",
+     "sources": [
+      "S32"
+     ],
+     "word": "монопольно высок"
+    },
+    {
+     "kind": "fact",
+     "lang": "uz",
+     "law_text_description": true,
+     "negated_or_caveat": false,
+     "pair": "milk_feed",
+     "sentence": "«Raqobat to‘g‘risida»gi Qonun (O‘RQ-850, 11-modda) monopol yuqori narxni sotish narxi bilan ishlab chiqarish va sotish xarajatlari o‘rtasidagi farq orqali tavsiflaydi.",
+     "sources": [
+      "S32"
+     ],
+     "word": "monopol"
+    }
+   ],
+   "checks": [
+    {
+     "check": "справка выдаётся для всех 17 пар на RU и UZ (34 вызова), status ok, без исключений",
+     "detail": {
+      "ошибки": []
+     },
+     "n": 34,
+     "pass": true
+    },
+    {
+     "check": "каждое утверждение kind=fact имеет хотя бы один источник; все id источников есть в реестре; у 7 полных справок 5 разделов",
+     "detail": {
+      "всего утверждений": 566,
+      "с источником": 378,
+      "утверждений kind=fact": 378
+     },
+     "n": 378,
+     "pass": true
+    },
+    {
+     "check": "источники, названные в утверждениях, перечислены в списке sources справки",
+     "n": 34,
+     "pass": true
+    },
+    {
+     "check": "неизвестная пара, язык, не текст — отказ с причиной",
+     "n": 3,
+     "pass": true
+    },
+    {
+     "check": "в UZ-справке есть пометка «не вычитано носителем»",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "в реестре источников у каждого: https-адрес, дата открытия, что подтверждает",
+     "detail": {
+      "без полей": []
+     },
+     "n": 41,
+     "pass": true
+    },
+    {
+     "check": "утверждений о нарушении, сговоре, картеле, злоупотреблении (без отрицания или оговорки в предложении) нет",
+     "detail": {
+      "вхождений слов": 14,
+      "из них оговорки с отрицанием": 0,
+      "из них описание определения закона (S32)": 14,
+      "требуют разбора": 0
+     },
+     "n": 14,
+     "pass": true
+    }
+   ],
+   "function": "F8 econ.note() — внутренние проверки (без страниц источников)",
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  "pairs17": {
+   "checks": [
+    {
+     "check": "число пар = 17 (7 объявленных + 10 экономиста)",
+     "detail": {
+      "получено": 17
+     },
+     "n": 17,
+     "pass": true
+    },
+    {
+     "check": "идентификаторы пар уникальны и совпадают с моими",
+     "n": 17,
+     "pass": true
+    },
+    {
+     "check": "оба ряда каждой пары существуют в каталоге и в сыром файле",
+     "detail": {
+      "совпало": 17
+     },
+     "n": 17,
+     "pass": true
+    },
+    {
+     "check": "вход и товар каждой пары — те же названия, что в исходных файлах пар (мои чтения real_pairs.json и econ/pairs.json)",
+     "detail": {
+      "совпало": 17
+     },
+     "n": 17,
+     "pass": true
+    },
+    {
+     "check": "единицы рядов пары = мои (из названия позиции)",
+     "detail": {
+      "совпало": 17
+     },
+     "n": 17,
+     "pass": true
+    },
+    {
+     "check": "пары экономиста помечены источником mc_mvp/econ/pairs.json (10), объявленные — mc_model/real_pairs.json (7)",
+     "detail": {
+      "совпало": 17
+     },
+     "n": 17,
+     "pass": true
+    },
+    {
+     "check": "ни одна отклонённая экономистом пара не попала в каталог",
+     "n": 7,
+     "pass": true
+    },
+    {
+     "check": "вход и товар в каждой паре разные ряды; пары (вход, товар) не повторяются",
+     "n": 17,
+     "pass": true
+    },
+    {
+     "check": "единицы входа и товара (информация): у скольких пар они разные",
+     "detail": {
+      "пары": [
+       "eggs_feed",
+       "milk_feed",
+       "eggs_corn",
+       "milk_meal",
+       "milk_husk",
+       "butter_milk"
+      ]
+     },
+     "n": 6,
+     "pass": true
+    },
+    {
+     "check": "ряды короче 45 месяцев (информация, связано с минимумом 36 пригодных месяцев F3)",
+     "detail": {
+      "пары": []
+     },
+     "n": 0,
+     "pass": true
+    }
+   ],
+   "function": "Каталог 17 пар catalog.pairs()",
+   "mismatches": [],
+   "verdict": "PASS"
+  }
+ },
+ "expectations2_manifest_sha256": "e36800969da86aca1838864f1116e2f6b8a56f2e9e2eff3745172438e9665216"
+}

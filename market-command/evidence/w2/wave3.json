@@ -1,0 +1,488 @@
+{
+ "stream": "w2",
+ "wave": 3,
+ "date": "2026-11-26",
+ "worked": [
+  "независимая совместная таблица исходов 27 гипотез (mc_devsim/joint.py) и проверка надёжности чужой таблицы на ≥200 000 мирах (mc_devsim/joint_check.py, --table)",
+  "независимый вывод M*, статуса и условия остановки по D1–D8, R1–R7, RP (mc_devsim/mstar.py), встроен в оценщик (spec и truth)",
+  "оценщик и генератор под контракты 0.3.0: devsim-0.4.0, профиль реальных данных с издержками-заместителем, новый учебный набор (зерно 20261127), proxy_limited",
+  "прогон открытых наборов на ядре одной командой (python -m mc_devsim.run_open --core-dir … --work …); база на прежнем ядре",
+  "бенчмарк скрининга: открытый генератор миров, B1/B2 W2, оценка одной командой; прогон метода W9 0.1.1 через CLI",
+  "закрытые комплекты: eval_kit hidden-0.4.0 (новое обязательство), screening_kit (новое обязательство); не запускались"
+ ],
+ "commands": [
+  {
+   "cmd": "python -m pytest -q (через scripts/ci.py --out /tmp/ci_w2_w3b)",
+   "result": "385 passed; ci PASS по всем шагам (после этого изменён только способ удаления временного каталога в screening/evaluate.py; screening-тесты 7 passed)"
+  },
+  {
+   "cmd": "python -m mc_devsim.joint_check --worlds 200000 --seed 20261126 --report …",
+   "result": "своя таблица: 0 нарушений из 200000 (граница 1.5e-5); таблица W3 не опубликована (нет mc_core/JOINT.md)"
+  },
+  {
+   "cmd": "python -m mc_devsim.joint --summary",
+   "result": {
+    "contradiction": 34,
+    "determinate:conduct_changed": 22,
+    "determinate:conduct_unchanged": 1,
+    "refusal": 24
+   }
+  },
+  {
+   "cmd": "python -m mc_devsim.generate --seed 20261127 --n 600 --out data/devset",
+   "result": "600 входов проходят валидатор 0.3.0"
+  },
+  {
+   "cmd": "python -m mc_devsim.run_open --core-dir <интеграция> --work … --tag baseline_prev_core",
+   "result": "база прежнего ядра: evidence/w2/open_baseline_prev_core.json"
+  },
+  {
+   "cmd": "python -m mc_devsim.screening.run_open --work … --method-dir <W9> --config <W9>/mc_screen/declared.json",
+   "result": "evidence/w2/screening_open.json"
+  }
+ ],
+ "numbers": {
+  "joint_table": {
+   "vector_classes": {
+    "contradiction": 34,
+    "determinate:conduct_changed": 22,
+    "determinate:conduct_unchanged": 1,
+    "refusal": 24
+   },
+   "never_resolvable": [
+    "hyp_cost_down",
+    "hyp_cost_down_demand_down",
+    "hyp_cost_down_demand_up",
+    "hyp_cost_up",
+    "hyp_cost_up_demand_down",
+    "hyp_cost_up_demand_up",
+    "hyp_demand_down",
+    "hyp_demand_up"
+   ],
+   "identical_joint_groups": []
+  },
+  "devset_oracle": {
+   "overall": {
+    "resolvable": {
+     "numerator": 33,
+     "denominator": 600,
+     "value": 0.055,
+     "upper_95": 0.07285524371472886
+    },
+    "unattainable_full_information": {
+     "numerator": 357,
+     "denominator": 600,
+     "value": 0.595,
+     "upper_95": 0.6283959542869001
+    },
+    "alarm_detectable": {
+     "numerator": 90,
+     "denominator": 600,
+     "value": 0.15,
+     "upper_95": 0.17608940838128534
+    }
+   },
+   "stratum=in_family": {
+    "resolvable": {
+     "numerator": 31,
+     "denominator": 420,
+     "value": 0.07380952380952381,
+     "upper_95": 0.09831644936142597
+    },
+    "unattainable_full_information": {
+     "numerator": 211,
+     "denominator": 420,
+     "value": 0.5023809523809524,
+     "upper_95": 0.543594292159928
+    },
+    "alarm_detectable": {
+     "numerator": 0,
+     "denominator": 420,
+     "value": 0.0,
+     "upper_95": 0.007107318586130684
+    }
+   },
+   "stratum=in_family|sub=real_profile": {
+    "resolvable": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "upper_95": 0.04870291331009751
+    },
+    "unattainable_full_information": {
+     "numerator": 30,
+     "denominator": 60,
+     "value": 0.5,
+     "upper_95": 0.6125890369841329
+    },
+    "alarm_detectable": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "upper_95": 0.04870291331009751
+    }
+   },
+   "stratum=in_family|sub=none": {
+    "resolvable": {
+     "numerator": 9,
+     "denominator": 60,
+     "value": 0.15,
+     "upper_95": 0.24715946746621933
+    },
+    "unattainable_full_information": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "upper_95": 0.04870291331009751
+    },
+    "alarm_detectable": {
+     "numerator": 0,
+     "denominator": 60,
+     "value": 0.0,
+     "upper_95": 0.04870291331009751
+    }
+   },
+   "stratum=in_family|sub=up_only": {
+    "resolvable": {
+     "numerator": 9,
+     "denominator": 120,
+     "value": 0.075,
+     "upper_95": 0.1272255363272938
+    },
+    "unattainable_full_information": {
+     "numerator": 65,
+     "denominator": 120,
+     "value": 0.5416666666666666,
+     "upper_95": 0.619216440290089
+    },
+    "alarm_detectable": {
+     "numerator": 0,
+     "denominator": 120,
+     "value": 0.0,
+     "upper_95": 0.024655401055656386
+    }
+   },
+   "stratum=in_family|sub=with_down": {
+    "resolvable": {
+     "numerator": 13,
+     "denominator": 180,
+     "value": 0.07222222222222222,
+     "upper_95": 0.11237306380981166
+    },
+    "unattainable_full_information": {
+     "numerator": 116,
+     "denominator": 180,
+     "value": 0.6444444444444445,
+     "upper_95": 0.703785182309942
+    },
+    "alarm_detectable": {
+     "numerator": 0,
+     "denominator": 180,
+     "value": 0.0,
+     "upper_95": 0.016505228195662743
+    }
+   },
+   "stratum=out_of_model": {
+    "resolvable": {
+     "numerator": 2,
+     "denominator": 90,
+     "value": 0.022222222222222223,
+     "upper_95": 0.06830234138898514
+    },
+    "unattainable_full_information": {
+     "numerator": 56,
+     "denominator": 90,
+     "value": 0.6222222222222222,
+     "upper_95": 0.7077782551893425
+    },
+    "alarm_detectable": {
+     "numerator": 0,
+     "denominator": 90,
+     "value": 0.0,
+     "upper_95": 0.03273803383353459
+    }
+   },
+   "stratum=contradiction": {
+    "resolvable": {
+     "numerator": 0,
+     "denominator": 90,
+     "value": 0.0,
+     "upper_95": 0.03273803383353459
+    },
+    "unattainable_full_information": {
+     "numerator": 90,
+     "denominator": 90,
+     "value": 1.0,
+     "upper_95": 1.0
+    },
+    "alarm_detectable": {
+     "numerator": 90,
+     "denominator": 90,
+     "value": 1.0,
+     "upper_95": 1.0
+    }
+   }
+  },
+  "real_profile_oracle": {
+   "worlds": 5000,
+   "rule": "совместные множества (контракты 0.3.0, D3); заместитель издержек свидетельством не является (P1)",
+   "sampling": "равновероятно из 27 гипотез и двух семейств, параметры и величины равномерно из объявленных областей, только миры valid(); без шума; бюджет не ограничен; зерно 20261127",
+   "price_only (издержки — заместитель)": {
+    "numerator": 0,
+    "denominator": 5000,
+    "value": 0.0,
+    "upper_95": 0.0005989670023149136
+   },
+   "price_and_cost_direct": {
+    "numerator": 0,
+    "denominator": 5000,
+    "value": 0.0,
+    "upper_95": 0.0005989670023149136
+   },
+   "price_and_volume (заместитель издержек, объём по запросу получен)": {
+    "numerator": 0,
+    "denominator": 5000,
+    "value": 0.0,
+    "upper_95": 0.0005989670023149136
+   },
+   "price_cost_volume": {
+    "numerator": 1250,
+    "denominator": 5000,
+    "value": 0.25,
+    "upper_95": 0.2602792387681519
+   },
+   "price_volume_margin (без прямых издержек)": {
+    "numerator": 2050,
+    "denominator": 5000,
+    "value": 0.41,
+    "upper_95": 0.42157766012715064
+   },
+   "all_four": {
+    "numerator": 2050,
+    "denominator": 5000,
+    "value": 0.41,
+    "upper_95": 0.42157766012715064
+   },
+   "previous_marginal_rule_devsim_0_3_0": "цена и издержки 0 из 5000; цена, издержки и объём 1279 из 5000; все четыре 1280 из 5000"
+  },
+  "screening_open": {
+   "method": {
+    "false_per_family": {
+     "numerator": 18,
+     "denominator": 540,
+     "value": 0.03333333333333333,
+     "upper_95": 0.0490304460806943
+    },
+    "false_per_pair": {
+     "numerator": 18,
+     "denominator": 3780,
+     "value": 0.004761904761904762,
+     "upper_95": 0.0070531937549845975
+    },
+    "insufficient": {
+     "numerator": 574,
+     "denominator": 3780,
+     "value": 0.15185185185185185,
+     "upper_95": 0.16178437319155925
+    },
+    "failures": 0
+   },
+   "B2": {
+    "false_per_family": {
+     "numerator": 28,
+     "denominator": 540,
+     "value": 0.05185185185185185,
+     "upper_95": 0.07040266493912858
+    },
+    "false_per_pair": {
+     "numerator": 29,
+     "denominator": 3780,
+     "value": 0.007671957671957672,
+     "upper_95": 0.010445976688779505
+    }
+   },
+   "B1": {
+    "false_per_family": {
+     "numerator": 418,
+     "denominator": 540,
+     "value": 0.774074074074074,
+     "upper_95": 0.8034339056871049
+    },
+    "false_per_pair": {
+     "numerator": 1014,
+     "denominator": 3780,
+     "value": 0.26825396825396824,
+     "upper_95": 0.28036970899476693
+    }
+   },
+   "detection": {
+    "alt_mag_small": {
+     "method": {
+      "numerator": 4,
+      "denominator": 280,
+      "value": 0.014285714285714285,
+      "upper_95": 0.032391197945142815
+     },
+     "B2": {
+      "numerator": 6,
+      "denominator": 280,
+      "value": 0.02142857142857143,
+      "upper_95": 0.04185398404676838
+     }
+    },
+    "alt_mag_medium": {
+     "method": {
+      "numerator": 35,
+      "denominator": 280,
+      "value": 0.125,
+      "upper_95": 0.1622961640372562
+     },
+     "B2": {
+      "numerator": 39,
+      "denominator": 280,
+      "value": 0.1392857142857143,
+      "upper_95": 0.17796983457832852
+     }
+    },
+    "alt_mag_large": {
+     "method": {
+      "numerator": 131,
+      "denominator": 280,
+      "value": 0.46785714285714286,
+      "upper_95": 0.518770819311498
+     },
+     "B2": {
+      "numerator": 144,
+      "denominator": 280,
+      "value": 0.5142857142857142,
+      "upper_95": 0.5649114243505561
+     }
+    },
+    "alt_mag_medium_noisy": {
+     "method": {
+      "numerator": 4,
+      "denominator": 280,
+      "value": 0.014285714285714285,
+      "upper_95": 0.032391197945142815
+     },
+     "B2": {
+      "numerator": 7,
+      "denominator": 280,
+      "value": 0.025,
+      "upper_95": 0.04644289621155233
+     }
+    },
+    "alt_speed": {
+     "method": {
+      "numerator": 15,
+      "denominator": 280,
+      "value": 0.05357142857142857,
+      "upper_95": 0.08129364212193599
+     },
+     "B2": {
+      "numerator": 27,
+      "denominator": 280,
+      "value": 0.09642857142857143,
+      "upper_95": 0.13052202743803257
+     }
+    }
+   },
+   "seconds": {
+    "B1": 1.2169757349920474,
+    "B2": 8.728983794996566,
+    "method": 350.74776711199866
+   }
+  }
+ },
+ "not_proven": [
+  "таблица W3 не проверена (не опубликована); W3-ядро 0.3.0 на открытых наборах не прогонялось",
+  "совместная таблица W2 — нижняя оценка",
+  "открытая часть скрининга не является независимой проверкой метода W9",
+  "закрытые части не запускались",
+  "B1/B2 W2 отличаются от B1/B2 W9 определениями и порогами"
+ ],
+ "defects": {
+  "critical": [],
+  "high_fixed": [
+   "оракул по отдельным множествам вместо совместных (D3 0.3.0)",
+   "sync.sh стирает обязательства в protocol/freeze — восстановлены"
+  ],
+  "medium": [
+   "таблица — нижняя оценка",
+   "миры скрининга не в репозитории (манифест)",
+   "B1/B2 — определения W2",
+   "закрытый генератор скрининга запускался на 9 семействах только для проверки создания файлов"
+  ],
+  "low": [
+   "оценщик медленнее на ~0,1 с/сценарий",
+   "pytest ~12–17 мин на нагруженной машине"
+  ]
+ },
+ "worse": [
+  "прежнее ядро не читает входы 0.3.0 (600 из 600 сбоев) — база снята на входах до синхронизации",
+  "оценщик медленнее; полный pytest 12–17 мин",
+  "разрешимых по оракулу внутри семейств 31 из 420 (по совместным множествам) — прежние 15 из 420 несравнимы: другое правило согласованности"
+ ],
+ "sealed": {
+  "eval_kit": {
+   "commitment": "f4daa2af6e3d83245bdd4d1d0b381efb6e2aa8b589545a3f9639b0f68d27b150",
+   "replaces": "1b03da9e…",
+   "content": "генератор скрытых семейств hidden-0.4.0, описание, соль"
+  },
+  "screening_kit": {
+   "commitment": "ca3fd4fdd48ed7fd3406e44aa26e54cf4edecc6f5a720c23bd9bfc788fd161a2",
+   "content": "закрытый генератор миров скрининга, описание типов, соль"
+  }
+ },
+ "questions_to_w0": "evidence/w2/questions.md, пп. 19–26",
+ "sha256": {
+  "mc_devsim/DESIGN.md": "4428c37de999e07cddea35e561f2f260e21fffd19ff300799347a34c5fc18102",
+  "mc_devsim/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mc_devsim/benchmark.py": "b63f52a03913566cfb8cd96f3d680fbebca2886356bb3cae32d213d23a72aba3",
+  "mc_devsim/evaluate.py": "9b29017a041e57f4af0815fcda6822e64fbc15c22d649065d35c75304b310748",
+  "mc_devsim/generate.py": "37fcb8b4a23a19512e6fb79bae4c34f0ba131df8caef50446a9eff1bdeee12d4",
+  "mc_devsim/implied_table.json": "466641d6d03d91e6132f5736476254e92ee5f361a11f9e5a7166c1d382878662",
+  "mc_devsim/joint.py": "6339ed5c0b0508308fb4739862b5ffe4ff44ac99d2e43bbf44fe358ea3c67365",
+  "mc_devsim/joint_check.py": "20db5da5156c5ba2af2d76e8745464a06eebd2b6c4c78e46658706c7d6a9f83a",
+  "mc_devsim/joint_table.json": "e0d07a96e7f3fdf5eb032f1f6008619cbe10e854b4dbffa8140a93041332ac95",
+  "mc_devsim/manifest.py": "35a29cdfd2217899d4379a29de56eb6b24f4de8a61a7b3ba65044241071960fc",
+  "mc_devsim/mstar.py": "224c82742cfde6b4c07c938cb52309657e4f10b29a6153bd5f82ba4511d26f04",
+  "mc_devsim/oracle.py": "1d93ba7f3fcef5b51e0fee4ea47b81288a00abce448bffe0bfc855c05083d818",
+  "mc_devsim/run_open.py": "19b1a9b6554ee98e02d49a446e2734a9cdcf210083ede2d6e79c75adc064b059",
+  "mc_devsim/screening/DESIGN.md": "53e9f1a2756f00e70075d9ca161466aac251664d70bbc578a065e53ea6127997",
+  "mc_devsim/screening/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mc_devsim/screening/baselines.py": "d50f1583fd17136082f602a8622e7e11369b9b29a6595f15f0c2717b764ec775",
+  "mc_devsim/screening/evaluate.py": "d0e30cce2487f8820028152a12416d26f99ab88fed659d299b73bea75beccfcb",
+  "mc_devsim/screening/open_manifest.json": "84d63d2d05133bc87ada4c1d783c6ff65c7b0c7906f04452477abb0e41118828",
+  "mc_devsim/screening/run_open.py": "ddb7cb7128f1e615aa8e58275ab9e2ae369c31bdaa5bbe531dd84cc52726d043",
+  "mc_devsim/screening/stats.py": "e4592d6f8d75189fb23914e41291e3cd4a145fe623061aac62a8cce5ea90cb5d",
+  "mc_devsim/screening/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mc_devsim/screening/tests/test_screening.py": "05a40832c7e1ae9ed27988694ecc08c8abf9a96df4c8e80cced5c6d850e40ccc",
+  "mc_devsim/screening/worlds.py": "d75faa502c6e010e4372195e97fe0978574735861d49998fb38413000c131eae",
+  "mc_devsim/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mc_devsim/tests/conftest.py": "1655bf0f399ba041e0a6b6271213aff6c2e83565478693d219a8c07b47b70f6a",
+  "mc_devsim/tests/stub_lib.py": "61db348e92a7bf6dd53b7fb674bd18308da394ed0161d473d8b5b122001e0ca4",
+  "mc_devsim/tests/stub_peek.py": "d13688befd9b0d6a65175fe0f685f5e99d2bfa2d1b6c5b6236a1fa70c6fa2210",
+  "mc_devsim/tests/stub_refuse.py": "b4ee609788f08d72b0ce4d28473160c6d1d867bd708bc419c441a39d3d96fab8",
+  "mc_devsim/tests/stub_wrong.py": "8aed908e8940db10b06868fe6b06527496cbe39d31984389c04d8d8ddb10b375",
+  "mc_devsim/tests/test_benchmark.py": "e9c54a5aa8144fbbb51fe8a6f9cd2869ad485a3f8fc40988b29d7798cd6ef4e9",
+  "mc_devsim/tests/test_evaluate.py": "e7b0c60868e7223b0f50c9f7df6453b3897757992d93aa57e140d3e20e424900",
+  "mc_devsim/tests/test_generate.py": "a8a3f4d89df026f969af93ed1e5530b86af5dd2a673f4d3687d6f08d1103e5ce",
+  "mc_devsim/tests/test_joint.py": "f9c4f322f3c5a912262ee41a83c5bfde9f57f63d5689c82c4dcd021ab03d0b74",
+  "mc_devsim/tests/test_mstar.py": "78579126a776440d80ab8b80eca87e5f9160f0203fca8fc94a78ef26acba85e3",
+  "mc_devsim/tests/test_oracle.py": "0ac37c920d5be1dd29be684cc6cb6cd2c3e91fb9fbf4eb359742942cc9a2d2f4",
+  "evidence/w2/oracle_summary.json": "6feda1f8d399360532afb6d66e70576269862b5083f621e0d95ea138934f0716",
+  "evidence/w2/real_profile_oracle.json": "43840b6a812a192729b51c9d09add1a093d733f2ba6aa327ed1714a4c638e13f",
+  "evidence/w2/joint_selfcheck.json": "5d54ca6b58586b1cf782cf800e330715125e42685ae929b58d339e5dc15c2763",
+  "evidence/w2/open_baseline_prev_core.json": "9359b12fff79fc82badfb3952935d15c48e30f4d3ed2d395cf73342d152c7c52",
+  "evidence/w2/screening_open.json": "2b56e9cf496d44d543b16b0b75eb678bf7061295654254801abb237d86ea215d",
+  "evidence/w2/screening_passfail_proposal.md": "7ba5f1392820ce56db9227548d58be92d021c50bd2c4f9a00316c4d018c69c65",
+  "evidence/w2/kit_history.json": "c93dde376eb70f0bc49cbe207ef5db03e62386eeb9da17b8e95d3f4b9ce707dd",
+  "evidence/w2/questions.md": "0d8a8c001249f5d7a7b4c102583e40aaec92a08ee6fbba444eda8e04ab66f3b6",
+  "evidence/w2/self_review.md": "86285f321081b6dbf2f1862c43e63eb2f9ced653c1802f4ce0d24c560d646bbf",
+  "evidence/w2/deferred.md": "f676c97241b3719fe3a7e965496205a0fdceb686b8009a8e7a9d9e2077cae5c2",
+  "protocol/freeze/eval_kit.json": "ea2121990e4d168506e103d8207ba233a1eae09677ac6d36e29ce0f66b89ca4e",
+  "protocol/freeze/screening_kit.json": "b453f78e85470bf1ef063d0bf27934fe6141b45d1b78c581b7f9373e670cbf47",
+  "data/devset/MANIFEST.json": "3a4e460c8985798325190a3230caee74dea13d787e75e93cf02f525634436bb5"
+ }
+}

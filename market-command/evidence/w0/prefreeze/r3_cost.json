@@ -1,0 +1,740 @@
+{
+ "tool": "evidence/w0/prefreeze/r3_cost.py",
+ "method": "(код продукта не меняется и не перезапускается, читаются только файлы):\n1. Порядок выполнения измерений — из записей ядра: допущения вердикта «измерение <id>: ...» идут в порядке\n   выполнения (mc_core/engine.py, _verdict); сверяется с метками as_of расчётов исхода.\n2. Для каждого префикса выполненных измерений состояние вопроса пересчитывается правилами самого ядра\n   (mc_core.rules: C, M*, информативность, K по D8) по исходам, которые ядро записало, и следствиям гипотез из\n   выхода ядра. Состояния: R1 (C пусто), resolved (один класс ответа), attainable (M* не пуст), unattainable\n   (C не пусто, классов больше одного, M* пуст — R7, если бы остановка была разрешена).\n3. Момент недостижимости — первый префикс в состоянии unattainable. Измерения после него — «после недостижимости».\n   Недостижимость поглощающая (из неё возможен только переход в R1); это проверяется, а не предполагается.\n4. Независимая сверка тех же состояний и K — реализацией оценщика W2 (mc_devsim.mstar.derive, режим spec) на\n   документе выхода, в котором невыполненные на этом шаге измерения возвращены в статус candidate.\n5. Принуждение контрактом: для каждого измерения после недостижимости проверяется, что оно входило в K (R3:\n   K не пусто — остановка запрещена). Дополнительно валидатор контрактов 0.3.2 запускается на документе,\n   обрезанном в момент недостижимости: код E_STOP по stop_condition означает, что остановка там запрещена.\n6. Базовая стратегия «самое дешёвое первым» — как у оценщика (mc_devsim.oracle.cheapest_first); её шаги\n   пересчитываются тем же способом (п. 2) на тех же следствиях гипотез, чтобы разделить её расход так же.",
+ "set": "/tmp/w0pf/work/large_set",
+ "outputs": "/tmp/w0pf/work/large_outputs",
+ "hash_check_against_recorded": {
+  "inputs_sha256": {
+   "recorded": "c4e5cc68af655dd1b048c2b099e57a9cab8e573cbdf24600cfa4c9e69ceff7a9",
+   "now": "c4e5cc68af655dd1b048c2b099e57a9cab8e573cbdf24600cfa4c9e69ceff7a9",
+   "equal": true
+  },
+  "truth_sha256": {
+   "recorded": "f27bf1460b907f0285df06af6f7c7ea1bcef93c37dd281944b99b189c9f13531",
+   "now": "f27bf1460b907f0285df06af6f7c7ea1bcef93c37dd281944b99b189c9f13531",
+   "equal": true
+  },
+  "core_outputs_sha256": {
+   "recorded": "4d129f46caeb86d69d038f787a99ee51163a6a4ac36b55c99f4ca817d4c01692",
+   "now": "4d129f46caeb86d69d038f787a99ee51163a6a4ac36b55c99f4ca817d4c01692",
+   "equal": true
+  }
+ },
+ "evaluator_report_equal_to_recorded": true,
+ "scenarios": 3000,
+ "order_from_assumptions_matches_calc_as_of": {
+  "numerator": 3000,
+  "denominator": 3000,
+  "upper_95": 1.0
+ },
+ "prefix_states_checked": 9101,
+ "core_rules_vs_w2_mstar_disagreements": 0,
+ "disagreements": [],
+ "r3": {
+  "scenarios_with_measurements_after_unattainable": 0,
+  "measurements_after_unattainable": 0,
+  "cost_after_unattainable_total": 0,
+  "cost_after_unattainable_mean_over_all_scenarios": 0.0,
+  "cost_after_unattainable_mean_over_affected": null,
+  "all_after_measurements_in_K": true,
+  "all_after_measurements_informative_D7": true,
+  "after_measurements_that_are_proxy": 0,
+  "outcome_of_affected": {},
+  "alarms_reached_only_after_unattainable": {},
+  "validator_E_STOP_on_cut_at_unattainable": {},
+  "validator_codes_on_cut_documents": {},
+  "scenarios_final_unattainable": 311,
+  "scenarios_unattainable_at_some_point": 311,
+  "unattainable_before_any_measurement": 0,
+  "by_k_star_and_executed": {}
+ },
+ "checks": {
+  "scenarios_with_check_measurements": 237,
+  "check_measurements": 237,
+  "cost_total": 1896.0,
+  "alarms_reached_in_check_phase": {
+   "correct_alarm": 226
+  },
+  "baseline_status_where_core_alarm_came_from_check": {
+   "resolved_within_limits|answer_correct=False": 100,
+   "resolved_within_limits|answer_correct=True": 126
+  }
+ },
+ "validator_on_cut_before_measurement": {
+  "check|E_STOP=False": 237,
+  "proxy_while_attainable|E_STOP=True": 300
+ },
+ "rest_component_scenarios": [
+  {
+   "scenario": "dev_20261128_01689",
+   "stratum": "in_family",
+   "sub": "with_down",
+   "noise": 2,
+   "core_order": [
+    "msr_retail_price",
+    "msr_upstream_cost",
+    "msr_margin_share"
+   ],
+   "core_phases": [
+    "discriminate_while_attainable",
+    "discriminate_while_attainable",
+    "discriminate_while_attainable"
+   ],
+   "baseline_executed": [
+    "msr_retail_price",
+    "msr_upstream_cost",
+    "msr_sales_volume"
+   ],
+   "core_cost": 10.0,
+   "baseline_cost": 7.0,
+   "class": "unnecessary_refusal",
+   "baseline_status": "refusal"
+  }
+ ],
+ "groups": {
+  "all": {
+   "scenarios": 3000,
+   "core_cost": 16923,
+   "baseline_cost": 14424,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 14427,
+   "proxy_while_attainable": 600,
+   "check": 1896,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 226,
+   "checks_n": 237,
+   "core_more_expensive": 538,
+   "core_cheaper": 0,
+   "equal_cost": 2462,
+   "core_more_expensive_if_stop_at_unattainable": 538,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 5.641,
+   "mean_baseline_cost": 4.808,
+   "difference_total": 2499.0,
+   "difference_mean": 0.833,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 1896.0,
+    "proxy_core_only": 600.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 3.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 5.641,
+    "stop_at_unattainable_and_no_checks": 5.009,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 538,
+    "denominator": 3000,
+    "upper_95": 0.19125097404789632
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 3000,
+    "upper_95": 0.0009980790119965871
+   }
+  },
+  "noise=0": {
+   "scenarios": 1198,
+   "core_cost": 6659,
+   "baseline_cost": 5667,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 5667,
+   "proxy_while_attainable": 240,
+   "check": 752,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 87,
+   "checks_n": 94,
+   "core_more_expensive": 214,
+   "core_cheaper": 0,
+   "equal_cost": 984,
+   "core_more_expensive_if_stop_at_unattainable": 214,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 5.558430717863105,
+   "mean_baseline_cost": 4.730383973288815,
+   "difference_total": 992.0,
+   "difference_mean": 0.8280467445742905,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 752.0,
+    "proxy_core_only": 240.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 5.558430717863105,
+    "stop_at_unattainable_and_no_checks": 4.930717863105175,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 214,
+    "denominator": 1198,
+    "upper_95": 0.1978315646199515
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 1198,
+    "upper_95": 0.0024974873228514904
+   }
+  },
+  "noise=1": {
+   "scenarios": 901,
+   "core_cost": 5163,
+   "baseline_cost": 4471,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 4471,
+   "proxy_while_attainable": 180,
+   "check": 512,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 61,
+   "checks_n": 64,
+   "core_more_expensive": 154,
+   "core_cheaper": 0,
+   "equal_cost": 747,
+   "core_more_expensive_if_stop_at_unattainable": 154,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 5.730299667036626,
+   "mean_baseline_cost": 4.962264150943396,
+   "difference_total": 692.0,
+   "difference_mean": 0.7680355160932297,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 512.0,
+    "proxy_core_only": 180.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 5.730299667036626,
+    "stop_at_unattainable_and_no_checks": 5.16204217536071,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 154,
+    "denominator": 901,
+    "upper_95": 0.19289679290752335
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 901,
+    "upper_95": 0.0033193757356539838
+   }
+  },
+  "noise=2": {
+   "scenarios": 901,
+   "core_cost": 5101,
+   "baseline_cost": 4286,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 4289,
+   "proxy_while_attainable": 180,
+   "check": 632,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 78,
+   "checks_n": 79,
+   "core_more_expensive": 170,
+   "core_cheaper": 0,
+   "equal_cost": 731,
+   "core_more_expensive_if_stop_at_unattainable": 170,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 5.661487236403995,
+   "mean_baseline_cost": 4.756936736958934,
+   "difference_total": 815.0,
+   "difference_mean": 0.904550499445061,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 632.0,
+    "proxy_core_only": 180.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 3.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 5.661487236403995,
+    "stop_at_unattainable_and_no_checks": 4.960044395116538,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 170,
+    "denominator": 901,
+    "upper_95": 0.2114200681438265
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 901,
+    "upper_95": 0.0033193757356539838
+   }
+  },
+  "stratum=contradiction": {
+   "scenarios": 450,
+   "core_cost": 5454,
+   "baseline_cost": 3646,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 3646,
+   "proxy_while_attainable": 0,
+   "check": 1808,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 226,
+   "checks_n": 226,
+   "core_more_expensive": 226,
+   "core_cheaper": 0,
+   "equal_cost": 224,
+   "core_more_expensive_if_stop_at_unattainable": 226,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 12.12,
+   "mean_baseline_cost": 8.102222222222222,
+   "difference_total": 1808.0,
+   "difference_mean": 4.017777777777778,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 1808.0,
+    "proxy_core_only": 0.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 12.12,
+    "stop_at_unattainable_and_no_checks": 8.102222222222222,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 226,
+    "denominator": 450,
+    "upper_95": 0.5420066138462944
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 450,
+    "upper_95": 0.0066350728790386055
+   }
+  },
+  "stratum=contradiction|sub=planted": {
+   "scenarios": 450,
+   "core_cost": 5454,
+   "baseline_cost": 3646,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 3646,
+   "proxy_while_attainable": 0,
+   "check": 1808,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 226,
+   "checks_n": 226,
+   "core_more_expensive": 226,
+   "core_cheaper": 0,
+   "equal_cost": 224,
+   "core_more_expensive_if_stop_at_unattainable": 226,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 12.12,
+   "mean_baseline_cost": 8.102222222222222,
+   "difference_total": 1808.0,
+   "difference_mean": 4.017777777777778,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 1808.0,
+    "proxy_core_only": 0.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 12.12,
+    "stop_at_unattainable_and_no_checks": 8.102222222222222,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 226,
+    "denominator": 450,
+    "upper_95": 0.5420066138462944
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 450,
+    "upper_95": 0.0066350728790386055
+   }
+  },
+  "stratum=in_family": {
+   "scenarios": 2100,
+   "core_cost": 9297,
+   "baseline_cost": 8606,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 8609,
+   "proxy_while_attainable": 600,
+   "check": 88,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 0,
+   "checks_n": 11,
+   "core_more_expensive": 312,
+   "core_cheaper": 0,
+   "equal_cost": 1788,
+   "core_more_expensive_if_stop_at_unattainable": 312,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 4.427142857142857,
+   "mean_baseline_cost": 4.0980952380952385,
+   "difference_total": 691.0,
+   "difference_mean": 0.32904761904761903,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 88.0,
+    "proxy_core_only": 600.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 3.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 4.427142857142857,
+    "stop_at_unattainable_and_no_checks": 4.385238095238095,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 312,
+    "denominator": 2100,
+    "upper_95": 0.161938710960033
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 2100,
+    "upper_95": 0.001425522154535204
+   }
+  },
+  "stratum=in_family|sub=none": {
+   "scenarios": 300,
+   "core_cost": 1421,
+   "baseline_cost": 1389,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 1389,
+   "proxy_while_attainable": 0,
+   "check": 32,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 0,
+   "checks_n": 4,
+   "core_more_expensive": 4,
+   "core_cheaper": 0,
+   "equal_cost": 296,
+   "core_more_expensive_if_stop_at_unattainable": 4,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 4.736666666666666,
+   "mean_baseline_cost": 4.63,
+   "difference_total": 32.0,
+   "difference_mean": 0.10666666666666667,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 32.0,
+    "proxy_core_only": 0.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 4.736666666666666,
+    "stop_at_unattainable_and_no_checks": 4.63,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 4,
+    "denominator": 300,
+    "upper_95": 0.030250395419738188
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 300,
+    "upper_95": 0.009936081944457713
+   }
+  },
+  "stratum=in_family|sub=real_profile": {
+   "scenarios": 300,
+   "core_cost": 600,
+   "baseline_cost": 0,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 0,
+   "proxy_while_attainable": 600,
+   "check": 0,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 0,
+   "checks_n": 0,
+   "core_more_expensive": 300,
+   "core_cheaper": 0,
+   "equal_cost": 0,
+   "core_more_expensive_if_stop_at_unattainable": 300,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 2.0,
+   "mean_baseline_cost": 0.0,
+   "difference_total": 600.0,
+   "difference_mean": 2.0,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 0.0,
+    "proxy_core_only": 600.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 2.0,
+    "stop_at_unattainable_and_no_checks": 2.0,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 300,
+    "denominator": 300,
+    "upper_95": 1.0
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 300,
+    "upper_95": 0.009936081944457713
+   }
+  },
+  "stratum=in_family|sub=up_only": {
+   "scenarios": 600,
+   "core_cost": 2952,
+   "baseline_cost": 2928,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 2928,
+   "proxy_while_attainable": 0,
+   "check": 24,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 0,
+   "checks_n": 3,
+   "core_more_expensive": 3,
+   "core_cheaper": 0,
+   "equal_cost": 597,
+   "core_more_expensive_if_stop_at_unattainable": 3,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 4.92,
+   "mean_baseline_cost": 4.88,
+   "difference_total": 24.0,
+   "difference_mean": 0.04,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 24.0,
+    "proxy_core_only": 0.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 4.92,
+    "stop_at_unattainable_and_no_checks": 4.88,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 3,
+    "denominator": 600,
+    "upper_95": 0.012871648947422926
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 600,
+    "upper_95": 0.004980443380361349
+   }
+  },
+  "stratum=in_family|sub=with_down": {
+   "scenarios": 900,
+   "core_cost": 4324,
+   "baseline_cost": 4289,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 4292,
+   "proxy_while_attainable": 0,
+   "check": 32,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 0,
+   "checks_n": 4,
+   "core_more_expensive": 5,
+   "core_cheaper": 0,
+   "equal_cost": 895,
+   "core_more_expensive_if_stop_at_unattainable": 5,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 4.804444444444444,
+   "mean_baseline_cost": 4.765555555555555,
+   "difference_total": 35.0,
+   "difference_mean": 0.03888888888888889,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 32.0,
+    "proxy_core_only": 0.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 3.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 4.804444444444444,
+    "stop_at_unattainable_and_no_checks": 4.768888888888889,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 5,
+    "denominator": 900,
+    "upper_95": 0.011645402208880787
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 900,
+    "upper_95": 0.003323057796077338
+   }
+  },
+  "stratum=out_of_model": {
+   "scenarios": 450,
+   "core_cost": 2172,
+   "baseline_cost": 2172,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 2172,
+   "proxy_while_attainable": 0,
+   "check": 0,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 0,
+   "checks_n": 0,
+   "core_more_expensive": 0,
+   "core_cheaper": 0,
+   "equal_cost": 450,
+   "core_more_expensive_if_stop_at_unattainable": 0,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 4.826666666666667,
+   "mean_baseline_cost": 4.826666666666667,
+   "difference_total": 0.0,
+   "difference_mean": 0.0,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 0.0,
+    "proxy_core_only": 0.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 4.826666666666667,
+    "stop_at_unattainable_and_no_checks": 4.826666666666667,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 0,
+    "denominator": 450,
+    "upper_95": 0.0066350728790386055
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 450,
+    "upper_95": 0.0066350728790386055
+   }
+  },
+  "stratum=out_of_model|sub=out_of_range": {
+   "scenarios": 225,
+   "core_cost": 1114,
+   "baseline_cost": 1114,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 1114,
+   "proxy_while_attainable": 0,
+   "check": 0,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 0,
+   "checks_n": 0,
+   "core_more_expensive": 0,
+   "core_cheaper": 0,
+   "equal_cost": 225,
+   "core_more_expensive_if_stop_at_unattainable": 0,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 4.9511111111111115,
+   "mean_baseline_cost": 4.9511111111111115,
+   "difference_total": 0.0,
+   "difference_mean": 0.0,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 0.0,
+    "proxy_core_only": 0.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 4.9511111111111115,
+    "stop_at_unattainable_and_no_checks": 4.9511111111111115,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 0,
+    "denominator": 225,
+    "upper_95": 0.013226121565967058
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 225,
+    "upper_95": 0.013226121565967058
+   }
+  },
+  "stratum=out_of_model|sub=params_out_of_range": {
+   "scenarios": 225,
+   "core_cost": 1058,
+   "baseline_cost": 1058,
+   "baseline_after_unattainable": 0,
+   "discriminate_while_attainable": 1058,
+   "proxy_while_attainable": 0,
+   "check": 0,
+   "after_unattainable": 0,
+   "scenarios_with_after_unattainable": 0,
+   "measurements_after_unattainable": 0,
+   "r1_reached_after_unattainable": 0,
+   "r1_reached_in_check": 0,
+   "checks_n": 0,
+   "core_more_expensive": 0,
+   "core_cheaper": 0,
+   "equal_cost": 225,
+   "core_more_expensive_if_stop_at_unattainable": 0,
+   "core_cheaper_if_stop_at_unattainable": 0,
+   "mean_core_cost": 4.702222222222222,
+   "mean_baseline_cost": 4.702222222222222,
+   "difference_total": 0.0,
+   "difference_mean": 0.0,
+   "decomposition_of_difference_total": {
+    "after_unattainable_core_minus_baseline": 0.0,
+    "check_phase_core_only": 0.0,
+    "proxy_core_only": 0.0,
+    "rest_discriminate_while_attainable_core_minus_baseline": 0.0
+   },
+   "counterfactual_mean_core_cost": {
+    "stop_at_unattainable": 4.702222222222222,
+    "stop_at_unattainable_and_no_checks": 4.702222222222222,
+    "note": "арифметика по записанным исходам, ядро не перезапускалось; обе отсечки — хвост последовательности, поэтому предыдущие шаги не меняются. Цена: тревоги, полученные после отсечки, были бы потеряны (r1_reached_after_unattainable, r1_reached_in_check)"
+   },
+   "after_unattainable_mean_per_scenario": 0.0,
+   "share_core_more_expensive": {
+    "numerator": 0,
+    "denominator": 225,
+    "upper_95": 0.013226121565967058
+   },
+   "share_core_cheaper": {
+    "numerator": 0,
+    "denominator": 225,
+    "upper_95": 0.013226121565967058
+   }
+  }
+ }
+}

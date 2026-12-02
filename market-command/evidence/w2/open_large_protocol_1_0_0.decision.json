@@ -1,0 +1,180 @@
+{
+  "label": "открытый большой набор (3000), ядро 0.4.0 до заморозки — НЕ финальный итог; проверка скрипта решения на открытых данных",
+  "decider": "mc_devsim.decide",
+  "protocol": {
+    "file": "protocol/passfail.json",
+    "sha256": "ed30a3f0036110404e5e8ec7cba0ed95090598955d82a84eb4cfe2aa82e9d636",
+    "version": "1.0.0",
+    "status": "final-candidate"
+  },
+  "report": {
+    "file": "open_large_protocol_1_0_0.json",
+    "sha256": "c4c6b1eee3e8ca26d3bf95d4a1023c4a3c69e412548d26c30ef48b3d4312d75b",
+    "evaluator_version": "eval-1.0.0",
+    "scenario_count": null,
+    "inputs_sha256": null,
+    "truth_sha256": null,
+    "outputs_sha256": null,
+    "input_check": null
+  },
+  "decision_rule": "Итог PASS только если выполнены все критерии. Для общего заявления поправка на множественность не нужна: если нарушено хотя бы одно условие, вероятность PASS ≤ 5% (core_cost — детерминированное сравнение, в это правило не входит). Общая мощность правила «все критерии» сообщается отдельно (W7 P13).",
+  "decision_report": "report_strict",
+  "criteria": [
+    {
+      "id": "core_valid_outputs",
+      "kind": "mandatory",
+      "path": "report_strict.overall.counts",
+      "threshold": 0,
+      "values": [
+        {
+          "path": "report_strict.overall.counts",
+          "summed_keys": [
+            "core_failure",
+            "no_verdict",
+            "case_mismatch"
+          ],
+          "value": 0
+        }
+      ],
+      "value": 0,
+      "comparison": "0 <= 0",
+      "result": "PASS"
+    },
+    {
+      "id": "core_hypothesis_model",
+      "kind": "mandatory",
+      "path": null,
+      "result": "FAIL",
+      "reason": "в протоколе нет пути к значению: критерий не оценивается"
+    },
+    {
+      "id": "core_in_family_wrong",
+      "kind": "statistical",
+      "path": "report_strict[\"stratum=in_family\"].wrong_among_determinate.upper_95",
+      "threshold": 0.01,
+      "values": [
+        {
+          "path": "report_strict[\"stratum=in_family\"].wrong_among_determinate.upper_95",
+          "value": 0.041315658706909494,
+          "numerator": 0,
+          "denominator": 71
+        }
+      ],
+      "value": 0.041315658706909494,
+      "comparison": "0.041315658706909494 <= 0.01",
+      "result": "FAIL"
+    },
+    {
+      "id": "core_in_family_false_alarm",
+      "kind": "statistical",
+      "path": "report_strict[\"stratum=in_family\"].false_alarm_among_all.upper_95",
+      "threshold": 0.01,
+      "values": [
+        {
+          "path": "report_strict[\"stratum=in_family\"].false_alarm_among_all.upper_95",
+          "value": 0.001425522154535204,
+          "numerator": 0,
+          "denominator": 2100
+        }
+      ],
+      "value": 0.001425522154535204,
+      "comparison": "0.001425522154535204 <= 0.01",
+      "result": "PASS"
+    },
+    {
+      "id": "core_out_of_family_missed_alarm",
+      "kind": "statistical",
+      "path": "report_strict[\"stratum=out_of_model\"].missed_alarm_among_determinate.upper_95",
+      "threshold": 0.1,
+      "values": [
+        {
+          "path": "report_strict[\"stratum=out_of_model\"].missed_alarm_among_determinate.upper_95",
+          "value": 0.23840419038085267,
+          "numerator": 0,
+          "denominator": 11
+        }
+      ],
+      "value": 0.23840419038085267,
+      "comparison": "0.23840419038085267 <= 0.1",
+      "result": "FAIL"
+    },
+    {
+      "id": "core_coverage_of_resolvable",
+      "kind": "statistical",
+      "path": "report_strict[\"stratum=in_family|noise=0\"].not_correct_among_resolvable.upper_95",
+      "threshold": 0.1,
+      "values": [
+        {
+          "path": "report_strict[\"stratum=in_family|noise=0\"].not_correct_among_resolvable.upper_95",
+          "value": 0.07777471100513794,
+          "numerator": 0,
+          "denominator": 37
+        }
+      ],
+      "value": 0.07777471100513794,
+      "comparison": "0.07777471100513794 <= 0.1",
+      "result": "PASS"
+    },
+    {
+      "id": "core_cost",
+      "kind": "deterministic",
+      "path": "report_strict.overall.paired_cost_difference.mean",
+      "threshold": 0,
+      "values": [
+        {
+          "path": "report_strict.overall.paired_cost_difference.mean",
+          "value": 0.833
+        }
+      ],
+      "value": 0.833,
+      "comparison": "0.833 <= 0",
+      "result": "FAIL"
+    }
+  ],
+  "overall_evaluator_criteria": "FAIL",
+  "failed": [
+    "core_hypothesis_model",
+    "core_in_family_wrong",
+    "core_out_of_family_missed_alarm",
+    "core_cost"
+  ],
+  "criteria_outside_report": [
+    {
+      "id": "proof_engine_planted_defects",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "blindspot_guarantee_exact",
+      "measured_by": "W7, отдельной реализацией",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "blindspot_protocol_violation_detected",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "no_future_data",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "reproducible",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "traceable",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "isolated",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    }
+  ],
+  "overall_protocol": "FAIL",
+  "warning": "набор не сверен с манифестом (--expect не задан): для финальной оценки это обязательно"
+}

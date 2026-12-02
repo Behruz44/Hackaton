@@ -1,0 +1,152 @@
+{
+  "history": [
+    {
+      "commitment": "191beb66137d88fa2781991f36f24f24a2f7107aed089fda1dd73c6a22ffe09f",
+      "kit_version": "hidden-0.1.0",
+      "created": "2026-11-20",
+      "model": "mc_model.declared 0.1.0",
+      "families": 2,
+      "status": "замещён",
+      "replaced": "2026-11-20",
+      "reason": "объявленная модель изменилась (0.2.0, нулевая гипотеза hyp_none); пробная оценка показала, что два скрытых семейства почти не проверяют способность заметить мир вне модели (0 тревог model_rejected из 400). Прежний комплект и пилот сохранены в закрытом каталоге W2 без изменений, для финала не используются."
+    },
+    {
+      "commitment": "19f9e07169c318b467b84d70d1b7de9d21857026e3c1c15b83fcbf56aba89033",
+      "kit_version": "hidden-0.2.0",
+      "created": "2026-11-20",
+      "model": "mc_model.declared 0.2.0",
+      "families": 5,
+      "status": "замещён",
+      "sealed_paths": [
+        "generator",
+        "families",
+        "salt.txt"
+      ],
+      "command": "python scripts/seal.py commit-sealed eval_kit --private-out <закрытый каталог>/eval_kit.private.json --base <закрытый каталог> generator families salt.txt",
+      "dependency": "генератор использует mc_model, mc_contracts и mc_devsim.oracle из репозитория (ветка W2, devsim-0.2.0); при раскрытии нужен тот же код",
+      "independence_note": "семейства выбраны после того, как W2 видел пилот прежнего комплекта и открытые прогоны ядра; влияние на выбор раскрыто в закрытом описании и будет видно при раскрытии",
+      "replaced": "2026-11-25",
+      "reason": "модель изменилась (0.3.0: шоки обоих знаков, 27 гипотез, область valid()); механизм-основа скрытых миров брался из восьми гипотез модели 0.2.0. Комплект и пилот сохранены в закрытом каталоге W2, для финала не используются."
+    },
+    {
+      "commitment": "1b03da9eee967c4ebc0081c3e05928af9aaa12bb64e39f937fdee12761a333ee",
+      "kit_version": "hidden-0.3.0",
+      "created": "2026-11-25",
+      "model": "mc_model.declared 0.3.0",
+      "families": 5,
+      "status": "замещён",
+      "sealed_paths": [
+        "generator",
+        "families",
+        "salt.txt"
+      ],
+      "command": "python scripts/seal.py commit-sealed eval_kit --private-out <закрытый каталог>/eval_kit.private.json --base <закрытый каталог> generator families salt.txt",
+      "dependency": "генератор использует mc_model, mc_contracts и mc_devsim.oracle (включая mc_devsim/implied_table.json) из репозитория, ветка W2 devsim-0.3.0; при раскрытии нужен тот же код",
+      "independence_note": "пересмотр сделан после двух пилотов на ядре; состав семейств сохранён по типам нарушения; влияние раскрыто в закрытом описании",
+      "replaced": "2026-11-26",
+      "reason": "контракты 0.3.0: оракул открытой части, от которого зависят поля истины закрытого генератора, теперь согласует гипотезы по совместным множествам исходов (devsim-0.4.0). Семейства и генерация миров не менялись."
+    },
+    {
+      "commitment": "f4daa2af6e3d83245bdd4d1d0b381efb6e2aa8b589545a3f9639b0f68d27b150",
+      "kit_version": "hidden-0.4.0",
+      "created": "2026-11-26",
+      "model": "mc_model.declared 0.3.0; контракты 0.3.0",
+      "families": 5,
+      "status": "действует",
+      "sealed_paths": [
+        "generator",
+        "families",
+        "salt.txt"
+      ],
+      "command": "python scripts/seal.py commit-sealed eval_kit --private-out <закрытый каталог>/eval_kit.private.json --base <закрытый каталог> generator families salt.txt",
+      "dependency": "поля оракула в истине считаются mc_devsim devsim-0.4.0 (mc_devsim/joint.py, joint_table.json, oracle.py); при раскрытии нужен тот же код открытой части",
+      "run": "не запускался ни на ядре, ни на оракуле (решение владельца: закрытые сценарии не использовать для настройки; финальный прогон — после заморозки)",
+      "independence_note": "к моменту фиксации W2 видел три пилота прежних комплектов на ядре W3; раскрыто в закрытом описании"
+    }
+  ],
+  "open_aggregates_new_kit": {
+    "kit_version": "hidden-0.3.0",
+    "note": "Только по комплекту в целом; названия, типы и параметры семейств не раскрываются. Оракул объявленной модели 0.3.0, без ядра, данные без шума. Классы взаимоисключающие в порядке: тревога обнаружима, вводит в заблуждение, разрешимо верно, неразличимо.",
+    "all_measurements_public_unlimited_budget": {
+      "worlds": 7500,
+      "alarm_detectable": {
+        "numerator": 3,
+        "denominator": 7500,
+        "value": 0.0004,
+        "upper_95": 0.0010334932828136097
+      },
+      "misleading": {
+        "numerator": 401,
+        "denominator": 7500,
+        "value": 0.05346666666666667,
+        "upper_95": 0.05793641317600636
+      },
+      "resolvable_correct": {
+        "numerator": 1981,
+        "denominator": 7500,
+        "value": 0.26413333333333333,
+        "upper_95": 0.27264050165030823
+      },
+      "indistinguishable": {
+        "numerator": 5115,
+        "denominator": 7500,
+        "value": 0.682,
+        "upper_95": 0.6908583971540179
+      }
+    },
+    "scenario_availability_and_budget": {
+      "scenarios": 1000,
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 1000,
+        "value": 0.0,
+        "upper_95": 0.0029912495450952962
+      },
+      "misleading": {
+        "numerator": 4,
+        "denominator": 1000,
+        "value": 0.004,
+        "upper_95": 0.009129952563870482
+      },
+      "resolvable_correct": {
+        "numerator": 31,
+        "denominator": 1000,
+        "value": 0.031,
+        "upper_95": 0.04161007348007819
+      },
+      "indistinguishable": {
+        "numerator": 965,
+        "denominator": 1000,
+        "value": 0.965,
+        "upper_95": 0.9740239210540502
+      }
+    }
+  },
+  "final_set": "не генерировался: пороги не зафиксированы, ядро не заморожено",
+  "previous_kit_aggregates": {
+    "hidden-0.2.0 (19f9e071…, модель 0.2.0)": {
+      "all_measurements_public_unlimited_budget": {
+        "worlds": 7500,
+        "alarm_detectable": 421,
+        "misleading": 110,
+        "resolvable_correct": 2323,
+        "indistinguishable": 4646
+      },
+      "scenario_availability_and_budget": {
+        "scenarios": 1000,
+        "alarm_detectable": 14,
+        "misleading": 12,
+        "resolvable_correct": 124,
+        "indistinguishable": 850
+      }
+    }
+  },
+  "screening_kit": {
+    "commitment": "ca3fd4fdd48ed7fd3406e44aa26e54cf4edecc6f5a720c23bd9bfc788fd161a2",
+    "name": "screening_kit",
+    "created": "2026-11-26",
+    "content": "закрытый генератор миров бенчмарка скрининга переноса издержек, описание типов, соль; число типов 9 (6 нулевых, 3 альтернативных)",
+    "run": "не запускался ни на методе W9, ни на правилах B1/B2; генератор проверен только созданием 9 семейств во временном каталоге (удалены)",
+    "file": "protocol/freeze/screening_kit.json"
+  }
+}

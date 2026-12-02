@@ -1,0 +1,744 @@
+{
+ "tool": "evidence/w0/prefreeze/r3_cost.py --model-states",
+ "doc": "Полный перебор состояний вопроса объявленной модели (оба семейства, таблица совместных исходов ядра).\n\nКаждое из четырёх измерений: не выполнено; выполнено прямо с множеством исходов (одно значение или\nшумное — смежные метки, все три); выполнено как заместитель (его исход правил не меняет). Всего 8**4 состояний. Ищутся состояния, где ответ недостижим (C не\nпусто, классов больше одного, M* пуст), а невыполненное информативное по D7 измерение есть: если оно\nоткрыто и по бюджету, R3 запрещает остановку — контракт принуждает к расходу без шанса на ответ.",
+ "states": 4096,
+ "by_state": {
+  "attainable": 3128,
+  "unattainable": 380,
+  "unattainable_with_unexecuted_informative": 52,
+  "resolved": 396,
+  "R1": 192
+ },
+ "examples_forcing": [
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 15,
+   "informative_unexecuted": [
+    "msr_retail_price",
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 15,
+   "informative_unexecuted": [
+    "msr_retail_price",
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "down"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "flat"
+    ]
+   },
+   "alive": 7,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "down"
+    ],
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "down"
+    ],
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "flat",
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "flat"
+    ],
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 3,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "flat"
+    ],
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 3,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "up"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "flat"
+    ]
+   },
+   "alive": 7,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "up"
+    ],
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "up"
+    ],
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down",
+     "flat"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "down",
+     "flat"
+    ],
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 6,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "down",
+     "flat"
+    ],
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 12,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "flat",
+     "up"
+    ],
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 12,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "flat",
+     "up"
+    ],
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 6,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "down",
+     "flat",
+     "up"
+    ],
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 15,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": [
+     "down",
+     "flat",
+     "up"
+    ],
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 15,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": "proxy",
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 15,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": "unexecuted",
+    "msr_upstream_cost": "proxy",
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 15,
+   "informative_unexecuted": [
+    "msr_retail_price"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down"
+    ],
+    "msr_upstream_cost": [
+     "down"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "flat"
+    ]
+   },
+   "alive": 7,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down"
+    ],
+    "msr_upstream_cost": [
+     "down"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down"
+    ],
+    "msr_upstream_cost": [
+     "down"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "flat",
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down"
+    ],
+    "msr_upstream_cost": [
+     "down",
+     "flat"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down"
+    ],
+    "msr_upstream_cost": [
+     "down",
+     "flat",
+     "up"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down"
+    ],
+    "msr_upstream_cost": "proxy",
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "flat"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 6,
+   "informative_unexecuted": [
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "flat"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down",
+     "flat"
+    ]
+   },
+   "alive": 6,
+   "informative_unexecuted": [
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "flat"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 6,
+   "informative_unexecuted": [
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "flat"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "flat",
+     "up"
+    ]
+   },
+   "alive": 6,
+   "informative_unexecuted": [
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "up"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "up"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "up"
+    ],
+    "msr_upstream_cost": [
+     "up"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "up"
+    ],
+    "msr_upstream_cost": [
+     "up"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "flat"
+    ]
+   },
+   "alive": 7,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "up"
+    ],
+    "msr_upstream_cost": [
+     "up"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "down",
+     "flat"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "up"
+    ],
+    "msr_upstream_cost": [
+     "flat",
+     "up"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "up"
+    ],
+    "msr_upstream_cost": [
+     "down",
+     "flat",
+     "up"
+    ],
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "up"
+    ],
+    "msr_upstream_cost": "proxy",
+    "msr_sales_volume": "unexecuted",
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 9,
+   "informative_unexecuted": [
+    "msr_sales_volume"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down",
+     "flat"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "down"
+    ],
+    "msr_margin_share": [
+     "down"
+    ]
+   },
+   "alive": 10,
+   "informative_unexecuted": [
+    "msr_upstream_cost"
+   ]
+  },
+  {
+   "state": {
+    "msr_retail_price": [
+     "down",
+     "flat"
+    ],
+    "msr_upstream_cost": "unexecuted",
+    "msr_sales_volume": [
+     "up"
+    ],
+    "msr_margin_share": [
+     "up"
+    ]
+   },
+   "alive": 11,
+   "informative_unexecuted": [
+    "msr_upstream_cost"
+   ]
+  }
+ ],
+ "hypotheses": 27,
+ "families": [
+  "fam_linear_conduct",
+  "fam_ces"
+ ],
+ "joint_table_sha256": "sha256:e779c624a8eb922dfcbe06c15f3a6f559934d57f3e08dba9b11d838bbced154e"
+}

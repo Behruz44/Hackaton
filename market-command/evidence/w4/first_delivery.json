@@ -1,0 +1,218 @@
+{
+  "task": "W4, первая поставка PROOF ENGINE",
+  "status": "подготовка: спецификация правил, прототип движка, тесты и набор подложенных дефектов; не конкурсное решение",
+  "claim": "Движок выдаёт вердикт с шестью осями по утверждению со статусом unverified и формальной записью; на наборе подложенных дефектов четыре класса из семи не получили ни одной поддержки, три класса получили по 50 из 200",
+  "branch": "w4/proof-engine; первая поставка закоммичена координатором (7834663), изменения второй итерации коммитит координатор после проверки",
+  "engine": {
+    "name": "proof_engine",
+    "version": "0.1.0",
+    "rules": "mc_proof/axes.md",
+    "cli": "python -m mc_proof.run <вход.json> <выход.json> [--as-of <время UTC>]"
+  },
+  "integration": {
+    "validator_version": "0.2.3",
+    "what": "вторая итерация: слияние main с валидатором 0.2.3; правила осей и вердикта, генератор набора дефектов и выход handoffs/w4/price_rise.json не менялись",
+    "tests_failed_after_merge": [
+      {
+        "test": "mc_proof/tests/test_axes.py::test_ci2_claim_tied_to_hypotheses_is_outside_scope",
+        "cause": "тестовая передача ссылалась на гипотезу вне передачи; валидатор 0.2.1 (Q8) даёт E_REF",
+        "change": "в тестовую передачу добавлена запись гипотезы; добавлен тест отказа по E_REF"
+      },
+      {
+        "test": "mc_proof/tests/test_properties.py::test_determinate_verdicts_agree_with_independently_written_conditions",
+        "cause": "та же: часть случайных входов ссылалась на отсутствующую гипотезу",
+        "change": "запись гипотезы добавляется во вход; распределение статусов прежнее"
+      },
+      {
+        "test": "mc_proof/tests/test_engine.py::test_validator_crash_on_input_is_reported_as_input_error",
+        "cause": "тест закреплял обход аварии валидатора на NaN; валидатор 0.2.3 возвращает E_SCHEMA",
+        "change": "обход убран из mc_proof/engine.py и mc_proof/run.py; тест заменён на test_nan_and_infinity_in_input_are_rejected_as_schema_errors"
+      },
+      {
+        "test": "mc_proof/tests/test_defects.py::test_committed_evidence_is_the_current_run",
+        "cause": "исправленная clopper_pearson_upper даёт те же границы с отличием в последних знаках",
+        "change": "пересозданы evidence/w4/defects_report.json и evidence/w4/defects_records.json"
+      }
+    ],
+    "numbers_changed": "границы: 0.305467356649194 -> 0.305467356649192 (50 из 200), 0.01486703923127203 -> 0.014867039231272059 (0 из 200); счётчики случаев, пропусков и хеши случаев прежние",
+    "defect_table_changed": "нет: число случаев и пропусков по каждому классу прежнее, границы до четырёх знаков прежние",
+    "not_reread": "изменения mc_contracts/build_fixtures.py, tests/test_contracts.py, protocol/power_analysis.py и фикстур из слияния"
+  },
+  "verified": [
+    {
+      "what": "утверждение входной фикстуры получает supported_within_limits; пересчёт функцией реестра pct_change равен 25.0 (процент)",
+      "command": "python -m mc_proof.run fixtures/streams/w4.in.json handoffs/w4/price_rise.json && python -m mc_contracts.validate handoffs/w4/price_rise.json",
+      "inputs": [
+        "fixtures/streams/w4.in.json"
+      ],
+      "result": "clm_price_rise: supported_within_limits; OK"
+    },
+    {
+      "what": "то же утверждение со значением 30% получает refuted, ось formula_correctness = fail, остальные оси pass или not_applicable",
+      "command": "python -m pytest -q mc_proof/tests/test_engine.py -k 30_percent",
+      "inputs": [
+        "fixtures/streams/w4.in.json с formal.value = 30.0"
+      ],
+      "result": "1 passed"
+    },
+    {
+      "what": "каждое правило mc_proof/axes.md (41 идентификатор) есть в реализации и названо хотя бы в одном тесте; ось без правила получает not_assessed и поддержку запрещает — для каждой из шести осей",
+      "command": "python -m pytest -q mc_proof/tests/test_axes.py",
+      "inputs": [
+        "варианты fixtures/streams/w4.in.json с одной правкой на тест"
+      ],
+      "result": "77 passed"
+    },
+    {
+      "what": "два и более прочтения дают depends_on_reading; расчёт не выполняется, запись утверждения не меняется",
+      "command": "python -m pytest -q mc_proof/tests/test_readings.py",
+      "inputs": [
+        "варианты fixtures/streams/w4.in.json с claim.readings"
+      ],
+      "result": "6 passed"
+    },
+    {
+      "what": "запись вердикта, обновление утверждения, время, пропуск утверждений вне области, отказ на непригодном входе",
+      "command": "python -m pytest -q mc_proof/tests/test_engine.py mc_proof/tests/test_cli.py",
+      "inputs": [
+        "fixtures/streams/w4.in.json и его варианты"
+      ],
+      "result": "36 passed"
+    },
+    {
+      "what": "набор подложенных дефектов: 7 классов по 200 случаев и 200 неповреждённых утверждений; каждый вход и каждый выход проходят валидатор; отчёт и записи расчётов побайтно совпадают с повторным прогоном",
+      "command": "python -m mc_proof.defects_run && python -m pytest -q mc_proof/tests/test_defects.py",
+      "inputs": [
+        "генератор mc_proof.defects, зерно 20261119, synthetic=true"
+      ],
+      "result": "входов 1600, выходов 1600, нарушений валидатора 0; 26 passed, 3 xfailed"
+    },
+    {
+      "what": "определённые вердикты сверены с условиями, записанными заново по входному документу, в обе стороны",
+      "command": "python -m pytest -q mc_proof/tests/test_properties.py",
+      "inputs": [
+        "1500 детерминированных входов, строятся в тесте"
+      ],
+      "result": "1 passed; расхождений 0; поддержано 134, опровергнуто 135, отказов 959, depends_on_reading 272"
+    },
+    {
+      "what": "мутационная проверка: правка правила роняет тесты",
+      "command": "python mc_proof/tests/mutation_check.py --out evidence/w4/mutation_check.json",
+      "inputs": [
+        "список правок MUTANTS в mc_proof/tests/mutation_check.py"
+      ],
+      "result": "правок 45, убито 45, выжило 0, не применено 0"
+    },
+    {
+      "what": "выходы не зависят от PYTHONHASHSEED",
+      "command": "PYTHONHASHSEED=0|1|12345 python -m mc_proof.run ... ; python -m mc_proof.defects_run ...; sha256sum",
+      "inputs": [
+        "fixtures/streams/w4.in.json; набор дефектов"
+      ],
+      "result": "три файла, по три прогона: хеши совпали с файлами в репозитории"
+    },
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "inputs": [
+        "весь каталог"
+      ],
+      "result": "359 passed, 3 xfailed"
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w4_2",
+      "inputs": [
+        "весь каталог"
+      ],
+      "result": "PASS: fixtures_reproducible, contracts_frozen, tests, fixtures_validate, handoffs_validate, isolation"
+    }
+  ],
+  "defects": {
+    "report": "evidence/w4/defects_report.json",
+    "bound": "односторонняя верхняя граница Клоппера–Пирсона уровня 0.95, функция реестра clopper_pearson_upper; записи расчётов — evidence/w4/defects_records.json",
+    "classes": {
+      "wrong_base_period": {
+        "cases": 200,
+        "missed_defects": 50,
+        "upper_bound_95": 0.305467356649192,
+        "upper_bound_calculation_id": "calc_w4_defects_wbp_upper"
+      },
+      "wrong_region": {
+        "cases": 200,
+        "missed_defects": 50,
+        "upper_bound_95": 0.305467356649192,
+        "upper_bound_calculation_id": "calc_w4_defects_wrg_upper"
+      },
+      "unit_mismatch": {
+        "cases": 200,
+        "missed_defects": 0,
+        "upper_bound_95": 0.014867039231272059,
+        "upper_bound_calculation_id": "calc_w4_defects_unt_upper"
+      },
+      "percent_vs_pp": {
+        "cases": 200,
+        "missed_defects": 0,
+        "upper_bound_95": 0.014867039231272059,
+        "upper_bound_calculation_id": "calc_w4_defects_ppp_upper"
+      },
+      "cherry_picked_window": {
+        "cases": 200,
+        "missed_defects": 50,
+        "upper_bound_95": 0.305467356649192,
+        "upper_bound_calculation_id": "calc_w4_defects_win_upper"
+      },
+      "stale_revision": {
+        "cases": 200,
+        "missed_defects": 0,
+        "upper_bound_95": 0.014867039231272059,
+        "upper_bound_calculation_id": "calc_w4_defects_rev_upper"
+      },
+      "unavailable_at_claim_time": {
+        "cases": 200,
+        "missed_defects": 0,
+        "upper_bound_95": 0.014867039231272059,
+        "upper_bound_calculation_id": "calc_w4_defects_pit_upper"
+      }
+    },
+    "clean": {
+      "cases": 200,
+      "supported_within_limits": 200
+    },
+    "explanation": "Пропуски — только в вариантах, где дефект записан в тексте утверждения, а структурные поля не отличаются от верного утверждения: text_names_other_base, all_obs_other_region, adjacent_weeks_presented_as_months, по 50 случаев из 50. Доля по классу следует из состава вариантов (один из четырёх)."
+  },
+  "requirements_not_met": [
+    "tasks/W4.md: «каждый класс дефектов: ни одного supported_within_limits» не выполнено для wrong_base_period, wrong_region, cherry_picked_window; тесты помечены xfail(strict) с причиной",
+    "protocol/passfail_draft.json, критерий proof_engine_planted_defects (проект порога 0.05): для тех же трёх классов граница 0.3055",
+    "tasks/COMMON.md: папка прогона сборки в evidence/ci/ не создана — каталог вне разрешённых для W4; сборка запускалась с --out",
+    "tasks/COMMON.md: /code-review ultra не выполнялась — в среде недоступна; вместо неё evidence/w4/self_review.md"
+  ],
+  "not_verified": [
+    "На реальных наблюдениях движок не запускался; для несинтетических входов определённого вердикта нет (SA-2).",
+    "Соответствие набора наблюдений тексту утверждения: товар, регион, период и базовый период не сверяются.",
+    "Ложные опровержения при наборе, не относящемся к утверждению, не измерялись.",
+    "Полнота набора: наличие более поздней ревизии вне входа.",
+    "Соответствие формальной записи тексту и разумность допуска: формализацию подтверждает человек.",
+    "Метрики кроме pct_change и difference, наборы не из двух наблюдений, сравнение с несмежной базой: только отказ.",
+    "Независимой проверки не было: код, тесты, условия сверки и список мутаций написаны одним исполнителем (задача W7).",
+    "Поведение на границе допуска при ошибке округления чисел с плавающей точкой."
+  ],
+  "documents": {
+    "self_review": "evidence/w4/self_review.md",
+    "deferred": "evidence/w4/deferred.md",
+    "questions": "evidence/w4/questions.md",
+    "mutation_check": "evidence/w4/mutation_check.json",
+    "change_request": "protocol/change_requests/2026-11-20_w4.md"
+  },
+  "artifacts_sha256": {
+    "handoffs/w4/price_rise.json": "886d25ccc78ea830838c4fc8007b43f9dd4b1950edebed18926cdce6c46ab15b",
+    "evidence/w4/defects_report.json": "513fe8b272f2ef6a0263757580cf919ef93b7377c8afd164d25905efce62ff0e",
+    "evidence/w4/defects_records.json": "62d299fe63f366a1696a5a195b5de4833ccede7b6a5708991b5aee37ce32a101",
+    "evidence/w4/mutation_check.json": "c1907bc2df04686e0d35389cccee0aadfa5e3f029a4994659eae19b85f304ad8",
+    "mc_proof/axes.md": "62d7c9b1781c4b08a63cdba7a612d8b90048a5ba24e7cfee339f66b76e519213"
+  },
+  "inputs_sha256": {
+    "fixtures/streams/w4.in.json": "9f5b2e7b19aa96535b4e7b39166c7a32fa24486f2b746b658dedc6e726cec488"
+  },
+  "independent_pass": "нет: все проверки выполнены исполнителем W4"
+}

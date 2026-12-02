@@ -1,0 +1,1776 @@
+{
+  "demo_version": "0.2.0",
+  "command": "python -m mc_demo.check",
+  "how": {
+    "static_bundle": "передачи W3, W4, W5 из handoffs/ собраны сборщиком mc_report.assemble; пакет проверен mc_contracts.validate и mc_verify.check",
+    "variants": "синтетический случай — каждое сочетание значений из его списков; реальные случаи — каждое полное окно каждой объявленной пары (вход строит mc_model.real_case.build_case). Ядро mc_core.engine.run_case запускается заново, сборщик добавляет журнал, пакет проверяют оба проверяющих; записано число вариантов и исходы, отказы перечислены поимённо",
+    "whitelist": "запросы с неизвестным параметром, значением вне списка, повтором параметра, путём, командой и JSON обязаны получить код 400; адреса вне двух маршрутов — 404",
+    "screens": "каждый экран на двух языках, каждое одиночное изменение синтетического случая, три окна каждой реальной пары, несколько товаров и блоки «откуда» записей индекса: фрагмент разбирается заново, для каждого числа по идентификатору источника находится значение в пакете, в передаче W1, в плоском файле или в JSON-файле (все читаются с диска независимо от сервера) и сравнивается с показанным; цифра вне размеченного числа, неизвестный код и неизвестная дата — нарушение",
+    "page": "полная страница для каждого экрана и языка: поиск внешних адресов и внешних ресурсов по всему тексту, включая стили и сценарий (разрешён только url(/static/fonts/<имя>.woff2) — шрифт с этого же сервера); та же сверка чисел; наличие политики содержимого default-src 'none'",
+    "i18n": "у каждого ключа словаря есть непустая строка на каждом языке, цифр в строках нет",
+    "http": "сервер поднят на 127.0.0.1 на свободном порту; запрошены страница, экран, проверка живости; запрос вне белого списка, чужой заголовок Host и метод POST обязаны быть отклонены",
+    "offline": "отдельный запуск: unshare -n python -m mc_demo.offline — сетевое пространство только с интерфейсом lo; браузер без графической оболочки открывает страницу, меняет выбор, нажимает на число; числа сверяются в готовом дереве страницы; снимки в обеих темах на ширине 1280 и 1920, первые экраны — ещё на 1024 и 390"
+  },
+  "static_bundle": {
+    "inputs": [
+      {
+        "file": "handoffs/w3/base.json",
+        "sha256": "fb843f3afda3041b2723eddbbc44184390e680c9d0e90aa28c295ad7ea83889d"
+      },
+      {
+        "file": "handoffs/w4/price_rise.json",
+        "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+      },
+      {
+        "file": "handoffs/w5/detector_supported.json",
+        "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+      }
+    ],
+    "passed_both_checkers": true
+  },
+  "variants": {
+    "conduct": {
+      "variants_total": 960,
+      "variants_checked": 960,
+      "step": 1,
+      "passed_both_checkers": 960,
+      "failures": [],
+      "outcomes": {
+        "insufficient_evidence / budget_exhausted": 276,
+        "insufficient_evidence / noise_limited": 85,
+        "model_rejected / model_rejected": 2,
+        "non_identifiable / data_unavailable": 543,
+        "non_identifiable / non_identifiable": 2,
+        "resolved_within_limits / protocol_complete": 52
+      }
+    },
+    "real": {
+      "variants_total": 334,
+      "variants_checked": 334,
+      "step": 1,
+      "passed_both_checkers": 334,
+      "failures": [],
+      "outcomes": {
+        "insufficient_evidence / noise_limited": 55,
+        "insufficient_evidence / proxy_limited": 279
+      }
+    }
+  },
+  "whitelist": {
+    "rejected_with_400": 42,
+    "not_found_with_404": 6,
+    "unexpected": []
+  },
+  "screens": {
+    "states_checked": 139,
+    "numbers_checked": 12577,
+    "problems": [],
+    "external_addresses": [],
+    "states": [
+      {
+        "screen": "workbench",
+        "query": {
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "monitor",
+        "query": {
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 548,
+        "codes": 446,
+        "dates": 105,
+        "problems": 0
+      },
+      {
+        "screen": "monitor",
+        "query": {
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 548,
+        "codes": 446,
+        "dates": 105,
+        "problems": 0
+      },
+      {
+        "screen": "signals",
+        "query": {
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 396,
+        "codes": 979,
+        "dates": 0,
+        "problems": 0
+      },
+      {
+        "screen": "signals",
+        "query": {
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 396,
+        "codes": 979,
+        "dates": 0,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 345,
+        "dates": 101,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 345,
+        "dates": 101,
+        "problems": 0
+      },
+      {
+        "screen": "proof",
+        "query": {
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 78,
+        "codes": 775,
+        "dates": 633,
+        "problems": 0
+      },
+      {
+        "screen": "proof",
+        "query": {
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 78,
+        "codes": 775,
+        "dates": 633,
+        "problems": 0
+      },
+      {
+        "screen": "blindspot",
+        "query": {
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 85,
+        "codes": 264,
+        "dates": 38,
+        "problems": 0
+      },
+      {
+        "screen": "blindspot",
+        "query": {
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 85,
+        "codes": 264,
+        "dates": 38,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 230,
+        "dates": 27,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 230,
+        "dates": 27,
+        "problems": 0
+      },
+      {
+        "screen": "limits",
+        "query": {
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 346,
+        "codes": 769,
+        "dates": 25,
+        "problems": 0
+      },
+      {
+        "screen": "limits",
+        "query": {
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 346,
+        "codes": 769,
+        "dates": 25,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct"
+        },
+        "http": 200,
+        "numbers": 74,
+        "codes": 407,
+        "dates": 59,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 325,
+        "dates": 38,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "av.msr_upstream_cost": "requires_request"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 344,
+        "dates": 45,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "av.msr_upstream_cost": "requires_request"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 319,
+        "dates": 36,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "av.msr_sales_volume": "requires_request"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 392,
+        "dates": 47,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "av.msr_sales_volume": "requires_request"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 299,
+        "dates": 34,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "av.msr_sales_volume": "unavailable"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 368,
+        "dates": 45,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "av.msr_sales_volume": "unavailable"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 296,
+        "dates": 34,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "av.msr_margin_share": "requires_request"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 364,
+        "dates": 45,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "av.msr_margin_share": "requires_request"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 310,
+        "dates": 35,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "av.msr_margin_share": "requires_audit"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 364,
+        "dates": 45,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "av.msr_margin_share": "requires_audit"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 310,
+        "dates": 35,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "av.msr_margin_share": "unavailable"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 361,
+        "dates": 45,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "av.msr_margin_share": "unavailable"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 307,
+        "dates": 35,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "budget": "medium"
+        },
+        "http": 200,
+        "numbers": 60,
+        "codes": 381,
+        "dates": 57,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "budget": "medium"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 315,
+        "dates": 36,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "budget": "small"
+        },
+        "http": 200,
+        "numbers": 46,
+        "codes": 370,
+        "dates": 55,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "budget": "small"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 287,
+        "dates": 32,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "budget": "zero"
+        },
+        "http": 200,
+        "numbers": 32,
+        "codes": 315,
+        "dates": 53,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "budget": "zero"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 238,
+        "dates": 27,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "budget": "unlimited"
+        },
+        "http": 200,
+        "numbers": 72,
+        "codes": 403,
+        "dates": 59,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "budget": "unlimited"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 325,
+        "dates": 38,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "obs": "cost_up"
+        },
+        "http": 200,
+        "numbers": 74,
+        "codes": 408,
+        "dates": 59,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "obs": "cost_up"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 352,
+        "dates": 40,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "obs": "volume_margin_flat"
+        },
+        "http": 200,
+        "numbers": 74,
+        "codes": 418,
+        "dates": 59,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "obs": "volume_margin_flat"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 343,
+        "dates": 40,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "obs": "all_flat"
+        },
+        "http": 200,
+        "numbers": 74,
+        "codes": 413,
+        "dates": 59,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "obs": "all_flat"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 327,
+        "dates": 38,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "case": "conduct",
+          "noise": "volume_noisy"
+        },
+        "http": 200,
+        "numbers": 74,
+        "codes": 417,
+        "dates": 59,
+        "problems": 0
+      },
+      {
+        "screen": "journal",
+        "query": {
+          "case": "conduct",
+          "lang": "uz",
+          "noise": "volume_noisy"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 314,
+        "dates": 37,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "bread_flour1",
+          "t1": "2022-01"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 350,
+        "dates": 101,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "bread_flour1",
+          "t1": "2024-06"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 352,
+        "dates": 101,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "bread_flour1"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 345,
+        "dates": 101,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "flour1_wheat",
+          "t1": "2023-01"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 343,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "flour1_wheat",
+          "t1": "2024-12"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 343,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "flour1_wheat"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 343,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "flour_high_wheat",
+          "t1": "2023-01"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 343,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "flour_high_wheat",
+          "t1": "2024-12"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 343,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "flour_high_wheat"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 343,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "beef_feed",
+          "t1": "2023-01"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 331,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "beef_feed",
+          "t1": "2024-12"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 333,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "beef_feed"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 331,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "poultry_feed",
+          "t1": "2023-01"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 335,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "poultry_feed",
+          "t1": "2024-12"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 332,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "poultry_feed"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 335,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "eggs_feed",
+          "t1": "2023-01"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 342,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "eggs_feed",
+          "t1": "2024-12"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 344,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "eggs_feed"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 342,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "milk_feed",
+          "t1": "2023-01"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 342,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "milk_feed",
+          "t1": "2024-12"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 344,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "investigation",
+        "query": {
+          "pair": "milk_feed"
+        },
+        "http": 200,
+        "numbers": 58,
+        "codes": 342,
+        "dates": 89,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "inv",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "inv",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "catalog",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 168,
+        "codes": 359,
+        "dates": 84,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "catalog",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 168,
+        "codes": 362,
+        "dates": 84,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "overview",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 602,
+        "codes": 1045,
+        "dates": 167,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "overview",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 602,
+        "codes": 1045,
+        "dates": 167,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "screen",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 438,
+        "codes": 783,
+        "dates": 142,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "screen",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 438,
+        "codes": 785,
+        "dates": 142,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "claim",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 25,
+        "dates": 280,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "claim",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 25,
+        "dates": 280,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "det",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 25,
+        "dates": 140,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "det",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 25,
+        "dates": 140,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "econ",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 172,
+        "dates": 0,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "econ",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 172,
+        "dates": 0,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "case",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 11,
+        "dates": 0,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "case",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 11,
+        "dates": 0,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "demo",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 152,
+        "codes": 231,
+        "dates": 5,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "demo",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 152,
+        "codes": 231,
+        "dates": 5,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "status",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 6,
+        "codes": 54,
+        "dates": 0,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.fn": "status",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 6,
+        "codes": 54,
+        "dates": 0,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "bread_flour1"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "flour1_wheat"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 232,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "flour_high_wheat"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 232,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "beef_feed"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 232,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "poultry_feed"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 232,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "eggs_feed"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 235,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "milk_feed"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 235,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "feed_corn"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 232,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "feed_meal"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 233,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "feed_barley"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 232,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "feed_bran"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 232,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "poultry_corn"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 232,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "eggs_corn"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 235,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "beef_meal"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 233,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "milk_meal"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 236,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "milk_husk"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 236,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.pair": "butter_milk"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 234,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.len": "12",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.len": "6",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 91,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.len": "3",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 233,
+        "dates": 94,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.len": "24",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 62,
+        "codes": 235,
+        "dates": 73,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.cost": "1"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.volume": "1"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.margin": "1"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.cost": "1",
+          "w.volume": "1"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.cost": "1",
+          "w.margin": "1"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.volume": "1",
+          "w.margin": "1"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.cost": "1",
+          "w.volume": "1",
+          "w.margin": "1"
+        },
+        "http": 200,
+        "numbers": 64,
+        "codes": 232,
+        "dates": 85,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.volume": "1",
+          "w.volume0": "1200",
+          "w.volume1": "1100"
+        },
+        "http": 200,
+        "numbers": 69,
+        "codes": 224,
+        "dates": 95,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.cost": "1",
+          "w.cost0": "100",
+          "w.cost1": "150",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 56,
+        "codes": 208,
+        "dates": 83,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.volume": "1",
+          "w.margin": "1",
+          "w.volume0": "1200",
+          "w.volume1": "1100",
+          "w.margin0": "0.2",
+          "w.margin1": "0.3"
+        },
+        "http": 200,
+        "numbers": 34,
+        "codes": 92,
+        "dates": 60,
+        "problems": 0
+      },
+      {
+        "screen": "workbench",
+        "query": {
+          "w.margin": "1",
+          "w.margin0": "0.2",
+          "w.margin1": "1.5"
+        },
+        "http": 200,
+        "numbers": 0,
+        "codes": 23,
+        "dates": 58,
+        "problems": 0
+      },
+      {
+        "screen": "monitor",
+        "query": {
+          "product": "Арбуз"
+        },
+        "http": 200,
+        "numbers": 548,
+        "codes": 446,
+        "dates": 105,
+        "problems": 0
+      },
+      {
+        "screen": "monitor",
+        "query": {
+          "product": "Баклажаны"
+        },
+        "http": 200,
+        "numbers": 558,
+        "codes": 471,
+        "dates": 110,
+        "problems": 0
+      },
+      {
+        "screen": "monitor",
+        "query": {
+          "product": "Баранина"
+        },
+        "http": 200,
+        "numbers": 558,
+        "codes": 471,
+        "dates": 110,
+        "problems": 0
+      },
+      {
+        "screen": "monitor",
+        "query": {
+          "product": "Виноград"
+        },
+        "http": 200,
+        "numbers": 558,
+        "codes": 471,
+        "dates": 110,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_nonseasonal_202610_b202201_f432a924",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 53,
+        "codes": 55,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_nonseasonal_202610_b202201_f432a924",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 53,
+        "codes": 55,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_grain_flour_bread_202610_b202201_ad179999",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 17,
+        "codes": 19,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_grain_flour_bread_202610_b202201_ad179999",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 17,
+        "codes": 19,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_meat_milk_eggs_202610_b202201_53ca241a",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 13,
+        "codes": 15,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_meat_milk_eggs_202610_b202201_53ca241a",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 13,
+        "codes": 15,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_oils_sugar_202610_b202201_2f9ee873",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 11,
+        "codes": 13,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_oils_sugar_202610_b202201_2f9ee873",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 11,
+        "codes": 13,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_vegetables_fruits_202610_b202201_ecc0b23f",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 31,
+        "codes": 33,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "calc_jevons_vegetables_fruits_202610_b202201_ecc0b23f",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 31,
+        "codes": 33,
+        "dates": 2,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "obs_b686c58ab9dbd8d96bac74fc2a05adc1da4a2261_r0",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 1,
+        "codes": 7,
+        "dates": 4,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "obs_b686c58ab9dbd8d96bac74fc2a05adc1da4a2261_r0",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 1,
+        "codes": 7,
+        "dates": 4,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "obs_03e1077b4112f967fb04b23571f4c2fbb1bc0c94_r0",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 1,
+        "codes": 7,
+        "dates": 4,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "obs_03e1077b4112f967fb04b23571f4c2fbb1bc0c94_r0",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 1,
+        "codes": 7,
+        "dates": 4,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "obs_65ec3474b4bf1293ae9fcadbea719ae342a194e9_r0",
+          "lang": "ru"
+        },
+        "http": 200,
+        "numbers": 1,
+        "codes": 7,
+        "dates": 4,
+        "problems": 0
+      },
+      {
+        "screen": "origin",
+        "query": {
+          "set": "w1",
+          "id": "obs_65ec3474b4bf1293ae9fcadbea719ae342a194e9_r0",
+          "lang": "uz"
+        },
+        "http": 200,
+        "numbers": 1,
+        "codes": 7,
+        "dates": 4,
+        "problems": 0
+      }
+    ]
+  },
+  "page": {
+    "pages": 16,
+    "external_addresses": [],
+    "problems": [],
+    "banned_text": []
+  },
+  "i18n": {
+    "keys": 850,
+    "languages": [
+      "ru",
+      "uz"
+    ],
+    "incomplete_or_with_digits": [],
+    "uzbek_needs_native_proofreading": true
+  },
+  "http": {
+    "observed": {
+      "page": 200,
+      "health": 200,
+      "view": 200,
+      "view_has_check_line": true,
+      "policy_header": "default-src 'none'; frame-ancestors 'none'",
+      "outside_whitelist": 400,
+      "foreign_host": 400,
+      "post": 405,
+      "bound_address": "127.0.0.1"
+    },
+    "unexpected": []
+  },
+  "offline": {
+    "result": "NOT RUN",
+    "reason": "в этом запуске запись проверки без сети не передана"
+  },
+  "not_verified": [
+    "узбекский перевод не вычитан носителем языка",
+    "страница открывалась только в одном браузере без графической оболочки; другие браузеры, настоящий проектор и читаемость с пяти метров глазами не проверялись",
+    "содержательная правильность вердиктов на реальных ценах: проверено, что пакеты проходят оба проверяющих и что экран показывает записи без искажений; это инженерная проверка, а не подтверждение выводов",
+    "тексты пометок реальных случаев и аудита показаны дословно из файлов W0 и W1; их содержание не перепроверялось",
+    "блоки «откуда» записей индекса сверены выборочно (расчёты последнего месяца и несколько входов), не все записи",
+    "на экранах с двумя пакетами (журнал) число засчитывается, если сошлось хотя бы с одним из пакетов",
+    "доступность для программ чтения с экрана не проверялась",
+    "поведение при многих одновременных зрителях: запуски ядра выполняются по одному"
+  ],
+  "failed_checks": [],
+  "result": "PASS"
+}

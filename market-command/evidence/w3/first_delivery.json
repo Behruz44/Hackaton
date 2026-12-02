@@ -1,0 +1,353 @@
+{
+  "task": "W3, первая поставка: таблица следствий, исследовательский цикл, командный интерфейс",
+  "superseded": "запись первой поставки (объявленная модель 0.1.0, валидатор 0.2.0); значения ниже не менялись. Таблица следствий, выход example_model, испытания, скорость и хеши файлов ядра для модели 0.2.0 — в evidence/w3/third_iteration.json",
+  "status": "подготовка: прототип и его проверки; готовым конкурсным решением не является",
+  "date": "2026-11-20",
+  "core_version": "0.1.0",
+  "selection_rule": "mc_core.select_v1 (этап различения: наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных)",
+  "checked": [
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "result": "308 passed in 51.49s"
+    },
+    {
+      "what": "сборка: фикстуры, заморозка контрактов, тесты, валидация передач, изоляция",
+      "command": "python scripts/ci.py --out /tmp/ci_w3",
+      "run": "20261119T191630Z",
+      "ok": true,
+      "steps": {
+        "fixtures_reproducible": true,
+        "contracts_frozen": true,
+        "tests": true,
+        "fixtures_validate": true,
+        "handoffs_validate": true,
+        "isolation": true
+      },
+      "tests": "308 passed in 51.60s",
+      "handoff_files": 5,
+      "note": "прогон сделан до записи этого файла; после записи сборка запускалась повторно, итог в отчёте исполнителя"
+    },
+    {
+      "what": "таблица следствий пересчитана на сетке 9 точек на ось и совпала с зафиксированной",
+      "command": "python -m mc_core.signatures --freeze --evidence evidence/w3/signatures/table.json",
+      "trace": "evidence/w3/signatures/table.json",
+      "trace_sha256": "sha256:8fb51bffed765733bed64f6eefa93ecd1d55836191b43c3730e025e2febac957",
+      "frozen_table": "mc_core/signature_table.json",
+      "frozen_table_sha256": "sha256:5d0c4fb0c9a2229e15e8ab91ffabf762b10993d1e092d2ae1ccb7762d719a927"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "handoffs/w3/base.json",
+      "sha256": "sha256:73471a98d5c150d59ea993d37ff69630ec4598f2022774d5424b1fcb04ac36bf",
+      "input": "fixtures/streams/w3.in.base.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/base.json",
+      "validator_issues": [],
+      "status": "non_identifiable",
+      "stop_condition": "data_unavailable",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "non_identifiable",
+        "stop_condition": "data_unavailable"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true
+    },
+    {
+      "file": "handoffs/w3/contradiction.json",
+      "sha256": "sha256:a5167b60bc506676a45d9b7c81100f038a87a7b5f9298545e8ee027ccbd1b70d",
+      "input": "fixtures/streams/w3.in.contradiction.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/contradiction.json",
+      "validator_issues": [],
+      "status": "model_rejected",
+      "stop_condition": "model_rejected",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "model_rejected",
+        "stop_condition": "model_rejected"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true
+    },
+    {
+      "file": "handoffs/w3/noise.json",
+      "sha256": "sha256:cc99f2902a526bbaab4f9727c9fd9ea70445c1f43b594be5f771298794051034",
+      "input": "fixtures/streams/w3.in.noise.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/noise.json",
+      "validator_issues": [],
+      "status": "insufficient_evidence",
+      "stop_condition": "noise_limited",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "insufficient_evidence",
+        "stop_condition": "noise_limited"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true
+    },
+    {
+      "file": "handoffs/w3/budget.json",
+      "sha256": "sha256:bddcf2be9855444534cf5c9b7a438012ba42e5e7dc3dda40641d8c0ccdf3b01f",
+      "input": "fixtures/streams/w3.in.budget.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/budget.json",
+      "validator_issues": [],
+      "status": "insufficient_evidence",
+      "stop_condition": "budget_exhausted",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "insufficient_evidence",
+        "stop_condition": "budget_exhausted"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true
+    },
+    {
+      "file": "handoffs/w3/example_model.json",
+      "sha256": "sha256:0ebf6b6a6ce3c24df5669984a5e4093f32ce7ba91a6d8fe633e598a463f6c30d",
+      "input": "python -m mc_model.scenario --example <файл>",
+      "command": "python -m mc_core.run <вход> handoffs/w3/example_model.json",
+      "validator_issues": [],
+      "status": "resolved_within_limits",
+      "stop_condition": "protocol_complete",
+      "answer": "conduct_changed",
+      "executed_measurements": [
+        "msr_retail_price",
+        "msr_sales_volume",
+        "msr_upstream_cost"
+      ],
+      "expected": null,
+      "matches_expected": null,
+      "matches_current_engine": true
+    }
+  ],
+  "trials": {
+    "signature_table_random_points": {
+      "cases": 20000,
+      "events": 0,
+      "upper_bound": {
+        "function": "clopper_pearson_upper@0.2.0",
+        "inputs": [
+          0,
+          20000
+        ],
+        "params": {
+          "alpha": 0.05
+        },
+        "confidence": 0.95,
+        "value": 0.00014977539622301753
+      },
+      "what": "точки объявленной области, где истинный исход хотя бы одной из четырёх переменных вне множества истинной гипотезы",
+      "sampling": "равномерно по семействам, гипотезам, параметрам и шокам; зерно 20261119",
+      "command": "python -m pytest -q mc_core/tests/test_signatures.py"
+    },
+    "generated_inputs": {
+      "what": "входы, построенные через mc_model.scenario.build_input: истина внутри объявленных семейств, шум в пределах объявленной полуширины",
+      "sampling": "mc_core.tests.inputs.make_inputs(300, зерно 20261119); это собственные входы W3, не учебный набор W2",
+      "command": "python -m pytest -q mc_core/tests/test_model_inputs.py",
+      "statuses": {
+        "insufficient_evidence / budget_exhausted": 145,
+        "insufficient_evidence / noise_limited": 13,
+        "non_identifiable / data_unavailable": 95,
+        "non_identifiable / non_identifiable": 27,
+        "resolved_within_limits / protocol_complete": 20
+      },
+      "output_fails_validator": {
+        "cases": 300,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            300
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.009936081944457666
+        }
+      },
+      "model_rejected_in_family": {
+        "cases": 300,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            300
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.009936081944457666
+        }
+      },
+      "wrong_among_determinate": {
+        "cases": 20,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            20
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.13910834066826525
+        }
+      }
+    },
+    "family_addition_enumeration": {
+      "what": "добавление семейства превращает отказ в определённый ответ: число таких случаев",
+      "command": "python -m mc_core.tests.exhaustive",
+      "enumerated": "6 множеств исходов на каждое из 4 измерений x доступность открыто/по запросу x бюджет (нет, 7); fam_ces против двух объявленных семейств; стоимости по умолчанию",
+      "cases": 41472,
+      "violations": 0,
+      "transitions": {
+        "insufficient_evidence -> insufficient_evidence": 15264,
+        "insufficient_evidence -> non_identifiable": 72,
+        "model_rejected -> insufficient_evidence": 243,
+        "model_rejected -> model_rejected": 9144,
+        "model_rejected -> non_identifiable": 729,
+        "model_rejected -> resolved_within_limits": 216,
+        "non_identifiable -> insufficient_evidence": 180,
+        "non_identifiable -> non_identifiable": 6804,
+        "resolved_within_limits -> insufficient_evidence": 2152,
+        "resolved_within_limits -> non_identifiable": 1286,
+        "resolved_within_limits -> resolved_within_limits": 5382
+      }
+    }
+  },
+  "performance": {
+    "inputs": 300,
+    "repeats": 3,
+    "command": "python -m mc_core.tests.inputs <каталог входов> --n 300 && python -m mc_core.batch <каталог входов> <каталог выходов>",
+    "machine": {
+      "cpu_count": 2,
+      "load_average_at_start": [
+        1.47705078125,
+        2.01416015625,
+        2.03271484375
+      ],
+      "note": "машина общая; время по часам зависит от её загрузки в момент замера, поэтому приведены все три повтора"
+    },
+    "variants": {
+      "default": {
+        "flags": [],
+        "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+        "wall_seconds": [
+          4.987,
+          5.081,
+          5.391
+        ],
+        "mean_wall_seconds": {
+          "function": "mean@0.2.0",
+          "value": 5.153
+        },
+        "scenarios_per_second": {
+          "function": "ratio@0.2.0",
+          "inputs": [
+            300,
+            5.153
+          ],
+          "value": 58.21851348728896
+        }
+      },
+      "no_input_check": {
+        "flags": [
+          "--no-input-check"
+        ],
+        "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+        "wall_seconds": [
+          3.93,
+          3.26,
+          3.845
+        ],
+        "mean_wall_seconds": {
+          "function": "mean@0.2.0",
+          "value": 3.6783333333333332
+        },
+        "scenarios_per_second": {
+          "function": "ratio@0.2.0",
+          "inputs": [
+            300,
+            3.6783333333333332
+          ],
+          "value": 81.55867693701857
+        }
+      },
+      "no_checks": {
+        "flags": [
+          "--no-input-check",
+          "--no-self-check"
+        ],
+        "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+        "wall_seconds": [
+          0.576,
+          0.582,
+          0.579
+        ],
+        "mean_wall_seconds": {
+          "function": "mean@0.2.0",
+          "value": 0.579
+        },
+        "scenarios_per_second": {
+          "function": "ratio@0.2.0",
+          "inputs": [
+            300,
+            0.579
+          ],
+          "value": 518.1347150259068
+        }
+      }
+    }
+  },
+  "core_files_sha256": {
+    "mc_core/__init__.py": "sha256:ffa3903367da0225937194889b0c26c3368d9f3a5e69a844dab68b4faf283914",
+    "mc_core/batch.py": "sha256:d8f89f861d96e29d58df801a785c669b53c81d1e7aa028cbe3a50805252a85ce",
+    "mc_core/engine.py": "sha256:6039307afd38a51ef57c53438e56991fbbea1f3a983bbc01385aa6acee86f9d8",
+    "mc_core/files.py": "sha256:66131acaca2e81689460190e8dcc8352fcf7c75b0e76ed717f28b0e12055422e",
+    "mc_core/run.py": "sha256:16607df08f6534a9acf99cde51ea4f625b297c4f0026d0adea5d9be51672b557",
+    "mc_core/signature_table.json": "sha256:5d0c4fb0c9a2229e15e8ab91ffabf762b10993d1e092d2ae1ccb7762d719a927",
+    "mc_core/signatures.py": "sha256:78ba998f939b098b87a8c647b9884aba8c7fdee34da744a401e25d5de565b5fb",
+    "mc_core/tests/__init__.py": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_core/tests/exhaustive.py": "sha256:b9851e8a8a4bc517c534e196b47137f3f211683268629974212d34b7d0b39fa2",
+    "mc_core/tests/first_delivery.py": "sha256:7fc2ea9cf599a8ce97bbc4a0c247146c654219dcfb6ffb0d0f98c2f8da53eb31",
+    "mc_core/tests/helpers.py": "sha256:72c1af663fc4c80acd8114b131a0511fd8fc9563effadbf2b047ca7c50d153e1",
+    "mc_core/tests/inputs.py": "sha256:3d35be8680538ba90d7120f42407eac543360786429334dacd445b3bbcbbec31",
+    "mc_core/tests/test_cli.py": "sha256:a2be43ab6c3b4d9d03f7cde97ffa35f81eb91531ccfcd1f4ef76ade748c36a1f",
+    "mc_core/tests/test_engine.py": "sha256:f7e2de10324fe9de729072b8ddf516d8680ec87f6172df910e91afcafb5529c4",
+    "mc_core/tests/test_model_inputs.py": "sha256:76342316688d1b406275c7250d32251bb51ec221ccd6ce15e652e8f84a97fa48",
+    "mc_core/tests/test_properties.py": "sha256:ba2d4537c618e90c3e5712dd42fe3eb3da1db09dc3316c25c36001789aa1d02e",
+    "mc_core/tests/test_signatures.py": "sha256:f3aef1dd029e7ed058a831d44f953501589ef998f11cabe6f1bda75fe28d7afd",
+    "mc_core/tests/test_vectors.py": "sha256:0f7fb8624c62e70ae7add85ea61e29ce5ae4aa5e50c35c5c71f760ab72b59625"
+  },
+  "not_verified": [
+    "учебный набор mc_devsim/ в репозитории отсутствует: отчёт evidence/w3/dev_report.json не собран, настройка по набору W2 не проводилась",
+    "истина вне объявленных семейств: доля пропущенных тревог не измерялась (это измеряет W2); проверены только подложенные противоречия в собственных тестах",
+    "шум, внесённый не так, как объявлено (больше полуширины или в уровни t0 и t1 по отдельности), не проверялся",
+    "глобальность крайних значений в таблице следствий не доказана: сетка, локальный поиск, случайные точки и углы области",
+    "свойство «добавление семейства не превращает отказ в ответ» проверено перебором и выборкой для объявленной модели и стоимостей по умолчанию; для произвольных таблиц следствий и бюджетов оно не является теоремой",
+    "базовые стратегии сравнения (самое дешёвое первым, случайный выбор, байесовский дизайн) не реализованы: сравнение стоимости не проводилось",
+    "несколько вопросов в одном case и определённый ответ по несинтетическим данным не поддержаны: ядро отвечает явной ошибкой; незнаковые измерения ядро не выполняет (валидатор в R3–R7 их тоже не учитывает)",
+    "входы с заданными гипотезами проверены на четырёх эталонных векторах и на случайных таблицах следствий без экономического смысла",
+    "команда /code-review ultra в среде недоступна: вместо неё собственный разбор в evidence/w3/self_review.md",
+    "независимая проверка другим исполнителем не проводилась"
+  ]
+}

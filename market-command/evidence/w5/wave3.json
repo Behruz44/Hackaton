@@ -1,0 +1,60 @@
+{
+  "kind": "w5_wave3",
+  "date": "2026-11-26",
+  "stream": "W5",
+  "task": "AI-14",
+  "done": [
+    "S2 на сданных передачах: alpha 0.05, family_size 2, сумма 1/family_size = 1/2 (первый прогон) и 1 (оба); уровень на прогон 0.025, n = 1255 у повторного",
+    "BLINDSPOT сам отказывается выдавать вердикт при нарушении S2 (third_run_without_recount, repeat_run_with_other_alpha, уровень израсходован): ошибка входа, выход не пишется",
+    "версия валидатора вынесена из сравниваемой части first_delivery.json в поле recorded_with",
+    "handoffs/w5 — schema_version 0.3.0, валидатор 0.3.0: OK на обоих файлах"
+  ],
+  "commands": {
+    "python -m pytest mc_blindspot -q": "234 passed",
+    "python scripts/ci.py --out /tmp/ci_w5_wave3": "PASS по шести шагам",
+    "python -m mc_contracts.validate handoffs/w5/*.json": "OK, OK"
+  },
+  "negative_controls_s2": {
+    "cases": 60,
+    "detected": 60,
+    "refused_without_output": 60,
+    "verdicts_issued": 0,
+    "definite_verdicts": 0,
+    "definite_if_family_rule_ignored": 60,
+    "by_variant": {
+      "first_run_spent_level_repeat_design_one": 15,
+      "first_run_spent_level_repeat_design_two": 15,
+      "repeat_run_with_other_alpha": 15,
+      "third_run_without_recount": 15
+    }
+  },
+  "negative_controls_s2_upper_bound_95": 0.04870291331009751,
+  "not_proven": [
+    "прежний прогон вне пакета не виден ни BLINDSPOT, ни S2",
+    "зерно демонстрации не выдано независимой стороной",
+    "точный перебор — только семейство из двух прогонов с независимыми выборками",
+    "независимая реализация W7 имя prior_runs_counted_in_family не проверялась",
+    "зелёная сборка — не доказательство исследовательской корректности"
+  ],
+  "defects": {
+    "Critical": [],
+    "High": [],
+    "Medium": [],
+    "Low": [
+      "строгий собственный учёт семейства может давать лишний отказ при нескольких утверждениях (вопрос W0)"
+    ]
+  },
+  "worse": [
+    "pytest пакета ~5 минут, ci.py ~7 минут"
+  ],
+  "code_review_ultra": "команда в среде недоступна; diff перечитан вручную: verdict.py, delivery.py, run.py, controls.py (diff целиком); тесты test_delivery.py, фрагмент test_verdict.py (S2) — частично; PROTOCOL.md, negative_controls.json, exact_error.json не читались целиком",
+  "sha256": {
+    "handoffs/w5/detector_insufficient.json": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77",
+    "handoffs/w5/detector_supported.json": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f",
+    "evidence/w5/first_delivery.json": "54a8348d834d1b0a1937d69426647b320148ddfa86396a8a6231a99777f31f0f",
+    "evidence/w5/negative_controls.json": "724da98093af3509ceacd056d1db7f4c8b9bb93f69523bbdf4323cf244bf4a90",
+    "evidence/w5/exact_error.json": "521c33cc7c575b10b7a2cbe95df64777e77fd6b1d4077f0dc5e43692a1339c2b",
+    "evidence/w5/protocol_check_detector_insufficient.json": "fb609965fdfadce9decb54683208fc214f425fc02552b55e129651c60faf1a9b",
+    "evidence/w5/protocol_check_detector_supported.json": "d8c173b2b6411927238db97fbfebcf842069ac61701e47bfaac4d23281c318ea"
+  }
+}

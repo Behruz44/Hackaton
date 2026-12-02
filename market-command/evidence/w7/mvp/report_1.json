@@ -1,0 +1,1082 @@
+{
+ "command": "python3 trials/w7mvp/run.py",
+ "defects": [
+  {
+   "example_input": "Цена на яйца в сентябре 2026 года не менее чем на 4% выше, чем в сентябре 2025 года.",
+   "expected": {
+    "qualifier": "at_least"
+   },
+   "explanation": "в правилах at_most стоит шаблон «менее\\s+чем» и проверяется раньше at_least «не\\s+менее»; для «не менее чем на» срабатывает первый и отсекает «не». Варианты «не менее на», «не менее», «не меньше чем на», «как минимум на», «более чем на» разобраны верно; ошибка только на самом частом обороте, который стоит и в подписи поля формы. Смягчение: форма показывает фрагмент-источник, специалист подтверждает поля сам; но прямой путь parse -> check даёт противоположный вердикт при неверной точности.",
+   "function": "F5 текст (claims_text.parse)",
+   "got": {
+    "qualifier": "at_most",
+    "фрагмент в spans": "«менее чем на » без «не»"
+   },
+   "id": "W7-D1",
+   "impact": {
+    "вердикт на моих полях": "supported_within_limits",
+    "вердикт на полях разбора": "refuted"
+   },
+   "severity": "High",
+   "title": "Оборот «не менее чем на N%» разобран как «не более» (точность at_most вместо at_least)",
+   "variants_checked_by_W7": {
+    "более чем на": "at_least",
+    "как минимум на": "at_least",
+    "менее чем на": "at_most",
+    "не более чем на": "at_most",
+    "не менее": "at_least",
+    "не менее на": "at_least",
+    "не менее чем на": "at_most (неверно)",
+    "не менее, чем на": "поле пусто (форма подставит «около»)",
+    "не меньше чем на": "at_least"
+   }
+  },
+  {
+   "all_boundary_mismatches": [
+    {
+     "claim": {
+      "direction": "up",
+      "magnitude": "341",
+      "period_a": "2026-10",
+      "period_b": "2026-09",
+      "product": "Картофель",
+      "qualifier": "about",
+      "tolerance": "0.1",
+      "unit": "absolute"
+     },
+     "expected": "supported_within_limits",
+     "got": "refuted",
+     "id": "F5-B-Карт4"
+    },
+    {
+     "claim": {
+      "direction": "up",
+      "magnitude": "125.1",
+      "period_a": "2026-01",
+      "period_b": "2025-01",
+      "product": "Мука пшеничная высшего сорта",
+      "qualifier": "about",
+      "tolerance": "0.1",
+      "unit": "absolute"
+     },
+     "expected": "supported_within_limits",
+     "got": "refuted",
+     "id": "F5-B-Мука4"
+    },
+    {
+     "claim": {
+      "direction": "up",
+      "magnitude": "17622.4",
+      "period_a": "2026-03",
+      "period_b": "2025-03",
+      "product": "Говядина",
+      "qualifier": "about",
+      "tolerance": "0.1",
+      "unit": "absolute"
+     },
+     "expected": "supported_within_limits",
+     "got": "refuted",
+     "id": "F5-B-Говя1"
+    },
+    {
+     "claim": {
+      "direction": "up",
+      "magnitude": "17622.4",
+      "period_a": "2026-03",
+      "period_b": "2025-03",
+      "product": "Говядина",
+      "qualifier": "at_least",
+      "tolerance": "0.1",
+      "unit": "absolute"
+     },
+     "expected": "supported_within_limits",
+     "got": "refuted",
+     "id": "F5-B-Говя5"
+    }
+   ],
+   "count": "4 из 15 граничных случаев",
+   "example_input": {
+    "direction": "up",
+    "magnitude": "341",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "about",
+    "tolerance": "0.1",
+    "unit": "absolute"
+   },
+   "expected": "supported_within_limits",
+   "explanation": "x = 341.1, величина 341, допуск 0.1: в точной десятичной арифметике |x-v| = 0.1 <= 0.1 (поддержано), в плавающей |x-v| = 0.10000000000001563 > 0.1. Правило FC-5 в замороженном ядре (mc_proof/axes.py: satisfies) сравнивает числами с плавающей точкой без поправки; mc_mvp передаёт значения как есть. Проявляется только когда расхождение равно допуску точно (для сумм с одним знаком после запятой и явным допуском 0.1). Исправление — отдельная версия ядра.",
+   "function": "F5 (claims_live.check, ядро mc_proof)",
+   "got": "refuted",
+   "id": "W7-D2",
+   "severity": "Low",
+   "title": "Равенство ровно на границе допуска даёт «опровергнуто» (сравнение в плавающей арифметике)"
+  },
+  {
+   "count": "14 из 42",
+   "examples": [
+    {
+     "каталог": "Makkajoʻxori",
+     "ряд": "Кукуруза",
+     "сырой файл": "Jo'hori"
+    },
+    {
+     "каталог": "Poʻstloq",
+     "ряд": "Шелуха",
+     "сырой файл": "Shulxa"
+    },
+    {
+     "каталог": "Omixta yem",
+     "ряд": "Комбикорм",
+     "сырой файл": "Kombikorm"
+    },
+    {
+     "каталог": "Birinchi navli bugʻdoy uni",
+     "ряд": "Мука пшеничная первого сорта",
+     "сырой файл": "1-navli bug'doy uni"
+    },
+    {
+     "каталог": "Birinchi navli undan bugʻdoy noni",
+     "ряд": "Хлеб пшеничный из муки 1-го сорта",
+     "сырой файл": "1-nav bug'doy unidan non"
+    },
+    {
+     "каталог": "Parranda goʻshti",
+     "ряд": "Мясо птицы",
+     "сырой файл": "Tovuq go'shti"
+    },
+    {
+     "каталог": "Baliq (barcha turlari)",
+     "ряд": "Рыба всякая",
+     "сырой файл": "Turli baliqlar"
+    },
+    {
+     "каталог": "Yangi sut (1 litr)",
+     "ряд": "Молоко свежее (1 литр)",
+     "сырой файл": "Yangi sog'ilgan sut (1 litr)"
+    },
+    {
+     "каталог": "Kishmish",
+     "ряд": "Кишмиш",
+     "сырой файл": "Mayiz"
+    },
+    {
+     "каталог": "Bolgar qalampiri",
+     "ряд": "Перец болгарский",
+     "сырой файл": "Bulg'or qalampiri"
+    },
+    {
+     "каталог": "Sarimsoq piyoz",
+     "ряд": "Чеснок",
+     "сырой файл": "Sarimsoq"
+    },
+    {
+     "каталог": "Noʻxat",
+     "ряд": "Горох",
+     "сырой файл": "No'xot"
+    },
+    {
+     "каталог": "Shakar (qum shakar)",
+     "ряд": "Сахар песок",
+     "сырой файл": "Shakar"
+    },
+    {
+     "каталог": "Manna yormasi",
+     "ряд": "Крупа манная",
+     "сырой файл": "Kruppa yormasi"
+    }
+   ],
+   "explanation": "в файле Статкомитета у каждой позиции есть узбекское название (поле Klassifikator); каталог подставляет собственный перевод (помечен «не вычитано носителем языка»). Числа это не затрагивает; у официальной статистики названия лучше брать из источника или показывать оба.",
+   "function": "F1 catalog.list_series",
+   "id": "W7-D3",
+   "severity": "Low",
+   "title": "name_uz у части рядов не совпадает с официальным узбекским названием в сыром файле"
+  },
+  {
+   "example_input": "Цена огурцов в июне 2026 года выросла на 1200 сум за кг по сравнению с маем 2026 года.",
+   "expected": {
+    "period_b": "2026-05"
+   },
+   "explanation": "поле остаётся пустым (неверного значения нет), но пояснение вводит в заблуждение: год в тексте указан.",
+   "function": "F5 текст (claims_text.parse)",
+   "got": {
+    "period_b": null,
+    "unparsed": [
+     "period_b"
+    ]
+   },
+   "id": "W7-D4",
+   "severity": "Low",
+   "title": "«по сравнению с маем 2026 года» (творительный падеж «маем») — период B не разобран, а в пояснении названо «в «мае» не указан год»"
+  },
+  {
+   "example_input": "синтетический новый ряд «Тестовый товар W7 (кг)» в копии выгрузки",
+   "expected": "снимок с new_series = 1 или отказ с причиной",
+   "explanation": "отказ честный и не роняет подготовку; но «обновление без правки кода» не работает для новых скобок в названии. Такой же ряд без скобок (сценарий extra2) принят: new_series = 1, счётчики совпали.",
+   "function": "F1-refresh refresh.prepare",
+   "got": "отказ с причиной (исключения нет): sdmx_data_1329.json: /0/data/41 (код 099): скобки в названии с неизвестным содержимым ['кг']; если это единица, допишите её в UNIT_OF_NAME_HINT, если нет — в NO",
+   "id": "W7-D5",
+   "severity": "Low",
+   "title": "Новый ряд с названием вида «Товар (кг)» отклоняется: нужно править код (UNIT_OF_NAME_HINT)"
+  }
+ ],
+ "functions": {
+  "F1": {
+   "numbers": {
+    "checks": [
+     {
+      "check": "число рядов",
+      "detail": {
+       "ожидалось": 42,
+       "получено": 42
+      },
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "названия рядов (множество name_ru)",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "идентификаторы уникальны и непусты",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "sha256 снимка и сырого файла в записях",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "источник, адрес файла, время получения, код показателя в записях = манифест снимка и метаданные сырого файла",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "поле unit совпало с пересчётом из сырого файла",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "поле periods совпало с пересчётом из сырого файла",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "поле n_obs совпало с пересчётом из сырого файла",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "поле missing совпало с пересчётом из сырого файла",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "поле missing_periods совпало с пересчётом из сырого файла",
+      "n": 42,
+      "pass": true
+     },
+     {
+      "check": "name_uz каталога = Klassifikator сырого файла (апострофы и регистр не различаются)",
+      "detail": {
+       "всего": 14,
+       "расхождения": [
+        {
+         "catalog": "Makkajoʻxori",
+         "raw": "Jo'hori",
+         "series": "Кукуруза"
+        },
+        {
+         "catalog": "Poʻstloq",
+         "raw": "Shulxa",
+         "series": "Шелуха"
+        },
+        {
+         "catalog": "Omixta yem",
+         "raw": "Kombikorm",
+         "series": "Комбикорм"
+        },
+        {
+         "catalog": "Birinchi navli bugʻdoy uni",
+         "raw": "1-navli bug'doy uni",
+         "series": "Мука пшеничная первого сорта"
+        },
+        {
+         "catalog": "Birinchi navli undan bugʻdoy noni",
+         "raw": "1-nav bug'doy unidan non",
+         "series": "Хлеб пшеничный из муки 1-го сорта"
+        },
+        {
+         "catalog": "Parranda goʻshti",
+         "raw": "Tovuq go'shti",
+         "series": "Мясо птицы"
+        },
+        {
+         "catalog": "Baliq (barcha turlari)",
+         "raw": "Turli baliqlar",
+         "series": "Рыба всякая"
+        },
+        {
+         "catalog": "Yangi sut (1 litr)",
+         "raw": "Yangi sog'ilgan sut (1 litr)",
+         "series": "Молоко свежее (1 литр)"
+        },
+        {
+         "catalog": "Kishmish",
+         "raw": "Mayiz",
+         "series": "Кишмиш"
+        },
+        {
+         "catalog": "Bolgar qalampiri",
+         "raw": "Bulg'or qalampiri",
+         "series": "Перец болгарский"
+        }
+       ]
+      },
+      "n": 28,
+      "pass": false
+     },
+     {
+      "check": "значения CSV-снимка = сырой файл: все точки, оба направления",
+      "detail": {
+       "единиц не по правилу": 0,
+       "расхождений": 0,
+       "строк CSV": 2797,
+       "точек в файле (ненулевых)": 2797
+      },
+      "n": 2797,
+      "pass": true
+     },
+     {
+      "check": "значения передачи W1 (источник F5) = сырой файл: все точки",
+      "detail": {
+       "записей": 2797,
+       "расхождений": 0
+      },
+      "n": 2797,
+      "pass": true
+     },
+     {
+      "check": "series(id): известный отдаёт запись, неизвестный — отказ с причиной (не исключение)",
+      "n": 2,
+      "pass": true
+     },
+     {
+      "check": "pairs(): входы и выходы есть в каталоге, названия согласованы с рядами",
+      "n": 7,
+      "pass": true
+     },
+     {
+      "check": "pairs(): каждая пара из mc_model/real_pairs.json присутствует (число пар в файле и в каталоге)",
+      "detail": {
+       "в каталоге": 7,
+       "в файле": 7,
+       "лишних": [],
+       "нет в каталоге": []
+      },
+      "n": 7,
+      "pass": true
+     },
+     {
+      "check": "pairs(): идентификаторы пар уникальны",
+      "n": 7,
+      "pass": true
+     }
+    ],
+    "checks_pass": 16,
+    "checks_total": 17,
+    "mismatches_total": 14,
+    "verdict": "FAIL",
+    "verdict_numbers": "PASS",
+    "verdict_uz_names": "FAIL"
+   },
+   "scope": "список рядов, единицы, периоды, число точек, пропуски, все 2797 значений снимка и передачи W1, пары",
+   "verdict": "PASS по числам; FAIL по узбекским названиям (Low)"
+  },
+  "F1_refresh": {
+   "numbers": {
+    "checks": [
+     {
+      "check": "контроль сканера: в сырых метаданных он находит контакты (иначе проверка ничего не значит)",
+      "detail": {
+       "находок email/телефон/значения": [
+        4,
+        4,
+        14
+       ]
+      },
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[identity] changes.json на диске = возвращённый changes",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[identity] счётчики changes (7 показателей) = мой пересчёт",
+      "detail": {
+       "ожидалось": {
+        "disappeared_points_in_existing_series": 0,
+        "disappeared_series": 0,
+        "new_points": 0,
+        "new_series": 0,
+        "revised_past_values": 0,
+        "series_with_new_months": 0,
+        "unchanged": 2797
+       },
+       "получено": {
+        "disappeared_points_in_existing_series": 0,
+        "disappeared_series": 0,
+        "new_points": 0,
+        "new_series": 0,
+        "revised_past_values": 0,
+        "series_with_new_months": 0,
+        "unchanged": 2797
+       }
+      },
+      "n": 7,
+      "pass": true
+     },
+     {
+      "check": "[identity] пересмотры: ряд, месяц, было, стало, процент (допуск 0,0051) = мой пересчёт",
+      "detail": {
+       "ожидалось": [],
+       "получено": []
+      },
+      "n": 0,
+      "pass": true
+     },
+     {
+      "check": "[identity] новые месяцы существующих рядов = мои",
+      "detail": {
+       "ожидалось": 0,
+       "получено": 0
+      },
+      "n": 0,
+      "pass": true
+     },
+     {
+      "check": "[identity] исчезнувшие ряды = мои",
+      "n": 0,
+      "pass": true
+     },
+     {
+      "check": "[identity] исчезнувшие точки существующих рядов = мои",
+      "n": 0,
+      "pass": true
+     },
+     {
+      "check": "[identity] новые ряды = мои",
+      "n": 0,
+      "pass": true
+     },
+     {
+      "check": "[identity] tidy.csv нового снимка = ненулевые точки входного файла (оба направления)",
+      "detail": {
+       "в снимке": 2797,
+       "в файле": 2797
+      },
+      "n": 2797,
+      "pass": true
+     },
+     {
+      "check": "[identity] в файлах снимка нет почты, телефона, имени из метаданных (шаблоны + значения; значения не выводятся)",
+      "detail": {
+       "email": 0,
+       "files": 6,
+       "phone_like": 0,
+       "token": 0
+      },
+      "n": 6,
+      "pass": true
+     },
+     {
+      "check": "[identity] и в возвращаемом словаре prepare",
+      "detail": {
+       "email": 0,
+       "phone_like": 0,
+       "token": 0
+      },
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[main] changes.json на диске = возвращённый changes",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[main] счётчики changes (7 показателей) = мой пересчёт",
+      "detail": {
+       "ожидалось": {
+        "disappeared_points_in_existing_series": 1,
+        "disappeared_series": 1,
+        "new_points": 39,
+        "new_series": 0,
+        "revised_past_values": 2,
+        "series_with_new_months": 39,
+        "unchanged": 2724
+       },
+       "получено": {
+        "disappeared_points_in_existing_series": 1,
+        "disappeared_series": 1,
+        "new_points": 39,
+        "new_series": 0,
+        "revised_past_values": 2,
+        "series_with_new_months": 39,
+        "unchanged": 2724
+       }
+      },
+      "n": 7,
+      "pass": true
+     },
+     {
+      "check": "[main] пересмотры: ряд, месяц, было, стало, процент (допуск 0,0051) = мой пересчёт",
+      "detail": {
+       "ожидалось": [
+        [
+         "Картофель",
+         "2026-09"
+        ],
+        [
+         "Рис",
+         "2021-03"
+        ]
+       ],
+       "получено": [
+        [
+         "Картофель",
+         "2026-09"
+        ],
+        [
+         "Рис",
+         "2021-03"
+        ]
+       ]
+      },
+      "n": 2,
+      "pass": true
+     },
+     {
+      "check": "[main] новые месяцы существующих рядов = мои",
+      "detail": {
+       "ожидалось": 39,
+       "получено": 39
+      },
+      "n": 39,
+      "pass": true
+     },
+     {
+      "check": "[main] исчезнувшие ряды = мои",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[main] исчезнувшие точки существующих рядов = мои",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[main] новые ряды = мои",
+      "n": 0,
+      "pass": true
+     },
+     {
+      "check": "[main] tidy.csv нового снимка = ненулевые точки входного файла (оба направления)",
+      "detail": {
+       "в снимке": 2765,
+       "в файле": 2765
+      },
+      "n": 2765,
+      "pass": true
+     },
+     {
+      "check": "[main] в файлах снимка нет почты, телефона, имени из метаданных (шаблоны + значения; значения не выводятся)",
+      "detail": {
+       "email": 0,
+       "files": 6,
+       "phone_like": 0,
+       "token": 0
+      },
+      "n": 6,
+      "pass": true
+     },
+     {
+      "check": "[main] и в возвращаемом словаре prepare",
+      "detail": {
+       "email": 0,
+       "phone_like": 0,
+       "token": 0
+      },
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[extra] новый ряд: либо снимок, либо отказ с причиной",
+      "detail": {
+       "причина": "sdmx_data_1329.json: /0/data/41 (код 099): скобки в названии с неизвестным содержимым ['кг']; если это единица, допишите её в UNIT_OF_NAME_HINT, если нет — в NOT_A_UNIT",
+       "статус": "refused"
+      },
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[extra2] changes.json на диске = возвращённый changes",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[extra2] счётчики changes (7 показателей) = мой пересчёт",
+      "detail": {
+       "ожидалось": {
+        "disappeared_points_in_existing_series": 1,
+        "disappeared_series": 1,
+        "new_points": 110,
+        "new_series": 1,
+        "revised_past_values": 2,
+        "series_with_new_months": 39,
+        "unchanged": 2724
+       },
+       "получено": {
+        "disappeared_points_in_existing_series": 1,
+        "disappeared_series": 1,
+        "new_points": 110,
+        "new_series": 1,
+        "revised_past_values": 2,
+        "series_with_new_months": 39,
+        "unchanged": 2724
+       }
+      },
+      "n": 7,
+      "pass": true
+     },
+     {
+      "check": "[extra2] пересмотры: ряд, месяц, было, стало, процент (допуск 0,0051) = мой пересчёт",
+      "detail": {
+       "ожидалось": [
+        [
+         "Картофель",
+         "2026-09"
+        ],
+        [
+         "Рис",
+         "2021-03"
+        ]
+       ],
+       "получено": [
+        [
+         "Картофель",
+         "2026-09"
+        ],
+        [
+         "Рис",
+         "2021-03"
+        ]
+       ]
+      },
+      "n": 2,
+      "pass": true
+     },
+     {
+      "check": "[extra2] новые месяцы существующих рядов = мои",
+      "detail": {
+       "ожидалось": 39,
+       "получено": 39
+      },
+      "n": 39,
+      "pass": true
+     },
+     {
+      "check": "[extra2] исчезнувшие ряды = мои",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[extra2] исчезнувшие точки существующих рядов = мои",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[extra2] новые ряды = мои",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "[extra2] tidy.csv нового снимка = ненулевые точки входного файла (оба направления)",
+      "detail": {
+       "в снимке": 2836,
+       "в файле": 2836
+      },
+      "n": 2836,
+      "pass": true
+     },
+     {
+      "check": "[extra2] в файлах снимка нет почты, телефона, имени из метаданных (шаблоны + значения; значения не выводятся)",
+      "detail": {
+       "email": 0,
+       "files": 6,
+       "phone_like": 0,
+       "token": 0
+      },
+      "n": 6,
+      "pass": true
+     },
+     {
+      "check": "[extra2] и в возвращаемом словаре prepare",
+      "detail": {
+       "email": 0,
+       "phone_like": 0,
+       "token": 0
+      },
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "повторный prepare на ту же дату не перезаписывает снимок (отказ с причиной)",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "плохой retrieved_at — отказ, не исключение",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "битый файл — отказ с причиной, не исключение",
+      "n": 1,
+      "pass": true
+     },
+     {
+      "check": "прежний плоский файл (data/tidy) не изменился",
+      "n": 1,
+      "pass": true
+     }
+    ],
+    "checks_pass": 36,
+    "checks_total": 36,
+    "mismatches_total": 1,
+    "verdict": "PASS"
+   },
+   "verdict": "PASS"
+  },
+  "F5": {
+   "numbers": {
+    "checks": [
+     {
+      "check": "основные случаи: статус и число пересчёта (допуск 1e-9 отн.)",
+      "detail": {
+       "по группам": {
+        "absolute": {
+         "n": 12,
+         "ok": 12
+        },
+        "absolute_unit_text": {
+         "n": 12,
+         "ok": 12
+        },
+        "boundary": {
+         "n": 15,
+         "ok": 11
+        },
+        "non_identifiable": {
+         "n": 10,
+         "ok": 10
+        },
+        "percent_at_least": {
+         "n": 12,
+         "ok": 12
+        },
+        "percent_at_least_false": {
+         "n": 12,
+         "ok": 12
+        },
+        "percent_at_most": {
+         "n": 12,
+         "ok": 12
+        },
+        "percent_at_most_false": {
+         "n": 12,
+         "ok": 12
+        },
+        "percent_dir_false": {
+         "n": 12,
+         "ok": 12
+        },
+        "percent_mag_false": {
+         "n": 12,
+         "ok": 12
+        },
+        "percent_true": {
+         "n": 12,
+         "ok": 12
+        },
+        "refused": {
+         "n": 17,
+         "ok": 17
+        },
+        "same": {
+         "n": 12,
+         "ok": 12
+        },
+        "string_comma": {
+         "n": 1,
+         "ok": 1
+        }
+       },
+       "совпало": 148
+      },
+      "n": 148,
+      "pass": true
+     },
+     {
+      "check": "состав ожиданий (информация)",
+      "detail": {
+       "non_identifiable": 10,
+       "refused": 17,
+       "refuted": 70,
+       "supported_within_limits": 51
+      },
+      "n": 148,
+      "pass": true
+     },
+     {
+      "check": "граничные случаи (равенство ровно на границе допуска) — точная десятичная арифметика",
+      "detail": {
+       "из": 15,
+       "совпало": 11
+      },
+      "n": 15,
+      "pass": false
+     },
+     {
+      "check": "повторный вызов даёт тот же вердикт и ту же content_hash",
+      "n": 2,
+      "pass": true
+     },
+     {
+      "check": "результат несёт происхождение",
+      "n": 1,
+      "pass": true
+     }
+    ],
+    "checks_pass": 4,
+    "checks_total": 5,
+    "mismatches_total": 4,
+    "verdict": "FAIL",
+    "verdict_boundary": "FAIL",
+    "verdict_main": "PASS"
+   },
+   "verdict": "PASS по основным случаям; граничные случаи: FAIL (4 из 15), Low"
+  },
+  "F5_text": {
+   "numbers": {
+    "checks": [
+     {
+      "check": "разбор: все поля и список неразобранных совпали с ожиданием точно",
+      "detail": {
+       "exact": 16,
+       "extra_filled": 2,
+       "partial_no_wrong": 1,
+       "wrong_value": 1
+      },
+      "n": 20,
+      "pass": false
+     },
+     {
+      "check": "разбор: ни одного неверного значения и ни одного поля, которого я не ждал (пустое допустимо)",
+      "detail": {
+       "extra_filled": 2,
+       "wrong_value": 1
+      },
+      "n": 20,
+      "pass": false
+     },
+     {
+      "check": "сквозной путь parse -> check: вердикт на полях разбора = мои правила на тех же полях",
+      "detail": {
+       "n": 11,
+       "ok": 11
+      },
+      "n": 11,
+      "pass": true
+     },
+     {
+      "check": "состав текстов (информация)",
+      "detail": {
+       "ru": 12,
+       "uz": 8
+      },
+      "n": 20,
+      "pass": true
+     },
+     {
+      "check": "плохой вход (пусто, язык, длина) — отказ с причиной, не исключение",
+      "n": 3,
+      "pass": true
+     }
+    ],
+    "checks_pass": 3,
+    "checks_total": 5,
+    "mismatches_total": 4,
+    "verdict": "FAIL"
+   },
+   "verdict": "FAIL (несовпадений 4 из 20: неверных значений 1, пропусков без неверного значения 1, лишних полей относительно моего ожидания 2)"
+  },
+  "F6": {
+   "numbers": {
+    "checks": [
+     {
+      "check": "required_n: объём, m*, уровень на каждую проверку = мой точный перебор (12 конфигураций x 3 числа допустимых пропусков)",
+      "detail": {
+       "из них конфигураций": 12,
+       "совпало": 36,
+       "способ моего расчёта": {
+        "двоичный поиск + проверка соседей": 18,
+        "перебор": 17
+       }
+      },
+      "n": 36,
+      "pass": true
+     },
+     {
+      "check": "check: статус вердикта (supported/refuted/insufficient) = мои правила на точной гипергеометрии",
+      "detail": {
+       "совпало": 48,
+       "состав ожиданий": {
+        "insufficient_evidence": 24,
+        "refuted": 12,
+        "supported_within_limits": 12
+       }
+      },
+      "n": 48,
+      "pass": true
+     },
+     {
+      "check": "check: флаг definite согласован со статусом",
+      "detail": {
+       "совпало": 48
+      },
+      "n": 48,
+      "pass": true
+     },
+     {
+      "check": "check: числа m*, p поддержки, p опровержения, верхняя граница числа пропусков = мои (отн. 1e-9)",
+      "detail": {
+       "не выданы продуктом": 0,
+       "совпало": 192
+      },
+      "n": 192,
+      "pass": true
+     },
+     {
+      "check": "check: при нарушенных или неподтверждённых предпосылках определённого вердикта нет (в т.ч. нет «опровергнуто»); при всех «да» — есть",
+      "detail": {
+       "из них нарушенных/неподтверждённых": 10,
+       "совпало": 11
+      },
+      "n": 11,
+      "pass": true
+     },
+     {
+      "check": "check: ошибка формы или реальные данные — отказ с причиной, не исключение",
+      "detail": {
+       "совпало": 7
+      },
+      "n": 7,
+      "pass": true
+     },
+     {
+      "check": "повторный вызов даёт то же число и статус",
+      "n": 2,
+      "pass": true
+     },
+     {
+      "check": "число конфигураций (tau, T1, N0, alpha, размер семейства)",
+      "n": 12,
+      "pass": true
+     }
+    ],
+    "checks_pass": 8,
+    "checks_total": 8,
+    "mismatches_total": 0,
+    "verdict": "PASS"
+   },
+   "verdict": "PASS"
+  }
+ },
+ "honest_note": "Результат — число проверенных случаев и граница. «PASS» означает совпадение с моим пересчётом на перечисленных случаях, а не отсутствие ошибок.",
+ "independence": {
+  "expectations_written_before_calls": "ожидания и sha256 записаны и закоммичены (3adef69) до первого вызова функций",
+  "mc_modules_loaded_by_expect": [],
+  "recompute_code": [
+   "trials/w7mvp/w7lib.py",
+   "trials/w7mvp/expect.py"
+  ],
+  "rule": "пересчёт не импортирует mc_mvp и mc_*; проверяемые публичные функции импортируются в compare.py в момент вызова"
+ },
+ "inputs_sha256": {
+  "data/tidy/siat_1329_20261125.csv": "04a27d453f6c69c20d5fd963e5bb7b6eb235081018f1255d474e7e13686be810",
+  "git_head_at_run": "3adef6975904e41f6a29a9d14d0d2baa5eb70f65",
+  "git_last_commit_touching_mc_mvp": "6536d679cb9603473fbe93540b2efda095b76cb7",
+  "handoffs/w1/siat_1329_observations.json": "75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937",
+  "mc_model/real_pairs.json": "790f0b9a9cfe0b19ae4fada09f8b1643ce97a9121d83edfc2ff18300b6711cdb",
+  "mc_mvp_code": {
+   "mc_mvp/__init__.py": "546a154fb04d43e8298075cffee65345a590d247e3925b829c7a103e613d6ce1",
+   "mc_mvp/blindspot_live.py": "2255b4a833626a01c2bb6c7de1bec3a21aa14bbc5dfe91bd987f048ece7e7dd4",
+   "mc_mvp/catalog.py": "1cc19420c65be7ea62e8093273ef88335be013e978f59da4c7f3f76419b44cc1",
+   "mc_mvp/claims_live.py": "730da0985c2637d53780d07e035b7fc33c60ebf5cfc4834b62fef1e154d026da",
+   "mc_mvp/claims_text.py": "5087c3de7c1a98b504bee608efd2f3717aa5745f318c58cd669b76aee74ebaf4",
+   "mc_mvp/data_quality.py": "d597660057d1a554d0b042ea579b827224e89905f1f1d7f76aa26ee901082ce2",
+   "mc_mvp/provenance.py": "b0744dd63aca679dee63e1fbe48fed4a598518ca54e231428b5fbd1d7dcc92d1",
+   "mc_mvp/refresh.py": "a375400fd03ef51cc6b7ddf84f34695cccbdcc9fb03001a3f5f60bcb2d4916cd"
+  },
+  "mc_proof/axes.md": "c78e68ca5b4771bf9f60cdeb0b354da185318f353e54e55869610c5255854a87",
+  "raw_sdmx_1329": "870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e"
+ },
+ "not_verified": [
+  "UZ-тексты интерфейса, подсказки и русские формулировки вердиктов: не читались носителем, не проверялись",
+  "английские идентификаторы рядов (id) и их соответствие названиям: проверена только уникальность",
+  "содержание provenance (хеши входов в результатах функций): проверено только наличие и повторяемость content_hash, не пересчёт",
+  "F5: периоды длиннее одного месяца (в ядре правило CM-5 даёт non_identifiable — проверено на 3 случаях), регионы кроме страны, причинные и правовые формулировки (CI-3, текст формируется из формы)",
+  "F5-текст: выборка 20 моих текстов (12 RU, 8 UZ) — это не оценка точности разбора на настоящих текстах и не доля ошибок",
+  "F6: предпосылки протокола принимаются из заявления формы (журнала нет): проверено, что любое «нет/не знаю» и нарушение лишает определённого вердикта; не проверено, что заявление правдиво; данные real продуктом отклоняются (проверено одним случаем)",
+  "F6: поле required_n внутри ответа check и unflagged_share_upper не сравнивались; модель — простая случайная выборка без возвращения",
+  "обновление данных: настоящий новый файл с siat.stat.uz не получен (сети нет), проверены три синтетические правки копии; причины пересмотров отчёт не называет и не проверялся",
+  "функции F2, F3, F4, F7, F8, F9 и сервер: не входили в задачу",
+  "независимая выгрузка сырого файла владельцем для сверки sha256 источника ещё не сделана (по манифесту снимка)"
+ ],
+ "notes": [
+  {
+   "id": "W7-N1",
+   "kind": "ошибка ожидания W7, не дефект продукта",
+   "text": "в 2 текстах «не изменилась» (RU T05, UZ U04) разбор ставит magnitude = 0 и оставляет неразобранной только единицу; я ожидал, что неразобранными останутся и величина, и единица. Правило «не изменилась = величина 0» названо в docstring mc_mvp/claims_text.py, который я прочитал до написания ожиданий, но неверно учёл. Файл ожиданий не менялся (хеш зафиксирован до прогона), поэтому эти 2 текста остаются в счёте несовпадений; в таблице продукта они верны."
+  },
+  {
+   "id": "W7-N2",
+   "kind": "поправка сканера W7",
+   "text": "в первом прогоне сканер приватности считал личными данными и название организации-составителя («Official statistics preparer»): слова из него встречаются в тексте лицензии снимка и дали 50 ложных находок. Сканер исправлен (личные данные: ФИО должностного лица, телефон, почта); у продукта дефекта не было, его очищенная копия содержала только объявленные поля. Ожидания (хеши) исправление не затронуло."
+  },
+  {
+   "id": "W7-N3",
+   "kind": "порядок работы",
+   "text": "после первого прогона в expectations/refresh.json добавлен сценарий extra2 (новый ряд без скобок), остальные 4 файла ожиданий и три прежних сценария не менялись (сравнено побайтно со снимком до правки). Манифест ожиданий пересчитан; ожидания, записанные до первого прогона, закоммичены в 3adef69."
+  }
+ ],
+ "outputs_sha256": {
+  "expectations": {
+   "f1.json": "6638169edc76b7b3cb33fd1c4a4797e345ca003cfa71ec07081ea54bab981806",
+   "f5_cases.json": "d1649931f11052a27f03d9204db2f871a8d1824f57abffb4ec7087043a635c94",
+   "f5_text.json": "8ff6aa483581ee50edc18123c7061da49f1dbc42cc790b0f1c5a193706ef1f6a",
+   "f6.json": "104a085b47a42f416a822546cde61abe589ebf98963dfe69a01c14d438f9da45",
+   "refresh.json": "2406ecd54992cc385c26fa057e2616870c1e91048e8a5f4369d242a35f650ed8"
+  },
+  "expectations_manifest": "6ce10373b7102ba7c7301564f3ffaace55351f4d008c22b717c77b6f01871baa",
+  "results.json": "4e4f4b50325a885c9e61d9236481049d936d30b57c60e331235c0b8df9d0a7ba"
+ },
+ "task": "T-W7-1",
+ "title": "Независимая проверка влитых функций MVP пересчётом от сырого файла"
+}

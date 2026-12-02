@@ -1,0 +1,427 @@
+{
+ "title": "W2: устройство финальной оценки 1.0.0 (final-1.0.0) — объёмы, доли, квоты, обязательство, команды",
+ "date": "2026-11-28",
+ "author": "W2 (независимый оценщик; не автор ядра)",
+ "status": "записано до заморозки ядра и до генерации финальных наборов; кандидат к печати вместе с protocol/passfail.json 1.0.0; объёмы после печати не меняются",
+ "protocol": {
+  "file": "protocol/passfail.json",
+  "version": "1.0.0",
+  "sha256_at_design": "ed30a3f0036110404e5e8ec7cba0ed95090598955d82a84eb4cfe2aa82e9d636"
+ },
+ "design_command": "python -m mc_devsim.final_design --open-report evidence/w2/open_large_core_0_4_0.json --pilot-hidden evidence/w2/pilot_out_of_family.json --oracle-sample 12000 --oracle-seed 20261201 --f1-share lower95 --out <файл>",
+ "sets": {
+  "F1": {
+   "generator": "mc_devsim.generate (устройство миров devsim-0.4.0 без изменений; ячейки — mc_devsim.final_design.F1_CELLS)",
+   "cells_shares": {
+    "in_family:with_down": "0.30/0.85",
+    "in_family:up_only": "0.20/0.85",
+    "in_family:none": "0.10/0.85",
+    "in_family:real_profile": "0.10/0.85",
+    "contradiction:planted": "0.15/0.85"
+   },
+   "excluded": "открытые ячейки out_of_model:out_of_range и out_of_model:params_out_of_range",
+   "why_excluded": [
+    "совокупность критерия core_out_of_family_missed_alarm по протоколу — только скрытые семейства (путь stratum=out_of_model)",
+    "типы открытых нарушений описаны публично, и их результаты на открытых наборах видели исполнители ядра: это не отложенная проверка",
+    "под тем же именем слоя они изменили бы совокупность критерия; другое имя потребовало бы менять метки открытого генератора"
+   ]
+  },
+  "F2": {
+   "generator": "закрытый generator/hidden_gen.py, комплект hidden-1.0.0 (семейства и параметры hidden-0.4.0 без изменений)",
+   "families": "5 семейств по 0,2; не менее двух — выполнено; описание запечатано (families/hidden_families.md)",
+   "stratum_label": "out_of_model (под-слой — семейство)"
+  },
+  "merge": "оба набора — один каталог входов и один каталог истины, непрозрачные идентификаторы fin_<24 hex>, порядок — по идентификатору"
+ },
+ "targets": {
+  "core_in_family_wrong": {
+   "threshold": 0.01,
+   "true_rate": 0.003,
+   "power": 0.8
+  },
+  "core_in_family_false_alarm": {
+   "threshold": 0.01,
+   "true_rate": 0.003
+  },
+  "core_out_of_family_missed_alarm": {
+   "threshold": 0.1,
+   "true_rate": 0.05,
+   "power": 0.8
+  },
+  "core_coverage_of_resolvable": {
+   "threshold": 0.1,
+   "true_rate": 0.05,
+   "power": 0.8,
+   "min_resolvable": 500,
+   "prob_at_least_min": 0.99
+  }
+ },
+ "rule": "PASS: clopper_pearson_upper реестра (alpha 0,05) ≤ порога; c_max(n) по функции реестра",
+ "inputs": {
+  "open_report": {
+   "file": "evidence/w2/open_large_core_0_4_0.json",
+   "sha256": "df85191fe5fbbf56636eec2e383861d473dbacb6d8be105f3a8ec8f99f181e08"
+  },
+  "pilot_hidden": {
+   "file": "evidence/w2/pilot_out_of_family.json",
+   "sha256": "df3b54fcaf4c479269d67f91131c7650056c46a2928b6df03ddbf16994c551d2",
+   "used": "только доля определённых ответов режима base (20 из 1000) для объёма"
+  },
+  "open_shares_core_0_4_0": {
+   "in_family_determinate": {
+    "numerator": 71,
+    "denominator": 2100
+   },
+   "out_of_model_determinate": {
+    "numerator": 11,
+    "denominator": 450
+   },
+   "in_family_noise0_resolvable": {
+    "numerator": 37,
+    "denominator": 840
+   }
+  },
+  "oracle_sample": {
+   "seed": 20261201,
+   "scenarios": 12000,
+   "resolvable": 713,
+   "share": 0.059416666666666666,
+   "upper_95": 0.06308788707460085,
+   "lower_95": 0.05590467925716214,
+   "by_cell": {
+    "in_family:none": {
+     "resolvable": 304,
+     "scenarios": 1714
+    },
+    "in_family:real_profile": {
+     "resolvable": 0,
+     "scenarios": 1714
+    },
+    "in_family:up_only": {
+     "resolvable": 184,
+     "scenarios": 3429
+    },
+    "in_family:with_down": {
+     "resolvable": 225,
+     "scenarios": 5143
+    }
+   }
+  }
+ },
+ "volumes": {
+  "F1_in_family_set": {
+   "scenarios": 40800,
+   "in_family": 33600,
+   "in_family_noise0": 13440,
+   "contradiction": 7200,
+   "cells": {
+    "in_family:with_down": {
+     "scenarios": 14400,
+     "noise": {
+      "0": 5760,
+      "1": 4320,
+      "2": 4320
+     }
+    },
+    "in_family:up_only": {
+     "scenarios": 9600,
+     "noise": {
+      "0": 3840,
+      "1": 2880,
+      "2": 2880
+     }
+    },
+    "in_family:none": {
+     "scenarios": 4800,
+     "noise": {
+      "0": 1920,
+      "1": 1440,
+      "2": 1440
+     }
+    },
+    "in_family:real_profile": {
+     "scenarios": 4800,
+     "noise": {
+      "0": 1920,
+      "1": 1440,
+      "2": 1440
+     }
+    },
+    "contradiction:planted": {
+     "scenarios": 7200,
+     "noise": {
+      "0": 2880,
+      "1": 2160,
+      "2": 2160
+     }
+    }
+   },
+   "n_in_family_needed_for_wrong": 33600,
+   "n_in_family_needed_for_coverage": 23300,
+   "volume_rule": "lower95",
+   "determinate_share_for_volume": 0.02757239916914178
+  },
+  "F2_hidden_families_set": {
+   "scenarios": 9700,
+   "families": {
+    "hf_capacity": {
+     "scenarios": 1940,
+     "noise": {
+      "0": 776,
+      "1": 582,
+      "2": 582
+     }
+    },
+    "hf_sticky": {
+     "scenarios": 1940,
+     "noise": {
+      "0": 776,
+      "1": 582,
+      "2": 582
+     }
+    },
+    "hf_omitted_cost": {
+     "scenarios": 1940,
+     "noise": {
+      "0": 776,
+      "1": 582,
+      "2": 582
+     }
+    },
+    "hf_aggregate": {
+     "scenarios": 1940,
+     "noise": {
+      "0": 776,
+      "1": 582,
+      "2": 582
+     }
+    },
+    "hf_exp_demand": {
+     "scenarios": 1940,
+     "noise": {
+      "0": 776,
+      "1": 582,
+      "2": 582
+     }
+    }
+   }
+  },
+  "total": 50500
+ },
+ "expected": {
+  "in_family_determinate": 1136.0,
+  "in_family_noise0_resolvable": 798.56,
+  "prob_in_family_noise0_resolvable_at_least_500": 1.0,
+  "hidden_determinate": 194.0,
+  "prob_hidden_determinate_below_29": 5.78074043254176e-51,
+  "c_max_at_expected": {
+   "in_family_wrong": 5,
+   "coverage": 65,
+   "out_of_family": 12,
+   "false_alarm": 305
+  }
+ },
+ "power": {
+  "core_in_family_wrong": 0.8761443829895097,
+  "core_in_family_false_alarm": 1.0,
+  "core_coverage_of_resolvable": 0.9999374232532358,
+  "core_out_of_family_missed_alarm": 0.8041231272182191,
+  "joint_statistical_criteria_independence_approx": 0.7044838740763887,
+  "note": "Мощность каждого критерия при истинных долях targets.true_rate; общая — произведение (критерии считаются на почти непересекающихся частях данных; приближение). Обязательные критерии (ноль нарушений) и core_cost (детерминированное сравнение) сюда не входят: при структурном превышении стоимости на открытых данных (W7 P7) итог правила «все критерии» почти наверняка FAIL."
+ },
+ "sensitivity": {
+  "in_family_wrong_at_lower_95_determinate_share": {
+   "determinate_share": 0.02757239916914178,
+   "power": 0.803304632756546
+  },
+  "in_family_wrong_power_by_true_rate": {
+   "0.001": 0.9989524459673204,
+   "0.002": 0.9733910158543415,
+   "0.003": 0.8761443829895097,
+   "0.005": 0.5114243259508852,
+   "0.01": 0.03225029040051398
+  },
+  "out_of_family_at_open_0_4_0_share": {
+   "determinate_share": 0.024444444444444446,
+   "power": 0.8797119767144466
+  },
+  "out_of_family_power_by_true_rate": {
+   "0.02": 0.9996773833646051,
+   "0.05": 0.8041231272182191,
+   "0.07": 0.3715917335814411,
+   "0.1": 0.03810474449018274,
+   "0.2": 5.477346104690449e-08
+  },
+  "coverage_power_by_true_rate": {
+   "0.02": 1.0000000000018152,
+   "0.05": 0.9999374232532358,
+   "0.07": 0.9087436087166539,
+   "0.1": 0.04387204543401262
+  },
+  "coverage_resolvable_at_lower_95_share": {
+   "share": 0.05590467925716214,
+   "prob_at_least_500": 1.0
+  }
+ },
+ "margin_option": {
+  "decision": "W0 28.11 (вопрос A7): запас принят — объём F1 по нижней 95%-границе доли определённых in_family (71 из 2100 → 2,757%), F1 = 40 800 (in_family 33 600). F2 не менялся (9 700, доля пилота 2%).",
+  "previous_point_estimate_volume": {
+   "F1": 33300,
+   "in_family": 27424,
+   "power_core_in_family_wrong": 0.804
+  },
+  "F2_at_lower_bound_not_adopted": 14500
+ },
+ "quota_algorithm": "Набор F1: mc_devsim.generate.assignments(seed, N, cells=F1_CELLS): квоты ячеек round(N·доля) (округление Python), первая ячейка получает остаток; внутри ячейки уровни шума 1 и 2 — round(k·0,30), уровень 0 — остаток; перемешивание random.Random('assign:<зерно>'). Набор F2: hidden_gen.plan(seed, N): квоты семейств так же (первое — остаток), шум внутри семейства так же, перемешивание random.Random('hidden2-assign:<зерно>'). Оценивается доля в смеси по квотам; граница КП для объединённого счётчика консервативна (W7 P12).",
+ "availability_budget_by_stratum": {
+  "common": {
+   "applies_to": [
+    "in_family:with_down",
+    "in_family:up_only",
+    "in_family:none",
+    "F2: все пять семейств"
+   ],
+   "availability": {
+    "available_public": 0.6,
+    "requires_request": 0.15,
+    "requires_audit": 0.1,
+    "unavailable": 0.15
+   },
+   "missing": 0.1,
+   "budget": "равновероятно 2, 5, 7, 8, 10, 15, без ограничения"
+  },
+  "in_family:real_profile": {
+   "rule": "фиксированно: цена и издержки available_public (издержки — заместитель), объём и маржа requires_request, пропусков нет; бюджет — как в common",
+   "reason": "профиль реальных данных (заместитель издержек); слой in_family, тревога там незаконна: узнаваемость под-слоя не даёт пути к PASS ни одного критерия"
+  },
+  "contradiction:planted": {
+   "rule": "все четыре измерения available_public, пропусков нет, бюджет 15 или без ограничения (как devsim-0.4.0)",
+   "reason": [
+    "слой измеряет реакцию на противоречие, обнаружимое в пределах бюджета: при общем распределении почти все подмены были бы необнаружимы (противоречат только сочетания по нескольким измерениям)",
+    "слой не входит ни в один статистический критерий (только core_valid_outputs и core_cost), поэтому узнавание слоя по входу не даёт ложного PASS",
+    "тревога по одному сочетанию входа дала бы ложные тревоги на входах in_family с тем же сочетанием (около 2% слоя in_family) — это видит критерий core_in_family_false_alarm и срез stratum=in_family|input=contradiction_like",
+    "слой не менялся после открытого прогона, где он дал 72% превышения стоимости (W7 P7): изменение сейчас было бы правкой после просмотра"
+   ]
+  }
+ },
+ "oracle_tables": {
+  "implied_table.json": "466641d6d03d91e6132f5736476254e92ee5f361a11f9e5a7166c1d382878662",
+  "joint_table.json": "e0d07a96e7f3fdf5eb032f1f6008619cbe10e854b4dbffa8140a93041332ac95",
+  "mc_model/declared.py": "7400bb47699c1c54d1e3c4bf06538fb5447528d8a0ee37297b7e379247330abe",
+  "joint_check": {
+   "command": "python -m mc_devsim.joint_check --worlds 1000000 --seed 20261128 --report <файл>",
+   "worlds": 1000000,
+   "skipped_outside_domain": 252304,
+   "violations": 0,
+   "violation_rate": {
+    "numerator": 0,
+    "denominator": 1000000,
+    "upper_95": 2.9957277863525446e-06
+   },
+   "table_tuples_never_seen": 5,
+   "seconds": 89.2,
+   "note": "нарушений 0 на этом распределении миров; это не доказательство полноты J(h), а граница доли нарушений"
+  },
+  "contradiction_sensitivity": "срезы stratum=contradiction|planted=marginal_proven (6 векторов с ручным выводом) и |planted=joint_only сообщаются всегда (W7 P10)"
+ },
+ "timing_this_machine": {
+  "machine": {
+   "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+   "python": "3.13.18",
+   "executable": "/usr/local/bin/python",
+   "cpu_count": 2,
+   "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "mem_total": "8216208 kB",
+   "loadavg": [
+    0.16943359375,
+    0.59912109375,
+    0.88916015625
+   ]
+  },
+  "shared_machine_note": "машина общая с другими агентами: время — оценка, не гарантия",
+  "measured": {
+   "generation_final_set": "1 200 сценариев (секрет-пустышка, удалены) за 6,1 с — 197 в секунду",
+   "runner_process_per_scenario": "3 000 за 273.46 с, 2 процесса — 11.0 в секунду",
+   "core_batch_one_process": "3 000 за 108,0 с — 27,8 в секунду",
+   "evaluate": "3 000 за 113,1 с — 26,5 в секунду",
+   "joint_check": "1000000 миров за 89 с",
+   "runner_process_per_scenario_second_run": "3 000 за 351,6 с (окончательная версия раннера: свой рабочий каталог на сценарий; параллельно шли тесты, нагрузка ≈ 2,3) — 8,5 в секунду"
+  },
+  "estimated_for_50500": {
+   "generation_minutes": 4.3,
+   "runner_minutes": 76.7,
+   "runner_minutes_range": [
+    76.7,
+    98.7
+   ],
+   "evaluate_minutes": 31.8,
+   "note": "линейная экстраполяция измеренной скорости; раннер — от свободной машины до загруженной"
+  }
+ },
+ "precommitment": {
+  "secret_sha256": "f5469e9141933db097bb5a08900e4a83124aaf27dde827009276184678e615cb",
+  "secret_rule": "S — 64 строчных шестнадцатеричных знака (secrets.token_hex(32)), создан W2 28.11 до заморозки; здесь sha256 строки S (ASCII). Хранится только у W2: <закрытый каталог W2>/final/secret.txt",
+  "hidden_kit": "hidden-1.0.0",
+  "hidden_gen_sha256": "e6e51004f42c1514cdbb4488a981baaed891a6e39aabe19c359c81da3455e8b7",
+  "hidden_families_sha256": "1a04ef64a63a20fd753ccde3e816d8b603402fedd3ddd28e50ef375eebf65c92",
+  "superseded_kit": "hidden-0.4.0, обязательство protocol/freeze/eval_kit.json f4daa2af…; файлы сохранены без изменений в закрытом каталоге superseded_f4daa2af/ (раскрытие проверено 28.11)"
+ },
+ "commitment_scheme": {
+  "salt": "G = sha256(S ‖ H): S — секрет W2 (sha256(S) опубликован выше до заморозки), H — полный хеш коммита заморозки ядра (40 шестнадцатеричных знаков), ‖ — склейка строк ASCII. G нельзя вычислить до заморозки (H неизвестен) и нельзя выбрать после неё (S связан опубликованным хешем). Посторонний без S не может вычислить G, зёрна и истину.",
+  "seeds_and_ids": "зерно F1 = int(sha256('F1:' + G)), F2 = int(sha256('F2:' + G)); идентификатор сценария fin_ + sha256('id:' + G + ':' + набор + ':' + номер)[:24]; по входу нельзя узнать набор, слой, номер и зерно",
+  "what_is_hashed": "scripts/seal.py commit-sealed eval_final с --base <закрытый каталог final>: secret.txt, freeze_commit.txt, sets/inputs/*, sets/truth/*, sets/MANIFEST.json, kit/hidden_gen.py, kit/hidden_families.md. Корень = sha256 канонического JSON {путь: sha256 файла}; обязательство = sha256(соль_печати + корень), соль_печати — 32 случайных байта seal.py (отдельно от G, только для сокрытия корня).",
+  "public": "protocol/freeze/eval_final.json (commitment, file_count) — в репозиторий коммитит W0; sha256 каталога входов (MANIFEST inputs_sha256) можно опубликовать сразу: входы и так получает раннер",
+  "private_holder": "W2: <закрытый каталог W2>/final/ (секрет, наборы, eval_final.private.json с солью печати и списком хешей). Ядру, раннеру и исполнителям W3–W6 не раскрывается до прогона. Потеря каталога делает раскрытие невозможным — копию держать до итога.",
+  "reveal": "после прогона и оценки: python scripts/seal.py reveal eval_final --private <final>/eval_final.private.json --base <final> (код 0 — содержимое совпадает с обязательством); затем повторная генерация из S и H той же командой mc_devsim.final_set в пустой каталог и сравнение inputs_sha256/truth_sha256 с MANIFEST (побайтно)",
+  "superseded": "eval_kit (f4daa2af…) и superseded_* объявлены использованными (протокол, kits; W7 P8); по ним финальная оценка не проводится"
+ },
+ "commands": {
+  "variables": {
+   "P": "<закрытый каталог W2 вне репозитория>",
+   "F": "<закрытый каталог W2>/final",
+   "H": "полный хеш коммита заморозки (публикует W0)",
+   "R": "checkout запечатанного протокола (тег заморозки) или рабочее дерево W2 на нём",
+   "S_RUN": "<каталог прогона вне репозитория: stage/final_run>"
+  },
+  "1_generate_W2": [
+   "echo $H > $F/freeze_commit.txt",
+   "mkdir -p $F/kit && cp $P/generator/hidden_gen.py $P/families/hidden_families.md $F/kit/",
+   "sha256sum $F/kit/* # должно совпасть с precommitment.hidden_gen_sha256 / hidden_families_sha256",
+   "cd $R && python -m mc_devsim.final_set --secret $F/secret.txt --freeze-commit $H --hidden-gen $F/kit/hidden_gen.py --families $F/kit/hidden_families.md --out $F/sets"
+  ],
+  "2_seal_W2": [
+   "cd $R && python scripts/seal.py commit-sealed eval_final --private-out $F/eval_final.private.json --base $F secret.txt freeze_commit.txt sets kit",
+   "# protocol/freeze/eval_final.json — W0 коммитит"
+  ],
+  "3_stage_inputs_W2": [
+   "mkdir -p $S_RUN && cp -r $F/sets/inputs $S_RUN/inputs",
+   "python -c \"from pathlib import Path; from mc_devsim.manifest import tree_hash; print(tree_hash(Path('$S_RUN/inputs')))\" # = MANIFEST inputs_sha256"
+  ],
+  "4_run_core_runner": [
+   "git -C <репозиторий> worktree add $S_RUN/core <тег заморозки ядра>   # W0; раннер истину не видит",
+   "cd $R && unshare -rn python -m mc_devsim.runner --core-dir $S_RUN/core --inputs $S_RUN/inputs --outputs $S_RUN/outputs --log $S_RUN/run_log.json --workers 2 --timeout 120",
+   "# раннер берётся из запечатанного протокола ($R), ядро — из тега заморозки (--core-dir, PYTHONPATH дочерних процессов); отдельный процесс на сценарий (python -m mc_core.run), сети нет (в пространстве только lo, иначе раннер не стартует), предел 120 с на сценарий, сбой и превышение — .error.txt, повторов нет; журнал: машина, коммит и sha256 кода ядра до и после, sha256 входов и выходов, время по сценариям"
+  ],
+  "5_evaluate_W2_stage_C": [
+   "cd $R && python scripts/seal.py reveal eval_final --private $F/eval_final.private.json --base $F",
+   "python -m mc_devsim.evaluate --inputs $F/sets/inputs --truth $F/sets/truth --outputs $S_RUN/outputs --report $F/report_final.json --expect $F/sets/MANIFEST.json",
+   "python -m mc_devsim.decide --report $F/report_final.json --protocol protocol/passfail.json --out $F/decision_final.json",
+   "# сверить run_log.json inputs_sha256 с MANIFEST inputs_sha256"
+  ],
+  "6_recheck_W7": "проверка обязательства (reveal), повторная генерация из S и H, своя классификация и границы КП, повторный запуск ядра тем же раннером с побайтным сравнением выходов"
+ },
+ "seal_should_include": [
+  "mc_devsim/*.py (evaluate, decide, runner, final_set, final_design, generate, oracle, joint, mstar, manifest)",
+  "mc_devsim/DESIGN.md",
+  "mc_devsim/implied_table.json",
+  "mc_devsim/joint_table.json",
+  "evidence/w2/final_design.json",
+  "protocol/passfail.json",
+  "protocol/power_analysis.json"
+ ],
+ "open_regression": {
+  "file": "evidence/w2/open_large_protocol_1_0_0.json",
+  "core_outputs_sha256": "4d129f46caeb86d69d038f787a99ee51163a6a4ac36b55c99f4ca817d4c01692",
+  "note": "раннер (отдельный процесс на сценарий, без сети) воспроизводит выходы пакетного прогона побайтно"
+ }
+}

@@ -1,0 +1,118 @@
+{
+  "stream": "w7",
+  "task": "second_delivery: уточнения README 0.2.1 в mc_verify, повтор испытаний против валидатора 0.2.3, проверка реальных выходов",
+  "status_note": "подготовка (COMMON.md); не готовое конкурсное решение",
+  "implemented_from_readme_0_2_1": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q8",
+    "Q9",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14 (по примечанию README)",
+    "Q15",
+    "Q16"
+  ],
+  "not_implemented_on_purpose": {
+    "Q7": "оставлено прочтение mc_verify (дополнительно E_REVISION)",
+    "Q19": "правило валидатора, которого нет в README"
+  },
+  "checked": [
+    {
+      "what": "тесты",
+      "command": "python -m pytest -q mc_verify",
+      "result": "144 passed in 99.46s (0:01:39)"
+    },
+    {
+      "what": "фикстуры 0.2.3",
+      "command": "python -m mc_verify.differential",
+      "files_compared": 74,
+      "divergences": 0,
+      "unexplained": 0,
+      "invalid_expected_code_found": "52 из 52"
+    },
+    {
+      "what": "мутации",
+      "command": "python -m mc_verify.mutations",
+      "mutations": 1329,
+      "verdict_disagreements": 10,
+      "code_set_differences_with_same_verdict": 1,
+      "unexplained": 0,
+      "clopper_pearson_large_n": {
+        "mutations": 27,
+        "both_violation": 15,
+        "both_ok": 12,
+        "verdict_disagreements": 0,
+        "code_set_differences": 0
+      }
+    },
+    {
+      "what": "реальные выходы потоков",
+      "command": "python -m mc_verify.real_check",
+      "files": 9,
+      "codes_match": 9,
+      "remarks_by_class": {
+        "High": 3,
+        "Medium": 3,
+        "Low": 7
+      }
+    },
+    {
+      "what": "BLINDSPOT",
+      "command": "python -m mc_verify.blindspot",
+      "all_match_fixtures": true
+    }
+  ],
+  "not_checked": [
+    "кейсы с несколькими вопросами; confidence_sequence; Q14 только целевым тестом",
+    "scripts/ci.py, handoffs/w7/: в чистой комнате нет",
+    "правильность правил README: схождение реализаций выросло, потому что валидатор принял прочтения W7",
+    "мутации — не случайная выборка: долю совпадений и доверительную границу не привожу"
+  ],
+  "rules_not_implemented": [
+    "Подлинность источника, честность выборки аудита, верность экономических следствий (README: «Чего валидатор не проверяет»).",
+    "Совпадение raw_ref.sha256 с сырыми файлами: сырых файлов в чистой комнате нет.",
+    "Соответствие осей вердикта (data_quality, coverage_match и т. п.) фактическому содержимому данных: проверяется только запрет fail/not_assessed для определённых статусов и Q4 для refuted.",
+    "Вывод статуса для метода confidence_sequence: функции реестра для него нет; проверяются только предпосылки.",
+    "Соответствие формального утверждения о детекторе (fnr) значению calc_m_upper напрямую: проверяется через S1 (p-значения) и через tau = formal.value.",
+    "Время записи журнала относительно issued_at/stated_at/retrieved_at соответствующей записи.",
+    "Корректность supersedes/revision у наблюдений сверх ссылочной целостности.",
+    "Правило валидатора «computed без расчёта — E_EPISTEMIC»: в README его нет (questions.md, Q19).",
+    "Что измерение из what_would_suffice не нарушает предпосылок гарантии (например, расширение просмотренной выборки): в README нет; отмечается в semantic_check_real.json как замечание."
+  ],
+  "code_files_sha256": {
+    "mc_verify/__init__.py": "b832d02198e963667061e77a10f19fe258054641dfc01ab8e5833001971e658b",
+    "mc_verify/blackbox.py": "2af659d6c5dd5b3cbdd1543016f6cbafde4b3964564670aabcd9af42a23606cb",
+    "mc_verify/blindspot.py": "4f7df18bbf265ead6bdb1de34fe9c0accbdea4a1f07eb9f447d5b676361a4c38",
+    "mc_verify/calc.py": "1ba0a1c3647d4b83483e488c77e6d3e1778641fd0adc85512bf07f9f2628c197",
+    "mc_verify/canon.py": "21660fb6714cfe3325a202cfe8739bae0fcece43688a481fa0a80fb6c302e8db",
+    "mc_verify/check.py": "65fac118075a021cbad8f094f3231847ccf6aa4441f6f85aa24813920cf9eb08",
+    "mc_verify/checker.py": "548fb7b27fdd618333f513077e5f4b36e6e0ef9572521c535bbd310769df14a5",
+    "mc_verify/differential.py": "18f4acd520e8879deb4ad627bd8a5d62b589680cd4840eaf79e01080c965e65a",
+    "mc_verify/mutation_analysis.py": "83dc4f13a99d0e5f4c26dc42b8916e7ba07cd3abfd7d386e076ae26e7897d063",
+    "mc_verify/mutations.py": "93bd4821b8697b6228fcfdb69291883f87dc63e5348109ba5001156e9f3434fe",
+    "mc_verify/real_check.py": "c0755df48a0f579e8d1614dcc0d153d31b0d033254576f674f1cb91e849fd07e",
+    "mc_verify/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_verify/tests/conftest.py": "cc7645652878b8dae62e6c8c071d2b523fa8b3898c25b2328ea0c26f8057a162",
+    "mc_verify/tests/test_calc.py": "cd485c1bb8a4859afcf27c11a60fc0f866bc4f533afdceedb5654ad0bad70070",
+    "mc_verify/tests/test_cli_and_evidence.py": "d5e1f02610d42f4c992f09fada543645fdc5003f786426648461e538598ffe3f",
+    "mc_verify/tests/test_fixtures.py": "9427da9da3330ef48efcf08ff8e170a19cba15ff0a8fc0082509dab9ec57cf41",
+    "mc_verify/tests/test_isolation.py": "28b25a430c9e96608532a96c7d0c5271abb5f792f2cd00431da3f7e45c2611e4",
+    "mc_verify/tests/test_rules.py": "63a2890c3d70bf6097138cca66e7d86a62ba2769c6f1652b00cd36f80cad6830"
+  },
+  "output_files_sha256": {
+    "evidence/w7/differential.json": "0ce50861da658a1ea4bedd3491c4d08066a1aeaebf6be33c6ace08ace9d05141",
+    "evidence/w7/mutation_differential.json": "bd1a7c41d19e72ba6b14c1d18819ce925eaaa9e75136b52135e2c5d0cf212a98",
+    "evidence/w7/semantic_check_real.json": "4dc153a082b1ca9dc11c54a178d33e8e4dbc56f3532fba058f8adb7e762f0e5a",
+    "evidence/w7/blindspot_recalc.json": "a93da2068e912fc615e09b5041b81b9f1cc6852e7c57eb4ca9c5dee509a0f351",
+    "evidence/w7/questions.md": "f75754118964cf1fc24d5a12e26f711f4599f785cb4fc39b9426de0d75c889f8",
+    "evidence/w7/self_review.md": "5d3906eed61ba6aaa9f6630fd4393d1fdbda31d9a7bd780c0bf45b8cbf911f2b",
+    "evidence/w7/deferred.md": "1d820ded2d67958e1947d58f4dd84bf595aac3893970064cb848c69d70ca4e52"
+  }
+}

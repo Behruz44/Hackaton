@@ -1,0 +1,234 @@
+{
+  "what": "Сквозной пакет из реальных передач потоков W3, W4, W5 (вторая итерация W6)",
+  "command": "python -m mc_report.assemble evidence/w6/real_inputs/w3_base.json evidence/w6/real_inputs/w4_price_rise.json evidence/w6/real_inputs/w5_detector_insufficient.json -o handoffs/w6/bundle_real.json",
+  "stop_condition_source": "передача W3 (параметр --stop-condition не задавался)",
+  "inputs": [
+    {
+      "file": "evidence/w6/real_inputs/w3_base.json",
+      "sha256": "fb843f3afda3041b2723eddbbc44184390e680c9d0e90aa28c295ad7ea83889d",
+      "stream": "w3",
+      "direction": "out",
+      "has_case": true,
+      "stop_condition": "data_unavailable",
+      "records": 17,
+      "records_by_type": {
+        "calculation": 2,
+        "evidence": 1,
+        "hypothesis": 4,
+        "measurement": 3,
+        "observation": 6,
+        "verdict": 1
+      },
+      "validator_issues": [],
+      "note": "ядро mc_core 0.4.0: состояния гипотез, выполненные измерения, вердикт по вопросу q_cost_only"
+    },
+    {
+      "file": "evidence/w6/real_inputs/w4_price_rise.json",
+      "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407",
+      "stream": "w4",
+      "direction": "out",
+      "has_case": false,
+      "stop_condition": null,
+      "records": 6,
+      "records_by_type": {
+        "calculation": 1,
+        "claim": 1,
+        "evidence": 1,
+        "observation": 2,
+        "verdict": 1
+      },
+      "validator_issues": [],
+      "note": "PROOF ENGINE 0.2.0: расчёт, доказательство, утверждение и вердикт по правилам mc_proof/axes.md"
+    },
+    {
+      "file": "evidence/w6/real_inputs/w5_detector_insufficient.json",
+      "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77",
+      "stream": "w5",
+      "direction": "out",
+      "has_case": false,
+      "stop_condition": null,
+      "records": 14,
+      "records_by_type": {
+        "calculation": 6,
+        "claim": 1,
+        "evidence": 1,
+        "measurement": 1,
+        "observation": 4,
+        "verdict": 1
+      },
+      "validator_issues": [],
+      "note": "BLINDSPOT 0.2.1: прогон 1 семейства, family_size 2; расчёты, предпосылки гарантии, вердикт; проверка протокола выборки: evidence/w5/protocol_check_detector_insufficient.json, content_hash sha256:f3e6ace1e9c03ce1f940244acd0b1c65a8782a5cd0876adb7cabff1c7557fd51"
+    }
+  ],
+  "records_in_several_inputs": [
+    {
+      "id": "obs_price_a_oct",
+      "inputs": [
+        "evidence/w6/real_inputs/w3_base.json",
+        "evidence/w6/real_inputs/w4_price_rise.json"
+      ],
+      "identical": true,
+      "differing_fields": []
+    },
+    {
+      "id": "obs_price_a_sep",
+      "inputs": [
+        "evidence/w6/real_inputs/w3_base.json",
+        "evidence/w6/real_inputs/w4_price_rise.json"
+      ],
+      "identical": true,
+      "differing_fields": []
+    }
+  ],
+  "conflicts": [],
+  "assembled": true,
+  "bundle": {
+    "file": "handoffs/w6/bundle_real.json",
+    "sha256": "1c753bc676f17854b0cbdc5e237e2da67c139df37d5fc2a6b5813b82874c9cc7",
+    "records": 35,
+    "records_by_type": {
+      "calculation": 9,
+      "claim": 2,
+      "evidence": 3,
+      "hypothesis": 4,
+      "measurement": 4,
+      "observation": 10,
+      "verdict": 3
+    },
+    "journal_entries": 14,
+    "journal_actions": {
+      "claim_stated": 2,
+      "hypothesis_added": 1,
+      "hypothesis_eliminated": 1,
+      "measurement_executed": 1,
+      "measurement_selected": 1,
+      "observation_added": 3,
+      "question_opened": 1,
+      "stopped": 1,
+      "verdict_issued": 3
+    },
+    "stop_condition": "data_unavailable",
+    "assembler_notes": []
+  },
+  "validator": {
+    "command": "python -m mc_contracts.validate handoffs/w6/bundle_real.json",
+    "issues": [],
+    "result": "OK, код 0"
+  },
+  "report": {
+    "built": true,
+    "folder": "evidence/w6/report_real",
+    "command": "python -m mc_report.report handoffs/w6/bundle_real.json -o evidence/w6/report_real",
+    "sha256": {
+      "report.html": "968db631b282533f736c33df452829cbf83f5c948cc546f08343ed128f70137a",
+      "report.md": "9745902bd46aa37113ee2abcd8dba3b680b5949747beaa664f742d248da524e8",
+      "trace.json": "8496a6e60b2a55db9c239ca26310b012cd3fe04ebcdd5d2ccf0a0fcae4a07a5c"
+    }
+  },
+  "trace_check": {
+    "command": "python -m mc_report.trace_check evidence/w6/report_real handoffs/w6/bundle_real.json",
+    "result": "PASS",
+    "numbers": 70,
+    "numbers_with_source": 70,
+    "numbers_without_source": 0,
+    "value_mismatches": 0,
+    "excluded": {
+      "dates": 127,
+      "identifier_spans": 46,
+      "section_numbers": 9,
+      "labels": 6
+    },
+    "trace_json_consistent": true,
+    "html_consistent_with_markdown": true,
+    "problems": []
+  },
+  "compatibility": {
+    "price_index_in_bundle": false,
+    "observations_not_referenced_by_any_record": [
+      "obs_price_b_oct",
+      "obs_price_b_sep"
+    ],
+    "claims_without_verdict": [],
+    "handoff_notes_not_carried_into_bundle": {
+      "w3": "ядро mc_core 0.4.0: состояния гипотез, выполненные измерения, вердикт по вопросу q_cost_only",
+      "w4": "PROOF ENGINE 0.2.0: расчёт, доказательство, утверждение и вердикт по правилам mc_proof/axes.md",
+      "w5": "BLINDSPOT 0.2.1: прогон 1 семейства, family_size 2; расчёты, предпосылки гарантии, вердикт; проверка протокола выборки: evidence/w5/protocol_check_detector_insufficient.json, content_hash sha256:f3e6ace1e9c03ce1f940244acd0b1c65a8782a5cd0876adb7cabff1c7557fd51"
+    },
+    "references_to_files_outside_bundle": [
+      {
+        "record": "vrd_detector_fnr",
+        "precondition": "frame_committed_before_seed",
+        "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+      },
+      {
+        "record": "vrd_detector_fnr",
+        "precondition": "sample_matches_committed_draw",
+        "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+      },
+      {
+        "record": "vrd_detector_fnr",
+        "precondition": "fixed_n_no_interim_looks",
+        "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+      }
+    ],
+    "rule_labels_inside_texts": {
+      "evidence/w6/real_inputs/w3_base.json": 0,
+      "evidence/w6/real_inputs/w4_price_rise.json": 18,
+      "evidence/w6/real_inputs/w5_detector_insufficient.json": 0
+    },
+    "selection_rule_is_not_a_short_identifier": [
+      {
+        "measurement": "msr_wholesale_cost",
+        "rule_length": 400
+      }
+    ],
+    "text_numbers_hidden_in_report": {
+      "total": 32,
+      "by_input": {
+        "evidence/w6/real_inputs/w3_base.json": {
+          "total": 1,
+          "by_field": {
+            "msr_wholesale_cost: selection_basis.rule": 1
+          }
+        },
+        "evidence/w6/real_inputs/w4_price_rise.json": {
+          "total": 20,
+          "by_field": {
+            "clm_price_rise: formal.population": 1,
+            "vrd_price_rise: axes.causal_interpretation.note": 1,
+            "vrd_price_rise: axes.coverage_match.note": 6,
+            "vrd_price_rise: axes.data_quality.note": 5,
+            "vrd_price_rise: axes.formula_correctness.note": 5,
+            "vrd_price_rise: axes.source_authenticity.note": 1,
+            "vrd_price_rise: axes.statistical_sufficiency.note": 1
+          }
+        },
+        "evidence/w6/real_inputs/w5_detector_insufficient.json": {
+          "total": 10,
+          "by_field": {
+            "clm_detector_fnr: formal.population": 1,
+            "clm_detector_fnr: text": 1,
+            "vrd_detector_fnr: axes.data_quality.note": 4,
+            "vrd_detector_fnr: error_control.stopping_rule": 2,
+            "vrd_detector_fnr: what_would_suffice.description": 2
+          }
+        },
+        "журнал, написанный сборщиком W6": {
+          "total": 1,
+          "by_field": {
+            "jrn_0007: reason": 1
+          }
+        }
+      }
+    }
+  },
+  "not_verified": [
+    "Передачи взяты как есть из evidence/w6/real_inputs/; что они совпадают с файлами в ветках потоков W3, W4, W5, не проверялось: сверяйте sha256 из поля inputs.",
+    "Файлы, на которые ссылаются предпосылки вердикта BLINDSPOT (evidence_ref), сборщик не открывает и их хеш не сверяет; есть ли такой файл в рабочем дереве, запись не сообщает: она не должна зависеть от окружения.",
+    "Примечания передач (поле note) в пакет не попадают: в формате пакета для них нет места.",
+    "Содержательная согласованность потоков между собой (один ли набор исходных данных, одна ли версия сценария) проверена только совпадением общих записей по content_hash.",
+    "Независимой проверки пакета не было; мутации пакета и вторая реализация правил — задача W7.",
+    "Времена записей журнала о гипотезах и выборе измерения — соглашение сборщика (запрос на изменение CR-1).",
+    "Отрисовка report.html для этого пакета просмотрена автором один раз в headless Chrome без сети; автоматической проверки отрисовки нет."
+  ]
+}

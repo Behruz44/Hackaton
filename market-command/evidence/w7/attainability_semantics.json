@@ -1,0 +1,1175 @@
+{
+  "what": "Правило 0.2.5 на маргинальных следствиях против совместных исходов объявленной модели (слой in_family учебного набора)",
+  "command": "python -m mc_verify.attainability_semantics",
+  "data": "eval_open",
+  "method": "python -m mc_verify.attainability_semantics → evidence/w7/attainability_semantics.json\n\nСмысловая проверка правила 0.2.5. Контракт хранит следствия гипотез по каждой переменной отдельно (маргинальные\nмножества исходов), и достижимость ответа по README считается по ним. В объявленной модели (eval_open/model,\ndevsim-0.2.0) исходы разных измерений одной гипотезы связаны: не каждое сочетание маргинально допустимых исходов\nреализуется одним миром. Здесь для слоя in_family учебного набора сравниваются два прочтения:\n  marginal — как в README (сочетание допустимо, если каждый исход входит в множество гипотезы);\n  joint    — по модели (сочетание допустимо, если его даёт хотя бы один мир гипотезы: сетка 6 точек + случайная выборка).\nВыполненными считаются открытые измерения с исходами без шума из истины; остальные — невыполненными.\nОценка модельная (сетка и выборка), а не доказательство: совместные множества по сетке неполны.",
+  "counts": {
+    "in_family_multi_answer": 341,
+    "both_attainable": 195,
+    "neither": 63,
+    "marginal_only": 14,
+    "joint_only": 69
+  },
+  "estimate_note": "модельная оценка: совместные множества — сетка 6 точек плюс 200 000 случайных миров на гипотезу (зерно 7); недостающие совместные сочетания делают прочтение joint строже, поэтому joint_only может быть завышено",
+  "examples": [
+    {
+      "scenario_id": "dev_20261122_00003",
+      "class": "marginal_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_sales_volume": "up"
+      },
+      "C_marginal": [
+        "hyp_demand",
+        "hyp_cost_demand",
+        "hyp_conduct_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_demand",
+        "hyp_cost_demand",
+        "hyp_conduct_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": {
+        "msr_upstream_cost": "flat",
+        "msr_margin_share": "flat"
+      },
+      "marginal_survivors": [
+        "hyp_demand"
+      ],
+      "joint_resolving_combo": null,
+      "joint_survivors": null,
+      "true_hypothesis": "hyp_cost_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00005",
+      "class": "marginal_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "flat",
+        "msr_sales_volume": "up"
+      },
+      "C_marginal": [
+        "hyp_demand",
+        "hyp_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_demand",
+        "hyp_conduct_demand"
+      ],
+      "marginal_resolving_combo": {
+        "msr_margin_share": "flat"
+      },
+      "marginal_survivors": [
+        "hyp_demand"
+      ],
+      "joint_resolving_combo": null,
+      "joint_survivors": null,
+      "true_hypothesis": "hyp_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00007",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00009",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00016",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00017",
+      "class": "marginal_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "flat"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_demand",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": {
+        "msr_upstream_cost": "flat",
+        "msr_sales_volume": "up"
+      },
+      "marginal_survivors": [
+        "hyp_demand"
+      ],
+      "joint_resolving_combo": null,
+      "joint_survivors": null,
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00021",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_sales_volume": "flat",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00022",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00026",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_sales_volume": "flat",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00027",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_sales_volume": "flat"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00029",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_sales_volume": "flat"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00031",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00038",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00053",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00055",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_sales_volume": "flat"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00069",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00074",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_sales_volume": "flat",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00076",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00082",
+      "class": "marginal_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "flat",
+        "msr_sales_volume": "up"
+      },
+      "C_marginal": [
+        "hyp_demand",
+        "hyp_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_demand",
+        "hyp_conduct_demand"
+      ],
+      "marginal_resolving_combo": {
+        "msr_margin_share": "flat"
+      },
+      "marginal_survivors": [
+        "hyp_demand"
+      ],
+      "joint_resolving_combo": null,
+      "joint_survivors": null,
+      "true_hypothesis": "hyp_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00086",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00101",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00105",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00108",
+      "class": "marginal_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "flat"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_demand",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": {
+        "msr_upstream_cost": "flat",
+        "msr_sales_volume": "up"
+      },
+      "marginal_survivors": [
+        "hyp_demand"
+      ],
+      "joint_resolving_combo": null,
+      "joint_survivors": null,
+      "true_hypothesis": "hyp_cost_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00130",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_sales_volume": "flat"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00142",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00150",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00151",
+      "class": "marginal_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "flat",
+        "msr_sales_volume": "up"
+      },
+      "C_marginal": [
+        "hyp_demand",
+        "hyp_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_demand",
+        "hyp_conduct_demand"
+      ],
+      "marginal_resolving_combo": {
+        "msr_margin_share": "flat"
+      },
+      "marginal_survivors": [
+        "hyp_demand"
+      ],
+      "joint_resolving_combo": null,
+      "joint_survivors": null,
+      "true_hypothesis": "hyp_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00153",
+      "class": "marginal_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_sales_volume": "up"
+      },
+      "C_marginal": [
+        "hyp_demand",
+        "hyp_cost_demand",
+        "hyp_conduct_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_demand",
+        "hyp_cost_demand",
+        "hyp_conduct_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": {
+        "msr_upstream_cost": "flat",
+        "msr_margin_share": "flat"
+      },
+      "marginal_survivors": [
+        "hyp_demand"
+      ],
+      "joint_resolving_combo": null,
+      "joint_survivors": null,
+      "true_hypothesis": "hyp_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00156",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "flat",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00167",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00174",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00180",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00191",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "flat",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00210",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {},
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    },
+    {
+      "scenario_id": "dev_20261122_00214",
+      "class": "marginal_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "flat"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_demand",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": {
+        "msr_upstream_cost": "flat",
+        "msr_sales_volume": "up"
+      },
+      "marginal_survivors": [
+        "hyp_demand"
+      ],
+      "joint_resolving_combo": null,
+      "joint_survivors": null,
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00218",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost"
+    },
+    {
+      "scenario_id": "dev_20261122_00226",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00227",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_retail_price": "up",
+        "msr_upstream_cost": "up",
+        "msr_margin_share": "up"
+      },
+      "C_marginal": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_sales_volume": "flat"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00241",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_sales_volume": "flat",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct"
+    },
+    {
+      "scenario_id": "dev_20261122_00244",
+      "class": "joint_only",
+      "known_outcomes": {
+        "msr_upstream_cost": "up",
+        "msr_sales_volume": "down"
+      },
+      "C_marginal": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "C_joint": [
+        "hyp_cost",
+        "hyp_cost_conduct",
+        "hyp_cost_demand",
+        "hyp_cost_conduct_demand"
+      ],
+      "marginal_resolving_combo": null,
+      "marginal_survivors": null,
+      "joint_resolving_combo": {
+        "msr_retail_price": "up",
+        "msr_margin_share": "up"
+      },
+      "joint_survivors": [
+        "hyp_cost_conduct",
+        "hyp_cost_conduct_demand"
+      ],
+      "true_hypothesis": "hyp_cost_conduct_demand"
+    }
+  ]
+}

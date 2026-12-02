@@ -1,0 +1,253 @@
+{
+ "kind": "mvp_e2e_clean",
+ "repo": "integration",
+ "head": "8203d76d",
+ "branch": "integration",
+ "isolation": "unshare -n",
+ "transitions": [
+  {
+   "from": "chain_catalog",
+   "to": "chain_overview",
+   "linked": true,
+   "link": "/?screen=workbench&lang=ru&w.fn=overview"
+  },
+  {
+   "from": "chain_overview",
+   "to": "chain_screen",
+   "linked": true,
+   "link": "/?screen=workbench&lang=ru&w.fn=screen&w.in=flour_first&w.out=bread_first&w.from=2021-01&w.to=2026-10"
+  },
+  {
+   "from": "chain_overview",
+   "to": "chain_inv",
+   "linked": true,
+   "link": "/?screen=workbench&lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+  },
+  {
+   "from": "chain_inv",
+   "to": "chain_inv_numbers",
+   "linked": true,
+   "link": "отметка «объём продаж» и поля чисел на этой же странице"
+  },
+  {
+   "from": "chain_inv_numbers",
+   "to": "chain_claim",
+   "linked": true,
+   "link": "/?screen=workbench&lang=ru&w.fn=claim&w.c.lk.product=%D0%A5%D0%BB%D0%B5%D0%B1+%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9+%D0%B8%D0%B7+%D0%BC%D1%83%D0%BA%D0%B8+1-%D0%B3%D0%BE+%D1%81%D0%BE%D"
+  },
+  {
+   "from": "menu",
+   "to": "chain_det",
+   "linked": true,
+   "branch": true,
+   "link": "пункт меню F6"
+  },
+  {
+   "from": "chain_screen",
+   "to": "chain_case",
+   "linked": true,
+   "link": "/?screen=workbench&lang=ru&w.fn=case&w.add=1"
+  },
+  {
+   "from": "chain_inv_numbers",
+   "to": "chain_case",
+   "linked": true,
+   "link": "/?screen=workbench&lang=ru&w.fn=case&w.add=3"
+  },
+  {
+   "from": "chain_claim",
+   "to": "chain_case",
+   "linked": true,
+   "link": "/?screen=workbench&lang=ru&w.fn=case&w.add=5"
+  },
+  {
+   "from": "chain_det",
+   "to": "chain_case",
+   "linked": true,
+   "link": "/?screen=workbench&lang=ru&w.fn=case&w.add=6"
+  },
+  {
+   "from": "chain_case",
+   "to": "chain_save_json",
+   "linked": true,
+   "link": "/case.json"
+  },
+  {
+   "from": "chain_case",
+   "to": "chain_save_html",
+   "linked": true,
+   "link": "/case.html"
+  }
+ ],
+ "incompatibilities": [],
+ "server_flags": [
+  "--quiet",
+  "--journal",
+  "/tmp/mc_e2e_clean_zu4ogv0_/home/runs.jsonl"
+ ],
+ "function_probe": {
+  "claim": {
+   "fields": {
+    "product": "Хлеб пшеничный из муки 1-го сорта",
+    "period_a": "2026-10",
+    "period_b": "2025-10",
+    "magnitude": 15,
+    "unit": "percent",
+    "direction": "up"
+   },
+   "ready": true,
+   "text": "Цена хлеба пшеничного из муки 1-го сорта в октябре 2026 выросла на 15% по сравнению с октябрем 2025",
+   "verdict_status": "refuted"
+  },
+  "screen": {
+   "status": "refused"
+  }
+ },
+ "steps": [
+  {
+   "id": "git_clone",
+   "status": "PASS",
+   "seconds": 0.369,
+   "evidence": ""
+  },
+  {
+   "id": "venv",
+   "status": "PASS",
+   "seconds": 1.741,
+   "evidence": ""
+  },
+  {
+   "id": "pip_offline",
+   "status": "PASS",
+   "seconds": 0.317,
+   "evidence": ""
+  },
+  {
+   "id": "no_network",
+   "title": "Сеть отключена (unshare -n)",
+   "address": "93.184.216.34:80",
+   "status": "PASS",
+   "seconds": 0.0,
+   "evidence": "внешний адрес недоступен"
+  },
+  {
+   "id": "serve",
+   "title": "Сервер из клона отвечает на /health",
+   "address": "/health",
+   "status": "PASS",
+   "seconds": 0.0,
+   "evidence": "1.51 с"
+  },
+  {
+   "id": "chain_catalog",
+   "title": "1. Каталог: выбор реальных данных",
+   "address": "/view/workbench?w.fn=catalog",
+   "status": "PASS",
+   "seconds": 0.223,
+   "evidence": "рядов: 42; ряды пары на странице: да"
+  },
+  {
+   "id": "chain_overview",
+   "title": "2. F3 обзор всех пар каталога",
+   "address": "/view/workbench?w.fn=overview",
+   "status": "PASS",
+   "seconds": 0.751,
+   "evidence": "строк 17; ссылки для пары bread_flour1: есть"
+  },
+  {
+   "id": "chain_screen",
+   "title": "3. F3 скрининг пары по ссылке «Подробно» из обзора",
+   "address": "/?screen=workbench&lang=ru&w.fn=screen&w.in=flour_first&w.out=bread_first&w.from=2021-01&w.to=2026-10",
+   "status": "PASS",
+   "seconds": 0.099,
+   "evidence": "страница signal; функция signal"
+  },
+  {
+   "id": "chain_inv",
+   "title": "3б. F4 расследование той же пары по ссылке «Исследовать эту пару»",
+   "address": "/?screen=workbench&lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10",
+   "status": "PASS",
+   "seconds": 0.183,
+   "evidence": "окно 2025-10 — 2026-10; ОТКАЗ: данных недостаточно Отказ — это результат, а не ошибка: ниже названо, чего не хватает. vrd_ conduct Условие остановки исход"
+  },
+  {
+   "id": "chain_inv_numbers",
+   "title": "4. F4 с введёнными volume и margin: числа видны",
+   "address": "/?screen=workbench&lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.volume=1&w.volume0=1200&w.volume1=1100&w.margin=1&w.margin0=0.2&w.margin1=0.3",
+   "status": "PASS",
+   "seconds": 0.024,
+   "evidence": "числа специалиста на странице: 5 из 5"
+  },
+  {
+   "id": "chain_claim",
+   "title": "5. F5 утверждение: текстом",
+   "address": "/?screen=workbench&lang=ru&w.fn=claim&w.c.lk.product=%D0%A5%D0%BB%D0%B5%D0%B1+%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9+%D0%B8%D0%B7+%D0%BC%D1%83%D0%BA%D0%B8+1-%D0%B3%D0%BE+%D1%81%D0%BE%D1%80%D1%82%D0%B0&w.c.lk.period_a=2026-10&w.c.lk.period_b=2025-10&w.c.text=%D0%A6%D0%B5%D0%BD%D0%B0+%D1%85%D0%BB%D0%B5%D0%B1%D0%B0+%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D0%BE%D0%B3%D0%BE+%D0%B8%D0%B7+%D0%BC%D1%83%D0%BA%D0%B8+1-%D0%B3%D0%BE+%D1%81%D0%BE%D1%80%D1%82%D0%B0+%D0%B2+%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D0%B5+2026+%D0%B2%D1%8B%D1%80%D0%BE%D1%81%D0%BB%D0%B0+%D0%BD%D0%B0+15%25+%D0%BF%D0%BE+%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D1%8E+%D1%81+%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D0%B5%D0%BC+2025&w.c.tl=ru",
+   "status": "PASS",
+   "seconds": 0.089,
+   "evidence": "текстом; страница refuted; функция refuted"
+  },
+  {
+   "id": "chain_det",
+   "title": "5б. F6 с журналом detector_supported: определённый вердикт",
+   "address": "/view/workbench?w.fn=det&w.d.ex=supported&w.d.journal=detector_supported",
+   "status": "PASS",
+   "seconds": 0.08,
+   "evidence": "журнал detector_supported: supported_within_limits, определённый: да"
+  },
+  {
+   "id": "chain_case",
+   "title": "6. F7 дело: «Добавить в дело» на шагах цепочки",
+   "address": "/view/workbench?w.fn=case",
+   "status": "PASS",
+   "seconds": 0.06,
+   "evidence": "в деле функции: screening_live.run, investigate.run, claims_live.check"
+  },
+  {
+   "id": "chain_save",
+   "title": "7. Выгрузка дела: /case.html и /case.json, шаги и content_hash = страницам",
+   "address": "/case.json; /case.html",
+   "status": "PASS",
+   "seconds": 0.0,
+   "evidence": "в JSON 4 шага в порядке цепочки, хеши совпали со страницами; в HTML нет внешних ресурсов"
+  },
+  {
+   "id": "sem_f5_months",
+   "title": "F5 со страницы пары: «Цена на хлеб выросла на 5% с марта 2024 по март 2025»",
+   "address": "/view/workbench?w.fn=claim&w.c.product=%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BF%D1%88%D&w.c.text=…",
+   "status": "PASS",
+   "seconds": 0.087,
+   "evidence": "ожидание выполнено: A 2025-03, B 2024-03, выросла на 5.0; товар «Хлеб пшеничный из муки 1-го со»"
+  },
+  {
+   "id": "sem_f5_iso",
+   "title": "F5 со страницы пары: «Цена на хлеб выросла на 5% с 2024-03 по 2025-03»",
+   "address": "/view/workbench?w.fn=claim&w.c.product=%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BF%D1%88%D&w.c.text=…",
+   "status": "PASS",
+   "seconds": 0.092,
+   "evidence": "ожидание выполнено: A 2025-03, B 2024-03, выросла на 5.0; товар «Хлеб пшеничный из муки 1-го со»"
+  },
+  {
+   "id": "sem_f5_noperiod",
+   "title": "F5 со страницы пары: текст без периодов «Цена на хлеб выросла на 5%»",
+   "address": "/view/workbench?w.fn=claim&w.c.product=%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BF%D1%88%D&w.c.text=…",
+   "status": "PASS",
+   "seconds": 0.026,
+   "evidence": "пометки «исправлено специалистом» нет"
+  },
+  {
+   "id": "sem_entered_in_case",
+   "title": "Числа F4 (объём, маржа) попали в /case.json теми значениями, что введены",
+   "address": "/case.json",
+   "status": "PASS",
+   "seconds": 0.01,
+   "evidence": "введённые значения в /case.json: volume 1200.0→1100.0; margin 0.2→0.3"
+  }
+ ],
+ "counts": {
+  "PASS": 18,
+  "FAIL": 0,
+  "MISSING": 0
+ },
+ "total_seconds": 7.32,
+ "unlinked_transitions": 0
+}

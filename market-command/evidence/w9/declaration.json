@@ -1,0 +1,73 @@
+{
+  "what": "Объявление конфигурации скрининга W9 до запуска на реальных рядах",
+  "declared_at_utc": "2026-11-26T12:40:52Z",
+  "declared_at_note": "время записи mc_screen/declared.json по часам машины потока (UTC); файл после этого не менялся",
+  "config_file": "mc_screen/declared.json",
+  "config_file_sha256": "03d7fe2da3b77ba7bfe43fb330e3c947408fa9d273982da3b123e5840f0156ad",
+  "config_canonical_sha256": "sha256:3a157a6b2ddff579205e8e5a34e6d577b6d79b0e96d6f6616fb898b7e2749422",
+  "procedure": {
+    "name": "pts_adl_asymmetry",
+    "version": "0.1.0"
+  },
+  "recorded_before_real_run_utc": "2026-11-26T12:50:52Z",
+  "package_files_sha256_before_real_run": {
+    "mc_screen/SPEC.md": "5d1aca5e781a2a7e31c313ce803a629be00ede9a9403908251fbdd3aef02825e",
+    "mc_screen/__init__.py": "1bb8135dc8788956e44974a1645c0fb0cbae403b72ea7fcdd787f3b0ccb8472c",
+    "mc_screen/baselines.py": "0b04ea11b5fc7ef5858d4ba04cb3ece276eb3a27466d91240fab0422e29b1023",
+    "mc_screen/declared.json": "03d7fe2da3b77ba7bfe43fb330e3c947408fa9d273982da3b123e5840f0156ad",
+    "mc_screen/evaluate.py": "bf2ce25444424724f94a16044e1b21f7b1aa2dc68cb62bbe9183eaacf6b34ae8",
+    "mc_screen/explain.py": "8aac10fb4f47a49fa5b37bfb9144d191b5883be744e2b05a12358b0d71400b9a",
+    "mc_screen/linalg.py": "6e85b788ebc2d1b34ba1549432c14b4ac786c04505d5945a7205d6ae340204cb",
+    "mc_screen/model.py": "c82470bea1099ae3223f1d7fbd756249680112fde9d042e790d34c8ce1b6f1d3",
+    "mc_screen/prep.py": "36c4cdbda0354f048a2cf023a783ffcbda51508ba074a197424dd4d7ba4807db",
+    "mc_screen/run.py": "21c179e596257cf2a53cd64946eea6f8a87201916838092cc6f8d2d0db9de8dc",
+    "mc_screen/schema/config.schema.json": "ba28fab38d718a13877cb145f1f014ce278236d918b3f6549c3665cef291f37d",
+    "mc_screen/schema/input.schema.json": "55625f912d69684cb5d7ae3cecae1df4a32bd5f5adb2d2eafc1cf993b6015e62",
+    "mc_screen/schema/signal.schema.json": "e53a9acc7777b03ae1690ca671e639529cdc51023bef188bcde7bb6ccf450df6",
+    "mc_screen/screen.py": "abd90a7068881d9d319c1bb1dc504cbc169980dd5cade8cea598d0cbc257b140",
+    "mc_screen/synth.py": "8e05581d21ec634c3ea82be962f8137d29ed1daaec6ab4049d4f99149108054c",
+    "mc_screen/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_screen/tests/reference.py": "9cf6466b3698ad1351d9173040b30b418595ab2a546d793f2c04672d092fb82c",
+    "mc_screen/tests/test_screen.py": "c100c186ca80cb6d11e76f0faa93c98971f79f9900944006802b50a786e0a83b"
+  },
+  "chosen_on": "только собственные синтетические миры W9 (mc_screen/synth.py); закрытая часть бенчмарка W2 не читалась; реальные ряды набора 1329 исполнитель этого запуска до объявления не открывал (вход W1 открыт после объявления только для проверки формата), но набор 1329 был просмотрен проектом ранее — поэтому запуск на нём помечается viewed_before_declaration: true",
+  "tuning_trials_on_own_fixtures": {
+    "note": "500 нулевых миров на вариант, одна пара в запуске, alpha 0,05 без поправки; число запусков с сигналом. Набор вариантов был небольшим; выбран самый простой для независимого повторения вариант, а не наилучший по числам",
+    "circular_block_L4_declared": {
+      "null_base": "27/500",
+      "null_noise_ar_pos": "44/500",
+      "null_hetero_noise": "45/500",
+      "null_long_lag": "46/500",
+      "null_noise_ar_neg": "22/500"
+    },
+    "circular_block_L6": {
+      "null_base": "27/500",
+      "null_noise_ar_pos": "42/500",
+      "null_hetero_noise": "42/500",
+      "null_long_lag": "43/500"
+    },
+    "circular_block_L8": {
+      "null_base": "28/500",
+      "null_noise_ar_pos": "38/500",
+      "null_hetero_noise": "44/500",
+      "null_long_lag": "44/500"
+    },
+    "dependent_wild_block_rademacher_L4": {
+      "null_base": "24/500",
+      "null_noise_ar_pos": "43/500",
+      "null_hetero_noise": "39/500",
+      "null_long_lag": "41/500",
+      "null_noise_ar_neg": "27/500"
+    },
+    "sieve_ar1": {
+      "null_base": "26/500",
+      "null_noise_ar_pos": "34/500",
+      "null_hetero_noise": "44/500",
+      "null_noise_ar_neg": "32/500"
+    },
+    "trial_scripts": "варианты wild и sieve считались одноразовым сценарием вне пакета; в репозиторий он не попал, числа записаны здесь; варианты L6 и L8 — python -m mc_screen.evaluate --set bootstrap.block_length=6|8",
+    "draft_config_identical_except": "config_version (draft)"
+  },
+  "min_data_rule": "rows 36 ≈ 4 наблюдения на параметр (9 параметров при K=3); input_up = input_down = 12 = 3·(K+1)",
+  "synthetic": true
+}

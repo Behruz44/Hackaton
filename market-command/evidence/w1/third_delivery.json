@@ -1,0 +1,598 @@
+{
+  "task": "W1, третья итерация: реальный набор 1329 (siat.stat.uz) — адаптер, наблюдения, аудит данных, индекс цен",
+  "status": "подготовка; результат не является готовым конкурсным решением",
+  "classification": "инженерная проверка: выходы воспроизводятся из снимка, проходят валидатор и совпадают с независимым пересчётом из сырого файла. Это не подтверждение исследовательской корректности: подлинность файла, применимость лицензии, методика средних цен источника и состав корзин независимо не проверены",
+  "branch": {
+    "name": "w1/data",
+    "head": "00fd3664ba58b19c7779e31837310660b8756482",
+    "committed_by_executor": false,
+    "uncommitted_paths": [
+      "data/",
+      "evidence/w1/adapter_journal_1329.json",
+      "evidence/w1/data_audit_1329.json",
+      "evidence/w1/data_audit_1329.md",
+      "evidence/w1/deferred.md",
+      "evidence/w1/index_1329.csv",
+      "evidence/w1/index_1329_report.json",
+      "evidence/w1/index_predeclared_1329.json",
+      "evidence/w1/questions.md",
+      "evidence/w1/self_review.md",
+      "handoffs/w1/siat_1329_index.json",
+      "handoffs/w1/siat_1329_observations.json",
+      "mc_data/INDEX.md",
+      "mc_data/TIDY.md",
+      "mc_data/adapters/",
+      "mc_data/audit.py",
+      "mc_data/build_siat_1329.py",
+      "mc_data/common.py",
+      "mc_data/declared/",
+      "mc_data/index.py",
+      "mc_data/tests/mutation_check.py",
+      "mc_data/tests/synthetic_siat.py",
+      "mc_data/tests/test_adapter_template.py",
+      "mc_data/tests/test_audit.py",
+      "mc_data/tests/test_index.py",
+      "mc_data/tests/test_pipeline.py",
+      "mc_data/tests/test_real_1329.py",
+      "mc_data/tests/test_siat_adapter.py"
+    ]
+  },
+  "real_data": {
+    "present": true,
+    "source": "siat.stat.uz, набор 1329 «Динамика средних цен на отдельные товары в магазинах»",
+    "raw_file": {
+      "path": "data/raw/siat_1329_20261125/sdmx_data_1329.json",
+      "bytes": 68803,
+      "sha256": "870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e"
+    },
+    "retrieved_at": "2026-11-25T18:20:00Z (в файле условий: «около 18:20 UTC»)",
+    "snapshots": 1,
+    "synthetic_in_handoffs": false,
+    "contains_personal_data": "в метаданных сырого файла есть имя, телефон и почта должностного лица; в выходы они не копируются; решение о самом файле — вопрос 20"
+  },
+  "predeclared": {
+    "file": "evidence/w1/index_predeclared_1329.json",
+    "statement": "формула, окно, база, состав корзин и пороги аудита записаны до первого расчёта и после просмотра результатов не менялись; порядок подтверждается только записью исполнителя"
+  },
+  "audit_main_figures": {
+    "series": 42,
+    "points": 2797,
+    "grid_periods": 70,
+    "grid_first": "2021-01",
+    "grid_last": "2026-10",
+    "grid_cells": 2940,
+    "absent_cells": 143,
+    "absent_leading": 108,
+    "absent_internal": 7,
+    "absent_trailing": 28,
+    "series_complete": 31,
+    "series_with_absent": 11,
+    "duplicates": 0,
+    "unit_changes": 0,
+    "first_observation": [
+      {
+        "first": "2021-01",
+        "series": 33
+      },
+      {
+        "first": "2022-01",
+        "series": 9
+      }
+    ],
+    "units": [
+      {
+        "unit": "сум/10 шт",
+        "series": 1
+      },
+      {
+        "unit": "сум/кг",
+        "series": 38
+      },
+      {
+        "unit": "сум/л",
+        "series": 3
+      }
+    ],
+    "cyrillic_period_keys": 12,
+    "cyrillic_period_key_places": 504,
+    "mixed_script_words": 2,
+    "thresholds_declared_before_calculation": {
+      "jump_ratio": "1.25",
+      "gross_jump_ratio": "3",
+      "repeat_run": 3
+    },
+    "jumps": 274,
+    "jumps_nonseasonal": 2,
+    "jumps_seasonal": 272,
+    "gross_jumps": 10,
+    "jump_pairs_across_gaps": 2,
+    "spike_and_return": 18,
+    "repeats": 0
+  },
+  "index": {
+    "parameters": {
+      "variable": "retail_price_stores",
+      "region": "Республика Узбекистан",
+      "function": "jevons_index@0.2.0",
+      "base_value": 100,
+      "window_start": "2022-01",
+      "window_end": "2026-10",
+      "base_period": "2022-01",
+      "months": 58
+    },
+    "baskets": [
+      {
+        "id": "nonseasonal",
+        "title": "Несезонная корзина: все товары набора, кроме свежих овощей, фруктов и бахчевых",
+        "n_products": 25,
+        "declared": 26,
+        "dropped": [
+          {
+            "code": "002",
+            "product": "Крупа манная",
+            "missing": [
+              "2024-07…2026-10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grain_flour_bread",
+        "title": "Зерно, мука, хлеб",
+        "n_products": 7,
+        "declared": 8,
+        "dropped": [
+          {
+            "code": "002",
+            "product": "Крупа манная",
+            "missing": [
+              "2024-07…2026-10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "meat_milk_eggs",
+        "title": "Мясо, молоко, яйца",
+        "n_products": 5,
+        "declared": 5,
+        "dropped": []
+      },
+      {
+        "id": "oils_sugar",
+        "title": "Масла и сахар",
+        "n_products": 4,
+        "declared": 4,
+        "dropped": []
+      },
+      {
+        "id": "vegetables_fruits",
+        "title": "Овощи, фрукты, бахчевые (сезонные)",
+        "n_products": 14,
+        "declared": 16,
+        "dropped": [
+          {
+            "code": "0050",
+            "product": "Арбуз",
+            "missing": [
+              "2025-03…2025-04",
+              "2026-02…2026-04"
+            ]
+          },
+          {
+            "code": "0051",
+            "product": "Дыня",
+            "missing": [
+              "2025-04"
+            ]
+          }
+        ]
+      }
+    ],
+    "values_at_year_ends_and_last_month": {
+      "nonseasonal": {
+        "2022-12": {
+          "value": 120.2940640425074,
+          "calculation_id": "calc_jevons_nonseasonal_202212_b202201_8b34e256"
+        },
+        "2023-12": {
+          "value": 129.22622745961974,
+          "calculation_id": "calc_jevons_nonseasonal_202312_b202201_e8b16102"
+        },
+        "2024-12": {
+          "value": 132.89081617358383,
+          "calculation_id": "calc_jevons_nonseasonal_202412_b202201_62a5952f"
+        },
+        "2025-12": {
+          "value": 142.04698942311268,
+          "calculation_id": "calc_jevons_nonseasonal_202512_b202201_b6f29d8a"
+        },
+        "2026-10": {
+          "value": 146.94300622879135,
+          "calculation_id": "calc_jevons_nonseasonal_202610_b202201_f432a924"
+        }
+      },
+      "grain_flour_bread": {
+        "2022-12": {
+          "value": 133.6921269444383,
+          "calculation_id": "calc_jevons_grain_flour_bread_202212_b202201_2b0524df"
+        },
+        "2023-12": {
+          "value": 137.47130263063,
+          "calculation_id": "calc_jevons_grain_flour_bread_202312_b202201_6ecf8083"
+        },
+        "2024-12": {
+          "value": 133.2346866938275,
+          "calculation_id": "calc_jevons_grain_flour_bread_202412_b202201_fac02b1c"
+        },
+        "2025-12": {
+          "value": 140.34268623519893,
+          "calculation_id": "calc_jevons_grain_flour_bread_202512_b202201_6afb0115"
+        },
+        "2026-10": {
+          "value": 143.17765092298626,
+          "calculation_id": "calc_jevons_grain_flour_bread_202610_b202201_ad179999"
+        }
+      },
+      "meat_milk_eggs": {
+        "2022-12": {
+          "value": 112.97559207971189,
+          "calculation_id": "calc_jevons_meat_milk_eggs_202212_b202201_080d7685"
+        },
+        "2023-12": {
+          "value": 131.80317509939943,
+          "calculation_id": "calc_jevons_meat_milk_eggs_202312_b202201_3e0149b2"
+        },
+        "2024-12": {
+          "value": 128.67038209625392,
+          "calculation_id": "calc_jevons_meat_milk_eggs_202412_b202201_32339e46"
+        },
+        "2025-12": {
+          "value": 145.00534611406155,
+          "calculation_id": "calc_jevons_meat_milk_eggs_202512_b202201_9d254623"
+        },
+        "2026-10": {
+          "value": 155.92473821197567,
+          "calculation_id": "calc_jevons_meat_milk_eggs_202610_b202201_53ca241a"
+        }
+      },
+      "oils_sugar": {
+        "2022-12": {
+          "value": 118.44945428936389,
+          "calculation_id": "calc_jevons_oils_sugar_202212_b202201_61174b9e"
+        },
+        "2023-12": {
+          "value": 117.13341368218784,
+          "calculation_id": "calc_jevons_oils_sugar_202312_b202201_8ecc2b05"
+        },
+        "2024-12": {
+          "value": 125.57280511926106,
+          "calculation_id": "calc_jevons_oils_sugar_202412_b202201_bb0a47ca"
+        },
+        "2025-12": {
+          "value": 137.61208080751658,
+          "calculation_id": "calc_jevons_oils_sugar_202512_b202201_0f60efdc"
+        },
+        "2026-10": {
+          "value": 137.62797066410405,
+          "calculation_id": "calc_jevons_oils_sugar_202610_b202201_2f9ee873"
+        }
+      },
+      "vegetables_fruits": {
+        "2022-12": {
+          "value": 91.36978695345147,
+          "calculation_id": "calc_jevons_vegetables_fruits_202212_b202201_6c358b96"
+        },
+        "2023-12": {
+          "value": 116.30260911382241,
+          "calculation_id": "calc_jevons_vegetables_fruits_202312_b202201_65dc5f19"
+        },
+        "2024-12": {
+          "value": 116.61757428646058,
+          "calculation_id": "calc_jevons_vegetables_fruits_202412_b202201_8a40ef75"
+        },
+        "2025-12": {
+          "value": 136.07212035529224,
+          "calculation_id": "calc_jevons_vegetables_fruits_202512_b202201_8c3827e7"
+        },
+        "2026-10": {
+          "value": 96.40922405922112,
+          "calculation_id": "calc_jevons_vegetables_fruits_202610_b202201_ecc0b23f"
+        }
+      }
+    },
+    "values_source": "evidence/w1/index_1329.csv; каждое значение — запись calculation в handoffs/w1/siat_1329_index.json",
+    "limitations": [
+      "весов потребления в источнике нет: товары корзины входят с равным весом; это не официальный ИПЦ",
+      "цены средние по республике: регионального разреза нет",
+      "цены только в магазинах",
+      "товары с пропусками выпадают из корзины на всё окно; пропуски не заполняются",
+      "сезонная корзина не очищена от сезонности",
+      "as_of расчётов — время получения снимка: индекс за прошлые месяцы не заявляется известным в эти месяцы",
+      "индекс описывает изменение цен набора и не показывает причин изменения"
+    ],
+    "size_decision": "полный помесячный ряд по всем корзинам: файл передачи меньше 5 МБ, валидатор проверяет его около 1,5 секунды"
+  },
+  "verified": [
+    {
+      "what": "тесты пакета mc_data",
+      "command": "python -m pytest -q mc_data",
+      "inputs": "синтетические файлы, созданные в тестах, и реальный снимок набора 1329",
+      "result": {
+        "cases": 142,
+        "passed": 142,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "inputs": "фикстуры W0, синтетика тестов, реальный снимок",
+      "result": {
+        "cases": 352,
+        "passed": 352,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w1_3",
+      "inputs": "рабочее дерево ветки",
+      "result": {
+        "steps": 6,
+        "steps_passed": 6,
+        "steps_failed": 0,
+        "handoff_files_validated": 2
+      }
+    },
+    {
+      "what": "тесты обнаруживают подложенные в код ошибки",
+      "command": "python -m mc_data.tests.mutation_check",
+      "inputs": "временная копия mc_contracts и mc_data; тесты по реальным данным в копии пропускаются",
+      "result": {
+        "cases": 58,
+        "detected": 58,
+        "not_detected": 0
+      }
+    },
+    {
+      "what": "повторная сборка из снимка даёт те же байты",
+      "command": "python -m mc_data.build_siat_1329 --check",
+      "inputs": "реальный снимок",
+      "result": {
+        "files": 9,
+        "identical": 9,
+        "different": 0
+      }
+    },
+    {
+      "what": "независимый пересчёт из сырого файла",
+      "command": "python -m pytest -q mc_data/tests/test_real_1329.py",
+      "inputs": "сырой JSON и файлы выходов в репозитории",
+      "result": {
+        "index_values_recomputed": 290,
+        "observations_matched_to_cells": 2797,
+        "hand_copied_points": 4,
+        "audit_counters_recounted": true
+      }
+    }
+  ],
+  "statistical_statement": "Результаты записаны числом случаев. Верхняя граница доли отказов с уровнем доверия не заявляется: тесты и мутации — не случайная выборка входов. Из прохождения тестов не следует, что дефектов нет.",
+  "ci_run": {
+    "command": "python scripts/ci.py --out /tmp/ci_w1_3",
+    "run": "20261125T185801Z",
+    "ok": true,
+    "validator_version": "0.2.4",
+    "steps": {
+      "fixtures_reproducible": "PASS",
+      "contracts_frozen": "PASS",
+      "tests": "PASS",
+      "fixtures_validate": "PASS",
+      "handoffs_validate": "PASS",
+      "isolation": "PASS"
+    },
+    "tests_step_result": "352 passed in 54.73s",
+    "isolation": {
+      "files_scanned": 204,
+      "findings": 0
+    },
+    "python": "3.13.18",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "pytest": "9.1.1"
+    },
+    "platform": "Linux",
+    "evidence_folder": "вне репозитория (/tmp/ci_w1_3): папку в evidence/ci/ создаёт запуск координатора",
+    "order": "этот запуск выполнен до записи настоящего файла; после записи сборка запускалась ещё раз, итог сообщён координатору в отчёте исполнителя"
+  },
+  "files": {
+    "inputs_from_coordinator": {
+      "data/raw/siat_1329_20261125/sdmx_data_1329.json": {
+        "bytes": 68803,
+        "sha256": "870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e"
+      },
+      "data/raw/siat_1329_20261125.LICENSE.txt": {
+        "bytes": 1969,
+        "sha256": "439ca52600ad467dd7dfc00410adadc999b708640fd5c41a7becd9bbcf84341e"
+      }
+    },
+    "outputs": {
+      "data/raw/siat_1329_20261125/manifest.json": {
+        "bytes": 2597,
+        "sha256": "ca6d8f6a14d91fd84ee1f38160f7a3e2af6d9db305670ed29b0392aba163418d"
+      },
+      "data/tidy/siat_1329_20261125.csv": {
+        "bytes": 462927,
+        "sha256": "04a27d453f6c69c20d5fd963e5bb7b6eb235081018f1255d474e7e13686be810"
+      },
+      "handoffs/w1/siat_1329_observations.json": {
+        "bytes": 3869372,
+        "sha256": "f94aa0520f288493745d7298fdcefc66441450a3d175407a0619e2f202a1ae31"
+      },
+      "handoffs/w1/siat_1329_index.json": {
+        "bytes": 3655269,
+        "sha256": "f4204dcfdec8fd60c5d2a7b23b17a5d01a19b70a2d0a14dc0d89593ee5574fef"
+      },
+      "evidence/w1/adapter_journal_1329.json": {
+        "bytes": 62637,
+        "sha256": "e912546c78fd5506c532d2f0285a9a6eeff3dcd7e5344bb719adcee6c511f3b3"
+      },
+      "evidence/w1/data_audit_1329.json": {
+        "bytes": 173706,
+        "sha256": "043ad3131cd70962fa5ffb29ec2dc09d999ee914fa45bb6f6f7983cacb020766"
+      },
+      "evidence/w1/data_audit_1329.md": {
+        "bytes": 4202,
+        "sha256": "5ea7aa3e22160e104a40c5629708260fb66863bba1a13018cb022f6bb927f101"
+      },
+      "evidence/w1/index_1329.csv": {
+        "bytes": 29760,
+        "sha256": "54fdf7c0bd6c3fa16bff059bad6dcbb98709ee02ae79d4e34741a234658deb68"
+      },
+      "evidence/w1/index_1329_report.json": {
+        "bytes": 12707,
+        "sha256": "636f1761774975c7cd64920a3ec157fcfcb3c2c6bdfec165ff3a114d96e5e0d3"
+      },
+      "evidence/w1/index_predeclared_1329.json": {
+        "bytes": 3508,
+        "sha256": "9a742e304bb0921e83f2115b5ab1ec75e84afffef88b1abbeb6e6b9a248726ba"
+      }
+    },
+    "code_and_docs": {
+      "mc_data/adapters/__init__.py": {
+        "bytes": 532,
+        "sha256": "b25fc59edda253b264aafa0c702b7765bd8b3822646e4327c72e76bb10a034ff"
+      },
+      "mc_data/adapters/base.py": {
+        "bytes": 4978,
+        "sha256": "1aa8cdc399cbdafcc82966563da245dc8160bcdcadb49bb20ed187d1f1efb7f2"
+      },
+      "mc_data/adapters/siat_sdmx.py": {
+        "bytes": 20564,
+        "sha256": "8fef6883d7b3a3797e3460f79c7415c4a069ec1cfdc7c88218089210801efc6f"
+      },
+      "mc_data/adapters/_template.py": {
+        "bytes": 13577,
+        "sha256": "15faee6b7e0fd33ec6806188ba408d4b23a702b6f6f4e9e052a1f7f2526ee162"
+      },
+      "mc_data/adapters/check.py": {
+        "bytes": 6975,
+        "sha256": "ca78904021d49b1f71057da683e6258a791faea6be842addcb6a17600998f7db"
+      },
+      "mc_data/adapters/README.md": {
+        "bytes": 10295,
+        "sha256": "2c372baafe3cd423bc12faf2d55e646cc47a4db3c550ed3444a1e737dd14ce26"
+      },
+      "mc_data/index.py": {
+        "bytes": 20352,
+        "sha256": "9e31b3c1158c1e36dd5fb41f9c1428a9f2028794609bee9d564cc8a2e8a62607"
+      },
+      "mc_data/INDEX.md": {
+        "bytes": 12576,
+        "sha256": "17d723e8dcd7646a60b583d63a4ae85224112113eb224456ad6196cc5ea753d0"
+      },
+      "mc_data/audit.py": {
+        "bytes": 22976,
+        "sha256": "14125e7730e71fa7e7e60c398e6be2f5539192da6e5b8bbe0e5e659a28c98767"
+      },
+      "mc_data/build_siat_1329.py": {
+        "bytes": 5847,
+        "sha256": "57d06a52e84ee10dd6805b6dcff244870f11b9b625e6ebe36269dd68b772f007"
+      },
+      "mc_data/declared/siat_1329.json": {
+        "bytes": 3597,
+        "sha256": "0440542fa0a4938685843da8c00b2a47627ad7ec0a501472237453fc4143459a"
+      },
+      "mc_data/TIDY.md": {
+        "bytes": 13097,
+        "sha256": "59dd34ec89c37cd166b7514e0fc6d72ac8228a331ae8f499ff31ea877917cca0"
+      },
+      "mc_data/common.py": {
+        "bytes": 6145,
+        "sha256": "84add05173145ab8714f81f821ff5d2b5e099cced07070ff21472bde3d130e34"
+      },
+      "mc_data/tests/synthetic_siat.py": {
+        "bytes": 9230,
+        "sha256": "e386b3799fcf86e105e4396045de4eff53a41e7a3f80a74e34b154f6def96233"
+      },
+      "mc_data/tests/test_siat_adapter.py": {
+        "bytes": 16109,
+        "sha256": "c2e85218266e2427eb634421e865c38018c88839903beca2d3da1573f54d7c6c"
+      },
+      "mc_data/tests/test_index.py": {
+        "bytes": 15464,
+        "sha256": "f27bb020e9fcc2ae47b2a2d46489253f9c28b1fcde72e73a206d3f5b8fc10652"
+      },
+      "mc_data/tests/test_audit.py": {
+        "bytes": 9886,
+        "sha256": "e5701c41b79c0003948e64b8e3dc85134fda22c98f5052a9a1a81fd6e294b17d"
+      },
+      "mc_data/tests/test_adapter_template.py": {
+        "bytes": 9065,
+        "sha256": "a51982b7a217d942b0e8eafbe5096b71b1f115eec5ff33834621ecca1ba3df10"
+      },
+      "mc_data/tests/test_real_1329.py": {
+        "bytes": 13961,
+        "sha256": "ad8791bb085b679f709e4fd6fdc6374be62e83e63769aa1ab9b05ecdc5ca70ee"
+      },
+      "mc_data/tests/test_pipeline.py": {
+        "bytes": 47775,
+        "sha256": "776b802975097c2406b957f72346cdd4073541671518b94edda0f51d41ec70d3"
+      },
+      "mc_data/tests/mutation_check.py": {
+        "bytes": 15646,
+        "sha256": "c4256336f45027fa42be8ab80356b13fa524f2569bf6995e54b9341ef0c68750"
+      }
+    },
+    "evidence_text": {
+      "evidence/w1/self_review.md": {
+        "bytes": 27976,
+        "sha256": "2512f1260f871df2b15eb91c19ba94587289e4e55a9e401af1b6ded6572e6f80"
+      },
+      "evidence/w1/deferred.md": {
+        "bytes": 10824,
+        "sha256": "d9a3d739d7471a2b7e78293c6b15b6df4dd2013a9e61009d67b3b7c35ff550c6"
+      },
+      "evidence/w1/questions.md": {
+        "bytes": 12000,
+        "sha256": "fb967b8ed9d022950c4f14cceeb18b5a7416e1e6df1d88a623ffcd5767099c76"
+      }
+    },
+    "excluded": {
+      "evidence/w1/third_delivery.json": "файл не может содержать собственный хеш",
+      "evidence/w1/first_delivery.json, second_delivery.json, selection_criteria.md": "не менялись в этой итерации"
+    }
+  },
+  "review_state": "самопроверка автора (evidence/w1/self_review.md, раздел «Третья итерация»); /code-review ultra недоступна; независимой проверки нет",
+  "open_blockers": [
+    "вопрос 20: сведения о должностном лице в сыром файле и правило о персональных данных в репозитории",
+    "вопросы 21–23: применимость лицензии, точное время получения, повторная выгрузка для сверки хеша",
+    "второго снимка нет (DEF-12); показателя издержек нет (DEF-13)"
+  ],
+  "not_verified": [
+    "Подлинность сырого файла: sha256 совпал с числом, переданным координатором; независимой повторной выгрузки не было.",
+    "Применимость лицензии stat.uz к порталу siat.stat.uz — допущение из файла условий.",
+    "Пересматривает ли источник опубликованные значения: снимок один.",
+    "Методика «средней цены в магазинах» у источника: в файле только общее описание.",
+    "Отнесение товаров к корзинам сделано автором по названиям; экономист его не проверял.",
+    "Независимая реализация проверок W7 и сборщик W6 на этих передачах не запускались: их модулей в ветке потока нет.",
+    "Чтение таблицы index_1329.csv интерфейсом.",
+    "Недельные и квартальные ряды: индекс и календарная часть аудита работают только с месячными (DEF-14).",
+    "Часть чужого кода не прочитана: перечень в self_review.md.",
+    "Другие версии Python и операционные системы."
+  ],
+  "needed_from_owner": [
+    "решение по сырому файлу со сведениями о должностном лице (вопрос 20)",
+    "подтверждение условий использования у организаторов (вопрос 21)",
+    "точное время получения файла и повторная выгрузка для сверки хеша (вопросы 22, 23)",
+    "нужна ли корзина без кормовых товаров (вопрос 24) и подтверждение названия региона (вопрос 25)",
+    "источник показателя издержек (вопрос 5) и второй снимок набора в другой день",
+    "как получатель обращается с одной записью в двух передачах (вопрос 18)"
+  ],
+  "self_review": "evidence/w1/self_review.md, раздел «Третья итерация»",
+  "deferred": "evidence/w1/deferred.md",
+  "questions": "evidence/w1/questions.md",
+  "independent_pass": "нет: все проверки выполнены автором кода"
+}

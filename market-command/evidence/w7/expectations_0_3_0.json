@@ -1,0 +1,251 @@
+{
+  "what": "ожидания W7 к редакции 0.3.0, выведенные вручную по тексту README до запуска валидатора 0.3.0",
+  "readme_sha256": "d3b00e6061da27db1df69b15b5c1cbe7f0e7143fa0ee677014934b459369668e",
+  "schema_sha256": "1206f6370edb8fbbe10c1d0cca2188ef26e49ef8d6f8a513dfd883ad8aa35ca5",
+  "written_at_utc": "2026-11-26T12:06:39Z",
+  "blackbox_0_3_0_present_when_written": false,
+  "expectations": {
+    "xor_request": {
+      "derivation": "h1(A) J={(x,y)=(up,up),(down,down)}; h2(B) J={(up,down),(down,up)}; проекции {up,down}. mx, my не выполнены, requires_request. {mx}: up/down → обе гипотезы, flat → ни одной: не достаточен; {my} так же; {mx,my}: (up,up) → только h1. M*={x,y}; D7: A(h1,mx)=A(h2,mx)={up,down} — ни одно не информативно. K пуст. → R6.",
+      "rule": "R6",
+      "status": "non_identifiable",
+      "stop": "data_unavailable",
+      "list": [
+        "msr_x",
+        "msr_y"
+      ],
+      "codes": []
+    },
+    "xor_public_cheap": {
+      "derivation": "как xor_request, но mx, my available_public, стоимость 1, бюджет 10: не информативны, но входят в M* → K≠∅ → R3; в пакете вердикт R6 и остановка → нарушение.",
+      "rule": "R3",
+      "status": null,
+      "stop": null,
+      "list": [
+        "msr_x",
+        "msr_y"
+      ],
+      "codes": [
+        "E_STOP",
+        "E_VERDICT_RULE"
+      ]
+    },
+    "xor_public_expensive": {
+      "derivation": "как xor_request, available_public, стоимость 11 при бюджете 10: K пуст; M*={x,y}; в M* невыполненное открытое → R4.",
+      "rule": "R4",
+      "status": "insufficient_evidence",
+      "stop": "budget_exhausted",
+      "list": [
+        "msr_x",
+        "msr_y"
+      ],
+      "codes": []
+    },
+    "xor_public_split_budget": {
+      "derivation": "available_public, стоимость 6 и 6 при бюджете 10: каждое в отдельности в пределах остатка → K={x,y} → R3, хотя единственный достаточный набор {x,y} стоит 12 > 10. В пакете вердикт R4 → нарушение (см. Q41).",
+      "rule": "R3",
+      "status": null,
+      "stop": null,
+      "list": [
+        "msr_x",
+        "msr_y"
+      ],
+      "codes": [
+        "E_STOP",
+        "E_VERDICT_RULE"
+      ]
+    },
+    "xor_without_joint": {
+      "derivation": "те же гипотезы без joint_implications: J — произведение {up,down}², у h1 и h2 одинаковы → ни при каком профиле один ответ → M*=∅ → R7, список пуст.",
+      "rule": "R7",
+      "status": "non_identifiable",
+      "stop": "non_identifiable",
+      "list": [],
+      "codes": []
+    },
+    "two_minimal_sets": {
+      "derivation": "h1(A) J={(x,y,z)=(up,up,up),(up,down,down)}; h2(B) J={(down,up,down),(down,down,up)}. {mx}: up→h1 — достаточен. {my},{mz} — нет (оба исхода оставляют обе). {my,mz}: (up,up)→h1. Минимальные {x} и {y,z}; M*={x,y,z} (не наименьший {x}). → R6.",
+      "rule": "R6",
+      "status": "non_identifiable",
+      "stop": "data_unavailable",
+      "list": [
+        "msr_x",
+        "msr_y",
+        "msr_z"
+      ],
+      "codes": []
+    },
+    "two_minimal_sets_smallest_listed": {
+      "derivation": "как two_minimal_sets, но в measurements_that_would_identify только [msr_x] (наименьший набор) → не равно M*.",
+      "rule": "R6",
+      "status": "non_identifiable",
+      "stop": "data_unavailable",
+      "list": [
+        "msr_x",
+        "msr_y",
+        "msr_z"
+      ],
+      "codes": [
+        "E_VERDICT_RULE"
+      ]
+    },
+    "priority_budget": {
+      "derivation": "h1(A): x,y,z = up; h2(B): x,y,z = down (произведения). x невыполнено, public, стоимость 11; бюджет 12, выполнены y и z по 1 → остаток 10 < 11; y выполнено шумно L={down,flat,up}; z — заместитель с исходом down. C={h1,h2} (y совместимо с обеими, z не свидетельство). Каждое из x,y,z в одиночку достаточно → M*={x,y,z}. Первое препятствие по порядку — R4.",
+      "rule": "R4",
+      "status": "insufficient_evidence",
+      "stop": "budget_exhausted",
+      "list": [
+        "msr_x",
+        "msr_y",
+        "msr_z"
+      ],
+      "codes": []
+    },
+    "priority_noise": {
+      "derivation": "как priority_budget, но x requires_request → R4 нет; в M* шумное y → R5.",
+      "rule": "R5",
+      "status": "insufficient_evidence",
+      "stop": "noise_limited",
+      "list": [
+        "msr_x",
+        "msr_y",
+        "msr_z"
+      ],
+      "codes": []
+    },
+    "priority_proxy": {
+      "derivation": "x requires_request, y нет, z — заместитель (исход down): M*={x,z}; R4, R5 нет; есть заместитель → RP.",
+      "rule": "RP",
+      "status": "insufficient_evidence",
+      "stop": "proxy_limited",
+      "list": [
+        "msr_x",
+        "msr_z"
+      ],
+      "codes": []
+    },
+    "proxy_eliminates_wrongly": {
+      "derivation": "как priority_proxy, но h1 записана исключённой по наблюдениям заместителя z (implication_index 2). По P1 заместитель не исключает → E_HYP_STATE; статус по-прежнему RP.",
+      "rule": "RP",
+      "status": "insufficient_evidence",
+      "stop": "proxy_limited",
+      "list": [
+        "msr_x",
+        "msr_z"
+      ],
+      "codes": [
+        "E_HYP_STATE"
+      ]
+    },
+    "request_only": {
+      "derivation": "только x (requires_request), h1 x=up, h2 x=down: M*={x} → R6.",
+      "rule": "R6",
+      "status": "non_identifiable",
+      "stop": "data_unavailable",
+      "list": [
+        "msr_x"
+      ],
+      "codes": []
+    },
+    "joint_elimination": {
+      "derivation": "h1(A) J={(x,y)=(up,up),(down,down)}; h2(B) x{up},y{down}; h3(A) x{down}, y{up,flat,down}. Выполнены чисто x=up, y=down. h1: каждое следствие в одиночку выполнено, совместно (up,down)∉J → исключена, implication_index=null. h3: x=up ∉ {down} → исключена, implication_index=0. C={h2} → R2, ответ B.",
+      "rule": "R2",
+      "status": "resolved_within_limits",
+      "stop": "protocol_complete",
+      "list": [],
+      "codes": []
+    },
+    "joint_elimination_index_given": {
+      "derivation": "как joint_elimination, но у h1 implication_index=0 (следствие x в одиночку не нарушено) → E_HYP_STATE.",
+      "rule": "R2",
+      "status": "resolved_within_limits",
+      "stop": "protocol_complete",
+      "list": [],
+      "codes": [
+        "E_HYP_STATE"
+      ]
+    },
+    "single_violation_index_null": {
+      "derivation": "как joint_elimination, но у h3 implication_index=null при нарушении в одиночку → E_HYP_STATE.",
+      "rule": "R2",
+      "status": "resolved_within_limits",
+      "stop": "protocol_complete",
+      "list": [],
+      "codes": [
+        "E_HYP_STATE"
+      ]
+    },
+    "joint_projection_mismatch": {
+      "derivation": "у h1 allowed={(up,up)}, а predicted x,y={up,down}: проекция не равна predicted → E_HYP_STATE (D1). Что считать J(h) при нарушении, README не говорит — ожидается не меньше E_HYP_STATE.",
+      "rule": null,
+      "status": null,
+      "stop": null,
+      "list": null,
+      "codes": [
+        "E_HYP_STATE"
+      ],
+      "codes_at_least": true
+    },
+    "scope_ok_months": {
+      "derivation": "утверждение о pct_change: наблюдения region_a, сентябрь и октябрь 2026 целиком; scope.period = октябрь, base = сентябрь → C1 выполнено.",
+      "codes": []
+    },
+    "scope_two_weeks_vs_two_months": {
+      "derivation": "наблюдения 2026-10-01…07 и 2026-10-08…14, scope.period = 2026-09-01…2026-10-31, base null: обе лежат в периоде, но покрытия дней нет → E_SCOPE.",
+      "codes": [
+        "E_SCOPE"
+      ]
+    },
+    "scope_foreign_region": {
+      "derivation": "наблюдения region_b, scope.regions=[region_a] → E_SCOPE (и регион region_a не покрыт).",
+      "codes": [
+        "E_SCOPE"
+      ]
+    },
+    "scope_foreign_base": {
+      "derivation": "база — сентябрь 2025, scope.base_period — сентябрь 2026 → наблюдение вне области, base_period не покрыт → E_SCOPE.",
+      "codes": [
+        "E_SCOPE"
+      ]
+    },
+    "scope_missing": {
+      "derivation": "formal.scope = null при supported_within_limits → E_SCOPE.",
+      "codes": [
+        "E_SCOPE"
+      ]
+    },
+    "scope_basket_two_regions_ok": {
+      "derivation": "индекс Джевонса по region_a и region_b, product = null, оба региона за сентябрь и октябрь → C1 выполнено.",
+      "codes": []
+    },
+    "scope_basket_region_uncovered": {
+      "derivation": "scope.regions=[region_a, region_b], наблюдения только region_a → region_b не покрыт → E_SCOPE.",
+      "codes": [
+        "E_SCOPE"
+      ]
+    },
+    "scope_refuted_by_recomputation_no_scope": {
+      "derivation": "refuted, ни одна ось не провалена (опровержение пересчётом), scope = null → E_SCOPE.",
+      "codes": [
+        "E_SCOPE"
+      ]
+    },
+    "s2_family_of_two_ok": {
+      "derivation": "два прогона exact_hypergeometric, alpha 0.05, family_size 2 и 2: Σ1/f = 1 ≤ 1 → без нарушения.",
+      "codes": []
+    },
+    "s2_first_run_family_one": {
+      "derivation": "family_size первого прогона 1, второго 2: Σ1/f = 1.5 > 1 → E_VERDICT_RULE.",
+      "codes": [
+        "E_VERDICT_RULE"
+      ]
+    },
+    "s2_alpha_differs": {
+      "derivation": "alpha второго прогона 0.04, первого 0.05 → E_VERDICT_RULE (S2; при 0.04/2 = 0.02 < p = 0.0250 статус S1 тоже не следует).",
+      "codes": [
+        "E_VERDICT_RULE"
+      ]
+    }
+  },
+  "expectations_sha256": "sha256:bebc3f835ef21f591dc68f56a9e0a3e390d747d8ae624e77f42d185b1a9c4c11"
+}

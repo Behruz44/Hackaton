@@ -1,0 +1,133 @@
+{
+ "kind": "mvp_e2e_scenario",
+ "repo": "integration",
+ "branch": "integration",
+ "head": "6810fb57",
+ "server_stopped": true,
+ "total_seconds": 3.28,
+ "counts": {
+  "PASS": 2,
+  "FAIL": 0,
+  "MISSING": 9
+ },
+ "steps": [
+  {
+   "id": "health",
+   "title": "Сервер отвечает",
+   "address": "/health",
+   "status": "PASS",
+   "seconds": 0.001,
+   "evidence": "HTTP 200 ok"
+  },
+  {
+   "id": "selfcheck",
+   "title": "F9 Самопроверка при старте пройдена",
+   "address": "/view/workbench?w.fn=status",
+   "status": "MISSING",
+   "seconds": 0.001,
+   "evidence": "Такого экрана нет.",
+   "note": "экрана нет"
+  },
+  {
+   "id": "catalog",
+   "title": "F1 Каталог: 42 ряда",
+   "address": "/view/workbench?w.fn=catalog",
+   "status": "MISSING",
+   "seconds": 0.001,
+   "evidence": "Такого экрана нет.",
+   "note": "экрана нет"
+  },
+  {
+   "id": "screen",
+   "title": "F3 Скрининг flour_first → bread_first: signal",
+   "address": "/view/workbench?w.fn=screen&w.in=flour_first&w.out=bread_first",
+   "status": "MISSING",
+   "seconds": 0.001,
+   "evidence": "Такого экрана нет.",
+   "note": "экрана нет"
+  },
+  {
+   "id": "investigate",
+   "title": "F4 Расследование bread_flour1, 12 мес., конец 2026-10",
+   "address": "/view/workbench?w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10",
+   "status": "MISSING",
+   "seconds": 0.001,
+   "evidence": "Такого экрана нет.",
+   "note": "экрана нет"
+  },
+  {
+   "id": "claim",
+   "title": "F5 Утверждение (пример supported) даёт статус",
+   "address": "/view/workbench?w.fn=claim&w.c.ex=supported",
+   "status": "MISSING",
+   "seconds": 0.001,
+   "evidence": "Такого экрана нет.",
+   "note": "экрана нет"
+  },
+  {
+   "id": "detector_synthetic",
+   "title": "F6 Заявление о детекторе (синтетика) даёт статус",
+   "address": "/view/workbench?w.fn=det&w.d.ex=supported",
+   "status": "MISSING",
+   "seconds": 0.001,
+   "evidence": "Такого экрана нет.",
+   "note": "экрана нет"
+  },
+  {
+   "id": "detector_real",
+   "title": "F6 План проверки для реальных данных, без вердикта",
+   "address": "/view/workbench?w.fn=det&w.d.ex=supported&w.d.data_kind=real",
+   "status": "MISSING",
+   "seconds": 0.001,
+   "evidence": "Такого экрана нет.",
+   "note": "экрана нет"
+  },
+  {
+   "id": "limits",
+   "title": "Экран «Качество и границы»: закрытая оценка FAIL видна",
+   "address": "/view/limits",
+   "status": "PASS",
+   "seconds": 0.584,
+   "evidence": "Закрытая финальная оценка ( 28.11.2026 ) FAIL Итог протокола. PASS — только если выполнены все критерии. Не выполнены критерии оценщика: Пропуск тревоги среди определённых ответов, истина вне семейств"
+  },
+  {
+   "id": "case_file",
+   "title": "F7 Дело: отчёт и пакет",
+   "address": "/view/case",
+   "status": "MISSING",
+   "seconds": 0.026000000000000002,
+   "evidence": "экрана дела нет (404), F7 в меню отсутствует"
+  },
+  {
+   "id": "overview",
+   "title": "Обзор всех пар каталога одной таблицей",
+   "address": "/view/workbench?w.fn=overview",
+   "status": "MISSING",
+   "seconds": 0.0,
+   "evidence": "экрана обзора пар на странице нет",
+   "note": "ожидается от T-UI-1"
+  }
+ ],
+ "incompatibilities": [
+  {
+   "step": "health",
+   "address": "python -m mc_demo.serve --no-journal",
+   "what": "сервер не принимает --no-journal; запущен без него",
+   "response": "unrecognized arguments: --no-journal"
+  }
+ ],
+ "function_probe": {
+  "catalog_n": 42,
+  "claim_status": "supported_within_limits",
+  "det": {
+   "status": "plan",
+   "required_n": 1255,
+   "m_star": 25,
+   "check_real": "refused",
+   "check_synth": "supported_within_limits"
+  },
+  "screen": {
+   "status": "signal"
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+  "label": "ФИНАЛЬНАЯ оценка 1.0: наборы final-1.0.0 (50 500), ядро freeze-core-1.0, протокол 1.0.1; решение по report_strict",
+  "decider": "mc_devsim.decide",
+  "protocol": {
+    "file": "protocol/passfail.json (тег protocol-1.0.1, чистая выгрузка)",
+    "sha256": "36d330e0ffcf3f35ef15c8d7ae3e9dcd8c887c1b3a0ecba8433457d2ca0fdfb9",
+    "version": "1.0.1",
+    "status": "sealed"
+  },
+  "report": {
+    "file": "report_final_full.json",
+    "sha256": "73c5d2a35a621c7ad05c8765b39edcef200578ce1e4e0ebec8d77c0246c01680",
+    "evaluator_version": "eval-1.0.0",
+    "scenario_count": 50500,
+    "inputs_sha256": "523ce5302b3159fb573902a36cf0820c53a2c535f578d6c5f098595f131c2d4b",
+    "truth_sha256": "77033558082f2325e7e618ad5080f96f8b8041efd0c6f8b9aa7ace25d8378b93",
+    "outputs_sha256": "df5e68158b68ea6b5522cb12281aee8088e8f1f3bf6c6b1debdd54da380b1222",
+    "input_check": {
+      "expected": {
+        "scenarios": 50500,
+        "inputs_sha256": "523ce5302b3159fb573902a36cf0820c53a2c535f578d6c5f098595f131c2d4b",
+        "truth_sha256": "77033558082f2325e7e618ad5080f96f8b8041efd0c6f8b9aa7ace25d8378b93"
+      },
+      "verified": true
+    }
+  },
+  "decision_rule": "Итог PASS только если выполнены все критерии. Для общего заявления поправка на множественность не нужна: если нарушено хотя бы одно условие, вероятность PASS ≤ 5% (core_cost — детерминированное сравнение, в это правило не входит). Общая мощность правила «все критерии» сообщается отдельно (W7 P13).",
+  "decision_report": "report_strict",
+  "criteria": [
+    {
+      "id": "core_valid_outputs",
+      "kind": "mandatory",
+      "path": "report_strict.overall.counts",
+      "threshold": 0,
+      "values": [
+        {
+          "path": "report_strict.overall.counts",
+          "summed_keys": [
+            "core_failure",
+            "no_verdict",
+            "case_mismatch"
+          ],
+          "value": 0
+        }
+      ],
+      "value": 0,
+      "comparison": "0 <= 0",
+      "result": "PASS"
+    },
+    {
+      "id": "core_hypothesis_model",
+      "kind": "mandatory",
+      "path": [
+        "report_strict.overall.implications_vs_oracle",
+        "report_strict.overall.joint_vs_oracle"
+      ],
+      "threshold": 0,
+      "values": [
+        {
+          "path": "report_strict.overall.implications_vs_oracle",
+          "summed_keys": [
+            "narrower",
+            "mixed"
+          ],
+          "value": 0
+        },
+        {
+          "path": "report_strict.overall.joint_vs_oracle",
+          "summed_keys": [
+            "narrower",
+            "mixed"
+          ],
+          "value": 0
+        }
+      ],
+      "value": 0,
+      "comparison": "0 <= 0",
+      "result": "PASS"
+    },
+    {
+      "id": "core_in_family_wrong",
+      "kind": "statistical",
+      "path": "report_strict[\"stratum=in_family\"].wrong_among_determinate.upper_95",
+      "threshold": 0.01,
+      "values": [
+        {
+          "path": "report_strict[\"stratum=in_family\"].wrong_among_determinate.upper_95",
+          "value": 0.0024365481813141848,
+          "numerator": 0,
+          "denominator": 1228
+        }
+      ],
+      "value": 0.0024365481813141848,
+      "comparison": "0.0024365481813141848 <= 0.01",
+      "result": "PASS"
+    },
+    {
+      "id": "core_in_family_false_alarm",
+      "kind": "statistical",
+      "path": "report_strict[\"stratum=in_family\"].false_alarm_among_all.upper_95",
+      "threshold": 0.01,
+      "values": [
+        {
+          "path": "report_strict[\"stratum=in_family\"].false_alarm_among_all.upper_95",
+          "value": 8.915472409903057e-05,
+          "numerator": 0,
+          "denominator": 33600
+        }
+      ],
+      "value": 8.915472409903057e-05,
+      "comparison": "8.915472409903057e-05 <= 0.01",
+      "result": "PASS"
+    },
+    {
+      "id": "core_out_of_family_missed_alarm",
+      "kind": "statistical",
+      "path": "report_strict[\"stratum=out_of_model\"].missed_alarm_among_determinate.upper_95",
+      "threshold": 0.1,
+      "values": [
+        {
+          "path": "report_strict[\"stratum=out_of_model\"].missed_alarm_among_determinate.upper_95",
+          "value": 0.12913445696468187,
+          "numerator": 40,
+          "denominator": 397
+        }
+      ],
+      "value": 0.12913445696468187,
+      "comparison": "0.12913445696468187 <= 0.1",
+      "result": "FAIL"
+    },
+    {
+      "id": "core_coverage_of_resolvable",
+      "kind": "statistical",
+      "path": "report_strict[\"stratum=in_family|noise=0\"].not_correct_among_resolvable.upper_95",
+      "threshold": 0.1,
+      "values": [
+        {
+          "path": "report_strict[\"stratum=in_family|noise=0\"].not_correct_among_resolvable.upper_95",
+          "value": 0.004169431902048753,
+          "numerator": 0,
+          "denominator": 717
+        }
+      ],
+      "value": 0.004169431902048753,
+      "comparison": "0.004169431902048753 <= 0.1",
+      "result": "PASS"
+    },
+    {
+      "id": "core_cost",
+      "kind": "deterministic",
+      "path": "report_strict.overall.paired_cost_difference.mean",
+      "threshold": 0,
+      "values": [
+        {
+          "path": "report_strict.overall.paired_cost_difference.mean",
+          "value": 0.8262376237623762
+        }
+      ],
+      "value": 0.8262376237623762,
+      "comparison": "0.8262376237623762 <= 0",
+      "result": "FAIL"
+    }
+  ],
+  "overall_evaluator_criteria": "FAIL",
+  "failed": [
+    "core_out_of_family_missed_alarm",
+    "core_cost"
+  ],
+  "criteria_outside_report": [
+    {
+      "id": "proof_engine_planted_defects",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "blindspot_guarantee_exact",
+      "measured_by": "W7, отдельной реализацией",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "blindspot_protocol_violation_detected",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "no_future_data",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "reproducible",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "traceable",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    },
+    {
+      "id": "isolated",
+      "measured_by": "W7",
+      "note": "не считается по отчёту оценщика"
+    }
+  ],
+  "overall_protocol": "FAIL"
+}

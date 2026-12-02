@@ -1,0 +1,3264 @@
+{
+  "schema": "w7.screening_recalc/1",
+  "what": "Независимый пересчёт pts_adl_asymmetry 0.1.1 по тексту screening/SPEC.md и сравнение с выходом автора метода",
+  "caveat": "Совпадение двух реализаций говорит только о том, что код автора следует его спецификации; правильность самого метода (доля ложных сигналов, мощность, допущения модели) оно не доказывает. Набор 1329 просмотрен до объявления процедуры: результат на нём — применение метода, не проверка. Сигнал — повод для исследования, не доказательство нарушения.",
+  "implementation": "mc_verify/screening_recalc.py",
+  "inputs_sha256": {
+    "mc_screen/SPEC.md": "sha256:12f1b9d57ac1290a048aee564bf66eaeac5af5cfbc5ef09a2da0c0989b699251",
+    "protocol/screening/INTERFACE.md": "sha256:3528cb580d2125c2795086ac9d09a2d14fb9447ebf649130f3a351e7cdd6bae0",
+    "handoffs/w1/screen_input_1329.json": "sha256:f43364232570b6aedb129a671ee2cd264d0661f672e4fd0df2be820272481106",
+    "mc_screen/declared.json": "sha256:03d7fe2da3b77ba7bfe43fb330e3c947408fa9d273982da3b123e5840f0156ad",
+    "handoffs/w9/signals_1329.json": "sha256:4fcb31c6d29551a3e67a1c2314e6f71864bfa77929ffbbcf516a34d79f8770d9"
+  },
+  "timing_seconds": {
+    "screen_accelerated": 0.116,
+    "screen_with_full_refit_check": 1.465
+  },
+  "summary": {
+    "pairs": 7,
+    "fields_compared": 394,
+    "fields_matched": 394,
+    "fields_matched_within_tolerance_not_identical": 0,
+    "mismatches": []
+  },
+  "hash_checks": {
+    "content_hash_author": "sha256:b51748b8429c905e7e131218e05980e09e60754741c43f0761a4dfacb1138682",
+    "content_hash_recomputed_over_author_doc": "sha256:b51748b8429c905e7e131218e05980e09e60754741c43f0761a4dfacb1138682",
+    "content_hash_consistent": true,
+    "config_sha256_author": "sha256:3a157a6b2ddff579205e8e5a34e6d577b6d79b0e96d6f6616fb898b7e2749422",
+    "config_sha256_w7_canonical_declared_json": "sha256:3a157a6b2ddff579205e8e5a34e6d577b6d79b0e96d6f6616fb898b7e2749422",
+    "config_sha256_match": true,
+    "input_sha256_author": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+    "input_sha256_w7_canonical_input": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+    "input_sha256_match": true,
+    "procedure_author": "pts_adl_asymmetry 0.1.1",
+    "mc_contracts_hashing_crosscheck": "отдельной командой вне mc_verify (пакет mc_verify не импортирует mc_contracts): mc_contracts.hashing.content_hash(документ автора) == content_hash автора — True",
+    "family_author": {
+      "alpha": 0.05,
+      "method": "holm",
+      "size": 7
+    },
+    "family_w7": {
+      "alpha": 0.05,
+      "method": "holm",
+      "size": 7
+    },
+    "family_match": true,
+    "top_level_copies_match": true
+  },
+  "observations": [
+    "p-значения автора воспроизведены точно: тот же count_ge (2, 9, 72) при near_ties = 0, двумя способами расчёта RSS*.",
+    "p с другим зерном (R = 9999) согласуется с p автора в пределах 3 стандартных ошибок Монте-Карло разности (0,1; 0,5; 1,7 ошибки).",
+    "flour1_wheat: p = 0,010 при R = 999, p_adjusted = 6·0,010 = 0,060, статус no_signal; для signal нужно p ≤ 0,0083. При p ≈ 0,0117 (другое зерно, R = 9999) вероятность получить count_ge ≤ 7 из 999 при ином зерне — около 0,10 (пуассоновское приближение): статус этой пары зависит от объявленного зерна, а не только от данных. Это свойство метода при R = 999, не расхождение реализаций."
+  ],
+  "pairs": [
+    {
+      "pair_id": "bread_flour1",
+      "fields_compared": 114,
+      "fields_matched": 114,
+      "fields_matched_within_tolerance_not_identical": 0,
+      "table": [
+        {
+          "field": "asymmetry",
+          "author": 1.441745693,
+          "w7": 1.441745693,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_down",
+          "author": -0.1674982079,
+          "w7": -0.1674982079,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_up",
+          "author": 1.2742474851,
+          "w7": 1.2742474851,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b1.n_input_down_windows",
+          "author": 13,
+          "w7": 13,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_output_not_down",
+          "author": 13,
+          "w7": 13,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_windows",
+          "author": 58,
+          "w7": 58,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.share",
+          "author": 1.0,
+          "w7": 1.0,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.status",
+          "author": "signal",
+          "w7": "signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b2.p_adjusted",
+          "author": 0.0003802982,
+          "w7": 0.0003802982,
+          "match": true,
+          "rule": "допуск SPEC 14 явно не задан для B2 p_adjusted; применён тот же, что для B2 p_value"
+        },
+        {
+          "field": "details.baselines.b2.p_value",
+          "author": 5.43283e-05,
+          "w7": 5.43283e-05,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b2.status",
+          "author": "signal",
+          "w7": "signal",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.block_length",
+          "author": 4,
+          "w7": 4,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.count_ge",
+          "author": 2,
+          "w7": 2,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.near_ties",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.replicates",
+          "author": 999,
+          "w7": 999,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.seed_int",
+          "author": "14893552628271190718",
+          "w7": "14893552628271190718",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.skipped",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.decline_months_evaluated",
+          "author": 13,
+          "w7": 13,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.degenerate",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.degrees_of_freedom",
+          "author": 57,
+          "w7": 57,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.episodes_found",
+          "author": 8,
+          "w7": 8,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.first_month_used",
+          "author": "2021-05",
+          "w7": "2021-05",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.intercept",
+          "author": -0.0035127098,
+          "w7": -0.0035127098,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.last_month_used",
+          "author": "2026-10",
+          "w7": "2026-10",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.min_tau",
+          "author": 0.6183478432,
+          "w7": 0.6183478432,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.n_missing_input",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_output",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_months_total",
+          "author": 70,
+          "w7": 70,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_parameters",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.reasons",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.rss",
+          "author": 0.0098495762,
+          "w7": 0.0098495762,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.rss_symmetric",
+          "author": 0.0166711609,
+          "w7": 0.0166711609,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[0]",
+          "author": 0.9764142755,
+          "w7": 0.9764142755,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[1]",
+          "author": 0.1280662772,
+          "w7": 0.1280662772,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[2]",
+          "author": -0.0612458344,
+          "w7": -0.0612458344,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[3]",
+          "author": 0.0368061282,
+          "w7": 0.0368061282,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.cpt",
+          "author": 1.0800408465,
+          "w7": 1.0800408465,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.intercept",
+          "author": 0.002878118,
+          "w7": 0.002878118,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.t_stat",
+          "author": 4.1594245424,
+          "w7": 4.1594245424,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].b_down",
+          "author": -0.5113803792,
+          "w7": -0.5113803792,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].b_up",
+          "author": 1.1237886145,
+          "w7": 1.1237886145,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_asymmetry",
+          "author": 1.6351689937,
+          "w7": 1.6351689937,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_down",
+          "author": -0.5113803792,
+          "w7": -0.5113803792,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_up",
+          "author": 1.1237886145,
+          "w7": 1.1237886145,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].difference",
+          "author": 1.6351689937,
+          "w7": 1.6351689937,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].lag",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].b_down",
+          "author": 0.0119938338,
+          "w7": 0.0119938338,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].b_up",
+          "author": 0.1801228685,
+          "w7": 0.1801228685,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_asymmetry",
+          "author": 1.8032980284,
+          "w7": 1.8032980284,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_down",
+          "author": -0.4993865454,
+          "w7": -0.4993865454,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_up",
+          "author": 1.303911483,
+          "w7": 1.303911483,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].difference",
+          "author": 0.1681290348,
+          "w7": 0.1681290348,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].lag",
+          "author": 1,
+          "w7": 1,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].b_down",
+          "author": 0.1422523885,
+          "w7": 0.1422523885,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].b_up",
+          "author": -0.0244352169,
+          "w7": -0.0244352169,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_asymmetry",
+          "author": 1.6366104231,
+          "w7": 1.6366104231,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_down",
+          "author": -0.3571341569,
+          "w7": -0.3571341569,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_up",
+          "author": 1.2794762661,
+          "w7": 1.2794762661,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].difference",
+          "author": -0.1666876054,
+          "w7": -0.1666876054,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].lag",
+          "author": 2,
+          "w7": 2,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].b_down",
+          "author": 0.1896359491,
+          "w7": 0.1896359491,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].b_up",
+          "author": -0.005228781,
+          "w7": -0.005228781,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_asymmetry",
+          "author": 1.441745693,
+          "w7": 1.441745693,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_down",
+          "author": -0.1674982079,
+          "w7": -0.1674982079,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_up",
+          "author": 1.2742474851,
+          "w7": 1.2742474851,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].difference",
+          "author": -0.1948647301,
+          "w7": -0.1948647301,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].lag",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[0].input_change",
+          "author": -0.0111689139,
+          "w7": -0.0111689139,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[0].month",
+          "author": "2023-03",
+          "w7": "2023-03",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[0].output_change_actual",
+          "author": 0.017291897,
+          "w7": 0.017291897,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[0].output_change_symmetric_window",
+          "author": -0.0877556799,
+          "w7": -0.0877556799,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[0].response_to_this_decline_symmetric",
+          "author": -0.0120628832,
+          "w7": -0.0120628832,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[0].shortfall",
+          "author": 0.1050475769,
+          "w7": 0.1050475769,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[0].window_end",
+          "author": "2023-06",
+          "w7": "2023-06",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[1].input_change",
+          "author": -0.0228305958,
+          "w7": -0.0228305958,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[1].month",
+          "author": "2023-04",
+          "w7": "2023-04",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[1].output_change_actual",
+          "author": 0.0087099833,
+          "w7": 0.0087099833,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[1].output_change_symmetric_window",
+          "author": -0.0861412576,
+          "w7": -0.0861412576,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[1].response_to_this_decline_symmetric",
+          "author": -0.024657976,
+          "w7": -0.024657976,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[1].shortfall",
+          "author": 0.094851241,
+          "w7": 0.094851241,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[1].window_end",
+          "author": "2023-07",
+          "w7": "2023-07",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[2].input_change",
+          "author": -0.0385924633,
+          "w7": -0.0385924633,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[2].month",
+          "author": "2023-05",
+          "w7": "2023-05",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[2].output_change_actual",
+          "author": 0.0022442049,
+          "w7": 0.0022442049,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[2].output_change_symmetric_window",
+          "author": -0.0837307988,
+          "w7": -0.0837307988,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[2].response_to_this_decline_symmetric",
+          "author": -0.0416814367,
+          "w7": -0.0416814367,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[2].shortfall",
+          "author": 0.0859750036,
+          "w7": 0.0859750036,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[2].window_end",
+          "author": "2023-08",
+          "w7": "2023-08",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[3].input_change",
+          "author": -0.0081653902,
+          "w7": -0.0081653902,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[3].month",
+          "author": "2023-02",
+          "w7": "2023-02",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[3].output_change_actual",
+          "author": 0.0167785681,
+          "w7": 0.0167785681,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[3].output_change_symmetric_window",
+          "author": -0.0646680715,
+          "w7": -0.0646680715,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[3].response_to_this_decline_symmetric",
+          "author": -0.008818955,
+          "w7": -0.008818955,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[3].shortfall",
+          "author": 0.0814466397,
+          "w7": 0.0814466397,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[3].window_end",
+          "author": "2023-05",
+          "w7": "2023-05",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[4].input_change",
+          "author": -0.0190871706,
+          "w7": -0.0190871706,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[4].month",
+          "author": "2023-06",
+          "w7": "2023-06",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "explanation.episodes[4].output_change_actual",
+          "author": 0.0187478353,
+          "w7": 0.0187478353,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[4].output_change_symmetric_window",
+          "author": -0.0194956054,
+          "w7": -0.0194956054,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[4].response_to_this_decline_symmetric",
+          "author": -0.0206149239,
+          "w7": -0.0206149239,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[4].shortfall",
+          "author": 0.0382434408,
+          "w7": 0.0382434408,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes[4].window_end",
+          "author": "2023-09",
+          "w7": "2023-09",
+          "match": true,
+          "rule": "SPEC 14 (месяцы и порядок эпизодов)"
+        },
+        {
+          "field": "lag_k",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "limits",
+          "author": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "На собственных испытаниях автора метода доля ложных сигналов в части симметричных миров выше объявленного уровня (до 46 из 500 при уровне 0,05; в семействе из 7 пар — до 47 из 500 запусков хотя бы с одним ложным сигналом); независимая оценка — у W2.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "w7": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "На собственных испытаниях автора метода доля ложных сигналов в части симметричных миров выше объявленного уровня (до 46 из 500 при уровне 0,05; в семействе из 7 пар — до 47 из 500 запусков хотя бы с одним ложным сигналом); независимая оценка — у W2.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "n_input_down",
+          "author": 13,
+          "w7": 13,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_input_up",
+          "author": 24,
+          "w7": 24,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_months_used",
+          "author": 66,
+          "w7": 66,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "needed_data",
+          "author": [
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "w7": [
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "p_adjusted",
+          "author": 0.021,
+          "w7": 0.021,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "p_value",
+          "author": 0.003,
+          "w7": 0.003,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "pair_id",
+          "author": "bread_flour1",
+          "w7": "bread_flour1",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "status",
+          "author": "signal",
+          "w7": "signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.text (начало)",
+          "author": "Сигнал для исследования, не доказательство нарушения.",
+          "w7": "Сигнал для исследования, не доказательство нарушения.",
+          "match": true,
+          "rule": "SPEC 11.3, обязательное начало"
+        },
+        {
+          "field": "explanation.text (конец)",
+          "author": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "w7": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "match": true,
+          "rule": "SPEC 11.3, фраза при viewed_before_declaration"
+        }
+      ],
+      "p_value_checks": {
+        "count_ge_author": 2,
+        "count_ge_w7_accelerated": 2,
+        "count_ge_w7_full_refit_each_replicate": 2,
+        "near_ties_w7": 0,
+        "alt_seed": "S заменено строкой 'w7-alt' (seed_int = первые 8 байт sha256('w7-alt:<pair_id>')), R = 9999",
+        "alt_seed_count_ge": 31,
+        "alt_seed_p_value": 0.0032,
+        "mc_standard_error_of_difference": 0.00186870817025071,
+        "alt_minus_author_in_se": 0.10702580701681615,
+        "alt_within_3_se": true
+      },
+      "episodes_shortfall_within_1e-9_of_gap": []
+    },
+    {
+      "pair_id": "flour1_wheat",
+      "fields_compared": 78,
+      "fields_matched": 78,
+      "fields_matched_within_tolerance_not_identical": 0,
+      "table": [
+        {
+          "field": "asymmetry",
+          "author": 2.0662410218,
+          "w7": 2.0662410218,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_down",
+          "author": -0.4421093557,
+          "w7": -0.4421093557,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_up",
+          "author": 1.624131666,
+          "w7": 1.624131666,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b1.n_input_down_windows",
+          "author": 22,
+          "w7": 22,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_output_not_down",
+          "author": 12,
+          "w7": 12,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_windows",
+          "author": 46,
+          "w7": 46,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.share",
+          "author": 0.5454545455,
+          "w7": 0.5454545455,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.status",
+          "author": "signal",
+          "w7": "signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b2.p_adjusted",
+          "author": 0.0074919052,
+          "w7": 0.0074919052,
+          "match": true,
+          "rule": "допуск SPEC 14 явно не задан для B2 p_adjusted; применён тот же, что для B2 p_value"
+        },
+        {
+          "field": "details.baselines.b2.p_value",
+          "author": 0.0012486509,
+          "w7": 0.0012486509,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b2.status",
+          "author": "signal",
+          "w7": "signal",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.block_length",
+          "author": 4,
+          "w7": 4,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.count_ge",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.near_ties",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.replicates",
+          "author": 999,
+          "w7": 999,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.seed_int",
+          "author": "11476872404130968373",
+          "w7": "11476872404130968373",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.skipped",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.degenerate",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.degrees_of_freedom",
+          "author": 45,
+          "w7": 45,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.first_month_used",
+          "author": "2022-05",
+          "w7": "2022-05",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.intercept",
+          "author": -0.0130495263,
+          "w7": -0.0130495263,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.last_month_used",
+          "author": "2026-10",
+          "w7": "2026-10",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.min_tau",
+          "author": 0.4818985655,
+          "w7": 0.4818985655,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.n_missing_input",
+          "author": 12,
+          "w7": 12,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_output",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_months_total",
+          "author": 70,
+          "w7": 70,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_parameters",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.reasons",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.rss",
+          "author": 0.0295441807,
+          "w7": 0.0295441807,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.rss_symmetric",
+          "author": 0.0409333354,
+          "w7": 0.0409333354,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[0]",
+          "author": 0.5708995365,
+          "w7": 0.5708995365,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[1]",
+          "author": 0.0136862791,
+          "w7": 0.0136862791,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[2]",
+          "author": -0.0541201503,
+          "w7": -0.0541201503,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[3]",
+          "author": -0.0203420168,
+          "w7": -0.0203420168,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.cpt",
+          "author": 0.5101236485,
+          "w7": 0.5101236485,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.intercept",
+          "author": 0.0071370156,
+          "w7": 0.0071370156,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.t_stat",
+          "author": 3.2032246995,
+          "w7": 3.2032246995,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].b_down",
+          "author": -0.0791872627,
+          "w7": -0.0791872627,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].b_up",
+          "author": 1.2823735166,
+          "w7": 1.2823735166,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_asymmetry",
+          "author": 1.3615607792,
+          "w7": 1.3615607792,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_down",
+          "author": -0.0791872627,
+          "w7": -0.0791872627,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_up",
+          "author": 1.2823735166,
+          "w7": 1.2823735166,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].difference",
+          "author": 1.3615607792,
+          "w7": 1.3615607792,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].lag",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].b_down",
+          "author": 0.0033847689,
+          "w7": 0.0033847689,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].b_up",
+          "author": 0.0424624925,
+          "w7": 0.0424624925,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_asymmetry",
+          "author": 1.4006385029,
+          "w7": 1.4006385029,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_down",
+          "author": -0.0758024938,
+          "w7": -0.0758024938,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_up",
+          "author": 1.3248360091,
+          "w7": 1.3248360091,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].difference",
+          "author": 0.0390777237,
+          "w7": 0.0390777237,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].lag",
+          "author": 1,
+          "w7": 1,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].b_down",
+          "author": 0.0028921112,
+          "w7": 0.0028921112,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].b_up",
+          "author": -0.03065196,
+          "w7": -0.03065196,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_asymmetry",
+          "author": 1.3670944318,
+          "w7": 1.3670944318,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_down",
+          "author": -0.0729103826,
+          "w7": -0.0729103826,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_up",
+          "author": 1.2941840492,
+          "w7": 1.2941840492,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].difference",
+          "author": -0.0335440711,
+          "w7": -0.0335440711,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].lag",
+          "author": 2,
+          "w7": 2,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].b_down",
+          "author": -0.3691989731,
+          "w7": -0.3691989731,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].b_up",
+          "author": 0.3299476169,
+          "w7": 0.3299476169,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_asymmetry",
+          "author": 2.0662410218,
+          "w7": 2.0662410218,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_down",
+          "author": -0.4421093557,
+          "w7": -0.4421093557,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_up",
+          "author": 1.624131666,
+          "w7": 1.624131666,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].difference",
+          "author": 0.69914659,
+          "w7": 0.69914659,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].lag",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "lag_k",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "limits",
+          "author": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "w7": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "n_input_down",
+          "author": 17,
+          "w7": 17,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_input_up",
+          "author": 27,
+          "w7": 27,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_months_used",
+          "author": 54,
+          "w7": 54,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "needed_data",
+          "author": [
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "w7": [
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "p_adjusted",
+          "author": 0.06,
+          "w7": 0.06,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "p_value",
+          "author": 0.01,
+          "w7": 0.01,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "pair_id",
+          "author": "flour1_wheat",
+          "w7": "flour1_wheat",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "status",
+          "author": "no_signal",
+          "w7": "no_signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.text (начало)",
+          "author": "Сигнала нет.",
+          "w7": "Сигнала нет.",
+          "match": true,
+          "rule": "SPEC 11.3, обязательное начало"
+        },
+        {
+          "field": "explanation.text (конец)",
+          "author": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "w7": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "match": true,
+          "rule": "SPEC 11.3, фраза при viewed_before_declaration"
+        }
+      ],
+      "p_value_checks": {
+        "count_ge_author": 9,
+        "count_ge_w7_accelerated": 9,
+        "count_ge_w7_full_refit_each_replicate": 9,
+        "near_ties_w7": 0,
+        "alt_seed": "S заменено строкой 'w7-alt' (seed_int = первые 8 байт sha256('w7-alt:<pair_id>')), R = 9999",
+        "alt_seed_count_ge": 116,
+        "alt_seed_p_value": 0.0117,
+        "mc_standard_error_of_difference": 0.0035447017421585234,
+        "alt_minus_author_in_se": 0.47958901020676453,
+        "alt_within_3_se": true
+      },
+      "episodes_shortfall_within_1e-9_of_gap": []
+    },
+    {
+      "pair_id": "flour_high_wheat",
+      "fields_compared": 78,
+      "fields_matched": 78,
+      "fields_matched_within_tolerance_not_identical": 0,
+      "table": [
+        {
+          "field": "asymmetry",
+          "author": 0.9885810588,
+          "w7": 0.9885810588,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_down",
+          "author": -0.0865024336,
+          "w7": -0.0865024336,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_up",
+          "author": 0.9020786252,
+          "w7": 0.9020786252,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b1.n_input_down_windows",
+          "author": 22,
+          "w7": 22,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_output_not_down",
+          "author": 18,
+          "w7": 18,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_windows",
+          "author": 46,
+          "w7": 46,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.share",
+          "author": 0.8181818182,
+          "w7": 0.8181818182,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.status",
+          "author": "signal",
+          "w7": "signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b2.p_adjusted",
+          "author": 0.2149602915,
+          "w7": 0.2149602915,
+          "match": true,
+          "rule": "допуск SPEC 14 явно не задан для B2 p_adjusted; применён тот же, что для B2 p_value"
+        },
+        {
+          "field": "details.baselines.b2.p_value",
+          "author": 0.0429920583,
+          "w7": 0.0429920583,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b2.status",
+          "author": "no_signal",
+          "w7": "no_signal",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.block_length",
+          "author": 4,
+          "w7": 4,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.count_ge",
+          "author": 72,
+          "w7": 72,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.near_ties",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.replicates",
+          "author": 999,
+          "w7": 999,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.seed_int",
+          "author": "4753697761178991655",
+          "w7": "4753697761178991655",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.bootstrap.skipped",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.degenerate",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.degrees_of_freedom",
+          "author": 45,
+          "w7": 45,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.first_month_used",
+          "author": "2022-05",
+          "w7": "2022-05",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.intercept",
+          "author": -0.0004384388,
+          "w7": -0.0004384388,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.last_month_used",
+          "author": "2026-10",
+          "w7": "2026-10",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.min_tau",
+          "author": 0.4818985655,
+          "w7": 0.4818985655,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.n_missing_input",
+          "author": 12,
+          "w7": 12,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_output",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_months_total",
+          "author": 70,
+          "w7": 70,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_parameters",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.reasons",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.rss",
+          "author": 0.0225175599,
+          "w7": 0.0225175599,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.rss_symmetric",
+          "author": 0.0257250807,
+          "w7": 0.0257250807,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[0]",
+          "author": 0.404013648,
+          "w7": 0.404013648,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[1]",
+          "author": 0.1044394801,
+          "w7": 0.1044394801,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[2]",
+          "author": -0.1057187459,
+          "w7": -0.1057187459,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.b[3]",
+          "author": -0.0294437443,
+          "w7": -0.0294437443,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.cpt",
+          "author": 0.3732906378,
+          "w7": 0.3732906378,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.symmetric_model.intercept",
+          "author": 0.0092167604,
+          "w7": 0.0092167604,
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "details.t_stat",
+          "author": 1.755472464,
+          "w7": 1.755472464,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].b_down",
+          "author": 0.0339794139,
+          "w7": 0.0339794139,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].b_up",
+          "author": 0.7952250716,
+          "w7": 0.7952250716,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_asymmetry",
+          "author": 0.7612456578,
+          "w7": 0.7612456578,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_down",
+          "author": 0.0339794139,
+          "w7": 0.0339794139,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].cumulative_up",
+          "author": 0.7952250716,
+          "w7": 0.7952250716,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].difference",
+          "author": 0.7612456578,
+          "w7": 0.7612456578,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[0].lag",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].b_down",
+          "author": 0.1774535883,
+          "w7": 0.1774535883,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].b_up",
+          "author": 0.0418011248,
+          "w7": 0.0418011248,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_asymmetry",
+          "author": 0.6255931943,
+          "w7": 0.6255931943,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_down",
+          "author": 0.2114330021,
+          "w7": 0.2114330021,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].cumulative_up",
+          "author": 0.8370261965,
+          "w7": 0.8370261965,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].difference",
+          "author": -0.1356524634,
+          "w7": -0.1356524634,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[1].lag",
+          "author": 1,
+          "w7": 1,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].b_down",
+          "author": -0.0977322389,
+          "w7": -0.0977322389,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].b_up",
+          "author": -0.0789464188,
+          "w7": -0.0789464188,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_asymmetry",
+          "author": 0.6443790144,
+          "w7": 0.6443790144,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_down",
+          "author": 0.1137007633,
+          "w7": 0.1137007633,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].cumulative_up",
+          "author": 0.7580797777,
+          "w7": 0.7580797777,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].difference",
+          "author": 0.0187858201,
+          "w7": 0.0187858201,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[2].lag",
+          "author": 2,
+          "w7": 2,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].b_down",
+          "author": -0.2002031968,
+          "w7": -0.2002031968,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].b_up",
+          "author": 0.1439988475,
+          "w7": 0.1439988475,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_asymmetry",
+          "author": 0.9885810588,
+          "w7": 0.9885810588,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_down",
+          "author": -0.0865024336,
+          "w7": -0.0865024336,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].cumulative_up",
+          "author": 0.9020786252,
+          "w7": 0.9020786252,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].difference",
+          "author": 0.3442020444,
+          "w7": 0.3442020444,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.by_lag[3].lag",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "lag_k",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "limits",
+          "author": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "w7": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "n_input_down",
+          "author": 17,
+          "w7": 17,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_input_up",
+          "author": 27,
+          "w7": 27,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_months_used",
+          "author": 54,
+          "w7": 54,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "needed_data",
+          "author": [
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "w7": [
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "p_adjusted",
+          "author": 0.365,
+          "w7": 0.365,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "p_value",
+          "author": 0.073,
+          "w7": 0.073,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "pair_id",
+          "author": "flour_high_wheat",
+          "w7": "flour_high_wheat",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "status",
+          "author": "no_signal",
+          "w7": "no_signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.text (начало)",
+          "author": "Сигнала нет.",
+          "w7": "Сигнала нет.",
+          "match": true,
+          "rule": "SPEC 11.3, обязательное начало"
+        },
+        {
+          "field": "explanation.text (конец)",
+          "author": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "w7": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "match": true,
+          "rule": "SPEC 11.3, фраза при viewed_before_declaration"
+        }
+      ],
+      "p_value_checks": {
+        "count_ge_author": 72,
+        "count_ge_w7_accelerated": 72,
+        "count_ge_w7_full_refit_each_replicate": 72,
+        "near_ties_w7": 0,
+        "alt_seed": "S заменено строкой 'w7-alt' (seed_int = первые 8 байт sha256('w7-alt:<pair_id>')), R = 9999",
+        "alt_seed_count_ge": 889,
+        "alt_seed_p_value": 0.089,
+        "mc_standard_error_of_difference": 0.009378173213839906,
+        "alt_minus_author_in_se": 1.706089196176062,
+        "alt_within_3_se": true
+      },
+      "episodes_shortfall_within_1e-9_of_gap": []
+    },
+    {
+      "pair_id": "beef_feed",
+      "fields_compared": 31,
+      "fields_matched": 31,
+      "fields_matched_within_tolerance_not_identical": 0,
+      "table": [
+        {
+          "field": "asymmetry",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_down",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_up",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b1.n_input_down_windows",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_output_not_down",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_windows",
+          "author": 46,
+          "w7": 46,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.share",
+          "author": 1.0,
+          "w7": 1.0,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.status",
+          "author": "signal",
+          "w7": "signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b2.p_adjusted",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "допуск SPEC 14 явно не задан для B2 p_adjusted; применён тот же, что для B2 p_value"
+        },
+        {
+          "field": "details.baselines.b2.p_value",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b2.status",
+          "author": "insufficient_data",
+          "w7": "insufficient_data",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.first_month_used",
+          "author": "2022-05",
+          "w7": "2022-05",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.last_month_used",
+          "author": "2026-10",
+          "w7": "2026-10",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_input",
+          "author": 12,
+          "w7": 12,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_output",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_months_total",
+          "author": 70,
+          "w7": 70,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.reasons",
+          "author": [
+            "too_few_input_down"
+          ],
+          "w7": [
+            "too_few_input_down"
+          ],
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.by_lag",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "lag_k",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "limits",
+          "author": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "w7": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "n_input_down",
+          "author": 11,
+          "w7": 11,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_input_up",
+          "author": 26,
+          "w7": 26,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_months_used",
+          "author": 54,
+          "w7": 54,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "needed_data",
+          "author": [
+            "Более длинный ряд без пропусков: не менее 36 пригодных месяцев, из них не менее 12 с ростом и 12 со снижением цены входа.",
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "w7": [
+            "Более длинный ряд без пропусков: не менее 36 пригодных месяцев, из них не менее 12 с ростом и 12 со снижением цены входа.",
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "p_adjusted",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "p_value",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "pair_id",
+          "author": "beef_feed",
+          "w7": "beef_feed",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "status",
+          "author": "insufficient_data",
+          "w7": "insufficient_data",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.text (начало)",
+          "author": "Данных недостаточно, тест не выполнялся.",
+          "w7": "Данных недостаточно, тест не выполнялся.",
+          "match": true,
+          "rule": "SPEC 11.3, обязательное начало"
+        },
+        {
+          "field": "explanation.text (конец)",
+          "author": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "w7": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "match": true,
+          "rule": "SPEC 11.3, фраза при viewed_before_declaration"
+        }
+      ],
+      "episodes_shortfall_within_1e-9_of_gap": []
+    },
+    {
+      "pair_id": "poultry_feed",
+      "fields_compared": 31,
+      "fields_matched": 31,
+      "fields_matched_within_tolerance_not_identical": 0,
+      "table": [
+        {
+          "field": "asymmetry",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_down",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_up",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b1.n_input_down_windows",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_output_not_down",
+          "author": 8,
+          "w7": 8,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_windows",
+          "author": 46,
+          "w7": 46,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.share",
+          "author": 0.8888888889,
+          "w7": 0.8888888889,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.status",
+          "author": "signal",
+          "w7": "signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b2.p_adjusted",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "допуск SPEC 14 явно не задан для B2 p_adjusted; применён тот же, что для B2 p_value"
+        },
+        {
+          "field": "details.baselines.b2.p_value",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b2.status",
+          "author": "insufficient_data",
+          "w7": "insufficient_data",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.first_month_used",
+          "author": "2022-05",
+          "w7": "2022-05",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.last_month_used",
+          "author": "2026-10",
+          "w7": "2026-10",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_input",
+          "author": 12,
+          "w7": 12,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_output",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_months_total",
+          "author": 70,
+          "w7": 70,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.reasons",
+          "author": [
+            "too_few_input_down"
+          ],
+          "w7": [
+            "too_few_input_down"
+          ],
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.by_lag",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "lag_k",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "limits",
+          "author": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "w7": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "n_input_down",
+          "author": 11,
+          "w7": 11,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_input_up",
+          "author": 26,
+          "w7": 26,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_months_used",
+          "author": 54,
+          "w7": 54,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "needed_data",
+          "author": [
+            "Более длинный ряд без пропусков: не менее 36 пригодных месяцев, из них не менее 12 с ростом и 12 со снижением цены входа.",
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "w7": [
+            "Более длинный ряд без пропусков: не менее 36 пригодных месяцев, из них не менее 12 с ростом и 12 со снижением цены входа.",
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "p_adjusted",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "p_value",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "pair_id",
+          "author": "poultry_feed",
+          "w7": "poultry_feed",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "status",
+          "author": "insufficient_data",
+          "w7": "insufficient_data",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.text (начало)",
+          "author": "Данных недостаточно, тест не выполнялся.",
+          "w7": "Данных недостаточно, тест не выполнялся.",
+          "match": true,
+          "rule": "SPEC 11.3, обязательное начало"
+        },
+        {
+          "field": "explanation.text (конец)",
+          "author": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "w7": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "match": true,
+          "rule": "SPEC 11.3, фраза при viewed_before_declaration"
+        }
+      ],
+      "episodes_shortfall_within_1e-9_of_gap": []
+    },
+    {
+      "pair_id": "eggs_feed",
+      "fields_compared": 31,
+      "fields_matched": 31,
+      "fields_matched_within_tolerance_not_identical": 0,
+      "table": [
+        {
+          "field": "asymmetry",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_down",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_up",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b1.n_input_down_windows",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_output_not_down",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_windows",
+          "author": 46,
+          "w7": 46,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.share",
+          "author": 0.3333333333,
+          "w7": 0.3333333333,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.status",
+          "author": "no_signal",
+          "w7": "no_signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b2.p_adjusted",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "допуск SPEC 14 явно не задан для B2 p_adjusted; применён тот же, что для B2 p_value"
+        },
+        {
+          "field": "details.baselines.b2.p_value",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b2.status",
+          "author": "insufficient_data",
+          "w7": "insufficient_data",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.first_month_used",
+          "author": "2022-05",
+          "w7": "2022-05",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.last_month_used",
+          "author": "2026-10",
+          "w7": "2026-10",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_input",
+          "author": 12,
+          "w7": 12,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_output",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_months_total",
+          "author": 70,
+          "w7": 70,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.reasons",
+          "author": [
+            "too_few_input_down"
+          ],
+          "w7": [
+            "too_few_input_down"
+          ],
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.by_lag",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "lag_k",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "limits",
+          "author": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "w7": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "n_input_down",
+          "author": 11,
+          "w7": 11,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_input_up",
+          "author": 26,
+          "w7": 26,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_months_used",
+          "author": 54,
+          "w7": 54,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "needed_data",
+          "author": [
+            "Более длинный ряд без пропусков: не менее 36 пригодных месяцев, из них не менее 12 с ростом и 12 со снижением цены входа.",
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "w7": [
+            "Более длинный ряд без пропусков: не менее 36 пригодных месяцев, из них не менее 12 с ростом и 12 со снижением цены входа.",
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "p_adjusted",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "p_value",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "pair_id",
+          "author": "eggs_feed",
+          "w7": "eggs_feed",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "status",
+          "author": "insufficient_data",
+          "w7": "insufficient_data",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.text (начало)",
+          "author": "Данных недостаточно, тест не выполнялся.",
+          "w7": "Данных недостаточно, тест не выполнялся.",
+          "match": true,
+          "rule": "SPEC 11.3, обязательное начало"
+        },
+        {
+          "field": "explanation.text (конец)",
+          "author": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "w7": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "match": true,
+          "rule": "SPEC 11.3, фраза при viewed_before_declaration"
+        }
+      ],
+      "episodes_shortfall_within_1e-9_of_gap": []
+    },
+    {
+      "pair_id": "milk_feed",
+      "fields_compared": 31,
+      "fields_matched": 31,
+      "fields_matched_within_tolerance_not_identical": 0,
+      "table": [
+        {
+          "field": "asymmetry",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_down",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "cpt_up",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b1.n_input_down_windows",
+          "author": 9,
+          "w7": 9,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_output_not_down",
+          "author": 1,
+          "w7": 1,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.n_windows",
+          "author": 46,
+          "w7": 46,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.share",
+          "author": 0.1111111111,
+          "w7": 0.1111111111,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b1.status",
+          "author": "no_signal",
+          "w7": "no_signal",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "details.baselines.b2.p_adjusted",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "допуск SPEC 14 явно не задан для B2 p_adjusted; применён тот же, что для B2 p_value"
+        },
+        {
+          "field": "details.baselines.b2.p_value",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "details.baselines.b2.status",
+          "author": "insufficient_data",
+          "w7": "insufficient_data",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.first_month_used",
+          "author": "2022-05",
+          "w7": "2022-05",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.last_month_used",
+          "author": "2026-10",
+          "w7": "2026-10",
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_input",
+          "author": 12,
+          "w7": 12,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_missing_output",
+          "author": 0,
+          "w7": 0,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.n_months_total",
+          "author": 70,
+          "w7": 70,
+          "match": true,
+          "rule": "целое/строка/служебное; SPEC 14 прямо не перечисляет — сравнивается точно"
+        },
+        {
+          "field": "details.reasons",
+          "author": [
+            "too_few_input_down"
+          ],
+          "w7": [
+            "too_few_input_down"
+          ],
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.by_lag",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "SPEC 14: относит. 1e-7, абс. 1e-9"
+        },
+        {
+          "field": "explanation.episodes",
+          "author": [],
+          "w7": [],
+          "match": true,
+          "rule": "допуск SPEC не задан; применён относит. 1e-7 / абс. 1e-9"
+        },
+        {
+          "field": "lag_k",
+          "author": 3,
+          "w7": 3,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "limits",
+          "author": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "w7": [
+            "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны.",
+            "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения.",
+            "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны.",
+            "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования.",
+            "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги).",
+            "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется.",
+            "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку.",
+            "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается.",
+            "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии.",
+            "Данные были просмотрены до объявления процедуры: результат — применение метода, а не его независимая проверка."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "n_input_down",
+          "author": 11,
+          "w7": 11,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_input_up",
+          "author": 26,
+          "w7": 26,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "n_months_used",
+          "author": 54,
+          "w7": 54,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "needed_data",
+          "author": [
+            "Более длинный ряд без пропусков: не менее 36 пригодных месяцев, из них не менее 12 с ростом и 12 со снижением цены входа.",
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "w7": [
+            "Более длинный ряд без пропусков: не менее 36 пригодных месяцев, из них не менее 12 с ростом и 12 со снижением цены входа.",
+            "Закупочные (оптовые, договорные) цены входа у производителей товара по месяцам.",
+            "Структура себестоимости товара: доля входа, энергия, труд, аренда, логистика, налоги.",
+            "Запасы сырья и готового товара, сроки поставки и условия договоров.",
+            "Цены и объёмы продаж по регионам и по отдельным продавцам.",
+            "Индекс потребительских цен за те же месяцы для пересчёта в реальные цены."
+          ],
+          "match": true,
+          "rule": "дословно по SPEC 11.4/11.5"
+        },
+        {
+          "field": "p_adjusted",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "p_value",
+          "author": null,
+          "w7": null,
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "pair_id",
+          "author": "milk_feed",
+          "w7": "milk_feed",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "status",
+          "author": "insufficient_data",
+          "w7": "insufficient_data",
+          "match": true,
+          "rule": "SPEC 14"
+        },
+        {
+          "field": "explanation.text (начало)",
+          "author": "Данных недостаточно, тест не выполнялся.",
+          "w7": "Данных недостаточно, тест не выполнялся.",
+          "match": true,
+          "rule": "SPEC 11.3, обязательное начало"
+        },
+        {
+          "field": "explanation.text (конец)",
+          "author": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "w7": "Данные были просмотрены до объявления процедуры: это применение метода, а не его проверка.",
+          "match": true,
+          "rule": "SPEC 11.3, фраза при viewed_before_declaration"
+        }
+      ],
+      "episodes_shortfall_within_1e-9_of_gap": []
+    }
+  ],
+  "spec_findings": [
+    {
+      "id": "SPEC-1",
+      "class": "Medium",
+      "where": "SPEC 14 + SPEC 12",
+      "finding": "Допуск «относительный 1e-7 (абсолютный 1e-9 около нуля)» не определяет, где начинается «около нуля» и как два допуска сочетаются. При этом выход округляется round(x, 10): у чисел |x| < ~5e-4 в выходе меньше 7 значащих цифр, и чисто относительный допуск 1e-7 по опубликованным числам невыполним даже для верной реализации (пример: B2 p_value bread_flour1 = 5.43283e-05, ошибка округления до 5e-11, относительная до ~1e-6).",
+      "w7_choice": "|a − b| ≤ max(1e-7·max(|a|,|b|), 1e-9) по округлённым значениям обеих реализаций",
+      "effect_on_1329": "нет: все числовые поля совпали после округления побитно"
+    },
+    {
+      "id": "SPEC-2",
+      "class": "Medium",
+      "where": "SPEC 3, 4, 12",
+      "finding": "Правила отклонения входа/конфигурации и полная схема выхода ссылаются на mc_screen/schema/*.json, которых в переданном для независимой реализации пакете нет. Условие «документ не проходит схему» нельзя повторить без догадок (дополнительные свойства, обязательность name-полей, тип целых цен и т. п.).",
+      "w7_choice": "реализованы только правила, явно выписанные в тексте раздела 3 и 4",
+      "effect_on_1329": "нет: вход 1329 корректен; путь отклонения сравнить с автором нельзя"
+    },
+    {
+      "id": "SPEC-3",
+      "class": "Low",
+      "where": "SPEC 14",
+      "finding": "Для intercept, rss, rss_symmetric, min_tau, symmetric_model, числовых полей эпизодов и B2 p_adjusted допуск совпадения не задан (раздел 14 перечисляет только cpt_*, asymmetry, by_lag, t_stat, B2 p_value).",
+      "w7_choice": "тот же допуск, что SPEC-1",
+      "effect_on_1329": "нет: совпали побитно после округления"
+    },
+    {
+      "id": "SPEC-4",
+      "class": "Low",
+      "where": "SPEC 11.2",
+      "finding": "«Эпизоды упорядочить по убыванию shortfall, при равенстве по месяцу» — направление по месяцу не указано.",
+      "w7_choice": "по возрастанию месяца",
+      "effect_on_1329": "нет: равных shortfall нет"
+    },
+    {
+      "id": "SPEC-5",
+      "class": "Low",
+      "where": "SPEC 7.3, 12",
+      "finding": "«X̃ᵀX̃ необратима численно» не имеет критерия; не сказано, пишется ли details.min_tau у пары с collinear_design (раздел 12 перечисляет min_tau только у протестированных пар, 7.3 — «пишется» без оговорки).",
+      "w7_choice": "необратима = нулевая длина столбца при ортогонализации или неположительная/нечисловая диагональ обратной; min_tau у collinear_design пишется, если вычислим",
+      "effect_on_1329": "нет: collinear_design на 1329 не встретился (min_tau 0,62 у bread_flour1)"
+    },
+    {
+      "id": "SPEC-6",
+      "class": "Low",
+      "where": "SPEC 8.1",
+      "finding": "Не сказано, центрируются ли остатки ê₀ перед блочным бутстрапом и каким способом считать RSS* (полная переоценка или u*ᵀu* − zᵀz); при свободном члене в X₀ разница — порядок 1e-17, но формально не оговорена.",
+      "w7_choice": "без центрирования (буквально «из остатков ê₀»); count_ge посчитан обоими способами RSS*",
+      "effect_on_1329": "нет: оба способа дали тот же count_ge, near_ties = 0"
+    },
+    {
+      "id": "SPEC-7",
+      "class": "Low",
+      "where": "SPEC 11.1",
+      "finding": "Утверждение «последняя строка cumulative_asymmetry равна A» верно только приблизительно: A считается через fsum, накопление — последовательным сложением; возможна разница в последнем бите до округления.",
+      "w7_choice": "сравнение с допуском",
+      "effect_on_1329": "нет: после round(x, 10) равны"
+    },
+    {
+      "id": "SPEC-8",
+      "class": "Low",
+      "where": "SPEC 14, 11.3, 12",
+      "finding": "content_hash двух реализаций сравнить нельзя в принципе: текст объяснения не нормирован побайтно, а входит в документ. Проверяется только самосогласованность content_hash автора.",
+      "w7_choice": "content_hash пересчитан по документу автора",
+      "effect_on_1329": "самосогласован"
+    },
+    {
+      "id": "SPEC-9",
+      "class": "Low",
+      "where": "SPEC 9, 10",
+      "finding": "Сравнение p_adjusted ≤ alpha выполняется без допуска на границе; две реализации с одинаковым (m − j)·p дают одинаковый float, но правило границы не оговорено (например, p ровно на alpha/(m − j)).",
+      "w7_choice": "сравнение float как есть",
+      "effect_on_1329": "нет: ближайшее p_adjusted 0,021 и 0,06 далеко от 0,05"
+    }
+  ],
+  "interpretation_choices": [
+    "Все трактовки выбраны по тексту до сравнения. Оговорка честности: до написания кода W7 просмотрел структуру выхода автора (ключи первой пары и сводку статусов/count_ge по парам), чтобы понять формат; по значениям трактовки не подбирались, альтернативные трактовки (SPEC-1, 3, 4, 5, 6) на 1329 не различимы — все дают тот же результат."
+  ],
+  "not_checked": [
+    "Правильность самого метода (доля ложных сигналов, мощность, допущения линейной модели и стационарности остатков): совпадение двух реализаций её не доказывает.",
+    "Текст explanation.text: проверено только обязательное начало; остальные элементы 11.3 и числа в тексте не сверены.",
+    "Путь отклонения входа и конфигурации (код 2, схемы mc_screen/schema/*.json в чистой комнате нет).",
+    "Командная строка автора и побайтная воспроизводимость его файла (код автора не запускался).",
+    "Ветки degenerate = symmetric_exact / exact_fit и collinear_design на реальных данных (на 1329 не встретились); на синтетике проверены только в своей реализации.",
+    "Тестовый вектор раздела 15 про mc_screen/tests/reference.py — файла в чистой комнате нет.",
+    "Сверка с независимым бенчмарком W2 (каталог закрыт для W7).",
+    "Пары insufficient_data: B2 и модель не считаются по SPEC; B1 сверен."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+ "what": "W7, этап 3b: повторный прогон замороженного ядра на всех 50 500 финальных входах и побайтное сравнение с выходами раннера W0",
+ "date": "2026-11-28",
+ "how": {
+  "runner": "python -m mc_devsim.runner (выгрузка тега protocol-1.0, чёрный ящик) --workers 1 --timeout 120, под nice -n 19 unshare -rn",
+  "core": "собственная выгрузка git archive freeze-core-1.0 (00260c8); после прогона побайтно равна дереву тега",
+  "inputs": "байтовые копии раскрытых входов sets/inputs (сверены побайтно), разбиты на половины A и B по отсортированным именам из-за предела времени фонового процесса",
+  "parts": {
+   "A": {
+    "scenarios": 25250,
+    "log": "run_log_A.json",
+    "started_utc": "2026-11-28T14:39:08+00:00",
+    "finished_utc": "2026-11-28T15:53:49+00:00",
+    "wall_seconds": 4480.54,
+    "status_counts": {
+     "ok": 25250,
+     "error": 0,
+     "timeout": 0
+    }
+   },
+   "B": {
+    "scenarios_written": 18629,
+    "kept": 18627,
+    "log": null,
+    "first_output_utc": "2026-11-28T15:54:54Z",
+    "last_output_utc": "2026-11-28T16:48:08Z",
+    "note": "прогон остановлен перезапуском сервера сессии (~21:50 по +05); журнал не записан; все 18 629 файлов читаются как JSON; 2 последних по времени удалены и пересчитаны в части C"
+   },
+   "C": {
+    "scenarios": 6623,
+    "log": "run_log_C.json",
+    "started_utc": "2026-11-28T17:52:54+00:00",
+    "finished_utc": "2026-11-28T18:12:10+00:00",
+    "wall_seconds": 1153.99,
+    "status_counts": {
+     "ok": 6623,
+     "error": 0,
+     "timeout": 0
+    }
+   }
+  }
+ },
+ "result": {
+  "files_w7": 50500,
+  "files_w0": 50500,
+  "compared": 50500,
+  "differ": 0,
+  "differ_examples": [],
+  "n_only_w7": 0,
+  "n_only_w0": 0,
+  "duplicates_between_parts": [],
+  "tree_sha256_w7": "df5e68158b68ea6b5522cb12281aee8088e8f1f3bf6c6b1debdd54da380b1222",
+  "tree_sha256_w0": "df5e68158b68ea6b5522cb12281aee8088e8f1f3bf6c6b1debdd54da380b1222",
+  "tree_equal": true,
+  "w0_run_log_outputs_sha256": "df5e68158b68ea6b5522cb12281aee8088e8f1f3bf6c6b1debdd54da380b1222",
+  "code_same_as_w0": true,
+  "all_ok": true
+ },
+ "core_code_sha256_parts_A_C": {
+  "before": {
+   "root": "bd0fd918601804d4e78de0da547874c671d1f997ebbad16213232132a95f31c8",
+   "packages": {
+    "mc_core": "e29fb091d57378fc8df10e418b50d32b5fa6fedd2981a025ea2d1ffb9d9f258f",
+    "mc_model": "903d04a24103277c5fe408617a1944777ef92dd6c5f3499e78780f50c12e6cf3",
+    "mc_contracts": "4b9b6ee32074fe2a9c5faed3a0252084d16c86fba04d9b737678f63e8e556570"
+   },
+   "core_dir_tree": "3f945d2aa38af74ff41fb01644766fc2c1db6725dac36bef0b9c2586c3715773"
+  },
+  "after_A": {
+   "root": "bd0fd918601804d4e78de0da547874c671d1f997ebbad16213232132a95f31c8",
+   "packages": {
+    "mc_core": "e29fb091d57378fc8df10e418b50d32b5fa6fedd2981a025ea2d1ffb9d9f258f",
+    "mc_model": "903d04a24103277c5fe408617a1944777ef92dd6c5f3499e78780f50c12e6cf3",
+    "mc_contracts": "4b9b6ee32074fe2a9c5faed3a0252084d16c86fba04d9b737678f63e8e556570"
+   },
+   "core_dir_tree": "3f945d2aa38af74ff41fb01644766fc2c1db6725dac36bef0b9c2586c3715773"
+  },
+  "after_C": {
+   "root": "bd0fd918601804d4e78de0da547874c671d1f997ebbad16213232132a95f31c8",
+   "packages": {
+    "mc_core": "e29fb091d57378fc8df10e418b50d32b5fa6fedd2981a025ea2d1ffb9d9f258f",
+    "mc_model": "903d04a24103277c5fe408617a1944777ef92dd6c5f3499e78780f50c12e6cf3",
+    "mc_contracts": "4b9b6ee32074fe2a9c5faed3a0252084d16c86fba04d9b737678f63e8e556570"
+   },
+   "core_dir_tree": "3f945d2aa38af74ff41fb01644766fc2c1db6725dac36bef0b9c2586c3715773"
+  }
+ },
+ "network": {
+  "interfaces": [
+   "lo"
+  ],
+  "isolated": true,
+  "method": "socket.if_nameindex"
+ },
+ "code_sha256": {
+  "rerun_compare.py": "db90942a1852754361f992c01fcb9dfa5fba12d8570f807a1b01ad4264f65db4"
+ }
+}

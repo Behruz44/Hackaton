@@ -1,0 +1,341 @@
+{
+  "task": "W4, волна 3: PROOF ENGINE — область утверждения formal.scope, три класса пропусков, реальные утверждения 1329",
+  "status": "подготовка, не конкурсное решение; git только читался, коммиты делает W0",
+  "inherited": {
+    "from_previous_executor": [
+      "mc_proof/scope.py (новый), правки mc_proof/axes.py, engine.py, axes.md, defects.py (область строится из текста), run.py (--trusted-observations)",
+      "mc_proof/defects_wave3.py (5 новых вариантов и 4 вида верных утверждений), mc_proof/tests/c1_check.py",
+      "правки тестов test_axes.py, test_engine.py, test_cli.py, test_properties.py, helpers.py; handoffs/w4/price_rise.json в 0.3.0",
+      "evidence/w4/wave3_freeze.json (хеши axes.py, scope.py, engine.py до новых вариантов), defects_report_wave2.json (копия отчёта волны 2)",
+      "синхронизация sync.sh с контрактами 0.3.0 (каталоги W0 совпадают с пакетом контрактов 0.3.0, который копирует sync.sh, — проверено diff -rq)"
+    ],
+    "read_and_checked_myself": [
+      "scope.py, engine.py, defects_wave3.py, c1_check.py — прочитаны полностью",
+      "diff axes.py и defects.py — прочитан полностью; axes.md — прочитан полностью",
+      "diff test_properties.py, helpers.py, test_cli.py — прочитаны полностью; diff test_axes.py и test_engine.py — прочитаны имена тестов и все удалённые проверки",
+      "хеши wave3_freeze.json совпадают с файлами (тест test_rules_are_the_ones_frozen_before_the_new_variants)",
+      "price_rise.json совпадает с выходом движка на fixtures/streams/w4.in.json побайтно"
+    ],
+    "accepted_as_is": [
+      "тела новых тестов в test_axes.py и test_engine.py построчно не перечитывались (проходят; удалённые проверки сопоставлены с новыми)",
+      "время фиксации в wave3_freeze.json (12:13Z) — со слов прежнего исполнителя; хеши проверены, порядок «правила раньше вариантов» не проверяем"
+    ]
+  },
+  "what_works": [
+    "у каждого утверждения генераторов и реальных утверждений есть formal.scope, построенная из текста, а не из данных",
+    "движок берёт входы расчёта только из области; несовпадение даёт coverage_match = fail и non_identifiable с объяснением «Заявлено / Данные набора в области / Не хватает»",
+    "три класса пропусков ловятся: 0 пропусков в основном наборе и в наборе «охват»; xfail в пакете нет",
+    "сравнение год к году и выбор нужного ряда из большого набора наблюдений (раньше — отказ)",
+    "12 демонстрационных утверждений на реальных данных набора 1329 с проверкой наблюдений по content_hash передачи W1 (SA-3)"
+  ],
+  "commands": {
+    "tests": "python -m pytest mc_proof -q",
+    "ci": "python scripts/ci.py --out <временный каталог>",
+    "validator": "python -m mc_contracts.validate handoffs/w4/<файл>.json",
+    "main_suite": "python -m mc_proof.defects_run",
+    "coverage_suite": "python -m mc_proof.defects_wave3_run",
+    "baseline_before": "PYTHONPATH=/tmp/w4_head:. python evidence/w4/baseline_before.py /tmp/w4cases evidence/w4/baseline_before.json",
+    "real_claims": "python -m mc_proof.real_claims <передача W1 siat_1329_observations.json>",
+    "mutation": "python mc_proof/tests/mutation_check.py --out evidence/w4/mutation_check.json",
+    "xfail": "grep -rn xfail mc_proof"
+  },
+  "defects": {
+    "rows": [
+      {
+        "suite": "main",
+        "name": "wrong_base_period",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "main",
+        "name": "wrong_region",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "main",
+        "name": "unit_mismatch",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "main",
+        "name": "percent_vs_pp",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "main",
+        "name": "cherry_picked_window",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "main",
+        "name": "stale_revision",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "main",
+        "name": "unavailable_at_claim_time",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "wave3",
+        "name": "text_names_other_base",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "wave3",
+        "name": "all_obs_other_region",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "wave3",
+        "name": "adjacent_weeks_presented_as_months",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "wave3",
+        "name": "base_shifted_one_month",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "wave3",
+        "name": "part_obs_other_region",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "wave3",
+        "name": "weeks_cover_month_partially",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "wave3",
+        "name": "period_wider_than_claimed",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      },
+      {
+        "suite": "wave3",
+        "name": "product_near_name",
+        "cases": 200,
+        "missed": 0,
+        "upper_bound_95": 0.014867039231272059
+      }
+    ],
+    "three_classes": {
+      "text_names_other_base": {
+        "wave2_main_suite": {
+          "cases": 50,
+          "missed": 50
+        },
+        "wave3_main_suite": {
+          "cases": 50,
+          "missed": 0
+        },
+        "wave3_coverage_suite": {
+          "cases": 200,
+          "missed": 0,
+          "upper_bound_95": 0.014867039231272059
+        }
+      },
+      "all_obs_other_region": {
+        "wave2_main_suite": {
+          "cases": 50,
+          "missed": 50
+        },
+        "wave3_main_suite": {
+          "cases": 50,
+          "missed": 0
+        },
+        "wave3_coverage_suite": {
+          "cases": 200,
+          "missed": 0,
+          "upper_bound_95": 0.014867039231272059
+        }
+      },
+      "adjacent_weeks_presented_as_months": {
+        "wave2_main_suite": {
+          "cases": 50,
+          "missed": 50
+        },
+        "wave3_main_suite": {
+          "cases": 50,
+          "missed": 0
+        },
+        "wave3_coverage_suite": {
+          "cases": 200,
+          "missed": 0,
+          "upper_bound_95": 0.014867039231272059
+        }
+      }
+    },
+    "bound": "односторонняя верхняя граница Клоппера–Пирсона 95%, функция реестра clopper_pearson_upper"
+  },
+  "false_refusals_on_correct_claims": {
+    "main_clean_200": {
+      "before_wave2_engine": 0,
+      "after": 0
+    },
+    "coverage_clean_200": {
+      "before_wave2_engine": 200,
+      "after": 0,
+      "after_upper_bound_95": 0.014867039231272059,
+      "before_by_variant": {
+        "earlier_periods_also_in_pool": {
+          "non_identifiable": 50
+        },
+        "near_name_product_also_in_pool": {
+          "non_identifiable": 50
+        },
+        "other_region_also_in_pool": {
+          "non_identifiable": 50
+        },
+        "year_over_year": {
+          "non_identifiable": 50
+        }
+      }
+    },
+    "note": "«до» — движок волны 2 (коммит 21612c3) на тех же входах, evidence/w4/baseline_before.json"
+  },
+  "wave2_engine_on_wave3_inputs": {
+    "defects_supported_main": 150,
+    "defects_supported_coverage": 724,
+    "by_variant": {
+      "adjacent_weeks_presented_as_months": 200,
+      "all_obs_other_region": 200,
+      "product_near_name": 124,
+      "text_names_other_base": 200
+    },
+    "all_rejected_by_validator_0_3_0_E_SCOPE": 874
+  },
+  "xfail_remaining": [],
+  "real_claims_1329": {
+    "claims": 12,
+    "statuses": {
+      "non_identifiable": 4,
+      "refuted": 4,
+      "supported_within_limits": 4
+    },
+    "table": "evidence/w4/real_claims.md",
+    "label": "утверждения составлены командой для демонстрации, не цитаты СМИ; данные реальные; набор просмотрен до составления"
+  },
+  "mutation_check": {
+    "mutants": 53,
+    "killed": 53,
+    "survived": [],
+    "not_applied": []
+  },
+  "not_proven": [
+    "что область верно передаёт текст: её записывает человек, ни движок, ни валидатор текст не читают",
+    "проверка набора «охват» не слепая: автор правил и вариантов один, список вариантов был известен из задания",
+    "все числа по дефектам — на синтетике; на реальных данных проверены только 12 демонстрационных утверждений, это не выборка",
+    "реальные утверждения составлены после просмотра набора 1329: применение, не независимая проверка",
+    "подлинность реального источника — только совпадение с передачей W1; сырой файл и дата публикации не проверены",
+    "мутационная проверка охватывает только перечисленные правки"
+  ],
+  "defects_found": {
+    "critical": [],
+    "high": [
+      {
+        "id": "W3-H1",
+        "what": "тесты test_defects.py с xfail(strict) после введения области стали XPASS — сборка пакета красная (унаследовано)",
+        "state": "исправлено: xfail снят, тесты переписаны под требование «ни одного supported в каждом классе»"
+      }
+    ],
+    "medium": [
+      {
+        "id": "W3-M1",
+        "what": "mutation_check.py: 8 правок из списка не применялись к новому коду (правила CM-5/CM-6 и SEL-3/SEL-4 сняты)",
+        "state": "исправлено: список обновлён, добавлены 16 правок области и покрытия; прогон в mutation_check.json"
+      },
+      {
+        "id": "W3-M2",
+        "what": "test_evidence.py сверял хеши первой поставки с текущими файлами",
+        "state": "исправлено: первая поставка сверяется с копией отчёта волны 2, добавлена сверка wave3.json"
+      },
+      {
+        "id": "W3-M3",
+        "what": "валидатор 0.3.0 не применяет C1 к refuted с проваленной осью; у W4 любое опровержение пересчётом идёт с formula_correctness = fail",
+        "state": "не подгонялось; вопрос W0, questions.md п. 14 (движок C1 для опровержений соблюдает — test_properties.py)"
+      },
+      {
+        "id": "W4-DEF-11",
+        "what": "evidence.coverage при сравнении год к году шире данных",
+        "state": "отложено, deferred.md"
+      }
+    ],
+    "low": [
+      {
+        "id": "W3-L1",
+        "what": "абсолютные пути в новых файлах (проверка isolation в ci.py)",
+        "state": "исправлено"
+      },
+      {
+        "id": "W3-L2",
+        "what": "тексты defects_report.json описывали пропуск текстовых вариантов как ожидаемый",
+        "state": "исправлено"
+      }
+    ],
+    "deferred_file": "evidence/w4/deferred.md"
+  },
+  "worse": [
+    "пакет тестов дольше: набор «охват» (1800 случаев) прогоняется в тестах; время до волны 3 не замерялось, сравнения нет",
+    "размер handoffs/w4/real_claims_1329.json — около 0,4 МБ (215 наблюдений W1 внутри передачи)",
+    "вердикт по утверждению без formal.scope теперь всегда non_identifiable (раньше мог быть поддержан)"
+  ],
+  "code_review": "команда /code-review ultra в этой среде недоступна; diff перечитан вручную, список файлов — inherited.read_and_checked_myself и новые файлы mc_proof/defects_wave3_run.py, real_claims.py, tests/test_defects_wave3.py, tests/test_real_claims.py, изменения test_defects.py, test_evidence.py, mutation_check.py (написаны и перечитаны полностью)",
+  "questions": "evidence/w4/questions.md, пп. 14–18",
+  "sha256": {
+    "handoffs/w4/price_rise.json": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407",
+    "handoffs/w4/real_claims_1329.json": "ffa27e2e4be6a6f3f86971c1925c95a91960b5073eeafec472fc0dfe25b8ed9d",
+    "evidence/w4/defects_report.json": "25d5250ea33c703a79bbabe3fecf9b2cd538a5922be31f1ae3beb27420e6f1de",
+    "evidence/w4/defects_records.json": "34ddc1175531433665906896f4a8d8e03ea11f64d3cec458d01892bcda10ee2c",
+    "evidence/w4/defects_wave3_report.json": "70921f382188d27c61bcd3e79543d1cb91d5ff54486d0368eca916d5249b4b08",
+    "evidence/w4/defects_wave3_records.json": "5ac5457ab8ea5535cca391f486485360933ba43b6a2d94a048354911f3ae7082",
+    "evidence/w4/defects_report_wave2.json": "513fe8b272f2ef6a0263757580cf919ef93b7377c8afd164d25905efce62ff0e",
+    "evidence/w4/baseline_before.json": "284501859cf060d38f969b5e31a330d9b97c1a8a421acc666d8466b48cf4840e",
+    "evidence/w4/baseline_before.py": "ba0934e8e30a834aa695ee99339250e2d8c246f0b250994f2440d011484a0dbd",
+    "evidence/w4/real_claims.md": "85aa114cbb9af01c752ec10914ba978e99d8f0bf0c6fc1862f7bb6a8951b17aa",
+    "evidence/w4/mutation_check.json": "0482035daf6a6d6d055e5eff192f8c1efe5b005211c6b87a41b84a850f2901b1",
+    "evidence/w4/wave3_freeze.json": "3ca9652a8ebce005e080220fda1190af6d20e2ae0aba4ae18e761cf90ef6390d",
+    "evidence/w4/deferred.md": "62db625331dc857a3eb04591c215945590d658bed5d5315752f1ae02ed4387c2",
+    "evidence/w4/questions.md": "4a6856ffa92c7d13e3cbf768b4a689ba887942ec3d9495c8199be2a6f966d067",
+    "evidence/w4/make_wave3.py": "a39ae0db187c58e747715e13249687562d1e7be64c2cd172f660acdf29b7c2a6",
+    "mc_proof/__init__.py": "19182797ae40e2d77ff3b1c1c6760f40917ffc08fa7f1e68d7a68e58c921780f",
+    "mc_proof/axes.md": "c78e68ca5b4771bf9f60cdeb0b354da185318f353e54e55869610c5255854a87",
+    "mc_proof/axes.py": "ad1df798e8a96081b935b8a7812536c4ec331026571af28528688fb7a2743cfa",
+    "mc_proof/scope.py": "b0dd1e1c00cf67984ae1cdd7678189da158412ab03004667d5be214cf559ea0c",
+    "mc_proof/engine.py": "a5dd5f31fff8b248821d8a4833f6e71cdc6e8acc340b8e9c1ed6bc122f978238",
+    "mc_proof/run.py": "1df03267e15b8a8f8fa21127822978702bbc051a174764e2cc3ad0fa548be1f8",
+    "mc_proof/defects.py": "ed962c053875710de171f5c68d7625eba77019723e911598d9ac6c89e6f9e0a2",
+    "mc_proof/defects_run.py": "8599654d34c97b923f3d8f8e8bd23e4fda62b8f2f6962e5cff841460808e7ecb",
+    "mc_proof/defects_wave3.py": "39af767d11eaefb5ea489e877e91343fb2568e39344a6c64ac522d0581a11d97",
+    "mc_proof/defects_wave3_run.py": "17906bc1fe6460e190a29b5b12dee5c5b00ef792a92c0b8e471a2c472ad6d4de",
+    "mc_proof/real_claims.py": "af9573f27ab95e880a46b887f6ba3b29b6b44310575b51d4317583a89b698b6d"
+  }
+}

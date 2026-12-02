@@ -1,0 +1,543 @@
+{
+ "command": "python3 trials/w7mvp/run3.py",
+ "d10_recheck_after_T_INV_1": {
+  "check_still_fails_my_expectation": true,
+  "entered": [
+   "margin",
+   "volume"
+  ],
+  "has_entered_changes": true,
+  "margin": [
+   0.1,
+   [
+    "up"
+   ]
+  ],
+  "my_expected_numbers": {
+   "margin": [
+    0.1,
+    [
+     "up"
+    ]
+   ],
+   "volume": [
+    -8.333333333333334,
+    [
+     "down"
+    ]
+   ]
+  },
+  "note": "проверка W7 по моему ожиданию status = ok остаётся FAIL (статус по-прежнему refused/not_expressible, как решено: статус и вердикт из ядра); числа специалиста теперь видны в entered_changes и совпали с моим пересчётом",
+  "numbers_match_my_recompute": true,
+  "refusal_kind": "not_expressible",
+  "status": "refused",
+  "volume": [
+   -8.333333333333334,
+   [
+    "down"
+   ]
+  ]
+ },
+ "declared_rule": "W7, T-W7-3, шаг 1: ожидания для F4 (расследование) и страницы рабочего места. Пишутся ДО вызова проверяемых функций.\n\nНе импортирует mc_mvp и пакеты mc_*. Результат — evidence/w7/mvp/expectations3/*.json и манифест с sha256.\n\nОБЪЯВЛЕННОЕ ПРАВИЛО ИСХОДА (записано здесь до вызова; источник — документация ядра mc_contracts/CALC.md, mc_model/declared.py,\nmc_model/real_pairs.json, docstring mc_mvp/investigate.py):\n  изменение цены товара и цены входа за окно  x = (v1 - v0) / v0 * 100  (процент; v0 — месяц начала, v1 — месяц конца окна),\n  по значениям сырого файла (нуль в файле = «цены нет»);\n  порог (dead_zone) d = 1.0 п.п., полуширина шума e = 1.0 п.п. (real_pairs.json, объявлены до прогона);\n  исход — множество: down, если x - e < -d;  flat, если x - e <= d и x + e >= -d;  up, если x + e > d.\n  При d = e = 1 это: x > 2 -> {up};  0 < x <= 2 -> {flat, up};  x = 0 -> {flat};  -2 <= x < 0 -> {down, flat};  x < -2 -> {down}.\n  Арифметика точная (Fraction по десятичной записи значения); число в ответе = float(Fraction).\n  Введённые специалистом числа (values): объём и издержки — тот же процент, d = 1.0, e = 1.0;\n  доля маржи — разность долей x = v1 - v0, d = 0.005, e = 0 (объявлена погрешность ноль): down, если x < -d; flat, если |x| <= d; up, если x > d.\nОкно: start..end, длина в месяцах = разность индексов месяцев; допускается 1..60; окно полное, если у товара и входа есть цена в start и end.",
+ "defects": [
+  {
+   "example": {
+    "also": "тот же набор плюс издержки (all_three) даёт status ok, verdict non_identifiable",
+    "call": "run('bread_flour1','2024-03','2025-03',['volume','margin'], values={'volume':[1200.0,1100.0],'margin':[0.2,0.3]})",
+    "my_expectation": "status = ok, изменения объёма -8.3333 и маржи +0.1 с исходами down и up (как у остальных 11 случаев с числами)",
+    "product": "status = refused, refusal_kind = not_expressible, summary = None, plan = None"
+   },
+   "explanation": "поведение описано в docstring (REAL_NOTE): ядро не выдаёт определённый ответ на несинтетических данных, поэтому отказ с указанием, что ответ определился бы. Моё ожидание не допускало такого исхода, поэтому проверка записана как FAIL (не подгонялось). Для пользователя это значит: специалист, приславший ровно те данные, что нужны, не видит ни своих чисел, ни изменений, только причину отказа. Решение за Директором: считать задокументированным ограничением ядра 1.0 или возвращать изменения вместе с отказом.",
+   "function": "F4 investigate.run",
+   "id": "W7-D10",
+   "severity": "Low",
+   "title": "Когда введены объём и маржа (достаточный набор), функция отказывает как «не выразимое» и не возвращает введённые числа"
+  },
+  {
+   "example": {
+    "call": "run('feed_corn','2024-04','2024-07',[]) на чистой ветке: refused, input, 'пары нет в каталоге'",
+    "registry_total_and_econ_pairs_on_pure_branch": "7 0"
+   },
+   "explanation": "ветка отстаёт от integration на 33 коммита (нет каталога 17 пар). После слияния (моя проверка) все 17 пар работают. Не дефект кода, а условие приёмки: приёмку делать на слиянии.",
+   "function": "ветка mvp/product (392fd4c) до слияния с integration",
+   "id": "W7-D11",
+   "severity": "Low",
+   "title": "На ветке без слияния реестр F4 содержит только объявленные пары; 10 пар экономиста дают отказ «пары нет в каталоге»"
+  }
+ ],
+ "design": {
+  "entered_cases": 12,
+  "nearest_to_thresholds": {
+   "-2": {
+    "distance_pp": 0.02520709457742542,
+    "pair": "flour1_wheat",
+    "series": "input",
+    "window": [
+     "2026-04",
+     "2026-10"
+    ]
+   },
+   "0": {
+    "distance_pp": 0.005341452340891489,
+    "pair": "milk_husk",
+    "series": "input",
+    "window": [
+     "2024-07",
+     "2025-01"
+    ]
+   },
+   "2": {
+    "distance_pp": 0.002798744280221175,
+    "pair": "poultry_corn",
+    "series": "price",
+    "window": [
+     "2023-05",
+     "2024-05"
+    ]
+   }
+  },
+  "page_windows": 5,
+  "pairs": 17,
+  "refusal_cases": 32,
+  "selection": "сетка: 17 пар x длины 3/6/12/24 (у объявленных 2 конца окна, у пар экономиста 1) + окна ближайшие к порогам 0, +2, -2 + по одному окну редких исходов + окно 60 месяцев",
+  "windows": 109,
+  "windows_by_length": {
+   "12": 26,
+   "24": 25,
+   "3": 29,
+   "6": 28,
+   "60": 1
+  }
+ },
+ "functions": {
+  "F4": {
+   "checks": [
+    {
+     "check": "статус ok на полном окне при available = []",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "окно, длина, declared_rule (= 12 месяцев)",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "название товара и входа = объявленные",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "изменение цены товара = мой пересчёт (точное равенство float)",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "исход цены товара = множество по объявленному правилу",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "изменение цены входа = мой пересчёт (точное равенство float)",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "исход цены входа = множество по объявленному правилу",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "выполнены оба открытых измерения",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "цена входа помечена показателем-заместителем, цена товара — нет",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "наблюдения t0/t1 в выходе ядра = сырой файл (значение, месяц)",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "арифметика плана: потрачено, остаток, стоимость набора, учёт бюджета",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "sha256 входа ядра выдан",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "введённые числа: изменение и исход измерения = мой пересчёт (процент для объёма и издержек; разность долей для маржи, порог 0.005, шум 0)",
+     "n": 12,
+     "pass": false
+    },
+    {
+     "check": "отметки без чисел: вход ядра не меняется (один sha256), метки в плане и стоимость недостающего = моя арифметика",
+     "detail": {
+      "distinct_core_input_hashes": 1
+     },
+     "n": 5,
+     "pass": true
+    },
+    {
+     "check": "отказы: status = refused с ожидаемым видом отказа, причина названа, output пуст, исключений нет",
+     "n": 32,
+     "pass": true
+    },
+    {
+     "check": "повторный вызов даёт тот же ответ побайтно",
+     "n": 2,
+     "pass": true
+    }
+   ],
+   "checks_pass": 15,
+   "checks_total": 16,
+   "mismatches": [
+    {
+     "case": "volume_margin",
+     "check": "entered",
+     "name": "volume_margin",
+     "note": "ядро отказало как не выразимое: числа сверить не с чем",
+     "refusal_kind": "not_expressible",
+     "refusal_reason": "все неисключённые гипотезы дают один ответ, но определённый вердикт по несинтетическим данным контракт не допускает (ось подлинности источника ядро не оценивает): вердикт не выдаётся; сообщение ядра: по R2 положен определённый ответ, но данные не синтетические: ось source_authenticity ядро оценить не может, а определённый вердикт с непроверенной осью контракт запрещает",
+     "status": "refused",
+     "values": {
+      "margin": [
+       0.2,
+       0.3
+      ],
+      "volume": [
+       1200.0,
+       1100.0
+      ]
+     }
+    }
+   ],
+   "verdict": "FAIL"
+  },
+  "page": {
+   "checks": [
+    {
+     "check": "страница = функция = мой пересчёт: числа с источником json:wbinv:* равны значению в результате функции (до показанных знаков)",
+     "n": 184,
+     "pass": true
+    },
+    {
+     "check": "страница = мой пересчёт из сырого файла: значения наблюдений, изменения цены товара и входа (до показанных знаков)",
+     "n": 30,
+     "pass": true
+    },
+    {
+     "check": "страница: подписи исхода = множество по объявленному правилу",
+     "n": 10,
+     "pass": true
+    },
+    {
+     "check": "страница: введённое число (объём 1200 -> 1100) показано как мой пересчёт",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "страница: одно число из двух не доходит до ядра (изменения объёма нет)",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "страница: числа без отметки — отказ запроса 400",
+     "n": 1,
+     "pass": true
+    }
+   ],
+   "checks_pass": 6,
+   "checks_total": 6,
+   "mismatches": [],
+   "verdict": "PASS"
+  }
+ },
+ "honest_note": "Результат — число проверенных случаев и граница. PASS означает совпадение с моим пересчётом на перечисленных случаях, а не отсутствие ошибок. Окна выбраны по правилу сетки заранее; пары объявлены после первого просмотра рядов (real_pairs.json), поэтому это применение метода, не его проверка.",
+ "independence": {
+  "mc_modules_loaded_by_expect3": [],
+  "recompute_code": [
+   "trials/w7mvp/w7lib.py",
+   "trials/w7mvp/expect3.py"
+  ],
+  "rule": "пересчёт не импортирует mc_mvp и mc_*; проверяемые функции импортируются в compare3.py в момент вызова; ожидания и sha256 записаны и закоммичены до вызовов (6a20ca0)"
+ },
+ "inputs_sha256": {
+  "git_head_at_run": "5bae51f4db396ec89ae3cb929ac28d6044ca6c2a",
+  "handoffs/w1/siat_1329_observations.json": "75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937",
+  "mc_model/real_pairs.json": "790f0b9a9cfe0b19ae4fada09f8b1643ce97a9121d83edfc2ff18300b6711cdb",
+  "raw_sdmx_1329": "870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e"
+ },
+ "not_verified": [
+  "статистика и логика ядра (какие гипотезы исключены, число 19 живых гипотез, состав наборов плана) не пересчитывались: проверены вход ядра (значения из сырого файла), изменения, исходы по объявленному правилу и арифметика стоимости плана",
+  "вердикт и ответ ядра на странице не сверялись с независимой моделью; на несинтетических данных ядро определённого ответа не выдаёт (по документации)",
+  "страница проверена на 5 окон + 1 ввод + 1 «одно число из двух» + 1 «число без отметки» на русском языке; узбекский язык, вёрстка, браузерные сценарии (подстановка чисел в поля) не проверялись",
+  "числа на странице сверены по разметке (class num, data-src) и тексту таблицы исходов, не снимком экрана",
+  "значения наблюдений проверены по сырому файлу; соответствие 'нуль = нет цены' принято по метаданным набора (как в T-W7-1)",
+  "ветка mvp/product проверена в слиянии с integration 6810fb5; после других слияний поведение может измениться",
+  "журнал запусков (--no-journal) не проверялся"
+ ],
+ "outcomes_seen_price_and_input": {
+  "down": 48,
+  "down+flat": 40,
+  "flat+up": 28,
+  "up": 102
+ },
+ "outputs_sha256": {
+  "expectations3": {
+   "f4.json": "d5d04012eae54d4446b58e17c660c09c56d54053f6f9136df955e0a7b9a50426"
+  },
+  "expectations3_manifest": "cc88e337e792daf546a9b97915dd224b6aaf998183f63254a7223c9928de870e",
+  "results3.json": "a19964d7de52ed2c29a27246a03b336cb1f477b55d356c16bc3ac43382c97cd8"
+ },
+ "page_detail": {
+  "entered": {
+   "case": "введён объём 1200 -> 1100",
+   "expected": -8.333333333333334,
+   "http": 200,
+   "ok": true,
+   "shown": "≈−8,33333"
+  },
+  "no_mark": {
+   "case": "числа без отметки",
+   "http": 400,
+   "ok": true
+  },
+  "one_of_two": {
+   "case": "одно число из двух",
+   "http": 200,
+   "ok": true,
+   "volume_change_shown": null
+  },
+  "server": "python -m mc_demo.serve --port <свободный> --no-journal --quiet; остановлен скриптом",
+  "windows": [
+   {
+    "bad": [],
+    "checked": 36,
+    "end": "2025-03",
+    "http": 200,
+    "len": 12,
+    "numbers_on_page": 62,
+    "pair": "bread_flour1"
+   },
+   {
+    "bad": [],
+    "checked": 38,
+    "end": "2025-05",
+    "http": 200,
+    "len": 6,
+    "numbers_on_page": 64,
+    "pair": "flour_high_wheat"
+   },
+   {
+    "bad": [],
+    "checked": 38,
+    "end": "2025-04",
+    "http": 200,
+    "len": 3,
+    "numbers_on_page": 64,
+    "pair": "poultry_feed"
+   },
+   {
+    "bad": [],
+    "checked": 36,
+    "end": "2025-11",
+    "http": 200,
+    "len": 24,
+    "numbers_on_page": 62,
+    "pair": "milk_feed"
+   },
+   {
+    "bad": [],
+    "checked": 36,
+    "end": "2025-07",
+    "http": 200,
+    "len": 12,
+    "numbers_on_page": 62,
+    "pair": "feed_corn"
+   }
+  ]
+ },
+ "refusal_examples": [
+  {
+   "case": "unknown_pair",
+   "kind": "input",
+   "reason": "pair_id: пары нет в каталоге: 'no_such_pair'"
+  },
+  {
+   "case": "pair_not_string",
+   "kind": "input",
+   "reason": "pair_id: пары нет в каталоге: None"
+  },
+  {
+   "case": "start_equals_end",
+   "kind": "input",
+   "reason": "окно: начало должно быть раньше конца"
+  },
+  {
+   "case": "start_after_end",
+   "kind": "input",
+   "reason": "окно: начало должно быть раньше конца"
+  },
+  {
+   "case": "over_60_months",
+   "kind": "input",
+   "reason": "окно длиннее 60 месяцев"
+  },
+  {
+   "case": "bad_month_13",
+   "kind": "input",
+   "reason": "start: месяц задаётся как ГГГГ-ММ (месяц от 01 до 12), получено '2021-13'"
+  },
+  {
+   "case": "bad_month_format",
+   "kind": "input",
+   "reason": "start: месяц задаётся как ГГГГ-ММ (месяц от 01 до 12), получено '21-10'"
+  },
+  {
+   "case": "month_number",
+   "kind": "input",
+   "reason": "start: месяц задаётся строкой ГГГГ-ММ"
+  },
+  {
+   "case": "available_unknown",
+   "kind": "input",
+   "reason": "available: значение вне списка cost, volume, margin: 'price'"
+  },
+  {
+   "case": "available_duplicate",
+   "kind": "input",
+   "reason": "available: значение повторяется"
+  },
+  {
+   "case": "available_not_list",
+   "kind": "input",
+   "reason": "available: ожидается список из cost, volume, margin"
+  },
+  {
+   "case": "available_none",
+   "kind": "input",
+   "reason": "available: ожидается список из cost, volume, margin"
+  },
+  {
+   "case": "number_without_mark",
+   "kind": "input",
+   "reason": "values.volume: числа введены, но данные не отмечены как имеющиеся (available)"
+  },
+  {
+   "case": "number_other_mark",
+   "kind": "input",
+   "reason": "values.volume: числа введены, но данные не отмечены как имеющиеся (available)"
+  },
+  {
+   "case": "one_number_of_two",
+   "kind": "input",
+   "reason": "values.volume: ожидаются два числа — начало и конец окна"
+  },
+  {
+   "case": "three_numbers",
+   "kind": "input",
+   "reason": "values.volume: ожидаются два числа — начало и конец окна"
+  },
+  {
+   "case": "number_null",
+   "kind": "input",
+   "reason": "values.volume[1]: ожидается конечное число"
+  },
+  {
+   "case": "number_string",
+   "kind": "input",
+   "reason": "values.volume[0]: ожидается конечное число"
+  },
+  {
+   "case": "number_bool",
+   "kind": "input",
+   "reason": "values.volume[0]: ожидается конечное число"
+  },
+  {
+   "case": "volume_zero",
+   "kind": "input",
+   "reason": "values.volume[0]: число вне объявленного диапазона (0; 1e+12]"
+  },
+  {
+   "case": "volume_negative",
+   "kind": "input",
+   "reason": "values.volume[0]: число вне объявленного диапазона (0; 1e+12]"
+  },
+  {
+   "case": "margin_one",
+   "kind": "input",
+   "reason": "values.margin[1]: число вне объявленного диапазона [0; 1)"
+  },
+  {
+   "case": "margin_above_one",
+   "kind": "input",
+   "reason": "values.margin[1]: число вне объявленного диапазона [0; 1)"
+  },
+  {
+   "case": "cost_huge",
+   "kind": "input",
+   "reason": "values.cost[1]: число вне объявленного диапазона (0; 1e+09]"
+  },
+  {
+   "case": "values_unknown_key",
+   "kind": "input",
+   "reason": "values: данные вне списка cost, volume, margin: 'price'"
+  },
+  {
+   "case": "values_not_dict",
+   "kind": "input",
+   "reason": "values: ожидается словарь {данные: [начало окна, конец окна]}"
+  },
+  {
+   "case": "window_before_data",
+   "kind": "window_incomplete",
+   "reason": "окно неполное: нет наблюдений «Хлеб пшеничный из муки 1-го сорта» за 2010-01, «Хлеб пшеничный из муки 1-го сорта» за 2011-01, «Мука пшеничная первого сорта» за 2010-01, «Мука пшеничная первого сорта» за 2011-01"
+  },
+  {
+   "case": "window_after_data",
+   "kind": "window_incomplete",
+   "reason": "окно неполное: нет наблюдений «Хлеб пшеничный из муки 1-го сорта» за 2030-01, «Хлеб пшеничный из муки 1-го сорта» за 2031-01, «Мука пшеничная первого сорта» за 2030-01, «Мука пшеничная первого сорта» за 2031-01"
+  },
+  {
+   "case": "window_start_before_data",
+   "kind": "window_incomplete",
+   "reason": "окно неполное: нет наблюдений «Хлеб пшеничный из муки 1-го сорта» за 2020-06, «Мука пшеничная первого сорта» за 2020-06"
+  },
+  {
+   "case": "window_end_after_data",
+   "kind": "window_incomplete",
+   "reason": "окно неполное: нет наблюдений «Хлеб пшеничный из муки 1-го сорта» за 2026-12, «Мука пшеничная первого сорта» за 2026-12"
+  },
+  {
+   "case": "start_month_without_input_price",
+   "kind": "window_incomplete",
+   "reason": "окно неполное: нет наблюдений «Пшеница» за 2021-05"
+  },
+  {
+   "case": "short_window_start_in_gap",
+   "kind": "window_incomplete",
+   "reason": "окно неполное: нет наблюдений «Комбикорм» за 2021-03, «Комбикорм» за 2021-06"
+  }
+ ],
+ "run_stats": {
+  "not_expressible": 0,
+  "ok": 109,
+  "refused": 0
+ },
+ "task": "T-W7-3",
+ "tested_code": {
+  "commit": "5bae51f4db396ec89ae3cb929ac28d6044ca6c2a",
+  "git_ref": "mvp/product",
+  "investigate_sha256": "f15e34eab9e636980ace63e35cbe8d76a2f0a1ce88a159ef8aaad57e0d01bdb7",
+  "root_how": "рабочая копия",
+  "workbench_sha256": "e1bcd38a44260e60e69205fd576336ad36bcb86cab99cfc2040cf2eccc5dabba"
+ }
+}

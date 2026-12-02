@@ -1,0 +1,95 @@
+{
+  "stream": "w1",
+  "wave": 3,
+  "date": "2026-11-26",
+  "schema_version": "0.3.0",
+  "worked": [
+    "каноническая подпись индекса: INDEX_LABEL_TEMPLATE в mc_data/index.py; в note передачи, столбце label CSV, отчёте, манифесте сборки, единице каждого расчёта (короткая пометка), INDEX.md (тест сверяет с кодом)",
+    "пересчёт индекса отдельным кодом (десятичная арифметика, 50 цифр): 290 из 290 значений совпали, наибольшее относительное расхождение 2.434e-16, допуск 1e-9",
+    "mc_data.verify_raw: байты, структура, каждое значение; тесты на синтетических файлах (одинаковые, ревизия, добавленный месяц и др.)",
+    "mc_data.build_siat --dataset 1329|1327|1308; тесты на синтетическом файле; для 1327/1308 только формат, полнота, хеш",
+    "mc_data.export_pairs -> handoffs/w1/screen_input_1329.json: 7 пар, 70 месяцев 2021-01…2026-10, synthetic=false, viewed_before_declaration=true",
+    "evidence/w1/license_1329.md: подтверждено / допущение / не проверено",
+    "handoffs/w1/siat_1329_index.json и siat_1329_observations.json: schema_version 0.3.0, валидатор 0.3.0 OK"
+  ],
+  "commands": {
+    "pytest": "python -m pytest mc_data -q -> 186 passed",
+    "ci": "python scripts/ci.py -> fixtures_reproducible, contracts_frozen, tests, fixtures_validate, isolation PASS; handoffs_validate FAIL только на screen_input_1329.json (не передача контрактов); папка evidence/ci/20261126T123140Z/",
+    "validate": "python -m mc_contracts.validate: siat_1329_index.json OK; siat_1329_observations.json OK; screen_input_1329.json E_SCHEMA (другой формат)",
+    "recalc": "python -m mc_data.index_recalc --observations handoffs/w1/siat_1329_observations.json --index handoffs/w1/siat_1329_index.json --declared mc_data/declared/siat_1329.json --products evidence/w1/adapter_journal_1329.json -o evidence/w1/index_recalc.json",
+    "rebuild": "python -m mc_data.build_siat --dataset 1329 [--check]"
+  },
+  "not_proven": [
+    "независимость повторной выгрузки: тот же канал, файл второй копии не передан, сверены только sha256 и размер",
+    "применимость CC BY 4.0 сайта stat.uz к порталу siat.stat.uz — допущение",
+    "наборы 1327 и 1308: сырых файлов нет, сборка на реальных файлах не запускалась; регион и переменная в объявлениях заданы по образцу 1329",
+    "пересчёт индекса использует те же наблюдения и то же объявление, что и расчёт; он проверяет арифметику и состав, не правильность адаптера",
+    "186 тестов и зелёные шаги ci не доказывают исследовательскую корректность"
+  ],
+  "defects": {
+    "Critical": [],
+    "High": [],
+    "Medium": [
+      {
+        "what": "контракты в рабочем каталоге были 0.2.0: передачи прежнего исполнителя не соответствовали 0.3.0",
+        "status": "исправлено: синхронизация, пересборка, тест версии"
+      },
+      {
+        "what": "test_files_in_repository_equal_a_fresh_build падал: выходы устарели относительно кода",
+        "status": "исправлено пересборкой"
+      }
+    ],
+    "Low": [
+      {
+        "what": "тест контактных данных ждал отсутствовавший license_1329.md",
+        "status": "исправлено: файл написан"
+      },
+      {
+        "what": "абсолютные пути в моих evidence-файлах ловил isolation",
+        "status": "исправлено"
+      },
+      {
+        "what": "шаг handoffs_validate красный из-за формата входа скрининга",
+        "status": "отложено: scripts/ вне прав W1, вопрос 29"
+      }
+    ]
+  },
+  "inherited": {
+    "from_previous_executor": [
+      "mc_data/index.py (подпись), audit.py (режим полноты), build_siat.py, siat_datasets.py, index_recalc.py, verify_raw.py, export_pairs.py, declared/siat_1327.json и siat_1308.json, тесты, INDEX.md, handoffs/evidence"
+    ],
+    "read_fully_by_me": [
+      "mc_data/index_recalc.py",
+      "mc_data/verify_raw.py",
+      "mc_data/export_pairs.py",
+      "mc_data/build_siat.py",
+      "mc_data/siat_datasets.py",
+      "diff index.py, audit.py, common.py, convert.py, build_siat_1329.py",
+      "declared/siat_1327.json (первые 60 строк)"
+    ],
+    "not_read_fully": [
+      "тесты test_*.py (читал только имена)",
+      "INDEX.md (первая часть)",
+      "declared/siat_1308.json",
+      "adapters/*"
+    ],
+    "taken_as_is": [
+      "результаты адаптера и аудита 1329 (перепроверены только пересборкой: 12 файлов совпали)"
+    ]
+  },
+  "review": "/code-review ultra в этой среде недоступен; diff перечитан вручную в объёме, указанном в inherited.read_fully_by_me",
+  "worse": "сборка 1329 и тесты медленнее (пакет mc_data около 40-50 с, ci около 2.5 мин)",
+  "sha256": {
+    "handoffs/w1/screen_input_1329.json": "sha256:f43364232570b6aedb129a671ee2cd264d0661f672e4fd0df2be820272481106",
+    "handoffs/w1/siat_1329_index.json": "sha256:82641142594395fabacce4e151324629a283758341991afcf10248031e235a7a",
+    "handoffs/w1/siat_1329_observations.json": "sha256:75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937",
+    "evidence/w1/index_recalc.json": "sha256:dbf169e39c03fab59c1d45c2e1004f26c112eaeea49a4ad0ca891b16e4b298e2",
+    "evidence/w1/license_1329.md": "sha256:14ef8e21fe1489a88c5f590c5ce83a84525a9a6c975ceaf5630d32c3e6534077",
+    "evidence/w1/redownload_20261126.json": "sha256:209d2b2015c26a93da344f85c8bdc1cec6664ff8717a88d671923d0b112e73c0",
+    "evidence/w1/build_siat_1329.json": "sha256:68150572d4af3ac057c1c0817a2001b05a3f113c58e39331988dda29e507e69a",
+    "evidence/w1/index_1329.csv": "sha256:65ae55f6455a0462eaedcfa0cdaaf20bfbb9087dfbe53c6aca5cbdb3905b1a74",
+    "evidence/w1/index_1329_report.json": "sha256:644e6ef374897c355e262347ddc084b5a13d94b033d6b91e7e16cadc02d292c3",
+    "evidence/w1/screen_input_1329_report.json": "sha256:c06c9e871782b32a9728df89aa3eacd807979411510f1309da437d39f0596c41"
+  },
+  "questions_to_w0": "evidence/w1/questions.md, пункты 29-33"
+}

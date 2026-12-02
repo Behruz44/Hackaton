@@ -1,0 +1,703 @@
+{
+ "blocks": {
+  "F4": {
+   "checks": [
+    {
+     "check": "статус ok на полном окне при available = []",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "окно, длина, declared_rule (= 12 месяцев)",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "название товара и входа = объявленные",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "изменение цены товара = мой пересчёт (точное равенство float)",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "исход цены товара = множество по объявленному правилу",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "изменение цены входа = мой пересчёт (точное равенство float)",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "исход цены входа = множество по объявленному правилу",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "выполнены оба открытых измерения",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "цена входа помечена показателем-заместителем, цена товара — нет",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "наблюдения t0/t1 в выходе ядра = сырой файл (значение, месяц)",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "арифметика плана: потрачено, остаток, стоимость набора, учёт бюджета",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "sha256 входа ядра выдан",
+     "n": 109,
+     "pass": true
+    },
+    {
+     "check": "введённые числа: изменение и исход измерения = мой пересчёт (процент для объёма и издержек; разность долей для маржи, порог 0.005, шум 0)",
+     "n": 12,
+     "pass": false
+    },
+    {
+     "check": "отметки без чисел: вход ядра не меняется (один sha256), метки в плане и стоимость недостающего = моя арифметика",
+     "detail": {
+      "distinct_core_input_hashes": 1
+     },
+     "n": 5,
+     "pass": true
+    },
+    {
+     "check": "отказы: status = refused с ожидаемым видом отказа, причина названа, output пуст, исключений нет",
+     "n": 32,
+     "pass": true
+    },
+    {
+     "check": "повторный вызов даёт тот же ответ побайтно",
+     "n": 2,
+     "pass": true
+    }
+   ],
+   "function": "F4",
+   "mismatches": [
+    {
+     "case": "volume_margin",
+     "check": "entered",
+     "name": "volume_margin",
+     "note": "ядро отказало как не выразимое: числа сверить не с чем",
+     "refusal_kind": "not_expressible",
+     "refusal_reason": "все неисключённые гипотезы дают один ответ, но определённый вердикт по несинтетическим данным контракт не допускает (ось подлинности источника ядро не оценивает): вердикт не выдаётся; сообщение ядра: по R2 положен определённый ответ, но данные не синтетические: ось source_authenticity ядро оценить не может, а определённый вердикт с непроверенной осью контракт запрещает",
+     "status": "refused",
+     "values": {
+      "margin": [
+       0.2,
+       0.3
+      ],
+      "volume": [
+       1200.0,
+       1100.0
+      ]
+     }
+    }
+   ],
+   "recorded": {
+    "entered": [
+     {
+      "cost": {
+       "expected": [
+        3.0,
+        [
+         "up"
+        ]
+       ],
+       "got": [
+        3.0,
+        [
+         "up"
+        ],
+        false
+       ]
+      },
+      "name": "cost_up3",
+      "refusal_kind": null,
+      "status": "ok"
+     },
+     {
+      "cost": {
+       "expected": [
+        1.0,
+        [
+         "flat",
+         "up"
+        ]
+       ],
+       "got": [
+        1.0,
+        [
+         "flat",
+         "up"
+        ],
+        false
+       ]
+      },
+      "name": "cost_flat_up",
+      "refusal_kind": null,
+      "status": "ok"
+     },
+     {
+      "cost": {
+       "expected": [
+        0.0,
+        [
+         "flat"
+        ]
+       ],
+       "got": [
+        0.0,
+        [
+         "flat"
+        ],
+        false
+       ]
+      },
+      "name": "cost_zero",
+      "refusal_kind": null,
+      "status": "ok"
+     },
+     {
+      "cost": {
+       "expected": [
+        -2.0,
+        [
+         "down",
+         "flat"
+        ]
+       ],
+       "got": [
+        -2.0,
+        [
+         "down",
+         "flat"
+        ],
+        false
+       ]
+      },
+      "name": "cost_minus2",
+      "refusal_kind": null,
+      "status": "ok"
+     },
+     {
+      "name": "volume_down",
+      "refusal_kind": null,
+      "status": "ok",
+      "volume": {
+       "expected": [
+        -8.333333333333334,
+        [
+         "down"
+        ]
+       ],
+       "got": [
+        -8.333333333333334,
+        [
+         "down"
+        ],
+        false
+       ]
+      }
+     },
+     {
+      "name": "volume_up_edge",
+      "refusal_kind": null,
+      "status": "ok",
+      "volume": {
+       "expected": [
+        2.0,
+        [
+         "flat",
+         "up"
+        ]
+       ],
+       "got": [
+        2.0,
+        [
+         "flat",
+         "up"
+        ],
+        false
+       ]
+      }
+     },
+     {
+      "margin": {
+       "expected": [
+        0.1,
+        [
+         "up"
+        ]
+       ],
+       "got": [
+        0.1,
+        [
+         "up"
+        ],
+        false
+       ]
+      },
+      "name": "margin_up",
+      "refusal_kind": null,
+      "status": "ok"
+     },
+     {
+      "margin": {
+       "expected": [
+        0.005,
+        [
+         "flat"
+        ]
+       ],
+       "got": [
+        0.005,
+        [
+         "flat"
+        ],
+        false
+       ]
+      },
+      "name": "margin_boundary_flat",
+      "refusal_kind": null,
+      "status": "ok"
+     },
+     {
+      "margin": {
+       "expected": [
+        0.0051,
+        [
+         "up"
+        ]
+       ],
+       "got": [
+        0.0051,
+        [
+         "up"
+        ],
+        false
+       ]
+      },
+      "name": "margin_just_up",
+      "refusal_kind": null,
+      "status": "ok"
+     },
+     {
+      "margin": {
+       "expected": [
+        -0.1,
+        [
+         "down"
+        ]
+       ],
+       "got": [
+        -0.1,
+        [
+         "down"
+        ],
+        false
+       ]
+      },
+      "name": "margin_down",
+      "refusal_kind": null,
+      "status": "ok"
+     },
+     {
+      "name": "volume_margin",
+      "note": "ядро отказало как не выразимое: числа сверить не с чем",
+      "refusal_kind": "not_expressible",
+      "status": "refused"
+     },
+     {
+      "cost": {
+       "expected": [
+        10.0,
+        [
+         "up"
+        ]
+       ],
+       "got": [
+        10.0,
+        [
+         "up"
+        ],
+        false
+       ]
+      },
+      "margin": {
+       "expected": [
+        0.0,
+        [
+         "flat"
+        ]
+       ],
+       "got": [
+        0.0,
+        [
+         "flat"
+        ],
+        false
+       ]
+      },
+      "name": "all_three",
+      "refusal_kind": null,
+      "status": "ok",
+      "volume": {
+       "expected": [
+        -8.333333333333334,
+        [
+         "down"
+        ]
+       ],
+       "got": [
+        -8.333333333333334,
+        [
+         "down"
+        ],
+        false
+       ]
+      }
+     }
+    ],
+    "marks": [
+     {
+      "available": [],
+      "ok": true,
+      "sets": 3
+     },
+     {
+      "available": [
+       "volume"
+      ],
+      "ok": true,
+      "sets": 3
+     },
+     {
+      "available": [
+       "margin"
+      ],
+      "ok": true,
+      "sets": 3
+     },
+     {
+      "available": [
+       "volume",
+       "margin"
+      ],
+      "ok": true,
+      "sets": 3
+     },
+     {
+      "available": [
+       "cost",
+       "volume",
+       "margin"
+      ],
+      "ok": true,
+      "sets": 3
+     }
+    ],
+    "outcomes_seen": {
+     "down": 48,
+     "down+flat": 40,
+     "flat+up": 28,
+     "up": 102
+    },
+    "refused_examples": [
+     {
+      "case": "unknown_pair",
+      "kind": "input",
+      "reason": "pair_id: пары нет в каталоге: 'no_such_pair'"
+     },
+     {
+      "case": "pair_not_string",
+      "kind": "input",
+      "reason": "pair_id: пары нет в каталоге: None"
+     },
+     {
+      "case": "start_equals_end",
+      "kind": "input",
+      "reason": "окно: начало должно быть раньше конца"
+     },
+     {
+      "case": "start_after_end",
+      "kind": "input",
+      "reason": "окно: начало должно быть раньше конца"
+     },
+     {
+      "case": "over_60_months",
+      "kind": "input",
+      "reason": "окно длиннее 60 месяцев"
+     },
+     {
+      "case": "bad_month_13",
+      "kind": "input",
+      "reason": "start: месяц задаётся как ГГГГ-ММ (месяц от 01 до 12), получено '2021-13'"
+     },
+     {
+      "case": "bad_month_format",
+      "kind": "input",
+      "reason": "start: месяц задаётся как ГГГГ-ММ (месяц от 01 до 12), получено '21-10'"
+     },
+     {
+      "case": "month_number",
+      "kind": "input",
+      "reason": "start: месяц задаётся строкой ГГГГ-ММ"
+     },
+     {
+      "case": "available_unknown",
+      "kind": "input",
+      "reason": "available: значение вне списка cost, volume, margin: 'price'"
+     },
+     {
+      "case": "available_duplicate",
+      "kind": "input",
+      "reason": "available: значение повторяется"
+     },
+     {
+      "case": "available_not_list",
+      "kind": "input",
+      "reason": "available: ожидается список из cost, volume, margin"
+     },
+     {
+      "case": "available_none",
+      "kind": "input",
+      "reason": "available: ожидается список из cost, volume, margin"
+     },
+     {
+      "case": "number_without_mark",
+      "kind": "input",
+      "reason": "values.volume: числа введены, но данные не отмечены как имеющиеся (available)"
+     },
+     {
+      "case": "number_other_mark",
+      "kind": "input",
+      "reason": "values.volume: числа введены, но данные не отмечены как имеющиеся (available)"
+     },
+     {
+      "case": "one_number_of_two",
+      "kind": "input",
+      "reason": "values.volume: ожидаются два числа — начало и конец окна"
+     },
+     {
+      "case": "three_numbers",
+      "kind": "input",
+      "reason": "values.volume: ожидаются два числа — начало и конец окна"
+     },
+     {
+      "case": "number_null",
+      "kind": "input",
+      "reason": "values.volume[1]: ожидается конечное число"
+     },
+     {
+      "case": "number_string",
+      "kind": "input",
+      "reason": "values.volume[0]: ожидается конечное число"
+     },
+     {
+      "case": "number_bool",
+      "kind": "input",
+      "reason": "values.volume[0]: ожидается конечное число"
+     },
+     {
+      "case": "volume_zero",
+      "kind": "input",
+      "reason": "values.volume[0]: число вне объявленного диапазона (0; 1e+12]"
+     },
+     {
+      "case": "volume_negative",
+      "kind": "input",
+      "reason": "values.volume[0]: число вне объявленного диапазона (0; 1e+12]"
+     },
+     {
+      "case": "margin_one",
+      "kind": "input",
+      "reason": "values.margin[1]: число вне объявленного диапазона [0; 1)"
+     },
+     {
+      "case": "margin_above_one",
+      "kind": "input",
+      "reason": "values.margin[1]: число вне объявленного диапазона [0; 1)"
+     },
+     {
+      "case": "cost_huge",
+      "kind": "input",
+      "reason": "values.cost[1]: число вне объявленного диапазона (0; 1e+09]"
+     },
+     {
+      "case": "values_unknown_key",
+      "kind": "input",
+      "reason": "values: данные вне списка cost, volume, margin: 'price'"
+     },
+     {
+      "case": "values_not_dict",
+      "kind": "input",
+      "reason": "values: ожидается словарь {данные: [начало окна, конец окна]}"
+     },
+     {
+      "case": "window_before_data",
+      "kind": "window_incomplete",
+      "reason": "окно неполное: нет наблюдений «Хлеб пшеничный из муки 1-го сорта» за 2010-01, «Хлеб пшеничный из муки 1-го сорта» за 2011-01, «Мука пшеничная первого сорта» за 2010-01, «Мука пшеничная первого сорта» за 2011-01"
+     },
+     {
+      "case": "window_after_data",
+      "kind": "window_incomplete",
+      "reason": "окно неполное: нет наблюдений «Хлеб пшеничный из муки 1-го сорта» за 2030-01, «Хлеб пшеничный из муки 1-го сорта» за 2031-01, «Мука пшеничная первого сорта» за 2030-01, «Мука пшеничная первого сорта» за 2031-01"
+     },
+     {
+      "case": "window_start_before_data",
+      "kind": "window_incomplete",
+      "reason": "окно неполное: нет наблюдений «Хлеб пшеничный из муки 1-го сорта» за 2020-06, «Мука пшеничная первого сорта» за 2020-06"
+     },
+     {
+      "case": "window_end_after_data",
+      "kind": "window_incomplete",
+      "reason": "окно неполное: нет наблюдений «Хлеб пшеничный из муки 1-го сорта» за 2026-12, «Мука пшеничная первого сорта» за 2026-12"
+     },
+     {
+      "case": "start_month_without_input_price",
+      "kind": "window_incomplete",
+      "reason": "окно неполное: нет наблюдений «Пшеница» за 2021-05"
+     },
+     {
+      "case": "short_window_start_in_gap",
+      "kind": "window_incomplete",
+      "reason": "окно неполное: нет наблюдений «Комбикорм» за 2021-03, «Комбикорм» за 2021-06"
+     }
+    ],
+    "stats": {
+     "not_expressible": 0,
+     "ok": 109,
+     "refused": 0
+    }
+   },
+   "verdict": "FAIL"
+  },
+  "page": {
+   "checks": [
+    {
+     "check": "страница = функция = мой пересчёт: числа с источником json:wbinv:* равны значению в результате функции (до показанных знаков)",
+     "n": 184,
+     "pass": true
+    },
+    {
+     "check": "страница = мой пересчёт из сырого файла: значения наблюдений, изменения цены товара и входа (до показанных знаков)",
+     "n": 30,
+     "pass": true
+    },
+    {
+     "check": "страница: подписи исхода = множество по объявленному правилу",
+     "n": 10,
+     "pass": true
+    },
+    {
+     "check": "страница: введённое число (объём 1200 -> 1100) показано как мой пересчёт",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "страница: одно число из двух не доходит до ядра (изменения объёма нет)",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "страница: числа без отметки — отказ запроса 400",
+     "n": 1,
+     "pass": true
+    }
+   ],
+   "function": "page",
+   "mismatches": [],
+   "recorded": {
+    "entered": {
+     "case": "введён объём 1200 -> 1100",
+     "expected": -8.333333333333334,
+     "http": 200,
+     "ok": true,
+     "shown": "≈−8,33333"
+    },
+    "no_mark": {
+     "case": "числа без отметки",
+     "http": 400,
+     "ok": true
+    },
+    "one_of_two": {
+     "case": "одно число из двух",
+     "http": 200,
+     "ok": true,
+     "volume_change_shown": null
+    },
+    "server": "python -m mc_demo.serve --port <свободный> --no-journal --quiet; остановлен скриптом",
+    "windows": [
+     {
+      "bad": [],
+      "checked": 36,
+      "end": "2025-03",
+      "http": 200,
+      "len": 12,
+      "numbers_on_page": 62,
+      "pair": "bread_flour1"
+     },
+     {
+      "bad": [],
+      "checked": 38,
+      "end": "2025-05",
+      "http": 200,
+      "len": 6,
+      "numbers_on_page": 64,
+      "pair": "flour_high_wheat"
+     },
+     {
+      "bad": [],
+      "checked": 38,
+      "end": "2025-04",
+      "http": 200,
+      "len": 3,
+      "numbers_on_page": 64,
+      "pair": "poultry_feed"
+     },
+     {
+      "bad": [],
+      "checked": 36,
+      "end": "2025-11",
+      "http": 200,
+      "len": 24,
+      "numbers_on_page": 62,
+      "pair": "milk_feed"
+     },
+     {
+      "bad": [],
+      "checked": 36,
+      "end": "2025-07",
+      "http": 200,
+      "len": 12,
+      "numbers_on_page": 62,
+      "pair": "feed_corn"
+     }
+    ]
+   },
+   "verdict": "PASS"
+  }
+ },
+ "product": {
+  "commit": "5bae51f4db396ec89ae3cb929ac28d6044ca6c2a",
+  "git_ref": "mvp/product",
+  "investigate_sha256": "f15e34eab9e636980ace63e35cbe8d76a2f0a1ce88a159ef8aaad57e0d01bdb7",
+  "root_how": "рабочая копия",
+  "workbench_sha256": "e1bcd38a44260e60e69205fd576336ad36bcb86cab99cfc2040cf2eccc5dabba"
+ }
+}

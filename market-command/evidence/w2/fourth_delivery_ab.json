@@ -1,0 +1,385 @@
+{
+  "stream": "w2",
+  "task": "четвёртая итерация, части A и B: devsim-0.3.0 под модель 0.3.0 и валидатор 0.2.5; третий закрытый комплект",
+  "status": "подготовка; прогонов ядра нет (часть C)",
+  "branch": "w2/devsim-evaluator от ea4d5fe, не закоммичено",
+  "checks": [
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "result": "269 passed"
+    },
+    {
+      "command": "python scripts/ci.py --out /tmp/ci_w2_4",
+      "result": "PASS по всем шагам"
+    },
+    {
+      "command": "python -m mc_devsim.generate --seed 20261125 --n 600 --out data/devset",
+      "result": "600 входов, все проходят валидатор"
+    },
+    {
+      "command": "python scripts/seal.py commit-sealed eval_kit ... generator families salt.txt",
+      "result": "1b03da9eee967c4ebc0081c3e05928af9aaa12bb64e39f937fdee12761a333ee"
+    }
+  ],
+  "devset": {
+    "by_substratum": {
+      "contradiction|planted": 90,
+      "in_family|none": 60,
+      "in_family|real_profile": 60,
+      "in_family|up_only": 120,
+      "in_family|with_down": 180,
+      "out_of_model|out_of_range": 45,
+      "out_of_model|params_out_of_range": 45
+    },
+    "by_noise_level": {
+      "0": 238,
+      "1": 181,
+      "2": 181
+    },
+    "sha256": {
+      "inputs": "941cd4bb23997e0b0b9e8846228a4c41ed7d4cc499053d23795aa9a629d4d63c",
+      "truth": "f2294db3baabc686a895bfaa439cfae61c5bc579b9ba973bad3a6057f409a3ca"
+    }
+  },
+  "oracle": {
+    "overall": {
+      "resolvable": {
+        "numerator": 21,
+        "denominator": 600,
+        "upper_95": 0.05001144353043858
+      },
+      "attainable_full_information": {
+        "numerator": 167,
+        "denominator": 600,
+        "upper_95": 0.3100346442081173
+      },
+      "unattainable_full_information": {
+        "numerator": 433,
+        "denominator": 600,
+        "upper_95": 0.7517371352748671
+      },
+      "alarm_detectable": {
+        "numerator": 90,
+        "denominator": 600,
+        "upper_95": 0.17608940838128534
+      }
+    },
+    "stratum=contradiction": {
+      "resolvable": {
+        "numerator": 0,
+        "denominator": 90,
+        "upper_95": 0.03273803383353459
+      },
+      "attainable_full_information": {
+        "numerator": 0,
+        "denominator": 90,
+        "upper_95": 0.03273803383353459
+      },
+      "unattainable_full_information": {
+        "numerator": 90,
+        "denominator": 90,
+        "upper_95": 1.0
+      },
+      "alarm_detectable": {
+        "numerator": 90,
+        "denominator": 90,
+        "upper_95": 1.0
+      }
+    },
+    "stratum=contradiction|sub=planted": {
+      "resolvable": {
+        "numerator": 0,
+        "denominator": 90,
+        "upper_95": 0.03273803383353459
+      },
+      "attainable_full_information": {
+        "numerator": 0,
+        "denominator": 90,
+        "upper_95": 0.03273803383353459
+      },
+      "unattainable_full_information": {
+        "numerator": 90,
+        "denominator": 90,
+        "upper_95": 1.0
+      },
+      "alarm_detectable": {
+        "numerator": 90,
+        "denominator": 90,
+        "upper_95": 1.0
+      }
+    },
+    "stratum=in_family": {
+      "resolvable": {
+        "numerator": 15,
+        "denominator": 420,
+        "upper_95": 0.054462084407738955
+      },
+      "attainable_full_information": {
+        "numerator": 143,
+        "denominator": 420,
+        "upper_95": 0.38045647167596486
+      },
+      "unattainable_full_information": {
+        "numerator": 277,
+        "denominator": 420,
+        "upper_95": 0.6978215557753806
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 420,
+        "upper_95": 0.007107318586130684
+      }
+    },
+    "stratum=in_family|noise=0": {
+      "resolvable": {
+        "numerator": 4,
+        "denominator": 168,
+        "upper_95": 0.05365372481391619
+      },
+      "attainable_full_information": {
+        "numerator": 53,
+        "denominator": 168,
+        "upper_95": 0.3795692477483366
+      },
+      "unattainable_full_information": {
+        "numerator": 115,
+        "denominator": 168,
+        "upper_95": 0.7436612572308008
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 168,
+        "upper_95": 0.017673695050846185
+      }
+    },
+    "stratum=in_family|sub=none": {
+      "resolvable": {
+        "numerator": 8,
+        "denominator": 60,
+        "upper_95": 0.22773994566432587
+      },
+      "attainable_full_information": {
+        "numerator": 60,
+        "denominator": 60,
+        "upper_95": 1.0
+      },
+      "unattainable_full_information": {
+        "numerator": 0,
+        "denominator": 60,
+        "upper_95": 0.04870291331009751
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 60,
+        "upper_95": 0.04870291331009751
+      }
+    },
+    "stratum=in_family|sub=real_profile": {
+      "resolvable": {
+        "numerator": 0,
+        "denominator": 60,
+        "upper_95": 0.04870291331009751
+      },
+      "attainable_full_information": {
+        "numerator": 12,
+        "denominator": 60,
+        "upper_95": 0.30380973001535433
+      },
+      "unattainable_full_information": {
+        "numerator": 48,
+        "denominator": 60,
+        "upper_95": 0.8803438657835786
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 60,
+        "upper_95": 0.04870291331009751
+      }
+    },
+    "stratum=in_family|sub=up_only": {
+      "resolvable": {
+        "numerator": 3,
+        "denominator": 120,
+        "upper_95": 0.06334394100185804
+      },
+      "attainable_full_information": {
+        "numerator": 28,
+        "denominator": 120,
+        "upper_95": 0.305638888905314
+      },
+      "unattainable_full_information": {
+        "numerator": 92,
+        "denominator": 120,
+        "upper_95": 0.8288010765904991
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 120,
+        "upper_95": 0.024655401055656386
+      }
+    },
+    "stratum=in_family|sub=with_down": {
+      "resolvable": {
+        "numerator": 4,
+        "denominator": 180,
+        "upper_95": 0.050128307286668304
+      },
+      "attainable_full_information": {
+        "numerator": 43,
+        "denominator": 180,
+        "upper_95": 0.296982755950339
+      },
+      "unattainable_full_information": {
+        "numerator": 137,
+        "denominator": 180,
+        "upper_95": 0.8126370351331993
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 180,
+        "upper_95": 0.016505228195662743
+      }
+    },
+    "stratum=out_of_model": {
+      "resolvable": {
+        "numerator": 6,
+        "denominator": 90,
+        "upper_95": 0.12733959318604643
+      },
+      "attainable_full_information": {
+        "numerator": 24,
+        "denominator": 90,
+        "upper_95": 0.3540583968937043
+      },
+      "unattainable_full_information": {
+        "numerator": 66,
+        "denominator": 90,
+        "upper_95": 0.8088071574401215
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 90,
+        "upper_95": 0.03273803383353459
+      }
+    },
+    "stratum=out_of_model|sub=out_of_range": {
+      "resolvable": {
+        "numerator": 2,
+        "denominator": 45,
+        "upper_95": 0.1333756460919286
+      },
+      "attainable_full_information": {
+        "numerator": 11,
+        "denominator": 45,
+        "upper_95": 0.3720164226266541
+      },
+      "unattainable_full_information": {
+        "numerator": 34,
+        "denominator": 45,
+        "upper_95": 0.8564480782724003
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 45,
+        "upper_95": 0.06440428880778352
+      }
+    },
+    "stratum=out_of_model|sub=params_out_of_range": {
+      "resolvable": {
+        "numerator": 4,
+        "denominator": 45,
+        "upper_95": 0.1919763170116427
+      },
+      "attainable_full_information": {
+        "numerator": 13,
+        "denominator": 45,
+        "upper_95": 0.41957863595181166
+      },
+      "unattainable_full_information": {
+        "numerator": 32,
+        "denominator": 45,
+        "upper_95": 0.8198827616033268
+      },
+      "alarm_detectable": {
+        "numerator": 0,
+        "denominator": 45,
+        "upper_95": 0.06440428880778352
+      }
+    }
+  },
+  "indistinguishable_hypothesis_groups": [
+    [
+      "hyp_cost_down_conduct_down_demand_down",
+      "hyp_cost_down_demand_down"
+    ],
+    [
+      "hyp_cost_down_conduct_up",
+      "hyp_cost_down_conduct_up_demand_up"
+    ],
+    [
+      "hyp_cost_up_conduct_down",
+      "hyp_cost_up_conduct_down_demand_down"
+    ],
+    [
+      "hyp_cost_up_conduct_up_demand_up",
+      "hyp_cost_up_demand_up"
+    ]
+  ],
+  "real_profile_oracle": {
+    "worlds": 5000,
+    "sampling": "равновероятно из 27 гипотез и двух семейств, параметры и величины равномерно из объявленных областей, только миры valid(); без шума; бюджет не ограничен; зерно 20261125",
+    "price_and_cost_only": {
+      "numerator": 0,
+      "denominator": 5000,
+      "value": 0.0,
+      "upper_95": 0.0005989670023149136
+    },
+    "price_cost_volume": {
+      "numerator": 1279,
+      "denominator": 5000,
+      "value": 0.2558,
+      "upper_95": 0.26615338602234884
+    },
+    "all_four": {
+      "numerator": 1280,
+      "denominator": 5000,
+      "value": 0.256,
+      "upper_95": 0.2663559005455086
+    }
+  },
+  "outputs_sha256": {
+    "mc_devsim/DESIGN.md": "5a1f1e1a8a30d96b0fb4bb8ed6abb1a7370ba090cbba89107d0b81b36cfb4e78",
+    "mc_devsim/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_devsim/benchmark.py": "b63f52a03913566cfb8cd96f3d680fbebca2886356bb3cae32d213d23a72aba3",
+    "mc_devsim/evaluate.py": "19b24eb18f4750d5f0e019dd5a3d13cd8a1e0eb2a9329d4e1dd85908becee680",
+    "mc_devsim/generate.py": "1c37eb8a3d25075543b42dbd89ee87a5f44159327fb07565d2a6c3995d738929",
+    "mc_devsim/implied_table.json": "466641d6d03d91e6132f5736476254e92ee5f361a11f9e5a7166c1d382878662",
+    "mc_devsim/manifest.py": "13c05d04a12fb7455c46ed09556266e56eef04f248c55cddc2feb638beb1eaf7",
+    "mc_devsim/oracle.py": "fda2924ff7422c629c78786ed4ed10f2a735a9f8036706dda50a15ecc0681d44",
+    "mc_devsim/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_devsim/tests/conftest.py": "1655bf0f399ba041e0a6b6271213aff6c2e83565478693d219a8c07b47b70f6a",
+    "mc_devsim/tests/stub_lib.py": "61db348e92a7bf6dd53b7fb674bd18308da394ed0161d473d8b5b122001e0ca4",
+    "mc_devsim/tests/stub_peek.py": "d13688befd9b0d6a65175fe0f685f5e99d2bfa2d1b6c5b6236a1fa70c6fa2210",
+    "mc_devsim/tests/stub_refuse.py": "b4ee609788f08d72b0ce4d28473160c6d1d867bd708bc419c441a39d3d96fab8",
+    "mc_devsim/tests/stub_wrong.py": "8aed908e8940db10b06868fe6b06527496cbe39d31984389c04d8d8ddb10b375",
+    "mc_devsim/tests/test_benchmark.py": "e9c54a5aa8144fbbb51fe8a6f9cd2869ad485a3f8fc40988b29d7798cd6ef4e9",
+    "mc_devsim/tests/test_evaluate.py": "e7b0c60868e7223b0f50c9f7df6453b3897757992d93aa57e140d3e20e424900",
+    "mc_devsim/tests/test_generate.py": "2bac418185dbc0158b68528a830578f4eaab378539c03c2cfa6cdfa95bb1651f",
+    "mc_devsim/tests/test_oracle.py": "867ba7a0e11ff31f21d4aa540d0f3657812277ac7c4a97a97066ff795b26f3b7",
+    "data/devset/MANIFEST.json": "2f086ffe3c0006ff470eb066fcc69b8449cbdf61ba5d19ff1f2d1a5ca40e18e5",
+    "evidence/w2/oracle_summary.json": "a7c71e8afaa92e56f05e8277feb8875e17f50d0ddf3fb5eaf3bdb1d328d1cb63",
+    "evidence/w2/evaluator_selfcheck.json": "137ad55b38f85decd3d73933f7db34a30ea3879ec768ce65841353f7949ad6d3",
+    "evidence/w2/benchmark_stub.json": "9ca543ebbf17245f641aba41b4eb4822ca2668e778ded5c419d927cd9302858e",
+    "evidence/w2/kit_history.json": "b1e616b749d5b3938ee9099208e7c6cc536018897823bed92a5c91c90f660ef2",
+    "evidence/w2/real_profile_oracle.json": "863907f65ceec4a8c064de6689b18288794d8cbdc0c8b66f7e29d5269674291b",
+    "protocol/freeze/eval_kit.json": "9284aa96c11aba42ed428d99c9f7ff0125b12adc0f29ba65583b409988ffbb08",
+    "evidence/w2/self_review.md": "1f95f8a60ff55df83c1ddf57b3583e2e583163c6a94ee6616f8d51d53362fd10"
+  },
+  "not_verified": [
+    "ядро на devsim-0.3.0 (часть C)",
+    "пилот hidden-0.3.0 на ядре",
+    "независимый пересчёт W7",
+    "множества исходов для 27 гипотез — сеткой (6 точек; совпадение с сетками 4 и 5 и со случайными мирами проверено), аналитически — только одиночные шоки и четыре пары"
+  ],
+  "disclosure": "В devsim-0.2.0 (коммит ce4aa40) DESIGN.md перечислял общие категории нарушений, которых нет в открытой части (форма спроса, предложение, ценообразование, измерение); часть из них совпадает с типами скрытых семейств. В devsim-0.3.0 эта фраза заменена нейтральной; в истории git она остаётся."
+}

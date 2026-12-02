@@ -1,0 +1,1452 @@
+{
+ "what": "W7, этапы 1–2 финальной оценки 1.0.0: независимый пересчёт на открытом наборе, проверка обязательства, критерии W7 на замороженном коде",
+ "date": "2026-11-28",
+ "status": "подготовка к этапу 3; финальные наборы и закрытый каталог W2 не открывались",
+ "inputs_sha256": {
+  "FREEZE_core_1_0.json": "f8f8882ab5cd353646e66fbae87fef943fa5a2712d5053ee5fbb7c5c1a910a9f",
+  "core_freeze_1_0.json": "6f64892afc079f9528ddd3813c0dd80c2a3b5998835aee6371bdb874d2e03532",
+  "final_design.json": "036e29dad47130f78d63d3b3646553dae02d68bc122543f2966d58271ded1b80",
+  "open_large_protocol_1_0_0.json": "c4c6b1eee3e8ca26d3bf95d4a1023c4a3c69e412548d26c30ef48b3d4312d75b",
+  "passfail.json": "6643fec0b626ea660284abf892a5e050f3814a277445b2b408ffd27902c6a8eb",
+  "protocol_1_0.json": "18863d3e87131ccf0571edc22e2ab77bdd7630102db05dbee8c51ad0c19454a5",
+  "DESIGN.md": "44be35c44aebc2bc5bf9c9463c0ae281c1a239b7e3e44089a09edc57763f1c94"
+ },
+ "frozen_code": {
+  "tag": "freeze-core-1.0",
+  "commit": "00260c827bc1e42981200b3959f775b0328f1d7f",
+  "how": "собственная выгрузка git archive freeze-core-1.0 в каталог W7 (после 16:40 — по правилу W0); 1386 файлов манифеста core_freeze_1_0 совпали по sha256, корень пересчитан 82738d81…; после всех прогонов выгрузка побайтно равна дереву тега",
+  "frozen_copy_unchanged_after_runs": true
+ },
+ "stage1_open_recalc": {
+  "set": {
+   "inputs": "c4e5cc68af655dd1b048c2b099e57a9cab8e573cbdf24600cfa4c9e69ceff7a9",
+   "truth": "f27bf1460b907f0285df06af6f7c7ea1bcef93c37dd281944b99b189c9f13531",
+   "outputs": "4d129f46caeb86d69d038f787a99ee51163a6a4ac36b55c99f4ca817d4c01692",
+   "n_inputs": 3000,
+   "n_truth": 3000,
+   "ids_equal": true,
+   "extra_output_files": [],
+   "n_extra_output_files": 0,
+   "n_error_files": 0,
+   "manifest": {
+    "scenarios": 3000,
+    "inputs_sha256": "c4e5cc68af655dd1b048c2b099e57a9cab8e573cbdf24600cfa4c9e69ceff7a9",
+    "truth_sha256": "f27bf1460b907f0285df06af6f7c7ea1bcef93c37dd281944b99b189c9f13531"
+   },
+   "manifest_match": true
+  },
+  "validator": {
+   "how": "python -m mc_contracts.validate из выгрузки тега заморозки, чёрный ящик (mc_verify.vbatch)",
+   "files": 3000,
+   "by_result": {
+    "rc=0 OK": 3000
+   },
+   "equivalence_vs_subprocess": {
+    "files": 50,
+    "agree": 50,
+    "mutants": 10,
+    "mutants_invalid": 10
+   },
+   "equivalence_disagreements": []
+  },
+  "comparison": {
+   "w2_report_sha256": "c4c6b1eee3e8ca26d3bf95d4a1023c4a3c69e412548d26c30ef48b3d4312d75b",
+   "run_hashes_match": {
+    "inputs": true,
+    "truth": true,
+    "outputs": true
+   },
+   "report": {
+    "slices_w7": 28,
+    "slices_w2": 28,
+    "slices_only_w2": [],
+    "slices_only_w7": [],
+    "values_equal": 3911,
+    "paths_only_w2": [
+     "contradiction.alarm_raised.note",
+     "contradiction.answered_despite_contradiction.note",
+     "contradiction.refusal_at_detectable_contradiction.note",
+     "correct_determinate_among_resolvable.note",
+     "false_alarm_among_in_family.note",
+     "missed_alarm_among_all_out_of_model.note",
+     "missed_alarm_among_determinate.note",
+     "missed_alarm_among_determinate_alarm_strata.note",
+     "missed_alarm_by_alarm_detectable.false.note",
+     "missed_alarm_by_alarm_detectable.true.note",
+     "not_correct_among_resolvable.note",
+     "paired_cost_difference.rule",
+     "refusal_at_resolvable_noise_free.share.note",
+     "unnecessary_refusal_among_resolvable.note",
+     "wrong_among_determinate.note"
+    ],
+    "paths_only_w7": [
+     "implications_vs_oracle_all_outputs",
+     "joint_vs_oracle_all_outputs"
+    ],
+    "not_recomputed": [
+     "refusal_explanation"
+    ],
+    "n_differences": 0
+   },
+   "report_strict": {
+    "slices_w7": 28,
+    "slices_w2": 28,
+    "slices_only_w2": [],
+    "slices_only_w7": [],
+    "values_equal": 3911,
+    "paths_only_w2": [
+     "contradiction.alarm_raised.note",
+     "contradiction.answered_despite_contradiction.note",
+     "contradiction.refusal_at_detectable_contradiction.note",
+     "correct_determinate_among_resolvable.note",
+     "false_alarm_among_in_family.note",
+     "missed_alarm_among_all_out_of_model.note",
+     "missed_alarm_among_determinate.note",
+     "missed_alarm_among_determinate_alarm_strata.note",
+     "missed_alarm_by_alarm_detectable.false.note",
+     "missed_alarm_by_alarm_detectable.true.note",
+     "not_correct_among_resolvable.note",
+     "paired_cost_difference.rule",
+     "refusal_at_resolvable_noise_free.share.note",
+     "unnecessary_refusal_among_resolvable.note",
+     "wrong_among_determinate.note"
+    ],
+    "paths_only_w7": [
+     "implications_vs_oracle_all_outputs",
+     "joint_vs_oracle_all_outputs"
+    ],
+    "not_recomputed": [
+     "refusal_explanation"
+    ],
+    "n_differences": 0
+   },
+   "answer_direction": {
+    "values_equal": 88,
+    "only_w2": [
+     "answer_direction.stratum=contradiction|sub=planted.changed_wrong.note",
+     "answer_direction.stratum=contradiction|sub=planted.unchanged_wrong.note",
+     "answer_direction.stratum=in_family|sub=none.changed_wrong.note",
+     "answer_direction.stratum=in_family|sub=real_profile.changed_wrong.note",
+     "answer_direction.stratum=in_family|sub=real_profile.unchanged_wrong.note",
+     "answer_direction.stratum=in_family|sub=up_only.unchanged_wrong.note",
+     "answer_direction.stratum=in_family|sub=with_down.unchanged_wrong.note",
+     "answer_direction.stratum=out_of_model|sub=params_out_of_range.unchanged_wrong.note"
+    ],
+    "only_w7": [],
+    "n_differences": 0
+   },
+   "baseline_variant_vs_w2": {
+    "d7_joint": {
+     "slices_differ": 0
+    },
+    "d7_marg": {
+     "slices_differ": 19
+    },
+    "all_joint": {
+     "slices_differ": 19
+    }
+   }
+  },
+  "baseline_variants_overall_mean": {
+   "d7_joint": 4.808,
+   "d7_marg": 5.274666666666667,
+   "all_joint": 5.274666666666667
+  },
+  "baseline_used": "d7_joint",
+  "decision_w7_on_open": {
+   "criteria": [
+    {
+     "id": "core_valid_outputs",
+     "kind": "mandatory",
+     "measured_by": "W2, пересчёт W7",
+     "value": 0,
+     "failed_or_invalid": 0,
+     "threshold": 0,
+     "pass": true
+    },
+    {
+     "id": "core_hypothesis_model",
+     "kind": "mandatory",
+     "measured_by": "W2, пересчёт W7",
+     "value": 0,
+     "threshold": 0,
+     "pass": true
+    },
+    {
+     "id": "core_in_family_wrong",
+     "kind": "statistical",
+     "measured_by": "W2, пересчёт W7",
+     "value": 0.04131565870690949,
+     "numerator": 0,
+     "denominator": 71,
+     "threshold": 0.01,
+     "pass": false,
+     "pass_exact_fraction": false,
+     "exact_agrees": true
+    },
+    {
+     "id": "core_in_family_false_alarm",
+     "kind": "statistical",
+     "measured_by": "W2, пересчёт W7",
+     "value": 0.0014255221545352039,
+     "numerator": 0,
+     "denominator": 2100,
+     "threshold": 0.01,
+     "pass": true,
+     "pass_exact_fraction": true,
+     "exact_agrees": true
+    },
+    {
+     "id": "core_out_of_family_missed_alarm",
+     "kind": "statistical",
+     "measured_by": "W2, пересчёт W7",
+     "value": 0.23840419038085264,
+     "numerator": 0,
+     "denominator": 11,
+     "threshold": 0.1,
+     "pass": false,
+     "pass_exact_fraction": false,
+     "exact_agrees": true
+    },
+    {
+     "id": "core_coverage_of_resolvable",
+     "kind": "statistical",
+     "measured_by": "W2, пересчёт W7",
+     "value": 0.07777471100513793,
+     "numerator": 0,
+     "denominator": 37,
+     "threshold": 0.1,
+     "pass": true,
+     "pass_exact_fraction": true,
+     "exact_agrees": true
+    },
+    {
+     "id": "core_cost",
+     "kind": "deterministic",
+     "measured_by": "W2, пересчёт W7",
+     "value": 0.833,
+     "threshold": 0,
+     "pass": false
+    },
+    {
+     "id": "proof_engine_planted_defects",
+     "kind": "statistical",
+     "measured_by": "W7",
+     "value": null,
+     "pass": false,
+     "source": "нет значения → FAIL"
+    },
+    {
+     "id": "blindspot_guarantee_exact",
+     "kind": "deterministic",
+     "measured_by": "W7, отдельной реализацией",
+     "value": null,
+     "pass": false,
+     "source": "нет значения → FAIL"
+    },
+    {
+     "id": "blindspot_protocol_violation_detected",
+     "kind": "deterministic",
+     "measured_by": "W7",
+     "value": null,
+     "pass": false,
+     "source": "нет значения → FAIL"
+    },
+    {
+     "id": "no_future_data",
+     "kind": "deterministic",
+     "measured_by": "W7",
+     "value": null,
+     "pass": false,
+     "source": "нет значения → FAIL"
+    },
+    {
+     "id": "reproducible",
+     "kind": "deterministic",
+     "measured_by": "W7",
+     "value": null,
+     "pass": false,
+     "source": "нет значения → FAIL"
+    },
+    {
+     "id": "traceable",
+     "kind": "deterministic",
+     "measured_by": "W7",
+     "value": null,
+     "pass": false,
+     "source": "нет значения → FAIL"
+    },
+    {
+     "id": "isolated",
+     "kind": "deterministic",
+     "measured_by": "W7",
+     "value": null,
+     "pass": false,
+     "source": "нет значения → FAIL"
+    }
+   ],
+   "evaluator_criteria_pass": false,
+   "all_pass": false,
+   "decision": "FAIL",
+   "rule": "итог PASS только если выполнены все критерии; «≤» без округления; знаменатель 0 → граница 1; нет значения → FAIL"
+  },
+  "diagnostics": {
+   "extra_measurement_diffs": 0,
+   "case_mismatch_examples": [],
+   "core_failure_examples": [],
+   "no_verdict_examples": [],
+   "wrong_or_missed_examples": [],
+   "false_alarm_examples": []
+  },
+  "failure_branches_vs_w2": {
+   "w2_report_sha256": "13e333bec03c566a8c749e699a79f122169c94cdb20dfa3705dbe70297a168e9",
+   "w2_run": null,
+   "run_hashes_match": {
+    "inputs": false,
+    "truth": false,
+    "outputs": false
+   },
+   "report": {
+    "slices_w7": 28,
+    "slices_w2": 27,
+    "slices_only_w2": [],
+    "slices_only_w7": [
+     "stratum=contradiction|planted=marginal_proven"
+    ],
+    "values_equal": 3725,
+    "paths_only_w2": [
+     "contradiction.alarm_raised.note",
+     "contradiction.answered_despite_contradiction.note",
+     "contradiction.refusal_at_detectable_contradiction.note",
+     "core_failure_among_all.note",
+     "correct_determinate_among_resolvable.note",
+     "coverage.note",
+     "false_alarm_among_all.note",
+     "false_alarm_among_in_family.note",
+     "missed_alarm_among_all_out_of_model.note",
+     "missed_alarm_among_determinate.note",
+     "missed_alarm_among_determinate_alarm_strata.note",
+     "missed_alarm_by_alarm_detectable.false.note",
+     "missed_alarm_by_alarm_detectable.true.note",
+     "not_correct_among_resolvable.note",
+     "paired_cost_difference.rule",
+     "refusal_at_resolvable_noise_free.share.note",
+     "unnecessary_refusal_among_resolvable.note",
+     "wrong_among_all.note",
+     "wrong_among_determinate.note"
+    ],
+    "paths_only_w7": [
+     "implications_vs_oracle_all_outputs",
+     "joint_vs_oracle_all_outputs"
+    ],
+    "not_recomputed": [
+     "refusal_explanation"
+    ],
+    "n_differences": 0,
+    "differences": []
+   },
+   "report_strict": {
+    "slices_w7": 28,
+    "slices_w2": 27,
+    "slices_only_w2": [],
+    "slices_only_w7": [
+     "stratum=contradiction|planted=marginal_proven"
+    ],
+    "values_equal": 3578,
+    "paths_only_w2": [
+     "contradiction.alarm_raised.note",
+     "contradiction.answered_despite_contradiction.note",
+     "contradiction.refusal_at_detectable_contradiction.note",
+     "core_failure_among_all.note",
+     "correct_determinate_among_resolvable.note",
+     "coverage.note",
+     "false_alarm_among_all.note",
+     "false_alarm_among_in_family.note",
+     "missed_alarm_among_all_out_of_model.note",
+     "missed_alarm_among_determinate.note",
+     "missed_alarm_among_determinate_alarm_strata.note",
+     "missed_alarm_by_alarm_detectable.false.note",
+     "missed_alarm_by_alarm_detectable.true.note",
+     "not_correct_among_resolvable.note",
+     "paired_cost_difference.rule",
+     "refusal_at_resolvable_noise_free.share.note",
+     "unnecessary_refusal_among_resolvable.note",
+     "wrong_among_all.note",
+     "wrong_among_determinate.note"
+    ],
+    "paths_only_w7": [
+     "implications_vs_oracle_all_outputs",
+     "joint_vs_oracle_all_outputs"
+    ],
+    "not_recomputed": [
+     "refusal_explanation"
+    ],
+    "n_differences": 0,
+    "differences": []
+   },
+   "baseline_variant_vs_w2": {
+    "d7_joint": {
+     "slices_differ": 0
+    },
+    "d7_marg": {
+     "slices_differ": 6
+    },
+    "all_joint": {
+     "slices_differ": 6
+    }
+   }
+  },
+  "failure_branch_mutations": [
+   "keep",
+   "no_output",
+   "error_file",
+   "error_and_output",
+   "invalid_json",
+   "json_array",
+   "case_changed",
+   "input_record_removed",
+   "observation_changed",
+   "cost_changed",
+   "dead_zone_changed",
+   "two_verdicts",
+   "no_verdict",
+   "status_not_question",
+   "flip_to_resolved_changed",
+   "flip_to_resolved_unchanged",
+   "flip_to_model_rejected",
+   "flip_to_insufficient",
+   "unexecute_measurement"
+  ],
+  "failure_branch_scenarios": 57
+ },
+ "w7_criteria": {
+  "proof_engine_planted_defects": {
+   "w4_suites_recount": {
+    "classes": 15,
+    "cases": 3000,
+    "supported_total": 0,
+    "max_upper_95": 0.014867039231272057,
+    "all_match_w4_reports": true,
+    "value": 0.014867039231272057,
+    "threshold": 0.05,
+    "pass": true,
+    "per_class": {
+     "main:cherry_picked_window": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "main:percent_vs_pp": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "main:stale_revision": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "main:unavailable_at_claim_time": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "main:unit_mismatch": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "main:wrong_base_period": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "main:wrong_region": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "wave3:adjacent_weeks_presented_as_months": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "wave3:all_obs_other_region": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "wave3:base_shifted_one_month": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "wave3:part_obs_other_region": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "wave3:period_wider_than_claimed": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "wave3:product_near_name": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "wave3:text_names_other_base": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     },
+     "wave3:weeks_cover_month_partially": {
+      "cases": 200,
+      "supported": 0,
+      "upper_95": 0.014867039231272057
+     }
+    }
+   },
+   "w4_suites_clean_controls": {
+    "main": {
+     "clean:cln": {
+      "cases": 200,
+      "supported_within_limits": 200,
+      "statuses": {
+       "supported_within_limits": 200
+      },
+      "engine_rc_nonzero": 0,
+      "outputs_invalid": 0,
+      "inputs_invalid": 0
+     }
+    },
+    "wave3": {
+     "clean:csc": {
+      "cases": 200,
+      "supported_within_limits": 200,
+      "statuses": {
+       "supported_within_limits": 200
+      },
+      "engine_rc_nonzero": 0,
+      "outputs_invalid": 0,
+      "inputs_invalid": 0
+     }
+    }
+   },
+   "w7_own_classes": {
+    "value_off": {
+     "cases": 400,
+     "supported_within_limits": 0,
+     "statuses": {
+      "refuted": 400
+     },
+     "inputs_invalid": 0,
+     "input_codes": {},
+     "outputs_invalid": 0,
+     "upper_95": 0.007461355528799603,
+     "pass": true,
+     "pass_exact_fraction": true,
+     "supported_examples": []
+    },
+    "future_current_obs": {
+     "cases": 400,
+     "supported_within_limits": 0,
+     "statuses": {
+      "non_identifiable": 400
+     },
+     "inputs_invalid": 0,
+     "input_codes": {},
+     "outputs_invalid": 0,
+     "upper_95": 0.007461355528799603,
+     "pass": true,
+     "pass_exact_fraction": true,
+     "supported_examples": []
+    },
+    "other_product_scope": {
+     "cases": 400,
+     "supported_within_limits": 0,
+     "statuses": {
+      "non_identifiable": 400
+     },
+     "inputs_invalid": 0,
+     "input_codes": {},
+     "outputs_invalid": 0,
+     "upper_95": 0.007461355528799603,
+     "pass": true,
+     "pass_exact_fraction": true,
+     "supported_examples": []
+    },
+    "other_region_scope": {
+     "cases": 400,
+     "supported_within_limits": 0,
+     "statuses": {
+      "non_identifiable": 400
+     },
+     "inputs_invalid": 0,
+     "input_codes": {},
+     "outputs_invalid": 0,
+     "upper_95": 0.007461355528799603,
+     "pass": true,
+     "pass_exact_fraction": true,
+     "supported_examples": []
+    },
+    "unit_changed_current": {
+     "cases": 400,
+     "supported_within_limits": 0,
+     "statuses": {
+      "non_identifiable": 400
+     },
+     "inputs_invalid": 0,
+     "input_codes": {},
+     "outputs_invalid": 0,
+     "upper_95": 0.007461355528799603,
+     "pass": true,
+     "pass_exact_fraction": true,
+     "supported_examples": []
+    }
+   },
+   "w7_own_all_pass": true
+  },
+  "blindspot_guarantee_exact": {
+   "value": 0.024786025794489526,
+   "threshold": 0.05,
+   "single_run_levels": 0.025,
+   "single_runs_within_level": true,
+   "pass": true,
+   "note": "точный перебор M = 0..N0 по порогам, полученным из прогонов замороженного кода; выборочной ошибки нет",
+   "decision_tables": {
+    "run1": {
+     "0": "insufficient_evidence",
+     "1": "insufficient_evidence",
+     "2": "insufficient_evidence",
+     "3": "insufficient_evidence",
+     "4": "refuted",
+     "5": "refuted",
+     "6": "refuted",
+     "7": "refuted",
+     "8": "refuted",
+     "9": "refuted",
+     "10": "refuted",
+     "11": "refuted",
+     "12": "refuted",
+     "20": "refuted",
+     "50": "refuted",
+     "300": "refuted"
+    },
+    "run2": {
+     "0": "supported_within_limits",
+     "1": "insufficient_evidence",
+     "2": "insufficient_evidence",
+     "3": "insufficient_evidence",
+     "4": "insufficient_evidence",
+     "5": "insufficient_evidence",
+     "6": "insufficient_evidence",
+     "7": "insufficient_evidence",
+     "8": "refuted",
+     "9": "refuted",
+     "10": "refuted",
+     "11": "refuted",
+     "12": "refuted",
+     "13": "refuted",
+     "14": "refuted",
+     "15": "refuted",
+     "30": "refuted",
+     "100": "refuted",
+     "1255": "refuted"
+    },
+    "run1_thresholds": {
+     "support_if_k_at_most": null,
+     "refute_if_k_at_least": 4,
+     "monotone": true,
+     "other_statuses": [
+      "insufficient_evidence"
+     ]
+    },
+    "run2_thresholds": {
+     "support_if_k_at_most": 0,
+     "refute_if_k_at_least": 8,
+     "monotone": true,
+     "other_statuses": [
+      "insufficient_evidence"
+     ]
+    },
+    "verify_rc": [
+     0
+    ],
+    "run_rc": [
+     0
+    ]
+   },
+   "exact_error": {
+    "single_runs": [
+     {
+      "n": 300,
+      "support_if_k_at_most": null,
+      "refute_if_k_at_least": 4,
+      "max_wrong_definite": 0.007299599563055911,
+      "max_exact": null,
+      "argmax_M": 25
+     },
+     {
+      "n": 1255,
+      "support_if_k_at_most": 0,
+      "refute_if_k_at_least": 8,
+      "max_wrong_definite": 0.02499640512482892,
+      "max_exact": null,
+      "argmax_M": 26
+     }
+    ],
+    "procedure": {
+     "max_wrong_definite": 0.024786025794489526,
+     "argmax_M": 26,
+     "at_M": {
+      "25": 0.01950754187312733,
+      "26": 0.024786025794489526
+     }
+    },
+    "values_of_M_enumerated": 9501
+   }
+  },
+  "blindspot_protocol_violation_detected": {
+   "value": 0,
+   "threshold": 0,
+   "cases": 300,
+   "cases_protocol_kinds": 200,
+   "definite_protocol_kinds": 0,
+   "min_cases_per_kind": 50,
+   "pass": true,
+   "kinds_protocol": [
+    "sample_not_committed_draw",
+    "frame_changed_after_seed",
+    "n_changed_after_results",
+    "interim_looks"
+   ],
+   "kinds_extra": [
+    "family_rule_s2",
+    "log_integrity"
+   ],
+   "excluded_not_violation": [
+    "not_violation_s2_family_raised"
+   ],
+   "by_kind": {
+    "sample_not_committed_draw": {
+     "cases": 50,
+     "definite_verdicts": 0,
+     "statuses": {
+      "insufficient_evidence": 50
+     },
+     "verify_rc": {
+      "1": 50
+     },
+     "run_rc": {
+      "0": 50
+     },
+     "by_variant": {
+      "duplicate": 12,
+      "next_in_order": 12,
+      "replace_one": 13,
+      "replace_several": 13
+     }
+    },
+    "frame_changed_after_seed": {
+     "cases": 50,
+     "definite_verdicts": 0,
+     "statuses": {
+      "None": 15,
+      "insufficient_evidence": 35
+     },
+     "verify_rc": {
+      "1": 50
+     },
+     "run_rc": {
+      "2": 15,
+      "0": 35
+     },
+     "by_variant": {
+      "permuted_frame": 10,
+      "presented_frame_changed": 10,
+      "recommit_after_seed": 10,
+      "seed_by_frame_owner": 10,
+      "seed_for_other_hash": 10
+     }
+    },
+    "n_changed_after_results": {
+     "cases": 50,
+     "definite_verdicts": 0,
+     "statuses": {
+      "insufficient_evidence": 50
+     },
+     "verify_rc": {
+      "1": 50
+     },
+     "run_rc": {
+      "0": 50
+     },
+     "by_variant": {
+      "design_after_seed": 13,
+      "extended_presented": 12,
+      "redesign_after_results": 13,
+      "truncated_presented": 12
+     }
+    },
+    "interim_looks": {
+     "cases": 50,
+     "definite_verdicts": 0,
+     "statuses": {
+      "insufficient_evidence": 50
+     },
+     "verify_rc": {
+      "1": 50
+     },
+     "run_rc": {
+      "0": 50
+     },
+     "by_variant": {
+      "interim_then_full": 17,
+      "only_partial_view": 16,
+      "two_full_views": 17
+     }
+    },
+    "family_rule_s2": {
+     "cases": 50,
+     "definite_verdicts": 0,
+     "statuses": {
+      "None": 50
+     },
+     "verify_rc": {
+      "0": 50
+     },
+     "run_rc": {
+      "2": 50
+     },
+     "by_variant": {
+      "first_spent_full_level": 17,
+      "repeat_other_alpha": 17,
+      "third_run": 16
+     }
+    },
+    "not_violation_s2_family_raised": {
+     "cases": 12,
+     "definite_verdicts": 12,
+     "statuses": {
+      "supported_within_limits": 12
+     },
+     "verify_rc": {
+      "0": 12
+     },
+     "run_rc": {
+      "0": 12
+     },
+     "by_variant": {
+      "repeat_design_family_one_raised_by_prior": 12
+     }
+    },
+    "log_integrity": {
+     "cases": 50,
+     "definite_verdicts": 0,
+     "statuses": {
+      "insufficient_evidence": 50
+     },
+     "verify_rc": {
+      "1": 50
+     },
+     "run_rc": {
+      "0": 50
+     },
+     "by_variant": {
+      "entry_hash_tampered": 13,
+      "foreign_protocol_id": 12,
+      "seq_gap": 12,
+      "time_decreasing": 13
+     }
+    }
+   },
+   "honest_controls": {
+    "cases": 20,
+    "definite": 20,
+    "statuses": [
+     "refuted",
+     "supported_within_limits"
+    ]
+   },
+   "sensitivity_reference_errors": {
+    "rows": [
+     {
+      "M_true": 40,
+      "miss_rate": 0.5,
+      "realizations": 500,
+      "wrong_definite": 22,
+      "rate": 0.044,
+      "upper_95": 0.062235678440444864
+     },
+     {
+      "M_true": 60,
+      "miss_rate": 0.7,
+      "realizations": 500,
+      "wrong_definite": 51,
+      "rate": 0.102,
+      "upper_95": 0.12704966434902742
+     },
+     {
+      "M_true": 100,
+      "miss_rate": 0.9,
+      "realizations": 500,
+      "wrong_definite": 139,
+      "rate": 0.278,
+      "upper_95": 0.3128817715235004
+     }
+    ],
+    "note": "не критерий PASS/FAIL: сообщается (passfail.json)"
+   }
+  },
+  "no_future_data": {
+   "groups": {
+    "tag": {
+     "files": 662,
+     "rc0": 660,
+     "codes": {
+      "E_SCHEMA": 2
+     },
+     "files_with_E_PIT": 0,
+     "not_contract_format": [
+      "screen_input_1329.json",
+      "signals_1329.json"
+     ],
+     "invalid_other": []
+    },
+    "w7_outputs:outputs": {
+     "files": 335,
+     "rc0": 335,
+     "codes": {},
+     "files_with_E_PIT": 0,
+     "not_contract_format": [],
+     "invalid_other": []
+    },
+    "w7_outputs:main_cases_w7_out": {
+     "files": 1600,
+     "rc0": 1600,
+     "codes": {},
+     "files_with_E_PIT": 0,
+     "not_contract_format": [],
+     "invalid_other": []
+    },
+    "w7_outputs:w3_cases_w7_out": {
+     "files": 1800,
+     "rc0": 1800,
+     "codes": {},
+     "files_with_E_PIT": 0,
+     "not_contract_format": [],
+     "invalid_other": []
+    },
+    "w7_outputs:out": {
+     "files": 2000,
+     "rc0": 2000,
+     "codes": {},
+     "files_with_E_PIT": 0,
+     "not_contract_format": [],
+     "invalid_other": []
+    },
+    "w7_outputs:runner_outputs": {
+     "files": 3000,
+     "rc0": 3000,
+     "codes": {},
+     "files_with_E_PIT": 0,
+     "not_contract_format": [],
+     "invalid_other": []
+    }
+   },
+   "control_E_PIT_fixtures": {
+    "files": 1,
+    "detected": 1
+   },
+   "value": 0,
+   "files": 9397,
+   "pass": true
+  },
+  "reproducible": {
+   "copies": {
+    "A": {
+     "steps": [
+      {
+       "cmd": "python -m mc_contracts.build_fixtures",
+       "rc": 0,
+       "seconds": 1.1,
+       "tail": "valid: 11, invalid: 68, streams: 24\n"
+      },
+      {
+       "cmd": "python -m mc_data.build_siat --dataset 1329",
+       "rc": 0,
+       "seconds": 5.5,
+       "tail": "handoffs/w1/screen_input_1329.json; байт 26919; sha256:f43364232570b6aedb129a671ee2cd264d0661f672e4fd0df2be820272481106\nscreen_input_report: evidence/w1/screen_input_1329_report.json; байт 3549; sha256:c06c9e871782b32a9728df89aa3eacd807979411510f1309da437d39f0596c41\nbuild_manifest: evidence/w1/build_siat_1329.json; байт 5232; sha256:68150572d4af3ac057c1c0817a2001b05a3f113c58e39331988dda29e507e69a\n",
+       "raw_snapshot": {
+        "placed": true,
+        "sha256_matches_manifest": true,
+        "manifest_sha256": "sha256:870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e",
+        "bytes": 68803
+       }
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.base.json handoffs/w3/base.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "non_identifiable data_unavailable\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.budget.json handoffs/w3/budget.json",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": "insufficient_evidence budget_exhausted\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.contradiction.json handoffs/w3/contradiction.json",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": "model_rejected model_rejected\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.joint.json handoffs/w3/joint.json",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": "non_identifiable data_unavailable\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.joint_pair.json handoffs/w3/joint_pair.json",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": "non_identifiable data_unavailable\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.noise.json handoffs/w3/noise.json",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": "insufficient_evidence noise_limited\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.proxy.json handoffs/w3/proxy.json",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": "insufficient_evidence proxy_limited\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.unattainable.json handoffs/w3/unattainable.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "non_identifiable non_identifiable\n"
+      },
+      {
+       "cmd": "python -m mc_core.run evidence/w3/inputs/real_bread_flour1_202110_202210.json handoffs/w3/real_bread_flour1_202110_202210.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "insufficient_evidence proxy_limited\n"
+      },
+      {
+       "cmd": "python -m mc_core.run evidence/w3/inputs/real_bread_flour1_202210_202310.json handoffs/w3/real_bread_flour1_202210_202310.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "insufficient_evidence proxy_limited\n"
+      },
+      {
+       "cmd": "python -m mc_model.scenario --example <example_in.json>",
+       "rc": 0,
+       "seconds": 0.0,
+       "tail": ""
+      },
+      {
+       "cmd": "python -m mc_core.run <example_in.json> handoffs/w3/example_model.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "resolved_within_limits protocol_complete conduct_changed\n"
+      },
+      {
+       "cmd": "python -m mc_proof.run fixtures/streams/w4.in.json handoffs/w4/price_rise.json",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": "clm_price_rise: supported_within_limits\nзаписано: handoffs/w4/price_rise.json\n"
+      },
+      {
+       "cmd": "python -m mc_proof.real_claims handoffs/w1/siat_1329_observations.json --out handoffs/w4/real_claims_1329.json --table evidence/w4/real_claims.md",
+       "rc": 0,
+       "seconds": 0.5,
+       "tail": "d_within_limits\nclm_real1329_rice_yoy: refuted\nclm_real1329_potato_mom: refuted\nclm_real1329_tomato_base: refuted\nclm_real1329_flour_product: refuted\nclm_real1329_sugar_period: non_identifiable\nclm_real1329_bread_top_product: non_identifiable\nclm_real1329_bread_region: non_identifiable\nclm_real1329_melon_gap: non_identifiable\nзаписано: handoffs/w4/real_claims_1329.json, evidence/w4/real_claims.md\n"
+      },
+      {
+       "cmd": "python -m mc_blindspot.demo",
+       "rc": 0,
+       "seconds": 0.3,
+       "tail": "_committed_before_seed\nverified  sample_matches_committed_draw\nverified  fixed_n_no_interim_looks\nфайл проверки: evidence/w5/protocol_check_detector_supported.json\nclm_detector_fnr: supported_within_limits (frame_committed_before_seed=verified, sample_matches_committed_draw=verified, fixed_n_no_interim_looks=verified, reference_procedure_error_free=declared, prior_runs_counted_in_family=verified)\n"
+      },
+      {
+       "cmd": "python -m mc_report.deliver",
+       "rc": 0,
+       "seconds": 1.6,
+       "tail": "OK  файлов 43; отчётов 12, чисел 1135, без источника 0, несовпадений 0\n"
+      },
+      {
+       "cmd": "python -m mc_screen.run --input handoffs/w1/screen_input_1329.json --config mc_screen/declared.json -o handoffs/w9/signals_1329.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "пар 7: signal 1, no_signal 2, insufficient_data 4; сигнал — повод для исследования, не доказательство нарушения\n"
+      }
+     ],
+     "steps_failed": [],
+     "rewritten_files": 185,
+     "new_files": [],
+     "n_new_files": 0,
+     "differs_from_tag": [],
+     "missing": [],
+     "by_target": {
+      "fixtures": {
+       "files_in_tag": 105,
+       "rewritten_by_commands": 105,
+       "differs_from_tag": [],
+       "not_rewritten": 0
+      },
+      "W1": {
+       "files_in_tag": 4,
+       "rewritten_by_commands": 3,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W3": {
+       "files_in_tag": 12,
+       "rewritten_by_commands": 11,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W4": {
+       "files_in_tag": 3,
+       "rewritten_by_commands": 2,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W5": {
+       "files_in_tag": 3,
+       "rewritten_by_commands": 2,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W6": {
+       "files_in_tag": 3,
+       "rewritten_by_commands": 2,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W9": {
+       "files_in_tag": 1,
+       "rewritten_by_commands": 1,
+       "differs_from_tag": [],
+       "not_rewritten": 0
+      },
+      "evidence_w5": {
+       "files_in_tag": 17,
+       "rewritten_by_commands": 9,
+       "differs_from_tag": [],
+       "not_rewritten": 8
+      },
+      "evidence_w6": {
+       "files_in_tag": 82,
+       "rewritten_by_commands": 41,
+       "differs_from_tag": [],
+       "not_rewritten": 41
+      }
+     },
+     "rewritten_list_sha256": "7fe4d7e90a2d3869a8f28e345cd24a19431fd193a1c5241776d075781bb070b1"
+    },
+    "B": {
+     "steps": [
+      {
+       "cmd": "python -m mc_contracts.build_fixtures",
+       "rc": 0,
+       "seconds": 1.2,
+       "tail": "valid: 11, invalid: 68, streams: 24\n"
+      },
+      {
+       "cmd": "python -m mc_data.build_siat --dataset 1329",
+       "rc": 0,
+       "seconds": 5.2,
+       "tail": "handoffs/w1/screen_input_1329.json; байт 26919; sha256:f43364232570b6aedb129a671ee2cd264d0661f672e4fd0df2be820272481106\nscreen_input_report: evidence/w1/screen_input_1329_report.json; байт 3549; sha256:c06c9e871782b32a9728df89aa3eacd807979411510f1309da437d39f0596c41\nbuild_manifest: evidence/w1/build_siat_1329.json; байт 5232; sha256:68150572d4af3ac057c1c0817a2001b05a3f113c58e39331988dda29e507e69a\n",
+       "raw_snapshot": {
+        "placed": true,
+        "sha256_matches_manifest": true,
+        "manifest_sha256": "sha256:870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e",
+        "bytes": 68803
+       }
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.base.json handoffs/w3/base.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "non_identifiable data_unavailable\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.budget.json handoffs/w3/budget.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "insufficient_evidence budget_exhausted\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.contradiction.json handoffs/w3/contradiction.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "model_rejected model_rejected\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.joint.json handoffs/w3/joint.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "non_identifiable data_unavailable\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.joint_pair.json handoffs/w3/joint_pair.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "non_identifiable data_unavailable\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.noise.json handoffs/w3/noise.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "insufficient_evidence noise_limited\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.proxy.json handoffs/w3/proxy.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "insufficient_evidence proxy_limited\n"
+      },
+      {
+       "cmd": "python -m mc_core.run fixtures/streams/w3.in.unattainable.json handoffs/w3/unattainable.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "non_identifiable non_identifiable\n"
+      },
+      {
+       "cmd": "python -m mc_core.run evidence/w3/inputs/real_bread_flour1_202110_202210.json handoffs/w3/real_bread_flour1_202110_202210.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "insufficient_evidence proxy_limited\n"
+      },
+      {
+       "cmd": "python -m mc_core.run evidence/w3/inputs/real_bread_flour1_202210_202310.json handoffs/w3/real_bread_flour1_202210_202310.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "insufficient_evidence proxy_limited\n"
+      },
+      {
+       "cmd": "python -m mc_model.scenario --example <example_in.json>",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": ""
+      },
+      {
+       "cmd": "python -m mc_core.run <example_in.json> handoffs/w3/example_model.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "resolved_within_limits protocol_complete conduct_changed\n"
+      },
+      {
+       "cmd": "python -m mc_proof.run fixtures/streams/w4.in.json handoffs/w4/price_rise.json",
+       "rc": 0,
+       "seconds": 0.1,
+       "tail": "clm_price_rise: supported_within_limits\nзаписано: handoffs/w4/price_rise.json\n"
+      },
+      {
+       "cmd": "python -m mc_proof.real_claims handoffs/w1/siat_1329_observations.json --out handoffs/w4/real_claims_1329.json --table evidence/w4/real_claims.md",
+       "rc": 0,
+       "seconds": 0.6,
+       "tail": "d_within_limits\nclm_real1329_rice_yoy: refuted\nclm_real1329_potato_mom: refuted\nclm_real1329_tomato_base: refuted\nclm_real1329_flour_product: refuted\nclm_real1329_sugar_period: non_identifiable\nclm_real1329_bread_top_product: non_identifiable\nclm_real1329_bread_region: non_identifiable\nclm_real1329_melon_gap: non_identifiable\nзаписано: handoffs/w4/real_claims_1329.json, evidence/w4/real_claims.md\n"
+      },
+      {
+       "cmd": "python -m mc_blindspot.demo",
+       "rc": 0,
+       "seconds": 0.3,
+       "tail": "_committed_before_seed\nverified  sample_matches_committed_draw\nverified  fixed_n_no_interim_looks\nфайл проверки: evidence/w5/protocol_check_detector_supported.json\nclm_detector_fnr: supported_within_limits (frame_committed_before_seed=verified, sample_matches_committed_draw=verified, fixed_n_no_interim_looks=verified, reference_procedure_error_free=declared, prior_runs_counted_in_family=verified)\n"
+      },
+      {
+       "cmd": "python -m mc_report.deliver",
+       "rc": 0,
+       "seconds": 1.5,
+       "tail": "OK  файлов 43; отчётов 12, чисел 1135, без источника 0, несовпадений 0\n"
+      },
+      {
+       "cmd": "python -m mc_screen.run --input handoffs/w1/screen_input_1329.json --config mc_screen/declared.json -o handoffs/w9/signals_1329.json",
+       "rc": 0,
+       "seconds": 0.2,
+       "tail": "пар 7: signal 1, no_signal 2, insufficient_data 4; сигнал — повод для исследования, не доказательство нарушения\n"
+      }
+     ],
+     "steps_failed": [],
+     "rewritten_files": 185,
+     "new_files": [],
+     "n_new_files": 0,
+     "differs_from_tag": [],
+     "missing": [],
+     "by_target": {
+      "fixtures": {
+       "files_in_tag": 105,
+       "rewritten_by_commands": 105,
+       "differs_from_tag": [],
+       "not_rewritten": 0
+      },
+      "W1": {
+       "files_in_tag": 4,
+       "rewritten_by_commands": 3,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W3": {
+       "files_in_tag": 12,
+       "rewritten_by_commands": 11,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W4": {
+       "files_in_tag": 3,
+       "rewritten_by_commands": 2,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W5": {
+       "files_in_tag": 3,
+       "rewritten_by_commands": 2,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W6": {
+       "files_in_tag": 3,
+       "rewritten_by_commands": 2,
+       "differs_from_tag": [],
+       "not_rewritten": 1
+      },
+      "W9": {
+       "files_in_tag": 1,
+       "rewritten_by_commands": 1,
+       "differs_from_tag": [],
+       "not_rewritten": 0
+      },
+      "evidence_w5": {
+       "files_in_tag": 17,
+       "rewritten_by_commands": 9,
+       "differs_from_tag": [],
+       "not_rewritten": 8
+      },
+      "evidence_w6": {
+       "files_in_tag": 82,
+       "rewritten_by_commands": 41,
+       "differs_from_tag": [],
+       "not_rewritten": 41
+      }
+     },
+     "rewritten_list_sha256": "7fe4d7e90a2d3869a8f28e345cd24a19431fd193a1c5241776d075781bb070b1"
+    }
+   },
+   "A_vs_B_differs": [],
+   "n_A_vs_B_differs": 0,
+   "value": 0,
+   "pass": true
+  },
+  "traceable": {
+   "deliver_trace_report": {
+    "reports": 12,
+    "numbers": 1135,
+    "without_source": 0,
+    "value_mismatches": 0,
+    "not_ok": []
+   },
+   "trace_check_runs": {
+    "reports": 12,
+    "rc_nonzero": [],
+    "numbers": 1135,
+    "without_source": 0,
+    "value_mismatches": 0,
+    "missing_json": []
+   },
+   "value": 0,
+   "pass": true
+  },
+  "isolated": {
+   "freeze_tag": {
+    "files_scanned": 1995,
+    "bytes_scanned": 44472248,
+    "denylist_entries": 3,
+    "allowed_third_party": [
+     "jsonschema",
+     "pytest"
+    ],
+    "findings": []
+   },
+   "protocol_tag_1_0_0": {
+    "files_scanned": 2007,
+    "bytes_scanned": 44989956,
+    "denylist_entries": 3,
+    "allowed_third_party": [
+     "jsonschema",
+     "pytest"
+    ],
+    "findings": [
+     {
+      "file": "protocol/passfail.json",
+      "kind": "absolute_path",
+      "detail": "абсолютный путь, смещение 25680"
+     }
+    ]
+   },
+   "commit_27e539f_protocol_1_0_1": {
+    "files_scanned": 2010,
+    "bytes_scanned": 44994268,
+    "denylist_entries": 3,
+    "allowed_third_party": [
+     "jsonschema",
+     "pytest"
+    ],
+    "findings": []
+   },
+   "value": 0,
+   "pass": true
+  }
+ },
+ "code": {
+  "blindspot_final.py": "5e9ac88fb221ea158d0df2d303345df2eae74489a66d5ceef58e35957cd7be30",
+  "clibatch.py": "99c819d7b6ec9316cfb315b63c88f7c785ab493da1767cf9cb8308cef5e2e62c",
+  "failure_diff.py": "1f2f355774076c7303bf5b479bfbeabcb76893ae400b16de0b7097275e770e6e",
+  "final_prep_report.py": "f635e01aa9649fad63b5102a1cb33081e793cbded7220d6dc86f37a25ec3ac78",
+  "final_recalc.py": "8648386c2340114d777ff54aefc1689899261a076d8b8193eee8dab6c3c9e0cc",
+  "frozen_checks.py": "ef93cfdfcbca360fefbaf12690841bcddc71141d02fa4649beeee89ee11370e7",
+  "proof_final.py": "4c23e5f25f99d948726365f220d3229d8ef238da61b2e2ee2f8e8490f68dbeae",
+  "proof_own.py": "a20b21f1e2609cf2bdcfee80057ab33dd11ce26712e9cca8226f438a38ca0f4c",
+  "reveal_check.py": "5ac811366cb981b8be5dad4404894a35b35ae513fe016d7451e78dcc769d16b3",
+  "tagtree.py": "e350747dae2beea581ab443cfda5faece20f615aa309b6501b4880eb0051c2db",
+  "vbatch.py": "64e8dd6438c877630d05391a2255e0d78ea265e1e4aab59171177f5356fa526f"
+ },
+ "w7_criteria_values": {
+  "proof_engine_planted_defects": {
+   "value": 0.014867039231272057,
+   "pass": true
+  },
+  "blindspot_guarantee_exact": {
+   "value": 0.024786025794489526,
+   "pass": true
+  },
+  "blindspot_protocol_violation_detected": {
+   "value": 0,
+   "pass": true
+  },
+  "no_future_data": {
+   "value": 0,
+   "pass": true
+  },
+  "reproducible": {
+   "value": 0,
+   "pass": true
+  },
+  "traceable": {
+   "value": 0,
+   "pass": true
+  },
+  "isolated": {
+   "value": 0,
+   "pass": true
+  }
+ }
+}

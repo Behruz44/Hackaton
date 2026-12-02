@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mc_mvp.econ.notes/0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "compiled_at", "compiled_by", "status_ru", "status_uz", "disclaimer_ru",
+               "disclaimer_uz", "uz_review", "quote_rule_ru", "sources_file", "section_titles", "kind_labels",
+               "availability_labels", "blocks", "notes"],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "ruuz": {"type": "object", "additionalProperties": false, "required": ["ru", "uz"],
+             "properties": {"ru": {"$ref": "#/$defs/text"}, "uz": {"$ref": "#/$defs/text"}}},
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "sources", "ru", "uz"],
+      "properties": {
+        "kind": {"enum": ["fact", "reasoning", "gap", "project"]},
+        "sources": {"type": "array", "items": {"type": "string", "pattern": "^S[0-9]{2}$"}, "uniqueItems": true},
+        "refs": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "availability": {"enum": ["open", "on_request", "not_found_open"]},
+        "dataset": {"type": "object", "additionalProperties": false, "required": ["name_ru", "codes"],
+                    "properties": {"name_ru": {"$ref": "#/$defs/text"},
+                                   "codes": {"type": "array", "items": {"type": "string"}}}},
+        "ru": {"$ref": "#/$defs/text"},
+        "uz": {"$ref": "#/$defs/text"}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "fact"}}}, "then": {"properties": {"sources": {"minItems": 1}}}},
+        {"if": {"properties": {"kind": {"const": "project"}}}, "then": {"required": ["refs"]}}
+      ]
+    },
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "section": {"type": "object", "additionalProperties": false, "required": ["blocks", "claims"],
+                "properties": {"blocks": {"type": "array", "items": {"type": "string"}},
+                               "claims": {"$ref": "#/$defs/claims"}}}
+  },
+  "properties": {
+    "schema": {"const": "mc_mvp.econ.notes/0.1"},
+    "version": {"type": "string"},
+    "compiled_at": {"type": "string"},
+    "compiled_by": {"type": "string"},
+    "status_ru": {"$ref": "#/$defs/text"},
+    "status_uz": {"$ref": "#/$defs/text"},
+    "disclaimer_ru": {"$ref": "#/$defs/text"},
+    "disclaimer_uz": {"$ref": "#/$defs/text"},
+    "uz_review": {"const": "не вычитано носителем"},
+    "quote_rule_ru": {"$ref": "#/$defs/text"},
+    "sources_file": {"const": "mc_mvp/econ/sources.json"},
+    "section_titles": {"type": "object", "additionalProperties": false,
+                       "required": ["market", "transmission", "why_proxy", "direct_cost_data", "alt_explanations"],
+                       "properties": {"market": {"$ref": "#/$defs/ruuz"}, "transmission": {"$ref": "#/$defs/ruuz"},
+                                      "why_proxy": {"$ref": "#/$defs/ruuz"},
+                                      "direct_cost_data": {"$ref": "#/$defs/ruuz"},
+                                      "alt_explanations": {"$ref": "#/$defs/ruuz"}}},
+    "kind_labels": {"type": "object", "additionalProperties": false,
+                    "required": ["fact", "reasoning", "gap", "project"],
+                    "properties": {"fact": {"$ref": "#/$defs/ruuz"}, "reasoning": {"$ref": "#/$defs/ruuz"},
+                                   "gap": {"$ref": "#/$defs/ruuz"}, "project": {"$ref": "#/$defs/ruuz"}}},
+    "availability_labels": {"type": "object", "additionalProperties": false,
+                            "required": ["open", "on_request", "not_found_open"],
+                            "properties": {"open": {"$ref": "#/$defs/ruuz"}, "on_request": {"$ref": "#/$defs/ruuz"},
+                                           "not_found_open": {"$ref": "#/$defs/ruuz"}}},
+    "blocks": {"type": "object", "additionalProperties": {"$ref": "#/$defs/claims"}},
+    "notes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["product", "input", "product_uz", "input_uz", "sections"],
+        "properties": {
+          "product": {"$ref": "#/$defs/text"},
+          "input": {"$ref": "#/$defs/text"},
+          "product_uz": {"$ref": "#/$defs/text"},
+          "input_uz": {"$ref": "#/$defs/text"},
+          "sections": {"type": "object", "additionalProperties": false,
+                       "required": ["market", "transmission", "why_proxy", "direct_cost_data", "alt_explanations"],
+                       "properties": {"market": {"$ref": "#/$defs/section"},
+                                      "transmission": {"$ref": "#/$defs/section"},
+                                      "why_proxy": {"$ref": "#/$defs/section"},
+                                      "direct_cost_data": {"$ref": "#/$defs/section"},
+                                      "alt_explanations": {"$ref": "#/$defs/section"}}}
+        }
+      }
+    }
+  }
+}

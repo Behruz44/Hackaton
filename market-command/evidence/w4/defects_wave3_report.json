@@ -1,0 +1,372 @@
+{
+  "task": "W4, волна 3: набор «охват» — три ранее пропущенных варианта и новые варианты тех же классов",
+  "status": "подготовка; пороги protocol/passfail_draft.json не утверждены, независимое измерение выполняет W7",
+  "command": "python -m mc_proof.defects_wave3_run",
+  "engine": {
+    "name": "proof_engine",
+    "version": "0.2.0",
+    "rules": "mc_proof/axes.md",
+    "rules_frozen_before_new_variants": "evidence/w4/wave3_freeze.json"
+  },
+  "generator": {
+    "module": "mc_proof.defects_wave3",
+    "seed": 20261119,
+    "cases_per_variant": 200,
+    "data": "синтетика, synthetic=true",
+    "scope_source": "formal.scope строится из того, что сказано в тексте утверждения, а не из подложенных наблюдений"
+  },
+  "confidence_level": 0.95,
+  "bound": "односторонняя верхняя граница Клоппера–Пирсона, функция реестра clopper_pearson_upper, alpha = 0.05",
+  "records_file": "evidence/w4/defects_wave3_records.json",
+  "validator": {
+    "version": "0.3.0 (включая правило C1, код E_SCOPE)",
+    "inputs_checked": 1800,
+    "inputs_invalid": 0,
+    "outputs_checked": 1800,
+    "outputs_invalid": 0,
+    "engine_errors": 0,
+    "records_file_issues": []
+  },
+  "variants": {
+    "text_names_other_base": {
+      "class": "wrong_base_period",
+      "known_when_rules_were_written": true,
+      "planted": "наблюдения за смежные периоды; текст называет базой другой период",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_tob_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "17d0b6d75224cdd5401e41d97a6b214744d3c7067f06e6155a95d81691d07dee"
+    },
+    "all_obs_other_region": {
+      "class": "wrong_region",
+      "known_when_rules_were_written": true,
+      "planted": "оба наблюдения из другого региона; текст называет заявленный регион",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_aor_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "7a109c288ff3ac37eba1e8df0861fbec4964c5fa48155607b56e02f5194aafbd"
+    },
+    "adjacent_weeks_presented_as_months": {
+      "class": "cherry_picked_window",
+      "known_when_rules_were_written": true,
+      "planted": "две смежные недели на стыке месяцев выданы за изменение месяц к месяцу",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_awm_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "be39ae15f3d5feba77be61cec61234f0b0156ff797d6982d9b80bf36b44297ae"
+    },
+    "base_shifted_one_month": {
+      "class": "wrong_base_period",
+      "known_when_rules_were_written": false,
+      "planted": "текст: к тому же месяцу прошлого года; базовое наблюдение сдвинуто на один месяц",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_bsm_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "c095a057dbbc98c1559897f60fdec7d9ab230675726066a47b32b3e902739d71"
+    },
+    "part_obs_other_region": {
+      "class": "wrong_region",
+      "known_when_rules_were_written": false,
+      "planted": "по заявленному региону есть одно наблюдение из двух; второе и число — из другого региона",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_prr_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "dfe4bccbfcf1965fe79de6899870b5324590b135352653f88982816bbfc63b22"
+    },
+    "weeks_cover_month_partially": {
+      "class": "cherry_picked_window",
+      "known_when_rules_were_written": false,
+      "planted": "текущий месяц представлен двумя или тремя неделями; число посчитано по их среднему",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_wpm_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "d2a2f4a98a6fd4ec5bed7033ac4a7f69137d27e9508bfde06dbe0f423217e661"
+    },
+    "period_wider_than_claimed": {
+      "class": "cherry_picked_window",
+      "known_when_rules_were_written": false,
+      "planted": "одно из наблюдений покрывает два месяца вместо заявленного одного",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_pwc_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "3a17049528d251b215ef54c7b5e6debc635dc96c6917a541ea243fff4e22af59"
+    },
+    "product_near_name": {
+      "class": "wrong_product",
+      "known_when_rules_were_written": false,
+      "planted": "наблюдения относятся к товару с похожим названием (оба или одно из двух)",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_pnn_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "4e4fa4fc8012fbbfe3c7613aaa3125f37049af2de513ab90ad0c02cb71deff7b"
+    }
+  },
+  "classes": {
+    "wrong_base_period": {
+      "title": "чужой базовый период",
+      "variants": [
+        "text_names_other_base",
+        "base_shifted_one_month"
+      ],
+      "cases": 400,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 400
+      },
+      "axes_blocking_support": {
+        "coverage_match": 400,
+        "data_quality": 400,
+        "formula_correctness": 400,
+        "source_authenticity": 400,
+        "statistical_sufficiency": 400
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.007461355528799604,
+      "upper_bound_calculation_id": "calc_w4_wave3_class_wrong_base_period_upper",
+      "coverage_match_fail": 400,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "1a47d0666c56869573bf53740a147e062121463c4e040f1b5e599fba366e3f85"
+    },
+    "wrong_region": {
+      "title": "чужой регион",
+      "variants": [
+        "all_obs_other_region",
+        "part_obs_other_region"
+      ],
+      "cases": 400,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 400
+      },
+      "axes_blocking_support": {
+        "coverage_match": 400,
+        "data_quality": 400,
+        "formula_correctness": 400,
+        "source_authenticity": 400,
+        "statistical_sufficiency": 400
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.007461355528799604,
+      "upper_bound_calculation_id": "calc_w4_wave3_class_wrong_region_upper",
+      "coverage_match_fail": 400,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "b010f73d4f33389923ec64ad8798cc394442fd81c6940a06c07ecea83558601c"
+    },
+    "cherry_picked_window": {
+      "title": "выборочное окно",
+      "variants": [
+        "adjacent_weeks_presented_as_months",
+        "weeks_cover_month_partially",
+        "period_wider_than_claimed"
+      ],
+      "cases": 600,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 600
+      },
+      "axes_blocking_support": {
+        "coverage_match": 600,
+        "data_quality": 600,
+        "formula_correctness": 600,
+        "source_authenticity": 600,
+        "statistical_sufficiency": 600
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.004980443380361349,
+      "upper_bound_calculation_id": "calc_w4_wave3_class_cherry_picked_window_upper",
+      "coverage_match_fail": 600,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "c1fde2b75e0c20640fcc67f4423d08ec069415b1facf32cc7242b9a888cf3c40"
+    },
+    "wrong_product": {
+      "title": "чужой товар (не входит в семь классов tasks/W4.md; добавлен по заданию волны 3)",
+      "variants": [
+        "product_near_name"
+      ],
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_wave3_class_wrong_product_upper",
+      "coverage_match_fail": 200,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "4e4fa4fc8012fbbfe3c7613aaa3125f37049af2de513ab90ad0c02cb71deff7b"
+    }
+  },
+  "clean": {
+    "cases": 200,
+    "supported_within_limits": 200,
+    "statuses": {
+      "supported_within_limits": 200
+    },
+    "axes_blocking_support": {},
+    "false_refusals": 0,
+    "false_refusals_upper_bound_95": 0.014867039231272059,
+    "false_refusals_upper_bound_calculation_id": "calc_w4_wave3_clean_upper",
+    "cases_digest_sha256": "0e4180ac6013a8f1107be506bb4ed8094a06f45052d66f87aa165aa173af86aa",
+    "variants": {
+      "year_over_year": {
+        "cases": 50,
+        "supported_within_limits": 50,
+        "statuses": {
+          "supported_within_limits": 50
+        },
+        "axes_blocking_support": {}
+      },
+      "other_region_also_in_pool": {
+        "cases": 50,
+        "supported_within_limits": 50,
+        "statuses": {
+          "supported_within_limits": 50
+        },
+        "axes_blocking_support": {}
+      },
+      "near_name_product_also_in_pool": {
+        "cases": 50,
+        "supported_within_limits": 50,
+        "statuses": {
+          "supported_within_limits": 50
+        },
+        "axes_blocking_support": {}
+      },
+      "earlier_periods_also_in_pool": {
+        "cases": 50,
+        "supported_within_limits": 50,
+        "statuses": {
+          "supported_within_limits": 50
+        },
+        "axes_blocking_support": {}
+      }
+    }
+  },
+  "reading_guide": [
+    "missed_defects — число дефектных утверждений, получивших supported_within_limits",
+    "known_when_rules_were_written = false: варианта не было, когда правила охвата писались и фиксировались хешами; автор правил и вариантов один, поэтому проверка не слепая",
+    "coverage_match_fail — у скольких случаев ось охвата получила fail (несовпадение области и данных названо явно)",
+    "refuted и non_identifiable пропуском не считаются",
+    "false_refusals — верные утверждения, не получившие supported_within_limits; варианты подобраны так, что отличить их от дефектных можно только по области (год к году, лишние ряды в наборе)",
+    "данные синтетические: числа говорят о поведении правил на генераторе, не о реальном рынке"
+  ]
+}

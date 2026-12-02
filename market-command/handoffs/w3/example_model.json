@@ -1,0 +1,3379 @@
+{
+  "schema_version": "0.3.0",
+  "stream": "w3",
+  "direction": "out",
+  "note": "ядро mc_core 0.4.0: состояния гипотез, выполненные измерения, вердикт по вопросу q_conduct",
+  "case": {
+    "id": "case_example_conduct_only",
+    "title": "Синтетический сценарий example_conduct_only",
+    "questions": [
+      {
+        "id": "q_conduct",
+        "text": "Изменилось ли поведение продавцов между периодами?",
+        "answers": [
+          {
+            "label": "conduct_changed",
+            "text": "Поведение продавцов изменилось",
+            "hypothesis_ids": [
+              "hyp_conduct_up",
+              "hyp_conduct_up_demand_up",
+              "hyp_conduct_up_demand_down",
+              "hyp_conduct_down",
+              "hyp_conduct_down_demand_up",
+              "hyp_conduct_down_demand_down",
+              "hyp_cost_up_conduct_up",
+              "hyp_cost_up_conduct_up_demand_up",
+              "hyp_cost_up_conduct_up_demand_down",
+              "hyp_cost_up_conduct_down",
+              "hyp_cost_up_conduct_down_demand_up",
+              "hyp_cost_up_conduct_down_demand_down",
+              "hyp_cost_down_conduct_up",
+              "hyp_cost_down_conduct_up_demand_up",
+              "hyp_cost_down_conduct_up_demand_down",
+              "hyp_cost_down_conduct_down",
+              "hyp_cost_down_conduct_down_demand_up",
+              "hyp_cost_down_conduct_down_demand_down"
+            ]
+          },
+          {
+            "label": "conduct_unchanged",
+            "text": "Поведение продавцов не менялось",
+            "hypothesis_ids": [
+              "hyp_none",
+              "hyp_demand_up",
+              "hyp_demand_down",
+              "hyp_cost_up",
+              "hyp_cost_up_demand_up",
+              "hyp_cost_up_demand_down",
+              "hyp_cost_down",
+              "hyp_cost_down_demand_up",
+              "hyp_cost_down_demand_down"
+            ]
+          }
+        ]
+      }
+    ],
+    "market_object": {
+      "product": "товар X (синтетика)",
+      "regions": [
+        "region_a"
+      ],
+      "unit": "UZS/кг"
+    },
+    "period": {
+      "start": "2026-09-01",
+      "end": "2026-10-31"
+    },
+    "declared_families": [
+      {
+        "id": "fam_linear_conduct",
+        "name": "Линейный спрос с параметром поведения",
+        "description": "P = a - b*Q, постоянные предельные издержки, параметр поведения theta."
+      },
+      {
+        "id": "fam_ces",
+        "name": "Спрос с постоянной эластичностью",
+        "description": "Q = A*P**(-eps), постоянные предельные издержки, параметр поведения theta."
+      }
+    ],
+    "budget": {
+      "amount": 7.0,
+      "unit": "условных единиц"
+    },
+    "created_at": "2026-11-12T08:00:00Z",
+    "synthetic": true
+  },
+  "stop_condition": "protocol_complete",
+  "records": [
+    {
+      "type": "observation",
+      "id": "obs_retail_price_t0",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 41.66666666666667,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/example_conduct_only/obs_retail_price_t0",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:707e31c008ddd4908431c0ab3ca3fe1f0abe3916eaaebe75eb49de1d1ed702b0",
+        "locator": "scenario/example_conduct_only/obs_retail_price_t0"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:65c2c94cfcb00c98699b7e845a527af7bcd381b4b777d4d2022f4b6408d6de72"
+    },
+    {
+      "type": "observation",
+      "id": "obs_retail_price_t1",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 53.333333333333336,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/example_conduct_only/obs_retail_price_t1",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:4063cc4dd101e326cbb97fc2c010dc802a910d33411d1bcdb153711edcfc13c7",
+        "locator": "scenario/example_conduct_only/obs_retail_price_t1"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:a8d7a2ed326ee678fbd9680576596875afb1cc28cdb28c0072599309200931f7"
+    },
+    {
+      "type": "observation",
+      "id": "obs_sales_volume_t0",
+      "variable": "sales_volume",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 58.333333333333336,
+      "category": null,
+      "unit": "тонн",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/example_conduct_only/obs_sales_volume_t0",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:6b1030ced76b84e7d491cbe18319ccdacf3f917746b7cc19693887200c41e936",
+        "locator": "scenario/example_conduct_only/obs_sales_volume_t0"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:5db7707aeeb8a72c930cef691625b0ca4b64e9dc5758ea8bfaf7b56fb7ee1726"
+    },
+    {
+      "type": "observation",
+      "id": "obs_sales_volume_t1",
+      "variable": "sales_volume",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 46.666666666666664,
+      "category": null,
+      "unit": "тонн",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/example_conduct_only/obs_sales_volume_t1",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:3e162eb5d755b84ca14f56f2eef10aa45ec5249f7aecb4a45de363d6a431f9bf",
+        "locator": "scenario/example_conduct_only/obs_sales_volume_t1"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:97ceec8c9928c69593195e211ad4a856773c0c2655a25896c308bfae95a9d096"
+    },
+    {
+      "type": "observation",
+      "id": "obs_upstream_cost_t0",
+      "variable": "upstream_cost",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 30.0,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/example_conduct_only/obs_upstream_cost_t0",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:f621704e49826a71a9cda0916cfa598d028257d0d3e57d948b1b857f25e47d27",
+        "locator": "scenario/example_conduct_only/obs_upstream_cost_t0"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:b4b0d3719157c80e7d40315a7bc22d390a5e43df3012301d18d4d67d26988ed1"
+    },
+    {
+      "type": "observation",
+      "id": "obs_upstream_cost_t1",
+      "variable": "upstream_cost",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 30.0,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_generator",
+        "ref": "scenario/example_conduct_only/obs_upstream_cost_t1",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-12T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:23a351008a2cb21022f09c61b396551d0a66a969c1415c52864a0d42d8034ede",
+        "locator": "scenario/example_conduct_only/obs_upstream_cost_t1"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:dbd131ee1e1b94f4cc4d59442200055a729073ac3637847e2bbfe9a796e33295"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_retail_price_change",
+      "function": {
+        "name": "pct_change",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_retail_price_t1",
+        "obs_retail_price_t0"
+      ],
+      "params": {},
+      "as_of": "2026-11-12T09:00:00Z",
+      "output": {
+        "value": 27.999999999999996,
+        "unit": "процент"
+      },
+      "content_hash": "sha256:fda0bf64615882979f1a8be12d31f3bfda41db02be2c3ac9563a0e085f837e87"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_retail_price_outcome",
+      "function": {
+        "name": "outcome_set_sign",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "calc_retail_price_change"
+      ],
+      "params": {
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "as_of": "2026-11-12T09:01:00Z",
+      "output": {
+        "value": 4,
+        "unit": "маска исходов"
+      },
+      "content_hash": "sha256:05f512f7a98556a3f14d8889451e70f7270df2a0fcd74f710062b985b6c26c39"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_upstream_cost_change",
+      "function": {
+        "name": "pct_change",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_upstream_cost_t1",
+        "obs_upstream_cost_t0"
+      ],
+      "params": {},
+      "as_of": "2026-11-12T09:02:00Z",
+      "output": {
+        "value": 0.0,
+        "unit": "процент"
+      },
+      "content_hash": "sha256:2c3e79c84e4ffe04f7c303c086bcd9de49df0de661b9ba2b282f375380628f16"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_upstream_cost_outcome",
+      "function": {
+        "name": "outcome_set_sign",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "calc_upstream_cost_change"
+      ],
+      "params": {
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "as_of": "2026-11-12T09:03:00Z",
+      "output": {
+        "value": 2,
+        "unit": "маска исходов"
+      },
+      "content_hash": "sha256:c5becda3f253016bbc40b70ea645b0c3dafd3c60e64e3d688349f6931b0d96fb"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_sales_volume_change",
+      "function": {
+        "name": "pct_change",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_sales_volume_t1",
+        "obs_sales_volume_t0"
+      ],
+      "params": {},
+      "as_of": "2026-11-12T09:04:00Z",
+      "output": {
+        "value": -20.000000000000007,
+        "unit": "процент"
+      },
+      "content_hash": "sha256:08bef65a7bfe01b46cb80ae69a3cdabf74f7a624c407b313de7916075d18f051"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_sales_volume_outcome",
+      "function": {
+        "name": "outcome_set_sign",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "calc_sales_volume_change"
+      ],
+      "params": {
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "as_of": "2026-11-12T09:05:00Z",
+      "output": {
+        "value": 1,
+        "unit": "маска исходов"
+      },
+      "content_hash": "sha256:3a1c1f1fc25878300dad87082fa6bd0a39cd34813e07420a838e347efa509336"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_retail_price",
+      "items": [
+        "obs_retail_price_t0",
+        "obs_retail_price_t1",
+        "calc_retail_price_change",
+        "calc_retail_price_outcome"
+      ],
+      "coverage": {
+        "product": "товар X (синтетика)",
+        "regions": [
+          "region_a"
+        ],
+        "period": {
+          "start": "2026-09-01",
+          "end": "2026-10-31"
+        }
+      },
+      "provenance": {
+        "independence_group": "synthetic_generator",
+        "attestation": "none",
+        "attested_by": null
+      },
+      "content_hash": "sha256:35dc86b04cbffd090681713ea842f6c6aa24d08a70b053143bd693231d350a80"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_upstream_cost",
+      "items": [
+        "obs_upstream_cost_t0",
+        "obs_upstream_cost_t1",
+        "calc_upstream_cost_change",
+        "calc_upstream_cost_outcome"
+      ],
+      "coverage": {
+        "product": "товар X (синтетика)",
+        "regions": [
+          "region_a"
+        ],
+        "period": {
+          "start": "2026-09-01",
+          "end": "2026-10-31"
+        }
+      },
+      "provenance": {
+        "independence_group": "synthetic_generator",
+        "attestation": "none",
+        "attested_by": null
+      },
+      "content_hash": "sha256:13b4da009a39f39b0192e8ebf6440f73d52b618d2c701238af38f53acf3198e8"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_sales_volume",
+      "items": [
+        "obs_sales_volume_t0",
+        "obs_sales_volume_t1",
+        "calc_sales_volume_change",
+        "calc_sales_volume_outcome"
+      ],
+      "coverage": {
+        "product": "товар X (синтетика)",
+        "regions": [
+          "region_a"
+        ],
+        "period": {
+          "start": "2026-09-01",
+          "end": "2026-10-31"
+        }
+      },
+      "provenance": {
+        "independence_group": "synthetic_generator",
+        "attestation": "none",
+        "attested_by": null
+      },
+      "content_hash": "sha256:b741aa7e8af22ae4d600fad3450e2e3a7c9571049e9d93efde6f685b5a1334ee"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_conduct_down",
+      "label": "Рыночная власть ослабла",
+      "description": "Между периодами произошли шоки: conduct_down; остальные факторы не менялись.",
+      "mechanism": [
+        "conduct_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "flat",
+            "up",
+            "down"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_retail_price_t0",
+          "obs_retail_price_t1"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_retail_price ['up'] вне предсказанного множества ['down'] (calc_retail_price_outcome)"
+      },
+      "content_hash": "sha256:aaa3507a3316d01cb03af213cc5c4abb2530cb70db974169724303c96f9e2258"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_conduct_down_demand_down",
+      "label": "Рыночная власть ослабла, спрос снизился",
+      "description": "Между периодами произошли шоки: conduct_down, demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "conduct_down",
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "flat",
+            "down",
+            "down"
+          ],
+          [
+            "down",
+            "flat",
+            "flat",
+            "down"
+          ],
+          [
+            "down",
+            "flat",
+            "up",
+            "down"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_retail_price_t0",
+          "obs_retail_price_t1"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_retail_price ['up'] вне предсказанного множества ['down'] (calc_retail_price_outcome)"
+      },
+      "content_hash": "sha256:c144c46ebe7af1f1467866e92ccead8ab5400af4d03921ae652702f4c9e7f6d3"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_conduct_down_demand_up",
+      "label": "Рыночная власть ослабла, спрос вырос",
+      "description": "Между периодами произошли шоки: conduct_down, demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "conduct_down",
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "flat",
+            "up",
+            "down"
+          ],
+          [
+            "down",
+            "flat",
+            "up",
+            "flat"
+          ],
+          [
+            "flat",
+            "flat",
+            "up",
+            "down"
+          ],
+          [
+            "flat",
+            "flat",
+            "up",
+            "flat"
+          ],
+          [
+            "flat",
+            "flat",
+            "up",
+            "up"
+          ],
+          [
+            "up",
+            "flat",
+            "up",
+            "flat"
+          ],
+          [
+            "up",
+            "flat",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_sales_volume_t0",
+          "obs_sales_volume_t1"
+        ],
+        "implication_index": 2,
+        "reason": "исход измерения msr_sales_volume ['down'] вне предсказанного множества ['up'] (calc_sales_volume_outcome)"
+      },
+      "content_hash": "sha256:8fa2d7aaee9652cecba8968231ef815d6e7913efd66c4afd432466981449499e"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_conduct_up",
+      "label": "Рыночная власть усилилась",
+      "description": "Между периодами произошли шоки: conduct_up; остальные факторы не менялись.",
+      "mechanism": [
+        "conduct_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "up",
+            "flat",
+            "down",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "consistent",
+      "eliminated_by": null,
+      "content_hash": "sha256:5136190179f727877181c3665da3ebe82581b00addf845ff35917ae4bf9af022"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_conduct_up_demand_down",
+      "label": "Рыночная власть усилилась, спрос снизился",
+      "description": "Между периодами произошли шоки: conduct_up, demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "conduct_up",
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "flat",
+            "down",
+            "down"
+          ],
+          [
+            "down",
+            "flat",
+            "down",
+            "flat"
+          ],
+          [
+            "flat",
+            "flat",
+            "down",
+            "down"
+          ],
+          [
+            "flat",
+            "flat",
+            "down",
+            "flat"
+          ],
+          [
+            "flat",
+            "flat",
+            "down",
+            "up"
+          ],
+          [
+            "up",
+            "flat",
+            "down",
+            "flat"
+          ],
+          [
+            "up",
+            "flat",
+            "down",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "consistent",
+      "eliminated_by": null,
+      "content_hash": "sha256:3716526b9021693a54eb8c14ed7d9279db55849b57dba348449c52d46547b111"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_conduct_up_demand_up",
+      "label": "Рыночная власть усилилась, спрос вырос",
+      "description": "Между периодами произошли шоки: conduct_up, demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "conduct_up",
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "up",
+            "flat",
+            "down",
+            "up"
+          ],
+          [
+            "up",
+            "flat",
+            "flat",
+            "up"
+          ],
+          [
+            "up",
+            "flat",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "consistent",
+      "eliminated_by": null,
+      "content_hash": "sha256:8288fc0372617c325c1d1149f64b09e1d01ac6fefca075b1adc7f857b7296f9b"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down",
+      "label": "Издержки снизились",
+      "description": "Между периодами произошли шоки: cost_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "flat",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_retail_price_t0",
+          "obs_retail_price_t1"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_retail_price ['up'] вне предсказанного множества ['down'] (calc_retail_price_outcome)"
+      },
+      "content_hash": "sha256:6627fb8fdbaa9418639cd69314d0f13304c7ed9f966693b9ccca6f11357ade9b"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down_conduct_down",
+      "label": "Издержки снизились, рыночная власть ослабла",
+      "description": "Между периодами произошли шоки: cost_down, conduct_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down",
+        "conduct_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "up",
+            "down"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_retail_price_t0",
+          "obs_retail_price_t1"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_retail_price ['up'] вне предсказанного множества ['down'] (calc_retail_price_outcome)"
+      },
+      "content_hash": "sha256:09ddc9cbf94ab43ac68448d5241e34b88d55dc4ec1508f3b8a04f584c356de27"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down_conduct_down_demand_down",
+      "label": "Издержки снизились, рыночная власть ослабла, спрос снизился",
+      "description": "Между периодами произошли шоки: cost_down, conduct_down, demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down",
+        "conduct_down",
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          [
+            "down",
+            "down",
+            "down",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "down",
+            "up"
+          ],
+          [
+            "down",
+            "down",
+            "flat",
+            "down"
+          ],
+          [
+            "down",
+            "down",
+            "flat",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "down"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_retail_price_t0",
+          "obs_retail_price_t1"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_retail_price ['up'] вне предсказанного множества ['down'] (calc_retail_price_outcome)"
+      },
+      "content_hash": "sha256:6ff1cc08490273563499e8d5916955ca0157c6084de0856d935e8ef0b0fd82d0"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down_conduct_down_demand_up",
+      "label": "Издержки снизились, рыночная власть ослабла, спрос вырос",
+      "description": "Между периодами произошли шоки: cost_down, conduct_down, demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down",
+        "conduct_down",
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "up",
+            "down"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "up",
+            "down",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['down'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:d3a7782a0ddf62fd0279a751d11a73a40083bf0747ea10ad14edccafa83dc7b3"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down_conduct_up",
+      "label": "Издержки снизились, рыночная власть усилилась",
+      "description": "Между периодами произошли шоки: cost_down, conduct_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down",
+        "conduct_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "down",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "up",
+            "down",
+            "down",
+            "up"
+          ],
+          [
+            "up",
+            "down",
+            "flat",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['down'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:702e3af74fb0958a0134a8c8e63bb419d01b52fed06d38136800903857f62ca4"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down_conduct_up_demand_down",
+      "label": "Издержки снизились, рыночная власть усилилась, спрос снизился",
+      "description": "Между периодами произошли шоки: cost_down, conduct_up, demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down",
+        "conduct_up",
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          [
+            "down",
+            "down",
+            "down",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "down",
+            "up"
+          ],
+          [
+            "down",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "down",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "up",
+            "down",
+            "down",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['down'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:e20f0e5a26be7a4091ddfb150c514dc7570163c81d27a6b10a4cf297e310f6f3"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down_conduct_up_demand_up",
+      "label": "Издержки снизились, рыночная власть усилилась, спрос вырос",
+      "description": "Между периодами произошли шоки: cost_down, conduct_up, demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down",
+        "conduct_up",
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "up",
+            "down",
+            "down",
+            "up"
+          ],
+          [
+            "up",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "up",
+            "down",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['down'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:f487a4871c748ac9339d203dd852dc04e2ce229022a0657a71807524744f825c"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down_demand_down",
+      "label": "Издержки снизились, спрос снизился",
+      "description": "Между периодами произошли шоки: cost_down, demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down",
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "down",
+            "down"
+          ],
+          [
+            "down",
+            "down",
+            "down",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "down",
+            "up"
+          ],
+          [
+            "down",
+            "down",
+            "flat",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "flat",
+            "up"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_retail_price_t0",
+          "obs_retail_price_t1"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_retail_price ['up'] вне предсказанного множества ['down'] (calc_retail_price_outcome)"
+      },
+      "content_hash": "sha256:6e1b0c18ddef2f2424be2f32bd4f2f2c53adc775d4fe07413f452cd133e17fd5"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_down_demand_up",
+      "label": "Издержки снизились, спрос вырос",
+      "description": "Между периодами произошли шоки: cost_down, demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_down",
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "down",
+            "up",
+            "flat"
+          ],
+          [
+            "down",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "flat",
+            "down",
+            "up",
+            "up"
+          ],
+          [
+            "up",
+            "down",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['down'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:b1f7035182dde1c1846257deafb5a76732dd09c3e4081744fe2841804793ef99"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up",
+      "label": "Издержки выросли",
+      "description": "Между периодами произошли шоки: cost_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "flat"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:d644737dc04d591a694b85dc3602d0aa936c8d48a5990ba8dc40c218796dcb2c"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up_conduct_down",
+      "label": "Издержки выросли, рыночная власть ослабла",
+      "description": "Между периодами произошли шоки: cost_up, conduct_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up",
+        "conduct_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "down",
+            "up",
+            "up",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "up",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "down"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:7ad0f9bb334f5b7f85ce7e3dc01637b7661cd3e896b90149e50514462a4b7d1c"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up_conduct_down_demand_down",
+      "label": "Издержки выросли, рыночная власть ослабла, спрос снизился",
+      "description": "Между периодами произошли шоки: cost_up, conduct_down, demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up",
+        "conduct_down",
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "down",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "down",
+            "up",
+            "up",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:429339fac77253ddfc65485d03167dfb2232c87a62ddb32037c31555ca02d9cb"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up_conduct_down_demand_up",
+      "label": "Издержки выросли, рыночная власть ослабла, спрос вырос",
+      "description": "Между периодами произошли шоки: cost_up, conduct_down, demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up",
+        "conduct_down",
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "up",
+            "up",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "up",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:9ca53f35c610c44263891f42a429b53da0a8edbbfb41603a3f88c8931af31371"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up_conduct_up",
+      "label": "Издержки выросли, рыночная власть усилилась",
+      "description": "Между периодами произошли шоки: cost_up, conduct_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up",
+        "conduct_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:8bf89f6ff39af18eeb703675a6e8ddfda1bb71d7cb22c2c805f43b659a859ac3"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up_conduct_up_demand_down",
+      "label": "Издержки выросли, рыночная власть усилилась, спрос снизился",
+      "description": "Между периодами произошли шоки: cost_up, conduct_up, demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up",
+        "conduct_up",
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:bf7c84e6221b3771b7444cae392074d94e6db8a0d0a494ebe28763dd8403a870"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up_conduct_up_demand_up",
+      "label": "Издержки выросли, рыночная власть усилилась, спрос вырос",
+      "description": "Между периодами произошли шоки: cost_up, conduct_up, demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up",
+        "conduct_up",
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "up"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "up"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:8b25cfa13c8cd1c69b1b13f9651ffd4d13f03bdb1248b199abfe0293775bb571"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up_demand_down",
+      "label": "Издержки выросли, спрос снизился",
+      "description": "Между периодами произошли шоки: cost_up, demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up",
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "flat",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "flat"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:799e823f1495eb2c8255db6eb5fb5d184ddc1c9b639518af590ffe599b5f17d0"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_up_demand_up",
+      "label": "Издержки выросли, спрос вырос",
+      "description": "Между периодами произошли шоки: cost_up, demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "cost_up",
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "up",
+            "up",
+            "down",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "down",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "flat",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "down"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "flat"
+          ],
+          [
+            "up",
+            "up",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_upstream_cost_t0",
+          "obs_upstream_cost_t1"
+        ],
+        "implication_index": 1,
+        "reason": "исход измерения msr_upstream_cost ['flat'] вне предсказанного множества ['up'] (calc_upstream_cost_outcome)"
+      },
+      "content_hash": "sha256:f81e57f4518116d72877a9394d14c19b70808bd841292f3af9a36dc1cc5b2eb0"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_demand_down",
+      "label": "Спрос снизился",
+      "description": "Между периодами произошли шоки: demand_down; остальные факторы не менялись.",
+      "mechanism": [
+        "demand_down"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "down",
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "down",
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "down",
+            "flat",
+            "down",
+            "down"
+          ],
+          [
+            "flat",
+            "flat",
+            "down",
+            "down"
+          ],
+          [
+            "flat",
+            "flat",
+            "down",
+            "flat"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_retail_price_t0",
+          "obs_retail_price_t1"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_retail_price ['up'] вне предсказанного множества ['down', 'flat'] (calc_retail_price_outcome)"
+      },
+      "content_hash": "sha256:dafc9842403e4556d8a75e7483dea8c63e896140a73aa4fb2fe41ace387483e8"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_demand_up",
+      "label": "Спрос вырос",
+      "description": "Между периодами произошли шоки: demand_up; остальные факторы не менялись.",
+      "mechanism": [
+        "demand_up"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "flat",
+            "up"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "flat",
+            "flat",
+            "up",
+            "flat"
+          ],
+          [
+            "flat",
+            "flat",
+            "up",
+            "up"
+          ],
+          [
+            "up",
+            "flat",
+            "up",
+            "up"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_sales_volume_t0",
+          "obs_sales_volume_t1"
+        ],
+        "implication_index": 2,
+        "reason": "исход измерения msr_sales_volume ['down'] вне предсказанного множества ['up'] (calc_sales_volume_outcome)"
+      },
+      "content_hash": "sha256:1219ba7e6ca6c55d7a74d061914754fbed23d32cba5c4fd7756853ed07fc2d8c"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_none",
+      "label": "Изменений нет",
+      "description": "Между периодами не произошло ни одного объявленного шока.",
+      "mechanism": [
+        "none"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "retail_price",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "upstream_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        },
+        {
+          "variable": "margin_share",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "model_enumeration"
+        }
+      ],
+      "joint_implications": {
+        "variables": [
+          "retail_price",
+          "upstream_cost",
+          "sales_volume",
+          "margin_share"
+        ],
+        "allowed": [
+          [
+            "flat",
+            "flat",
+            "flat",
+            "flat"
+          ]
+        ],
+        "derived_by": "model_enumeration"
+      },
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_retail_price_t0",
+          "obs_retail_price_t1"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_retail_price ['up'] вне предсказанного множества ['flat'] (calc_retail_price_outcome)"
+      },
+      "content_hash": "sha256:c317cccea4b4dfaf15ed19be1dc8f7a3b64ca35572d90d3df253349802f08a12"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_margin_share",
+      "variable": "margin_share",
+      "description": "Изменение переменной margin_share между t0 и t1 (difference).",
+      "cost": {
+        "amount": 8,
+        "unit": "условных единиц",
+        "basis": "объявлено в сценарии"
+      },
+      "availability": "requires_request",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 0.005,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:0ca85832365407c3da9dfc846620dccfebcaf4ac3673e57da9e14fd1a8d9a1c8"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_retail_price",
+      "variable": "retail_price",
+      "description": "Изменение переменной retail_price между t0 и t1 (pct_change).",
+      "cost": {
+        "amount": 0,
+        "unit": "условных единиц",
+        "basis": "объявлено в сценарии"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "executed",
+      "selection_basis": {
+        "rule": "mc_core.select_v2 (этап различения: кандидаты — информативные измерения и измерения из достаточных наборов; наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости, согласованность по совместным исходам; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных)",
+        "reason": "этап различения: бесплатное измерение выполняется раньше платных; отвергнуты: msr_margin_share — доступность requires_request; msr_sales_volume — уступает по правилу; msr_upstream_cost — уступает по правилу",
+        "alternatives": [
+          "msr_margin_share",
+          "msr_sales_volume",
+          "msr_upstream_cost"
+        ]
+      },
+      "result_observation_ids": [
+        "obs_retail_price_t0",
+        "obs_retail_price_t1"
+      ],
+      "outcome": {
+        "calculation_id": "calc_retail_price_outcome",
+        "labels": [
+          "up"
+        ]
+      },
+      "content_hash": "sha256:c9228aa702036733ed1b5874d0ddc096cf3571d2954fb6f2f9651fd7243dbd1a"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_sales_volume",
+      "variable": "sales_volume",
+      "description": "Изменение переменной sales_volume между t0 и t1 (pct_change).",
+      "cost": {
+        "amount": 5,
+        "unit": "условных единиц",
+        "basis": "объявлено в сценарии"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "executed",
+      "selection_basis": {
+        "rule": "mc_core.select_v2 (этап различения: кандидаты — информативные измерения и измерения из достаточных наборов; наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости, согласованность по совместным исходам; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных)",
+        "reason": "этап различения: единственное открытое измерение в пределах остатка бюджета, которое информативно или входит в достаточный набор; отвергнуты: msr_margin_share — доступность requires_request",
+        "alternatives": [
+          "msr_margin_share"
+        ]
+      },
+      "result_observation_ids": [
+        "obs_sales_volume_t0",
+        "obs_sales_volume_t1"
+      ],
+      "outcome": {
+        "calculation_id": "calc_sales_volume_outcome",
+        "labels": [
+          "down"
+        ]
+      },
+      "content_hash": "sha256:d7b82ebe96933d6cf21d0deaf9f2ba5fde40f4f3faa38f943de4f89a938ffd69"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_upstream_cost",
+      "variable": "upstream_cost",
+      "description": "Изменение переменной upstream_cost между t0 и t1 (pct_change).",
+      "cost": {
+        "amount": 2,
+        "unit": "условных единиц",
+        "basis": "объявлено в сценарии"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "executed",
+      "selection_basis": {
+        "rule": "mc_core.select_v2 (этап различения: кандидаты — информативные измерения и измерения из достаточных наборов; наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости, согласованность по совместным исходам; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных)",
+        "reason": "этап различения: наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости; отвергнуты: msr_margin_share — доступность requires_request; msr_sales_volume — уступает по правилу",
+        "alternatives": [
+          "msr_margin_share",
+          "msr_sales_volume"
+        ]
+      },
+      "result_observation_ids": [
+        "obs_upstream_cost_t0",
+        "obs_upstream_cost_t1"
+      ],
+      "outcome": {
+        "calculation_id": "calc_upstream_cost_outcome",
+        "labels": [
+          "flat"
+        ]
+      },
+      "content_hash": "sha256:acd465b8a415d889f7580f10d330da4543f3f17ea01dd4d0581549b99a577470"
+    },
+    {
+      "type": "verdict",
+      "id": "vrd_conduct",
+      "subject": {
+        "type": "question",
+        "id": "q_conduct"
+      },
+      "status": "resolved_within_limits",
+      "answer": "conduct_changed",
+      "axes": {
+        "source_authenticity": {
+          "result": "not_applicable",
+          "note": "синтетические данные, внешнего источника нет"
+        },
+        "data_quality": {
+          "result": "pass",
+          "note": "для каждого выполненного измерения есть по одному числовому наблюдению на период в одних единицах, изменение вычислимо; иные свойства качества данных ядро не проверяет"
+        },
+        "formula_correctness": {
+          "result": "pass",
+          "note": "все величины получены функциями реестра расчётов 0.2.0 и пересчитываются валидатором"
+        },
+        "statistical_sufficiency": {
+          "result": "not_applicable",
+          "note": "выборочный вывод не используется; шум учтён множеством исходов (N1)"
+        },
+        "coverage_match": {
+          "result": "pass",
+          "note": "товар, регион и периоды, объявленные в записях наблюдений выполненных измерений (entity, observed_period), лежат в пределах предмета исследования; соответствует ли объявленное тому, что измерено на деле, ядро не проверяет"
+        },
+        "causal_interpretation": {
+          "result": "pass",
+          "note": "все неисключённые гипотезы вопроса дают один ответ; вывод действует при допущениях вердикта"
+        }
+      },
+      "error_control": {
+        "method": "set_consistency",
+        "alpha": null,
+        "prespecified": true,
+        "family_size": 1,
+        "stopping_rule": "остановка, когда все неисключённые гипотезы дают один ответ (R2); перед ответом выполняются открытые прямые измерения в пределах бюджета, исход которых способен противоречить всем оставшимся гипотезам (без ограничения числа); проверочные измерения не выполнялись",
+        "preconditions": []
+      },
+      "computed_by": {
+        "engine": "discrimination",
+        "version": "0.4.0"
+      },
+      "calculation_ids": [
+        "calc_retail_price_change",
+        "calc_retail_price_outcome",
+        "calc_upstream_cost_change",
+        "calc_upstream_cost_outcome",
+        "calc_sales_volume_change",
+        "calc_sales_volume_outcome"
+      ],
+      "evidence_ids": [
+        "ev_retail_price",
+        "ev_upstream_cost",
+        "ev_sales_volume"
+      ],
+      "assumptions": [
+        "истинный механизм принадлежит объединению объявленных семейств: fam_linear_conduct, fam_ces",
+        "набор гипотез ограничен объявленными: hyp_conduct_down, hyp_conduct_down_demand_down, hyp_conduct_down_demand_up, hyp_conduct_up, hyp_conduct_up_demand_down, hyp_conduct_up_demand_up, hyp_cost_down, hyp_cost_down_conduct_down, hyp_cost_down_conduct_down_demand_down, hyp_cost_down_conduct_down_demand_up, hyp_cost_down_conduct_up, hyp_cost_down_conduct_up_demand_down, hyp_cost_down_conduct_up_demand_up, hyp_cost_down_demand_down, hyp_cost_down_demand_up, hyp_cost_up, hyp_cost_up_conduct_down, hyp_cost_up_conduct_down_demand_down, hyp_cost_up_conduct_down_demand_up, hyp_cost_up_conduct_up, hyp_cost_up_conduct_up_demand_down, hyp_cost_up_conduct_up_demand_up, hyp_cost_up_demand_down, hyp_cost_up_demand_up, hyp_demand_down, hyp_demand_up, hyp_none",
+        "шум каждого измерения не превышает объявленной полуширины noise_halfwidth",
+        "совместные следствия гипотез выведены ядром перебором объявленных семейств (mc_core.joint) для объявленных порогов dead_zone",
+        "измерение msr_retail_price: Изменение переменной retail_price между t0 и t1 (pct_change).",
+        "измерение msr_upstream_cost: Изменение переменной upstream_cost между t0 и t1 (pct_change).",
+        "измерение msr_sales_volume: Изменение переменной sales_volume между t0 и t1 (pct_change)."
+      ],
+      "limits": [
+        "синтетические данные: вердикт относится к сценарию, а не к реальному рынку",
+        "противоречие обнаруживается только по выполненным измерениям: истина вне объявленных семейств, повторяющая следствия оставшихся гипотез, не обнаруживается"
+      ],
+      "what_would_suffice": null,
+      "blocking_reason": null,
+      "measurements_that_would_identify": [],
+      "data_basis": "synthetic",
+      "supersedes": null,
+      "issued_at": "2026-11-12T09:06:00Z",
+      "not_a_legal_finding": true,
+      "content_hash": "sha256:abb770104a0796d44ec8157226c46a707e4159ec991c07d422430a88f745f08c"
+    }
+  ]
+}

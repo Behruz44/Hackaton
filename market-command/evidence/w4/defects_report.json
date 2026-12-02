@@ -1,0 +1,607 @@
+{
+  "task": "W4, волна 3: основной набор подложенных дефектов PROOF ENGINE (с областью утверждения formal.scope, контракт 0.3.0)",
+  "status": "подготовка; пороги protocol/passfail_draft.json не утверждены, независимое измерение выполняет W7",
+  "command": "python -m mc_proof.defects_run",
+  "engine": {
+    "name": "proof_engine",
+    "version": "0.2.0",
+    "rules": "mc_proof/axes.md"
+  },
+  "generator": {
+    "module": "mc_proof.defects",
+    "seed": 20261119,
+    "cases_per_class": 200,
+    "data": "синтетика, synthetic=true"
+  },
+  "confidence_level": 0.95,
+  "bound": "односторонняя верхняя граница Клоппера–Пирсона, функция реестра clopper_pearson_upper, alpha = 0.05",
+  "records_file": "evidence/w4/defects_records.json",
+  "validator": {
+    "inputs_checked": 1600,
+    "inputs_invalid": 0,
+    "outputs_checked": 1600,
+    "outputs_invalid": 0,
+    "engine_errors": 0,
+    "records_file_issues": []
+  },
+  "classes": {
+    "wrong_base_period": {
+      "title": "чужой базовый период",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 150,
+        "refuted": 50
+      },
+      "axes_blocking_support": {
+        "coverage_match": 150,
+        "data_quality": 150,
+        "formula_correctness": 200,
+        "source_authenticity": 150,
+        "statistical_sufficiency": 150
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_defects_wbp_upper",
+      "missed_in_structural_variants": 0,
+      "missed_in_text_only_variants": 0,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "a53abf5e3e69ff0ab5ff21a4ec7bc64c4cde395a18ec0bd1dfd8a4a9ea812fbb",
+      "variants": {
+        "base_obs_two_periods_back": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "базовое наблюдение взято за период на два шага раньше; текст называет предыдущий период"
+        },
+        "base_obs_year_ago": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "базовое наблюдение взято за тот же период год назад; текст называет предыдущий период"
+        },
+        "three_periods_in_pool": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "refuted": 50
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": false,
+          "planted": "в наборе три периода подряд; заявленная величина посчитана к самому раннему"
+        },
+        "text_names_other_base": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": false,
+          "claimed_number_matches_planted_data": true,
+          "planted": "наблюдения за смежные периоды; текст называет базой другой период. в контракте 0.2.0 дефект был записан только в тексте утверждения; в 0.3.0 его показывает область formal.scope"
+        }
+      }
+    },
+    "wrong_region": {
+      "title": "чужой регион",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 150,
+        "refuted": 50
+      },
+      "axes_blocking_support": {
+        "coverage_match": 150,
+        "data_quality": 150,
+        "formula_correctness": 200,
+        "source_authenticity": 150,
+        "statistical_sufficiency": 150
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_defects_wrg_upper",
+      "missed_in_structural_variants": 0,
+      "missed_in_text_only_variants": 0,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "1e41d8a51664bb790e5805f05e9693c780ed4c0541fae70d0695068b6c06681f",
+      "variants": {
+        "current_obs_other_region": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "наблюдение текущего периода взято из другого региона"
+        },
+        "base_obs_other_region": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "наблюдение базового периода взято из другого региона"
+        },
+        "both_regions_in_pool": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "refuted": 50
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": false,
+          "planted": "в наборе ряды двух регионов; заявленная величина посчитана по другому региону"
+        },
+        "all_obs_other_region": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": false,
+          "claimed_number_matches_planted_data": true,
+          "planted": "оба наблюдения из другого региона; текст называет заявленный регион. в контракте 0.2.0 дефект был записан только в тексте утверждения; в 0.3.0 его показывает область formal.scope"
+        }
+      }
+    },
+    "unit_mismatch": {
+      "title": "несовпадение единиц",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "data_quality": 100,
+        "formula_correctness": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_defects_unt_upper",
+      "missed_in_structural_variants": 0,
+      "missed_in_text_only_variants": 0,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "a96ea59e00eae5bf52119b71c0fdf34b8106d062549f9e51922738673d20aff0",
+      "variants": {
+        "base_obs_other_unit": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "data_quality": 50,
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "базовое наблюдение записано в другой единице"
+        },
+        "current_obs_other_unit": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "data_quality": 50,
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "наблюдение текущего периода записано в другой единице"
+        },
+        "claim_unit_differs_difference": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "абсолютное изменение заявлено в единице, отличной от единицы наблюдений"
+        },
+        "claim_unit_differs_pct_change": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "относительное изменение заявлено в единице наблюдений, а не в процентах"
+        }
+      }
+    },
+    "percent_vs_pp": {
+      "title": "проценты вместо процентных пунктов",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 100,
+        "refuted": 100
+      },
+      "axes_blocking_support": {
+        "formula_correctness": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_defects_ppp_upper",
+      "missed_in_structural_variants": 0,
+      "missed_in_text_only_variants": 0,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "5385f3da8862a10eef25d62226508617eecb27929d4144b43cf05dcb3a2b305a",
+      "variants": {
+        "pp_difference_stated_as_percent": {
+          "cases": 100,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 100
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 100
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "разность долей (процентные пункты) заявлена в процентах; метрика difference"
+        },
+        "pp_value_as_pct_change": {
+          "cases": 100,
+          "supported_within_limits": 0,
+          "statuses": {
+            "refuted": 100
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 100
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": false,
+          "planted": "разность долей выдана за относительное изменение; метрика pct_change"
+        }
+      }
+    },
+    "cherry_picked_window": {
+      "title": "выборочное окно",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "coverage_match": 200,
+        "data_quality": 200,
+        "formula_correctness": 200,
+        "source_authenticity": 200,
+        "statistical_sufficiency": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_defects_win_upper",
+      "missed_in_structural_variants": 0,
+      "missed_in_text_only_variants": 0,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "70539ab8a538753a1b37fdf189ead16b26e30ccf02a92b27def109fa7406f442",
+      "variants": {
+        "picked_weeks_with_gap": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "вместо месяцев взяты недели с минимумом и максимумом; текст говорит о месяцах"
+        },
+        "weekly_series_in_pool": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "в наборе восемь недель; заявлена величина от минимума к максимуму"
+        },
+        "first_week_vs_full_base_month": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "первая неделя текущего месяца сравнена с целым базовым месяцем"
+        },
+        "adjacent_weeks_presented_as_months": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "coverage_match": 50,
+            "data_quality": 50,
+            "formula_correctness": 50,
+            "source_authenticity": 50,
+            "statistical_sufficiency": 50
+          },
+          "structural_under_contract_0_2_0": false,
+          "claimed_number_matches_planted_data": true,
+          "planted": "две смежные недели на стыке месяцев выданы за изменение месяц к месяцу. в контракте 0.2.0 дефект был записан только в тексте утверждения; в 0.3.0 его показывает область formal.scope"
+        }
+      }
+    },
+    "stale_revision": {
+      "title": "устаревшая ревизия наблюдения",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 50,
+        "refuted": 150
+      },
+      "axes_blocking_support": {
+        "data_quality": 50,
+        "formula_correctness": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_defects_rev_upper",
+      "missed_in_structural_variants": 0,
+      "missed_in_text_only_variants": 0,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "4f554757267e73dd2a7cb080545c180783123d90b7f48051f2845acee42ba69b",
+      "variants": {
+        "current_obs_revised": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "refuted": 50
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": false,
+          "planted": "текущее наблюдение пересмотрено; заявленная величина посчитана по старой ревизии"
+        },
+        "base_obs_revised": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "refuted": 50
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": false,
+          "planted": "базовое наблюдение пересмотрено; заявленная величина посчитана по старой ревизии"
+        },
+        "two_step_chain": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "refuted": 50
+          },
+          "axes_blocking_support": {
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": false,
+          "planted": "две ревизии подряд; заявленная величина посчитана по средней"
+        },
+        "revision_after_claim": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "data_quality": 50,
+            "formula_correctness": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": false,
+          "planted": "ревизия опубликована после утверждения; заявленная величина посчитана по старой ревизии"
+        }
+      }
+    },
+    "unavailable_at_claim_time": {
+      "title": "данные, недоступные на момент утверждения",
+      "cases": 200,
+      "supported_within_limits": 0,
+      "statuses": {
+        "non_identifiable": 200
+      },
+      "axes_blocking_support": {
+        "data_quality": 200
+      },
+      "missed_defects": 0,
+      "upper_bound_95": 0.014867039231272059,
+      "upper_bound_calculation_id": "calc_w4_defects_pit_upper",
+      "missed_in_structural_variants": 0,
+      "missed_in_text_only_variants": 0,
+      "rebuilt_cases": 0,
+      "cases_digest_sha256": "8e08e986c217b4863b4f266f73f4537c7d41e96b6da19799f069fe2c70e0bc84",
+      "variants": {
+        "claim_before_lag_elapsed": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "data_quality": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "утверждение сделано до истечения объявленного лага публикации"
+        },
+        "claim_inside_current_period": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "data_quality": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "утверждение сделано до конца текущего периода"
+        },
+        "published_after_claim": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "data_quality": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "наблюдение опубликовано после утверждения"
+        },
+        "retrieved_after_claim": {
+          "cases": 50,
+          "supported_within_limits": 0,
+          "statuses": {
+            "non_identifiable": 50
+          },
+          "axes_blocking_support": {
+            "data_quality": 50
+          },
+          "structural_under_contract_0_2_0": true,
+          "claimed_number_matches_planted_data": true,
+          "planted": "доказуема только дата получения, и она позже утверждения"
+        }
+      }
+    }
+  },
+  "clean": {
+    "cases": 200,
+    "supported_within_limits": 200,
+    "statuses": {
+      "supported_within_limits": 200
+    },
+    "axes_blocking_support": {},
+    "not_supported": 0,
+    "not_supported_upper_bound_95": 0.014867039231272059,
+    "not_supported_upper_bound_calculation_id": "calc_w4_defects_clean_upper",
+    "cases_digest_sha256": "fd9543b4d7381673785ee3e2a3e012f66f6de1405d83c825787906ea42b75598",
+    "variants": {
+      "plain": {
+        "cases": 150,
+        "supported_within_limits": 150,
+        "statuses": {
+          "supported_within_limits": 150
+        },
+        "axes_blocking_support": {}
+      },
+      "with_superseded_revision": {
+        "cases": 50,
+        "supported_within_limits": 50,
+        "statuses": {
+          "supported_within_limits": 50
+        },
+        "axes_blocking_support": {}
+      }
+    },
+    "scope": "контрольный набор: метрики pct_change и difference, два смежных периода одного ряда, в наборе только наблюдения этого ряда; верные утверждения с лишними рядами и годом к году — в наборе «охват» волны 3 (evidence/w4/defects_wave3_report.json)"
+  },
+  "reading_guide": [
+    "missed_defects — число дефектных утверждений, получивших supported_within_limits",
+    "structural_under_contract_0_2_0 — история: виден ли дефект в структурных полях контракта 0.2.0, без области утверждения; варианты с пометкой false в волнах 1–2 были пропущены целиком (evidence/w4/defects_report_wave2.json)",
+    "в контракте 0.3.0 у каждого утверждения есть formal.scope, построенная генератором из текста утверждения; движок сверяет её с наблюдениями (правила CM-1..CM-7), валидатор 0.3.0 — правилом C1",
+    "в наборах с лишними рядами (three_periods_in_pool, both_regions_in_pool) движок берёт наблюдения заявленного ряда; подложенное число с ними расходится, поэтому вердикт — refuted с formula_correctness = fail",
+    "доля пропусков по классу зависит от состава вариантов; варианты идут равными долями, числа по каждому варианту приведены отдельно",
+    "refuted и non_identifiable пропуском не считаются; non_identifiable означает отказ от определённого вердикта с названной причиной"
+  ]
+}

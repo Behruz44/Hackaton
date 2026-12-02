@@ -1,0 +1,261 @@
+{
+  "schema": "mc_mvp.econ.pairs/0.1",
+  "version": "0.1.0",
+  "declared_at": "2026-11-29T17:58:42+05:00",
+  "declared_note_ru": "Время первого коммита с этим файлом в ветке mvp/econ (39de0c4).",
+  "declared_by": "команда ECON, задача T-ECON-1",
+  "snapshot": "data/tidy/siat_1329_20261125.csv",
+  "variable": "retail_price_stores",
+  "region": "Республика Узбекистан",
+  "sources_file": "mc_mvp/econ/sources.json",
+  "uz_review": "не вычитано носителем",
+  "max_pairs": 10,
+  "rule_ru": "Пара включается, если ряд-вход по механизму производства — прямое сырьё товара или основной компонент корма для него, оба ряда есть в снимке, а механизм подтверждён открытым источником. Пары с уже представленным промежуточным звеном, совместные продукты и входы с лагом заведомо больше трёх месяцев не включаются (список rejected).",
+  "rule_uz": "Juftlik kiritiladi, agar ishlab chiqarish mexanizmi bo‘yicha kirish qatori tovarning bevosita xomashyosi yoki uning asosiy yem komponenti bo‘lsa, ikkala qator snimokda bo‘lsa va mexanizm ochiq manba bilan tasdiqlangan bo‘lsa. Oraliq bo‘g‘ini allaqachon mavjud juftliklar, birgalikdagi mahsulotlar va kechikishi uch oydan aniq uzun kirishlar kiritilmaydi (rejected ro‘yxati).",
+  "selection_note_ru": "Пары выбраны 29.11.2026 по механизму производства. Перед выбором были видны только названия рядов, единицы, число наблюдений, первый и последний месяц снимка; значения цен новых пар не просматривались. Но ряды «Комбикорм», «Пшеница», «Молоко свежее (1 литр)», «Мясо птицы», «Яйца (10 штук)», «Говядина» входят в 7 исходных пар, которые проект просматривал 25.11.2026 (mc_model/real_pairs.json, honest_note): для пар с этими рядами независимость выбора от данных лишь частичная. Результат скрининга по этим парам — применение метода, а не его проверка.",
+  "selection_note_uz": "Juftliklar 29.11.2026 da ishlab chiqarish mexanizmi bo‘yicha tanlangan. Tanlovdan oldin faqat qatorlar nomlari, birliklari, kuzatuvlar soni, snimokning birinchi va oxirgi oyi ko‘rilgan; yangi juftliklar narx qiymatlari ko‘rilmagan. Ammo «Kombikorm», «Bug‘doy», «Yangi sog‘ilgan sut», «Parranda go‘shti», «Tuxum», «Mol go‘shti» qatorlari loyiha 25.11.2026 da ko‘rgan 7 ta dastlabki juftlikka kiradi (mc_model/real_pairs.json, honest_note): bu qatorli juftliklar uchun tanlovning ma’lumotlardan mustaqilligi qisman. Bu juftliklar bo‘yicha skrining natijasi — usulni qo‘llash, uni tekshirish emas.",
+  "family_note_ru": "Если новые пары прогоняются в одном запуске с 7 исходными, семья для поправки Холма растёт до 17 и порог для каждой пары строже. Пары с общим рядом (например, четыре пары с товаром «Комбикорм» или три пары с входом «Кукуруза»/«Шрот») статистически зависимы. Состав семьи определяет команда SCREEN (mc_screen/SPEC.md, разд. 9 и 13.1).",
+  "family_note_uz": "Yangi juftliklar 7 ta dastlabki juftlik bilan bitta ishga tushirishda tekshirilsa, Xolm tuzatishi uchun oila 17 gacha kattalashadi va har bir juftlik uchun chegara qat’iylashadi. Umumiy qatorli juftliklar (masalan, «Kombikorm» tovarli to‘rtta juftlik yoki «Makkajo‘xori»/«Shrot» kirishli uchta juftlik) statistik jihatdan bog‘liq. Oila tarkibini SCREEN jamoasi belgilaydi (mc_screen/SPEC.md, 9 va 13.1-bo‘limlar).",
+  "naming_note_ru": "В наборе 1329 не уточнено, из чего «Шрот» и чья «Шелуха». На бирже Узбекистана торгуются шрот и шелуха семян хлопчатника (S22), IAMO называет также подсолнечные и сафлоровые шроты и жмыхи (S11). В механизмах ниже это допущение, его нужно сверить с методикой Нацкомстата.",
+  "naming_note_uz": "1329 to‘plamida «Shrot» nimadan va «Shulxa» qaysi o‘simlikdan ekani aniqlashtirilmagan. O‘zbekiston birjasida chigit shroti va shulxasi savdo qilinadi (S22), IAMO kungaboqar va maxsar shrotlari va kunjaralarini ham qayd etadi (S11). Quyidagi mexanizmlarda bu taxmin, uni Milliy statistika qo‘mitasi metodikasi bilan solishtirish kerak.",
+  "pairs": [
+    {
+      "id": "feed_corn",
+      "product": "Комбикорм",
+      "input": "Кукуруза",
+      "product_uz": "Kombikorm",
+      "input_uz": "Makkajo‘xori (jo‘hori)",
+      "kind": "feed_component",
+      "mechanism_ru": "Кукуруза — основной энергетический компонент комбикормов, особенно для птицы; постановление 2021 г. резервирует кукурузу для кормопроизводства.",
+      "mechanism_uz": "Makkajo‘xori — kombikormning, ayniqsa parranda uchun, asosiy energiya komponenti; 2021 yilgi qaror makkajo‘xorini yem ishlab chiqarish uchun zaxiralaydi.",
+      "caveats_ru": "Рецептура меняется: при дорогой кукурузе её заменяют ячменём, сорго или рисом (S20), поэтому неполный перенос возможен без участия продавцов. «Комбикорм» в магазине не уточняет вид корма (для птицы или скота).",
+      "caveats_uz": "Retsept o‘zgaradi: makkajo‘xori qimmat bo‘lsa, u arpa, jo‘xori yoki guruch bilan almashtiriladi (S20), shuning uchun to‘liq o‘tmaslik sotuvchilarsiz ham bo‘lishi mumkin. Do‘kondagi «Kombikorm» yem turini (parranda yoki chorva uchun) aniqlamaydi.",
+      "expected_lag_ru": "Короткий: недели–1–2 месяца (запасы зерна у кормозаводов). Оценка составителя.",
+      "expected_lag_uz": "Qisqa: haftalar–1–2 oy (yem zavodlaridagi don zaxiralari). Tuzuvchining bahosi.",
+      "sources": [
+        "S20",
+        "S13"
+      ]
+    },
+    {
+      "id": "feed_meal",
+      "product": "Комбикорм",
+      "input": "Шрот",
+      "product_uz": "Kombikorm",
+      "input_uz": "Shrot",
+      "kind": "feed_component",
+      "mechanism_ru": "Шрот — белковый компонент комбикормов; постановление 2021 г. резервирует соевый и подсолнечный шрот для кормопроизводства; хлопковый шрот — белковый корм для скота.",
+      "mechanism_uz": "Shrot — kombikormning oqsilli komponenti; 2021 yilgi qaror soya va kungaboqar shrotini yem ishlab chiqarish uchun zaxiralaydi; paxta shroti — chorva uchun oqsilli yem.",
+      "caveats_ru": "Состав ряда «Шрот» не уточнён (см. naming_note). Шрот — совместный продукт производства масла: его цена зависит и от рынка масла.",
+      "caveats_uz": "«Shrot» qatori tarkibi aniqlashtirilmagan (naming_note ga qarang). Shrot — yog‘ ishlab chiqarishning birgalikdagi mahsuloti: uning narxi yog‘ bozoriga ham bog‘liq.",
+      "expected_lag_ru": "Короткий: недели–1–2 месяца. Оценка составителя.",
+      "expected_lag_uz": "Qisqa: haftalar–1–2 oy. Tuzuvchining bahosi.",
+      "sources": [
+        "S13",
+        "S18"
+      ]
+    },
+    {
+      "id": "feed_barley",
+      "product": "Комбикорм",
+      "input": "Ячмень",
+      "product_uz": "Kombikorm",
+      "input_uz": "Arpa",
+      "kind": "feed_component",
+      "mechanism_ru": "Ячмень — энергетический концентрат для скота и заменитель кукурузы в рационах птицы.",
+      "mechanism_uz": "Arpa — chorva uchun energetik konsentrat va parranda ratsionida makkajo‘xori o‘rnini bosuvchi.",
+      "caveats_ru": "В высокоэнергетических кормах для птицы доля ячменя ограничена (S21); вклад в цену комбикорма зависит от рецептуры, которая в наборе не видна.",
+      "caveats_uz": "Parranda uchun yuqori energiyali yemlarda arpa ulushi cheklangan (S21); kombikorm narxiga hissasi to‘plamda ko‘rinmaydigan retseptga bog‘liq.",
+      "expected_lag_ru": "Короткий: недели–1–2 месяца. Оценка составителя.",
+      "expected_lag_uz": "Qisqa: haftalar–1–2 oy. Tuzuvchining bahosi.",
+      "sources": [
+        "S21",
+        "S20"
+      ]
+    },
+    {
+      "id": "feed_bran",
+      "product": "Комбикорм",
+      "input": "Отруби",
+      "product_uz": "Kombikorm",
+      "input_uz": "Kepak",
+      "kind": "feed_component",
+      "mechanism_ru": "Отруби — побочный продукт помола пшеницы и распространённый компонент комбикормов и концентратов для скота.",
+      "mechanism_uz": "Kepak — bug‘doy tortishning qo‘shimcha mahsuloti va chorva uchun kombikorm hamda konsentratlarning keng tarqalgan komponenti.",
+      "caveats_ru": "Цена отрубей зависит от объёма помола (совместный продукт с мукой), а не от их собственных издержек. В кормах для птицы отрубей мало (S19).",
+      "caveats_uz": "Kepak narxi o‘z xarajatiga emas, tortish hajmiga bog‘liq (un bilan birgalikdagi mahsulot). Parranda yemida kepak kam (S19).",
+      "expected_lag_ru": "Короткий: недели–1–2 месяца. Оценка составителя.",
+      "expected_lag_uz": "Qisqa: haftalar–1–2 oy. Tuzuvchining bahosi.",
+      "sources": [
+        "S19"
+      ]
+    },
+    {
+      "id": "poultry_corn",
+      "product": "Мясо птицы",
+      "input": "Кукуруза",
+      "product_uz": "Parranda go‘shti",
+      "input_uz": "Makkajo‘xori (jo‘hori)",
+      "kind": "feed_component",
+      "mechanism_ru": "Корм — самая важная по стоимости статья интенсивного птицеводства, а кукуруза — главный источник энергии в рационах бройлеров. Пара смотрит на сырьё корма напрямую, минуя розничный комбикорм.",
+      "mechanism_uz": "Yem — intensiv parrandachilikning qiymat bo‘yicha eng muhim moddasi, makkajo‘xori esa broyler ratsionida asosiy energiya manbai. Juftlik chakana kombikormni chetlab, yem xomashyosiga bevosita qaraydi.",
+      "caveats_ru": "Розничная кукуруза в магазине — не цена кукурузы для птицефабрики (опт, импорт). Субсидии и возврат НДС меняют выручку без изменения корма (S13, S12).",
+      "caveats_uz": "Do‘kondagi chakana makkajo‘xori — parrandachilik fabrikasi uchun makkajo‘xori narxi emas (ulgurji, import). Subsidiyalar va QQS qaytarilishi yem o‘zgarmasa ham tushumni o‘zgartiradi (S13, S12).",
+      "expected_lag_ru": "1–3 месяца (корм → кормозавод → цикл бройлера). Оценка составителя.",
+      "expected_lag_uz": "1–3 oy (yem → yem zavodi → broyler sikli). Tuzuvchining bahosi.",
+      "sources": [
+        "S15",
+        "S20"
+      ]
+    },
+    {
+      "id": "eggs_corn",
+      "product": "Яйца (10 штук)",
+      "input": "Кукуруза",
+      "product_uz": "Tuxum (10 dona)",
+      "input_uz": "Makkajo‘xori (jo‘hori)",
+      "kind": "feed_component",
+      "mechanism_ru": "Кукурузу дают несушкам в больших количествах как основной источник энергии; корм — главная статья издержек интенсивного птицеводства.",
+      "mechanism_uz": "Makkajo‘xori tuxum beruvchi tovuqlarga asosiy energiya manbai sifatida ko‘p beriladi; yem — intensiv parrandachilik xarajatlarining asosiy moddasi.",
+      "caveats_ru": "Больше половины яиц — из дехканских хозяйств (S10), где корм частично свой. Цена яиц сильно колеблется помесячно (S33), это снижает мощность теста.",
+      "caveats_uz": "Tuxumning yarmidan ko‘pi dehqon xo‘jaliklaridan (S10), u yerda yem qisman o‘ziniki. Tuxum narxi oyma-oy kuchli tebranadi (S33), bu test quvvatini pasaytiradi.",
+      "expected_lag_ru": "Короткий для издержек (недели), длиннее для предложения (месяцы, размер стада). Оценка составителя.",
+      "expected_lag_uz": "Xarajatlar uchun qisqa (haftalar), taklif uchun uzunroq (oylar, poda hajmi). Tuzuvchining bahosi.",
+      "sources": [
+        "S20",
+        "S15"
+      ]
+    },
+    {
+      "id": "beef_meal",
+      "product": "Говядина",
+      "input": "Шрот",
+      "product_uz": "Mol go‘shti",
+      "input_uz": "Shrot",
+      "kind": "feed_component",
+      "mechanism_ru": "Хлопковый шрот — белковая добавка для КРС на откорме (до около 15% рациона); волатильность цен шрота и жмыха названа среди причин роста издержек животноводства.",
+      "mechanism_uz": "Paxta shroti — boqiladigan qoramol uchun oqsilli qo‘shimcha (ratsionning taxminan 15 foizigacha); shrot va kunjara narxlarining beqarorligi chorvachilik xarajatlari o‘sishi sabablari orasida qayd etilgan.",
+      "caveats_ru": "Шрот — малая часть рациона КРС, основное — солома, сено, пастбище (S11). Лаг откорма длиннее трёх месяцев, ответ может менять знак (продажа скота при дорогом корме).",
+      "caveats_uz": "Shrot — qoramol ratsionining kichik qismi, asosiysi somon, pichan, yaylov (S11). Boqish kechikishi uch oydan uzun, javob ishorani o‘zgartirishi mumkin (yem qimmatlaganda mol sotilishi).",
+      "expected_lag_ru": "Длинный: месяцы; часть отклика выходит за K = 3. Оценка составителя.",
+      "expected_lag_uz": "Uzun: oylar; javobning bir qismi K = 3 dan tashqariga chiqadi. Tuzuvchining bahosi.",
+      "sources": [
+        "S18",
+        "S09"
+      ]
+    },
+    {
+      "id": "milk_meal",
+      "product": "Молоко свежее (1 литр)",
+      "input": "Шрот",
+      "product_uz": "Yangi sog‘ilgan sut (1 litr)",
+      "input_uz": "Shrot",
+      "kind": "feed_component",
+      "mechanism_ru": "Хлопковый шрот — хороший источник белка для дойных коров на соломе и грубых кормах, что и есть основной рацион в Узбекистане; продаётся через биржу.",
+      "mechanism_uz": "Paxta shroti — somon va dag‘al yemdagi sog‘in sigirlar uchun yaxshi oqsil manbai, bu esa O‘zbekistondagi asosiy ratsion; birja orqali sotiladi.",
+      "caveats_ru": "Большая часть молока — для себя (S11); розничное молоко в магазине — не цена хозяйства. Перенос может быть слабым и растянутым.",
+      "caveats_uz": "Sutning katta qismi o‘z ehtiyoji uchun (S11); do‘kondagi chakana sut — xo‘jalik narxi emas. O‘tish kuchsiz va cho‘zilgan bo‘lishi mumkin.",
+      "expected_lag_ru": "Недели–месяцы (надои), годы (поголовье). Оценка составителя.",
+      "expected_lag_uz": "Haftalar–oylar (sut sog‘imi), yillar (poda). Tuzuvchining bahosi.",
+      "sources": [
+        "S18",
+        "S11",
+        "S22"
+      ]
+    },
+    {
+      "id": "milk_husk",
+      "product": "Молоко свежее (1 литр)",
+      "input": "Шелуха",
+      "product_uz": "Yangi sog‘ilgan sut (1 litr)",
+      "input_uz": "Shulxa",
+      "kind": "feed_component",
+      "mechanism_ru": "Хлопковая шелуха — волокнистый корм, используемый в основном для жвачных (в опытах 5–50% рациона дойных коров); в 2010 г. шелуха и шрот составляли основную часть биржевого предложения кормов.",
+      "mechanism_uz": "Paxta shulxasi — asosan kavsh qaytaruvchilar uchun ishlatiladigan tolali yem (tajribalarda sog‘in sigir ratsionining 5–50 foizi); 2010 yilda shulxa va shrot birjadagi yem taklifining asosiy qismini tashkil etgan.",
+      "caveats_ru": "Чья шелуха в наборе — не уточнено (см. naming_note). Шелуха заменяет солому и сено, цены которых в наборе нет.",
+      "caveats_uz": "To‘plamdagi shulxa qaysi o‘simlikdan ekani aniqlashtirilmagan (naming_note ga qarang). Shulxa narxi to‘plamda bo‘lmagan somon va pichan o‘rnini bosadi.",
+      "expected_lag_ru": "Недели–месяцы. Оценка составителя.",
+      "expected_lag_uz": "Haftalar–oylar. Tuzuvchining bahosi.",
+      "sources": [
+        "S17",
+        "S23"
+      ]
+    },
+    {
+      "id": "butter_milk",
+      "product": "Масло сливочное",
+      "input": "Молоко свежее (1 литр)",
+      "product_uz": "Sariyog‘",
+      "input_uz": "Yangi sog‘ilgan sut (1 litr)",
+      "kind": "direct_raw_material",
+      "mechanism_ru": "Сливочное масло получают сбиванием молока или сливок: молоко — прямое сырьё масла.",
+      "mechanism_uz": "Sariyog‘ sut yoki qaymoqni ko‘pirtirib olinadi: sut — sariyog‘ning bevosita xomashyosi.",
+      "caveats_ru": "Доля импортного масла на полках не найдена; молочную продукцию заметно ввозят из России (S37), и цена импортного масла от местного молока не зависит. Масло хранится долго, а при производстве остаётся обезжиренное молоко (совместный продукт).",
+      "caveats_uz": "Javonlardagi import sariyog‘ ulushi topilmadi; sut mahsulotlari Rossiyadan sezilarli import qilinadi (S37), import sariyog‘ narxi mahalliy sutga bog‘liq emas. Sariyog‘ uzoq saqlanadi, ishlab chiqarishda yog‘sizlantirilgan sut qoladi (birgalikdagi mahsulot).",
+      "expected_lag_ru": "1–3 месяца и дольше из‑за хранения запасов. Оценка составителя.",
+      "expected_lag_uz": "1–3 oy va zaxiralar saqlanishi tufayli undan uzoqroq. Tuzuvchining bahosi.",
+      "sources": [
+        "S36"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "product": "Хлеб пшеничный из муки 1-го сорта",
+      "input": "Пшеница",
+      "reason_ru": "Двухступенчатая цепочка: промежуточное звено (мука 1 сорта) уже есть в снимке и в парах bread_flour1 и flour1_wheat.",
+      "reason_uz": "Ikki bosqichli zanjir: oraliq bo‘g‘in (1-navli un) snimokda va bread_flour1, flour1_wheat juftliklarida allaqachon bor.",
+      "sources": []
+    },
+    {
+      "product": "Отруби",
+      "input": "Пшеница",
+      "reason_ru": "Отруби — побочный продукт помола (S19): их цену задаёт спрос на корм и объём помола, а не перенос издержек.",
+      "reason_uz": "Kepak — tortishning qo‘shimcha mahsuloti (S19): uning narxini xarajat o‘tishi emas, yemga talab va tortish hajmi belgilaydi.",
+      "sources": [
+        "S19"
+      ]
+    },
+    {
+      "product": "Масло хлопковое (1 литр)",
+      "input": "Шрот / Шелуха",
+      "reason_ru": "Шрот и шелуха — совместные с маслом продукты переработки семян (S18), а не вход; сами семена хлопчатника в снимке отсутствуют.",
+      "reason_uz": "Shrot va shulxa — chigitni qayta ishlashda yog‘ bilan birgalikdagi mahsulotlar (S18), kirish emas; chigitning o‘zi snimokda yo‘q.",
+      "sources": [
+        "S18"
+      ]
+    },
+    {
+      "product": "Кишмиш",
+      "input": "Виноград",
+      "reason_ru": "Кишмиш делают из урожая раз в год и хранят: лаг больше трёх месяцев, а розничный виноград вне сезона — другой товар. Оценка составителя.",
+      "reason_uz": "Mayiz yiliga bir marta hosildan tayyorlanadi va saqlanadi: kechikish uch oydan uzun, mavsumdan tashqari chakana uzum esa boshqa tovar. Tuzuvchining bahosi.",
+      "sources": []
+    },
+    {
+      "product": "Крупа манная",
+      "input": "Пшеница",
+      "reason_ru": "Ряд короткий: 30 месяцев (январь 2022 – июнь 2024), меньше минимума 36 пригодных месяцев скрининга (mc_screen/SPEC.md, разд. 4).",
+      "reason_uz": "Qator qisqa: 30 oy (2022 yil yanvar – 2024 yil iyun), skriningning 36 yaroqli oylik minimumidan kam (mc_screen/SPEC.md, 4-bo‘lim).",
+      "sources": []
+    },
+    {
+      "product": "Говядина",
+      "input": "Ячмень / Кукуруза",
+      "reason_ru": "IAMO: зерно (кукуруза, пшеница, ячмень) как энергетический корм в дехканских хозяйствах на практике почти не используется (S11).",
+      "reason_uz": "IAMO: don (makkajo‘xori, bug‘doy, arpa) dehqon xo‘jaliklarida energetik yem sifatida amalda deyarli ishlatilmaydi (S11).",
+      "sources": [
+        "S11"
+      ]
+    },
+    {
+      "product": "Баранина",
+      "input": "Комбикорм",
+      "reason_ru": "Овцы и козы — в основном у дехканских хозяйств (S10) и на пастбище; доля покупного корма в издержках, по оценке составителя, мала.",
+      "reason_uz": "Qo‘y va echkilar asosan dehqon xo‘jaliklarida (S10) va yaylovda; xarid qilingan yemning xarajatlardagi ulushi tuzuvchining bahosiga ko‘ra kichik.",
+      "sources": [
+        "S10"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "all_match": true,
+  "command": "python -m mc_mvp.screening_live --regression evidence/mvp/screening/regression.json",
+  "family_definition": "Семья для поправки Холма — все пары одного входного документа (SPEC, раздел 9). F3 строит документ на выбранное окно из объявленной семьи пары: (1) 7 пар mc_model/real_pairs.json в объявленном порядке (объявлены до прогона W9, тот же состав, что у записанного прогона W9); (2) пары экономиста mc_mvp/econ/pairs.json — отдельная семья, объявленная до их скрининга, в порядке каталога; (3) пара другого происхождения (файл испытаний tidy_path, новый источник каталога) добавляется к семье (1) восьмой. Пары с недостатком данных на этом окне занимают место в семье. p-значение пары от состава семьи не зависит (SPEC 8.2), от семьи зависят p с поправкой и статус. Обзор run_all показывает обе семьи и справочно — поправку Холма по всем парам таблицы.",
+  "note": "Совпадение показывает, что F3 вызывает замороженную процедуру на том же входе; правильность метода оно не доказывает. Сигнал хлеб ← мука 1 сорта (p с поправкой 0,021) — повод для исследования, не доказательство нарушения.",
+  "pairs": [
+    {
+      "core_output_content_hash_identical": true,
+      "core_signal_identical": true,
+      "count_ge": {
+        "live": 2,
+        "recorded": 2
+      },
+      "family_size": 7,
+      "input": "Мука пшеничная первого сорта",
+      "input_id": "flour_first",
+      "live": {
+        "asymmetry": 1.441745693,
+        "cpt_down": -0.1674982079,
+        "cpt_up": 1.2742474851,
+        "n_input_down": 13,
+        "n_input_up": 24,
+        "n_months_used": 66,
+        "p_adjusted": 0.021,
+        "p_value": 0.003,
+        "status": "signal"
+      },
+      "live_pair_id": "bread_flour1",
+      "mvp_status": "signal",
+      "mvp_status_expected": "signal",
+      "output": "Хлеб пшеничный из муки 1-го сорта",
+      "output_id": "bread_first",
+      "pair_id": "bread_flour1",
+      "recorded": {
+        "asymmetry": 1.441745693,
+        "cpt_down": -0.1674982079,
+        "cpt_up": 1.2742474851,
+        "n_input_down": 13,
+        "n_input_up": 24,
+        "n_months_used": 66,
+        "p_adjusted": 0.021,
+        "p_value": 0.003,
+        "status": "signal"
+      },
+      "refusal_reasons": null
+    },
+    {
+      "core_output_content_hash_identical": true,
+      "core_signal_identical": true,
+      "count_ge": {
+        "live": 9,
+        "recorded": 9
+      },
+      "family_size": 7,
+      "input": "Пшеница",
+      "input_id": "wheat",
+      "live": {
+        "asymmetry": 2.0662410218,
+        "cpt_down": -0.4421093557,
+        "cpt_up": 1.624131666,
+        "n_input_down": 17,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "p_adjusted": 0.06,
+        "p_value": 0.01,
+        "status": "no_signal"
+      },
+      "live_pair_id": "flour1_wheat",
+      "mvp_status": "no_signal",
+      "mvp_status_expected": "no_signal",
+      "output": "Мука пшеничная первого сорта",
+      "output_id": "flour_first",
+      "pair_id": "flour1_wheat",
+      "recorded": {
+        "asymmetry": 2.0662410218,
+        "cpt_down": -0.4421093557,
+        "cpt_up": 1.624131666,
+        "n_input_down": 17,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "p_adjusted": 0.06,
+        "p_value": 0.01,
+        "status": "no_signal"
+      },
+      "refusal_reasons": null
+    },
+    {
+      "core_output_content_hash_identical": true,
+      "core_signal_identical": true,
+      "count_ge": {
+        "live": 72,
+        "recorded": 72
+      },
+      "family_size": 7,
+      "input": "Пшеница",
+      "input_id": "wheat",
+      "live": {
+        "asymmetry": 0.9885810588,
+        "cpt_down": -0.0865024336,
+        "cpt_up": 0.9020786252,
+        "n_input_down": 17,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "p_adjusted": 0.365,
+        "p_value": 0.073,
+        "status": "no_signal"
+      },
+      "live_pair_id": "flour_high_wheat",
+      "mvp_status": "no_signal",
+      "mvp_status_expected": "no_signal",
+      "output": "Мука пшеничная высшего сорта",
+      "output_id": "flour_high",
+      "pair_id": "flour_high_wheat",
+      "recorded": {
+        "asymmetry": 0.9885810588,
+        "cpt_down": -0.0865024336,
+        "cpt_up": 0.9020786252,
+        "n_input_down": 17,
+        "n_input_up": 27,
+        "n_months_used": 54,
+        "p_adjusted": 0.365,
+        "p_value": 0.073,
+        "status": "no_signal"
+      },
+      "refusal_reasons": null
+    },
+    {
+      "core_output_content_hash_identical": true,
+      "core_signal_identical": true,
+      "count_ge": {
+        "live": null,
+        "recorded": null
+      },
+      "family_size": 7,
+      "input": "Комбикорм",
+      "input_id": "compound_feed",
+      "live": {
+        "asymmetry": null,
+        "cpt_down": null,
+        "cpt_up": null,
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "p_adjusted": null,
+        "p_value": null,
+        "status": "insufficient_data"
+      },
+      "live_pair_id": "beef_feed",
+      "mvp_status": "refused",
+      "mvp_status_expected": "refused",
+      "output": "Говядина",
+      "output_id": "beef",
+      "pair_id": "beef_feed",
+      "recorded": {
+        "asymmetry": null,
+        "cpt_down": null,
+        "cpt_up": null,
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "p_adjusted": null,
+        "p_value": null,
+        "status": "insufficient_data"
+      },
+      "refusal_reasons": [
+        "too_few_input_down"
+      ]
+    },
+    {
+      "core_output_content_hash_identical": true,
+      "core_signal_identical": true,
+      "count_ge": {
+        "live": null,
+        "recorded": null
+      },
+      "family_size": 7,
+      "input": "Комбикорм",
+      "input_id": "compound_feed",
+      "live": {
+        "asymmetry": null,
+        "cpt_down": null,
+        "cpt_up": null,
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "p_adjusted": null,
+        "p_value": null,
+        "status": "insufficient_data"
+      },
+      "live_pair_id": "poultry_feed",
+      "mvp_status": "refused",
+      "mvp_status_expected": "refused",
+      "output": "Мясо птицы",
+      "output_id": "poultry",
+      "pair_id": "poultry_feed",
+      "recorded": {
+        "asymmetry": null,
+        "cpt_down": null,
+        "cpt_up": null,
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "p_adjusted": null,
+        "p_value": null,
+        "status": "insufficient_data"
+      },
+      "refusal_reasons": [
+        "too_few_input_down"
+      ]
+    },
+    {
+      "core_output_content_hash_identical": true,
+      "core_signal_identical": true,
+      "count_ge": {
+        "live": null,
+        "recorded": null
+      },
+      "family_size": 7,
+      "input": "Комбикорм",
+      "input_id": "compound_feed",
+      "live": {
+        "asymmetry": null,
+        "cpt_down": null,
+        "cpt_up": null,
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "p_adjusted": null,
+        "p_value": null,
+        "status": "insufficient_data"
+      },
+      "live_pair_id": "eggs_feed",
+      "mvp_status": "refused",
+      "mvp_status_expected": "refused",
+      "output": "Яйца (10 штук)",
+      "output_id": "eggs",
+      "pair_id": "eggs_feed",
+      "recorded": {
+        "asymmetry": null,
+        "cpt_down": null,
+        "cpt_up": null,
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "p_adjusted": null,
+        "p_value": null,
+        "status": "insufficient_data"
+      },
+      "refusal_reasons": [
+        "too_few_input_down"
+      ]
+    },
+    {
+      "core_output_content_hash_identical": true,
+      "core_signal_identical": true,
+      "count_ge": {
+        "live": null,
+        "recorded": null
+      },
+      "family_size": 7,
+      "input": "Комбикорм",
+      "input_id": "compound_feed",
+      "live": {
+        "asymmetry": null,
+        "cpt_down": null,
+        "cpt_up": null,
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "p_adjusted": null,
+        "p_value": null,
+        "status": "insufficient_data"
+      },
+      "live_pair_id": "milk_feed",
+      "mvp_status": "refused",
+      "mvp_status_expected": "refused",
+      "output": "Молоко свежее (1 литр)",
+      "output_id": "milk",
+      "pair_id": "milk_feed",
+      "recorded": {
+        "asymmetry": null,
+        "cpt_down": null,
+        "cpt_up": null,
+        "n_input_down": 11,
+        "n_input_up": 26,
+        "n_months_used": 54,
+        "p_adjusted": null,
+        "p_value": null,
+        "status": "insufficient_data"
+      },
+      "refusal_reasons": [
+        "too_few_input_down"
+      ]
+    }
+  ],
+  "pairs_matching": 7,
+  "pairs_total": 7,
+  "recorded": {
+    "content_hash": "sha256:b51748b8429c905e7e131218e05980e09e60754741c43f0761a4dfacb1138682",
+    "path": "handoffs/w9/signals_1329.json",
+    "procedure": {
+      "config_sha256": "sha256:3a157a6b2ddff579205e8e5a34e6d577b6d79b0e96d6f6616fb898b7e2749422",
+      "name": "pts_adl_asymmetry",
+      "version": "0.1.1"
+    },
+    "sha256": "4fcb31c6d29551a3e67a1c2314e6f71864bfa77929ffbbcf516a34d79f8770d9"
+  },
+  "series_ids_from": "mc_mvp.catalog.list_series() (значения — из снимка data/tidy/siat_1329_20261125.csv)",
+  "timing": {
+    "cold_max": 0.1924,
+    "cold_median": 0.1511,
+    "cold_seconds": [
+      0.1604,
+      0.1486,
+      0.1495,
+      0.1484,
+      0.148,
+      0.1501,
+      0.1497,
+      0.1518,
+      0.1474,
+      0.1586,
+      0.151,
+      0.1508,
+      0.1514,
+      0.1506,
+      0.1521,
+      0.1511,
+      0.1518,
+      0.1924,
+      0.1538,
+      0.1537,
+      0.1514
+    ],
+    "conditions": "машина общая с другими исполнителями (параллельные задачи): замер с фоновой нагрузкой; время — wall-clock одного вызова в процессе Python, без запуска интерпретатора",
+    "machine": {
+      "cpu_count": 2,
+      "machine": "x86_64",
+      "python": "3.13.18"
+    },
+    "warm_median": 0.0103,
+    "warm_seconds": [
+      0.0099,
+      0.0108,
+      0.0103,
+      0.0094,
+      0.0102,
+      0.0193,
+      0.0106
+    ],
+    "what": "секунды на один вызов run(); холодный — без кэша (снимок и расчёт заново), тёплый — повтор того же окна (расчёт ядра из кэша по sha256 входа)"
+  },
+  "what": "F3 регрессия: 7 объявленных пар на записанном окне W9 через mc_mvp.screening_live.run",
+  "window": [
+    "2021-01",
+    "2026-10"
+  ]
+}

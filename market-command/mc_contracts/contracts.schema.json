@@ -1,0 +1,533 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://market-command.invalid/contracts/0.3.0/contracts.schema.json",
+  "title": "MARKET COMMAND contracts v0",
+  "description": "Единый формат: observation, calculation, evidence, claim, hypothesis, measurement, verdict, journal_entry. Полный пакет (bundle) = case + records + journal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "case", "records", "journal"],
+  "properties": {
+    "schema_version": {"const": "0.3.0"},
+    "case": {"$ref": "#/$defs/case"},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/record_stub"}},
+    "journal": {"type": "array", "items": {"$ref": "#/$defs/journal_entry"}}
+  },
+  "$defs": {
+    "ts": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "ts_or_null": {"anyOf": [{"$ref": "#/$defs/ts"}, {"type": "null"}]},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "text": {"type": "string", "minLength": 1},
+    "text_or_null": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "period": {
+      "type": "object", "additionalProperties": false, "required": ["start", "end"],
+      "properties": {"start": {"$ref": "#/$defs/date"}, "end": {"$ref": "#/$defs/date"}}
+    },
+    "id_obs": {"type": "string", "pattern": "^obs_[a-z0-9_]{1,60}$"},
+    "id_calc": {"type": "string", "pattern": "^calc_[a-z0-9_]{1,60}$"},
+    "id_ev": {"type": "string", "pattern": "^ev_[a-z0-9_]{1,60}$"},
+    "id_clm": {"type": "string", "pattern": "^clm_[a-z0-9_]{1,60}$"},
+    "id_hyp": {"type": "string", "pattern": "^hyp_[a-z0-9_]{1,60}$"},
+    "id_msr": {"type": "string", "pattern": "^msr_[a-z0-9_]{1,60}$"},
+    "id_vrd": {"type": "string", "pattern": "^vrd_[a-z0-9_]{1,60}$"},
+    "id_jrn": {"type": "string", "pattern": "^jrn_[a-z0-9_]{1,60}$"},
+    "id_fam": {"type": "string", "pattern": "^fam_[a-z0-9_]{1,60}$"},
+    "id_q": {"type": "string", "pattern": "^q_[a-z0-9_]{1,60}$"},
+    "id_case": {"type": "string", "pattern": "^case_[a-z0-9_]{1,60}$"},
+    "id_input": {"type": "string", "pattern": "^(obs|calc)_[a-z0-9_]{1,60}$"},
+    "id_ref": {"type": "string", "pattern": "^(obs|calc|ev|clm|hyp|msr|vrd|q)_[a-z0-9_]{1,60}$"},
+
+    "record_stub": {
+      "type": "object", "required": ["type", "id"],
+      "properties": {
+        "type": {"enum": ["observation", "calculation", "evidence", "claim", "hypothesis", "measurement", "verdict"]},
+        "id": {"type": "string"}
+      }
+    },
+
+    "handoff": {
+      "description": "Передача между потоками: записи без журнала. Поток W3 прикладывает case и предлагаемое условие остановки; журнал пишет только W6.",
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "stream", "records"],
+      "properties": {
+        "schema_version": {"const": "0.3.0"},
+        "stream": {"type": "string", "pattern": "^w[0-9]$"},
+        "direction": {"enum": ["in", "out"]},
+        "note": {"type": "string"},
+        "case": {"$ref": "#/$defs/case"},
+        "stop_condition": {"enum": ["protocol_complete", "budget_exhausted", "noise_limited", "data_unavailable", "non_identifiable", "model_rejected", "proxy_limited", null]},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/record_stub"}}
+      }
+    },
+
+    "case": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "questions", "market_object", "period", "declared_families", "budget", "created_at", "synthetic"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id_case"},
+        "title": {"$ref": "#/$defs/text"},
+        "questions": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "text", "answers"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id_q"},
+              "text": {"$ref": "#/$defs/text"},
+              "answers": {
+                "description": "Разбиение объявленных гипотез по ответам на вопрос. Вопрос разрешён, когда все согласованные гипотезы лежат в одном классе.",
+                "type": "array", "minItems": 2,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["label", "text", "hypothesis_ids"],
+                  "properties": {
+                    "label": {"type": "string", "pattern": "^[a-z0-9_]{1,40}$"},
+                    "text": {"$ref": "#/$defs/text"},
+                    "hypothesis_ids": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id_hyp"}}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "market_object": {
+          "type": "object", "additionalProperties": false, "required": ["product", "regions", "unit"],
+          "properties": {
+            "product": {"$ref": "#/$defs/text"},
+            "regions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+            "unit": {"$ref": "#/$defs/text"}
+          }
+        },
+        "period": {"$ref": "#/$defs/period"},
+        "declared_families": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "name", "description"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id_fam"},
+              "name": {"$ref": "#/$defs/text"},
+              "description": {"$ref": "#/$defs/text"}
+            }
+          }
+        },
+        "budget": {
+          "description": "Бюджет измерений, объявленный до начала исследования; null — бюджет не ограничен.",
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false, "required": ["amount", "unit"],
+              "properties": {"amount": {"type": "number", "minimum": 0}, "unit": {"$ref": "#/$defs/text"}}
+            }
+          ]
+        },
+        "created_at": {"$ref": "#/$defs/ts"},
+        "synthetic": {"type": "boolean"}
+      }
+    },
+
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "variable", "entity", "value", "category", "unit", "observed_period", "source",
+                   "published_at", "retrieved_at", "available_at", "availability_basis", "declared_lag_days",
+                   "revision", "supersedes", "method", "raw_ref", "uncertainty", "epistemic_status", "synthetic",
+                   "content_hash"],
+      "properties": {
+        "type": {"const": "observation"},
+        "id": {"$ref": "#/$defs/id_obs"},
+        "variable": {"$ref": "#/$defs/text"},
+        "entity": {
+          "type": "object", "additionalProperties": false, "required": ["product", "region"],
+          "properties": {"product": {"$ref": "#/$defs/text"}, "region": {"$ref": "#/$defs/text"}}
+        },
+        "value": {"type": ["number", "null"]},
+        "category": {"type": ["string", "null"]},
+        "unit": {"$ref": "#/$defs/text"},
+        "observed_period": {"$ref": "#/$defs/period"},
+        "source": {
+          "type": "object", "additionalProperties": false, "required": ["name", "ref", "license"],
+          "properties": {
+            "name": {"$ref": "#/$defs/text"},
+            "ref": {"$ref": "#/$defs/text"},
+            "license": {"$ref": "#/$defs/text_or_null"}
+          }
+        },
+        "published_at": {"$ref": "#/$defs/ts_or_null"},
+        "retrieved_at": {"$ref": "#/$defs/ts"},
+        "available_at": {"$ref": "#/$defs/ts"},
+        "availability_basis": {"enum": ["published_at", "declared_lag", "retrieved_at"]},
+        "declared_lag_days": {"type": ["integer", "null"], "minimum": 0},
+        "revision": {"type": "integer", "minimum": 0},
+        "supersedes": {"anyOf": [{"$ref": "#/$defs/id_obs"}, {"type": "null"}]},
+        "method": {"enum": ["published_statistic", "administrative_record", "audit_sample", "request_response", "synthetic_generator", "manual_entry"]},
+        "raw_ref": {
+          "type": "object", "additionalProperties": false, "required": ["sha256", "locator"],
+          "properties": {"sha256": {"$ref": "#/$defs/hash"}, "locator": {"$ref": "#/$defs/text"}}
+        },
+        "uncertainty": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false, "required": ["kind", "low", "high"],
+              "properties": {"kind": {"enum": ["interval", "rounding", "noise_model"]}, "low": {"type": "number"}, "high": {"type": "number"}}
+            }
+          ]
+        },
+        "epistemic_status": {"enum": ["observed", "unverified"]},
+        "synthetic": {"type": "boolean"},
+        "content_hash": {"$ref": "#/$defs/hash"}
+      },
+      "oneOf": [
+        {"properties": {"value": {"type": "number"}, "category": {"type": "null"}}},
+        {"properties": {"value": {"type": "null"}, "category": {"type": "string", "minLength": 1}}}
+      ]
+    },
+
+    "calculation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "function", "inputs", "params", "as_of", "output", "content_hash"],
+      "properties": {
+        "type": {"const": "calculation"},
+        "id": {"$ref": "#/$defs/id_calc"},
+        "function": {
+          "type": "object", "additionalProperties": false, "required": ["name", "version"],
+          "properties": {"name": {"$ref": "#/$defs/text"}, "version": {"$ref": "#/$defs/text"}}
+        },
+        "inputs": {"type": "array", "items": {"$ref": "#/$defs/id_input"}},
+        "params": {"type": "object"},
+        "as_of": {"$ref": "#/$defs/ts"},
+        "output": {
+          "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+          "properties": {"value": {"type": "number"}, "unit": {"$ref": "#/$defs/text"}}
+        },
+        "content_hash": {"$ref": "#/$defs/hash"}
+      }
+    },
+
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "items", "coverage", "provenance", "content_hash"],
+      "properties": {
+        "type": {"const": "evidence"},
+        "id": {"$ref": "#/$defs/id_ev"},
+        "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id_input"}},
+        "coverage": {
+          "type": "object", "additionalProperties": false, "required": ["product", "regions", "period"],
+          "properties": {
+            "product": {"$ref": "#/$defs/text"},
+            "regions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+            "period": {"$ref": "#/$defs/period"}
+          }
+        },
+        "provenance": {
+          "type": "object", "additionalProperties": false, "required": ["independence_group", "attestation", "attested_by"],
+          "properties": {
+            "independence_group": {"$ref": "#/$defs/text"},
+            "attestation": {"enum": ["none", "self_declared", "third_party"]},
+            "attested_by": {"$ref": "#/$defs/text_or_null"}
+          }
+        },
+        "content_hash": {"$ref": "#/$defs/hash"}
+      }
+    },
+
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "text", "claim_type", "quantitative", "formal", "calculation_id", "evidence_ids",
+                   "hypothesis_ids", "epistemic_status", "stated_by", "stated_at", "readings", "content_hash"],
+      "properties": {
+        "type": {"const": "claim"},
+        "id": {"$ref": "#/$defs/id_clm"},
+        "text": {"$ref": "#/$defs/text"},
+        "claim_type": {"enum": ["descriptive_quantity", "threshold", "comparative", "detector_performance", "explanation_necessity"]},
+        "quantitative": {"type": "boolean"},
+        "formal": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["metric", "population", "unit", "operator", "value", "interval", "tolerance"],
+              "properties": {
+                "metric": {"$ref": "#/$defs/text"},
+                "population": {"$ref": "#/$defs/text"},
+                "unit": {"$ref": "#/$defs/text"},
+                "operator": {"enum": ["eq", "le", "ge", "in"]},
+                "value": {"type": ["number", "null"]},
+                "interval": {"anyOf": [{"type": "null"}, {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}]},
+                "tolerance": {"type": "number", "minimum": 0},
+                "scope": {
+                  "description": "Область утверждения: о какой переменной, товаре, регионах, периоде и базовом периоде оно сделано. Формализацию текста подтверждает человек. Без области поддерживающий вердикт по утверждению о величине, пороге или сравнении не выдаётся (правило C1).",
+                  "anyOf": [
+                    {"type": "null"},
+                    {
+                      "type": "object", "additionalProperties": false,
+                      "required": ["variable", "product", "regions", "period", "base_period"],
+                      "properties": {
+                        "variable": {"$ref": "#/$defs/text"},
+                        "product": {"description": "null — утверждение не об одном товаре (например, индекс по корзине).", "$ref": "#/$defs/text_or_null"},
+                        "regions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+                        "period": {"$ref": "#/$defs/period"},
+                        "base_period": {"anyOf": [{"$ref": "#/$defs/period"}, {"type": "null"}]}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "calculation_id": {"anyOf": [{"$ref": "#/$defs/id_calc"}, {"type": "null"}]},
+        "evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/id_ev"}},
+        "hypothesis_ids": {"type": "array", "items": {"$ref": "#/$defs/id_hyp"}},
+        "epistemic_status": {"enum": ["observed", "computed", "model_estimate", "assumption", "unverified"]},
+        "stated_by": {
+          "type": "object", "additionalProperties": false, "required": ["kind", "name"],
+          "properties": {"kind": {"enum": ["system", "analyst", "external"]}, "name": {"$ref": "#/$defs/text"}}
+        },
+        "stated_at": {"$ref": "#/$defs/ts"},
+        "readings": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "text"],
+            "properties": {"id": {"$ref": "#/$defs/text"}, "text": {"$ref": "#/$defs/text"}}
+          }
+        },
+        "content_hash": {"$ref": "#/$defs/hash"}
+      }
+    },
+
+    "hypothesis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "label", "description", "mechanism", "model_family_ids", "implications", "state",
+                   "eliminated_by", "content_hash"],
+      "properties": {
+        "type": {"const": "hypothesis"},
+        "id": {"$ref": "#/$defs/id_hyp"},
+        "label": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "mechanism": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+        "model_family_ids": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id_fam"}},
+        "implications": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["variable", "predicted", "derived_by"],
+            "properties": {
+              "variable": {"$ref": "#/$defs/text"},
+              "predicted": {"description": "Множество допустимых исходов; исход вне множества исключает гипотезу.", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+              "derived_by": {"enum": ["model_enumeration", "analytic", "expert_declared"]}
+            }
+          }
+        },
+        "joint_implications": {
+          "description": "Совместные исходы гипотезы: какие сочетания исходов переменных она допускает. Отсутствует или null — допускается любое сочетание исходов из implications (произведение множеств). Проекция allowed на каждую переменную обязана равняться predicted этой переменной.",
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false, "required": ["variables", "allowed", "derived_by"],
+              "properties": {
+                "variables": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+                "allowed": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/text"}}},
+                "derived_by": {"enum": ["model_enumeration", "analytic", "expert_declared"]}
+              }
+            }
+          ]
+        },
+        "state": {"enum": ["open", "consistent", "eliminated"]},
+        "eliminated_by": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false, "required": ["observation_ids", "implication_index", "reason"],
+              "properties": {
+                "observation_ids": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id_obs"}},
+                "implication_index": {"description": "Номер нарушенного следствия; null — гипотеза исключена совместными исходами, ни одно следствие по отдельной переменной не нарушено.", "type": ["integer", "null"], "minimum": 0},
+                "reason": {"$ref": "#/$defs/text"}
+              }
+            }
+          ]
+        },
+        "content_hash": {"$ref": "#/$defs/hash"}
+      }
+    },
+
+    "measurement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "variable", "description", "cost", "availability", "legal_note", "resolution",
+                   "discriminates", "status", "selection_basis", "result_observation_ids", "outcome", "content_hash"],
+      "properties": {
+        "type": {"const": "measurement"},
+        "id": {"$ref": "#/$defs/id_msr"},
+        "variable": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "cost": {
+          "type": "object", "additionalProperties": false, "required": ["amount", "unit", "basis"],
+          "properties": {"amount": {"type": "number", "minimum": 0}, "unit": {"$ref": "#/$defs/text"}, "basis": {"$ref": "#/$defs/text"}}
+        },
+        "availability": {"enum": ["available_public", "requires_request", "requires_audit", "unavailable"]},
+        "legal_note": {"$ref": "#/$defs/text_or_null"},
+        "indicator": {"description": "direct — измеряется сама переменная; proxy — показатель-заместитель: его исход записывается как сигнал, но гипотез не исключает (правило P1). Поле отсутствует — direct.", "enum": ["direct", "proxy"]},
+        "resolution": {
+          "type": "object", "additionalProperties": false, "required": ["type", "outcomes", "dead_zone", "noise_halfwidth"],
+          "properties": {
+            "type": {"enum": ["sign", "interval", "exact", "count"]},
+            "outcomes": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+            "dead_zone": {"description": "Порог перевода числа в исход; объявляется до получения данных.", "type": ["number", "null"], "minimum": 0},
+            "noise_halfwidth": {"description": "Полуширина интервала шума измерения; объявляется до получения данных.", "type": ["number", "null"], "minimum": 0}
+          }
+        },
+        "discriminates": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["pair", "separable"],
+            "properties": {
+              "pair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/id_hyp"}},
+              "separable": {"enum": ["yes", "no", "outcome_dependent"]}
+            }
+          }
+        },
+        "status": {"enum": ["candidate", "selected", "executed", "unavailable"]},
+        "selection_basis": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false, "required": ["rule", "reason", "alternatives"],
+              "properties": {
+                "rule": {"$ref": "#/$defs/text"},
+                "reason": {"$ref": "#/$defs/text"},
+                "alternatives": {"type": "array", "items": {"$ref": "#/$defs/id_msr"}}
+              }
+            }
+          ]
+        },
+        "result_observation_ids": {"type": "array", "items": {"$ref": "#/$defs/id_obs"}},
+        "outcome": {
+          "description": "Множество исходов выполненного измерения; при шуме может содержать больше одного исхода.",
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false, "required": ["calculation_id", "labels"],
+              "properties": {
+                "calculation_id": {"$ref": "#/$defs/id_calc"},
+                "labels": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+              }
+            }
+          ]
+        },
+        "content_hash": {"$ref": "#/$defs/hash"}
+      }
+    },
+
+    "axis": {
+      "type": "object", "additionalProperties": false, "required": ["result", "note"],
+      "properties": {"result": {"enum": ["pass", "fail", "not_assessed", "not_applicable"]}, "note": {"type": "string"}}
+    },
+
+    "verdict": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "subject", "status", "answer", "axes", "error_control", "computed_by",
+                   "calculation_ids", "evidence_ids", "assumptions", "limits", "what_would_suffice", "blocking_reason",
+                   "measurements_that_would_identify", "data_basis", "supersedes", "issued_at",
+                   "not_a_legal_finding", "content_hash"],
+      "properties": {
+        "type": {"const": "verdict"},
+        "id": {"$ref": "#/$defs/id_vrd"},
+        "subject": {
+          "type": "object", "additionalProperties": false, "required": ["type", "id"],
+          "properties": {"type": {"enum": ["claim", "question"]}, "id": {"type": "string", "pattern": "^(clm|q)_[a-z0-9_]{1,60}$"}}
+        },
+        "status": {
+          "enum": ["supported_within_limits", "refuted", "resolved_within_limits", "insufficient_evidence",
+                   "non_identifiable", "model_rejected", "depends_on_reading"]
+        },
+        "answer": {"$ref": "#/$defs/text_or_null"},
+        "axes": {
+          "type": "object", "additionalProperties": false,
+          "required": ["source_authenticity", "data_quality", "formula_correctness", "statistical_sufficiency",
+                       "coverage_match", "causal_interpretation"],
+          "properties": {
+            "source_authenticity": {"$ref": "#/$defs/axis"},
+            "data_quality": {"$ref": "#/$defs/axis"},
+            "formula_correctness": {"$ref": "#/$defs/axis"},
+            "statistical_sufficiency": {"$ref": "#/$defs/axis"},
+            "coverage_match": {"$ref": "#/$defs/axis"},
+            "causal_interpretation": {"$ref": "#/$defs/axis"}
+          }
+        },
+        "error_control": {
+          "type": "object", "additionalProperties": false,
+          "required": ["method", "alpha", "prespecified", "family_size", "stopping_rule", "preconditions"],
+          "properties": {
+            "method": {"enum": ["recomputation", "exact_binomial", "exact_hypergeometric", "confidence_sequence", "set_consistency", "none"]},
+            "alpha": {"type": ["number", "null"], "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+            "prespecified": {"type": "boolean"},
+            "family_size": {"type": "integer", "minimum": 1},
+            "stopping_rule": {"$ref": "#/$defs/text_or_null"},
+            "preconditions": {
+              "description": "Предпосылки, при которых действует заявленная гарантия. verified — проверено по протоколу; declared — заявлено без проверки; violated — нарушение обнаружено; not_checked — не проверялось.",
+              "type": "array",
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["name", "status", "evidence_ref"],
+                "properties": {
+                  "name": {"type": "string", "pattern": "^[a-z0-9_]{1,60}$"},
+                  "status": {"enum": ["verified", "declared", "violated", "not_checked"]},
+                  "evidence_ref": {"$ref": "#/$defs/text_or_null"}
+                }
+              }
+            }
+          }
+        },
+        "computed_by": {
+          "type": "object", "additionalProperties": false, "required": ["engine", "version"],
+          "properties": {"engine": {"enum": ["proof_engine", "blindspot", "discrimination", "manual"]}, "version": {"$ref": "#/$defs/text"}}
+        },
+        "calculation_ids": {"type": "array", "items": {"$ref": "#/$defs/id_calc"}},
+        "evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/id_ev"}},
+        "assumptions": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "limits": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "what_would_suffice": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["description", "measurement_ids", "required_n", "required_n_calculation_id"],
+              "properties": {
+                "description": {"$ref": "#/$defs/text"},
+                "measurement_ids": {"type": "array", "items": {"$ref": "#/$defs/id_msr"}},
+                "required_n": {"type": ["integer", "null"], "minimum": 1},
+                "required_n_calculation_id": {"anyOf": [{"$ref": "#/$defs/id_calc"}, {"type": "null"}]}
+              }
+            }
+          ]
+        },
+        "blocking_reason": {"$ref": "#/$defs/text_or_null"},
+        "measurements_that_would_identify": {"type": "array", "items": {"$ref": "#/$defs/id_msr"}},
+        "data_basis": {"enum": ["real", "synthetic", "mixed", "none"]},
+        "supersedes": {"anyOf": [{"$ref": "#/$defs/id_vrd"}, {"type": "null"}]},
+        "issued_at": {"$ref": "#/$defs/ts"},
+        "not_a_legal_finding": {"const": true},
+        "content_hash": {"$ref": "#/$defs/hash"}
+      }
+    },
+
+    "journal_entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "seq", "at", "actor", "action", "refs", "reason", "stop_condition", "prev_hash", "entry_hash"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id_jrn"},
+        "seq": {"type": "integer", "minimum": 1},
+        "at": {"$ref": "#/$defs/ts"},
+        "actor": {
+          "type": "object", "additionalProperties": false, "required": ["kind", "name"],
+          "properties": {"kind": {"enum": ["system", "analyst", "evaluator"]}, "name": {"$ref": "#/$defs/text"}}
+        },
+        "action": {
+          "enum": ["question_opened", "observation_added", "claim_stated", "hypothesis_added", "measurement_selected",
+                   "measurement_executed", "verdict_issued", "verdict_revised", "hypothesis_eliminated",
+                   "error_corrected", "stopped"]
+        },
+        "refs": {"type": "array", "items": {"$ref": "#/$defs/id_ref"}},
+        "reason": {"$ref": "#/$defs/text"},
+        "stop_condition": {"enum": ["protocol_complete", "budget_exhausted", "noise_limited", "data_unavailable", "non_identifiable", "model_rejected", "proxy_limited", null]},
+        "prev_hash": {"$ref": "#/$defs/hash"},
+        "entry_hash": {"$ref": "#/$defs/hash"}
+      }
+    }
+  }
+}

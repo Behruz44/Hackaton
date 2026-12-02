@@ -1,0 +1,186 @@
+{
+  "stream": "w7",
+  "task": "third_delivery: Q19/Q20 в mc_verify, сравнение с валидатором 0.2.4, смысловая проверка реальных выходов, пересчёт оценки W2",
+  "status_note": "подготовка (COMMON.md); не готовое конкурсное решение",
+  "checked": [
+    {
+      "what": "тесты",
+      "command": "python -m pytest -q mc_verify",
+      "result": "150 passed (чистая комната); модель общего репозитория: 146 passed, 3 skipped с причиной (после исправления F13)"
+    },
+    {
+      "what": "фикстуры 0.2.4",
+      "command": "python -m mc_verify.differential",
+      "files_compared": 75,
+      "divergences": 0
+    },
+    {
+      "what": "мутации",
+      "command": "python -m mc_verify.mutations",
+      "mutations": 1341,
+      "verdict_disagreements": 0,
+      "code_set_differences_with_same_verdict": 1,
+      "unexplained": 0
+    },
+    {
+      "what": "реальные выходы",
+      "command": "python -m mc_verify.real_check",
+      "files_checked": 8,
+      "codes_match": 8,
+      "not_rechecked": [
+        "handoffs_real/w5/detector_insufficient.json",
+        "handoffs_real/w5/detector_supported.json"
+      ],
+      "remarks_by_class": {
+        "Critical": 0,
+        "High": 1,
+        "Medium": 4,
+        "Low": 6
+      },
+      "sha256": {
+        "handoffs_real/w3/base.json": "73471a98d5c150d59ea993d37ff69630ec4598f2022774d5424b1fcb04ac36bf",
+        "handoffs_real/w3/budget.json": "bddcf2be9855444534cf5c9b7a438012ba42e5e7dc3dda40641d8c0ccdf3b01f",
+        "handoffs_real/w3/contradiction.json": "a5167b60bc506676a45d9b7c81100f038a87a7b5f9298545e8ee027ccbd1b70d",
+        "handoffs_real/w3/example_model.json": "fc0a19ab4b25951ae48c3ef9569dff100556084db4f068e38e5724d712dbbeb2",
+        "handoffs_real/w3/noise.json": "cc99f2902a526bbaab4f9727c9fd9ea70445c1f43b594be5f771298794051034",
+        "handoffs_real/w4/price_rise.json": "886d25ccc78ea830838c4fc8007b43f9dd4b1950edebed18926cdce6c46ab15b",
+        "handoffs_real/w5/detector_insufficient.json": "dffc57261622c549cb7cda0a65addaf2e5c0610ff5f289d8f0cb4f4f5840104b",
+        "handoffs_real/w5/detector_supported.json": "206576297f222b043b68752d0ba0ab1e7ab567a4ba27f5f5d38002c5232ba609",
+        "handoffs_real/w6/bundle.json": "f537fdc06497faa3511bdc763842831d0f334d761bd0a653bc5b95ae39d3278f",
+        "handoffs_real/w6/bundle_real.json": "998908bf66d8b1c6c30ceebc2fe998b795000ff2f8314c3ed446e7828174150c"
+      }
+    },
+    {
+      "what": "пересчёт оценки W2",
+      "command": "python -m mc_verify.eval_recalc",
+      "summary": {
+        "scenarios": 600,
+        "a_outputs_checked_mc_verify": 600,
+        "a_outputs_with_violations_mc_verify": 0,
+        "a_outputs_checked_blackbox": 600,
+        "a_outputs_with_violations_blackbox": 0,
+        "a_code_set_mismatches": 0,
+        "b_classes_matched": 600,
+        "b_classes_differ": 0,
+        "b_class_counts": {
+          "correct_alarm": 105,
+          "correct_determinate": 51,
+          "correct_refusal": 420,
+          "missed_alarm": 1,
+          "unnecessary_refusal": 23
+        },
+        "b_alarm_expected_flag_differs": 0,
+        "c_metric_values_compared_groups": 21,
+        "c_metric_differences": 0,
+        "d_oracle_full": {
+          "scenarios": 600,
+          "matched_all_fields": 599,
+          "differ": 1,
+          "by_field": {
+            "resolvable_ignoring_budget": 1
+          },
+          "classes_change_with_mc_verify_oracle": 0
+        },
+        "d_oracle_sample": {
+          "seed": 20261123,
+          "size": 40,
+          "matched": 40,
+          "differ": 0
+        },
+        "d_true_change_differences": 0,
+        "d_core_implications_vs_mc_verify_grid_differences": 0,
+        "e_none_substratum_determinate_conduct_changed": 0,
+        "e_none_substratum_determinate": 24
+      },
+      "inputs_sha256": {
+        "data": "eval_open",
+        "outputs": "eval_open/core_outputs",
+        "report": "eval_open/w2_dev_evaluation.json",
+        "sha256_dir_inputs": "f2d80785fed86c9a9fa7d210d9c20b25ef0a15e9be6a5e21e4d73585093c4733",
+        "sha256_dir_truth": "80811d9cda7027c70512631a93e0b6e361c1a76ca25c4a5ab2bb390b747b2a9f",
+        "sha256_dir_outputs": "65f6f2ddcc87ecfc8ee909d5c80d1f97c785ba7ecc5f7dad66a106025aba546c",
+        "hash_rule": "путь\\0sha256(файла)\\n по отсортированным относительным путям"
+      }
+    }
+  ],
+  "independence": {
+    "received_ready": [
+      "truth/*.json — истина и поля оракула, записанные генератором и оракулом W2 (используются: true_answer, stratum, substratum, noise_level, family, params_t0, shocks, planted_contradiction, oracle.resolvable для классов, как требует DESIGN.md)",
+      "model/declared.py и model/README.md — объявленная модель W0: формулы переписаны в mc_verify.eval_recalc из docstring, сверка с declared.py — тестом, если файл доступен",
+      "DESIGN.md — определения классов, слоёв и оракула",
+      "core_outputs/*.json — сырые выходы ядра (W3), полученные оценщиком; ядро W7 не запускала",
+      "inputs/*.json — входы сценариев от генератора W2"
+    ],
+    "recomputed_here": [
+      "проверка каждого выхода ядра mc_verify (и валидатором-чёрным ящиком, если не --no-blackbox)",
+      "класс исхода по таблице DESIGN.md по собственному коду (случаи case_mismatch / no_verdict / core_failure тоже)",
+      "доли и верхние границы Клоппера–Пирсона (mc_verify.calc) по всем группам отчёта",
+      "множества допустимых исходов восьми гипотез — своя сетка 6 точек по параметрам и шокам, оба семейства",
+      "истинные изменения без шума — из params_t0 и shocks по формулам модели; сверка с true_change истины",
+      "поля оракула (resolvable, answer_if_resolvable, alarm_detectable, consistent_all_public, single_answer_candidates, misleading, min_cost_to_resolve, resolvable_ignoring_budget, subsets_checked) — перебором подмножеств открытых измерений",
+      "следствия гипотез в каждом выходе ядра против собственной сетки"
+    ],
+    "not_checked": [
+      "генерация сценариев: распределение по слоям, параметры t0, шоки и шум взяты из истины, а не разыграны заново по зерну",
+      "внесённый шум и noise_applied: значения t1 во входах с шумом не пересчитывались из истины",
+      "правильность подмены противоречия (критерии 1–2 DESIGN.md): взята из истины как данность",
+      "достаточность сетки 6 точек: оракул по определению — сетка; исходы между узлами сетки не исследовались",
+      "поле resolving_subset_min_cost: в DESIGN.md не определено",
+      "базовая стратегия «самое дешёвое первым» и средние стоимости",
+      "строгий вариант отчёта (report_strict) отдельно: невалидных выходов нет, он совпадает с основным"
+    ]
+  },
+  "not_checked": [
+    "w5/ реальные выходы (ждут переделки W5)",
+    "кейсы с несколькими вопросами; confidence_sequence",
+    "scripts/ci.py и handoffs/w7/ — в чистой комнате их нет",
+    "правильность правил README и DESIGN.md: совпадение реализаций её не доказывает"
+  ],
+  "rules_not_implemented": [
+    "Подлинность источника, честность выборки аудита, верность экономических следствий (README: «Чего валидатор не проверяет»).",
+    "Совпадение raw_ref.sha256 с сырыми файлами: сырых файлов в чистой комнате нет.",
+    "Соответствие осей вердикта (data_quality, coverage_match и т. п.) фактическому содержимому данных: проверяется только запрет fail/not_assessed для определённых статусов и Q4 для refuted.",
+    "Вывод статуса для метода confidence_sequence: функции реестра для него нет; проверяются только предпосылки.",
+    "Соответствие формального утверждения о детекторе (fnr) значению calc_m_upper напрямую: проверяется через S1 (p-значения) и через tau = formal.value.",
+    "Время записи журнала относительно issued_at/stated_at/retrieved_at соответствующей записи.",
+    "Корректность supersedes/revision у наблюдений сверх ссылочной целостности.",
+    "Что измерение из what_would_suffice не нарушает предпосылок гарантии (например, расширение просмотренной выборки): в README нет; отмечается в semantic_check_real.json как замечание."
+  ],
+  "code_files_sha256": {
+    "mc_verify/__init__.py": "b832d02198e963667061e77a10f19fe258054641dfc01ab8e5833001971e658b",
+    "mc_verify/blackbox.py": "2af659d6c5dd5b3cbdd1543016f6cbafde4b3964564670aabcd9af42a23606cb",
+    "mc_verify/blindspot.py": "4f7df18bbf265ead6bdb1de34fe9c0accbdea4a1f07eb9f447d5b676361a4c38",
+    "mc_verify/blindspot_family.py": "0b0e2088a6e4cc7048716658047eb3526a0e34cfe2f261a46871f2629d5252f1",
+    "mc_verify/calc.py": "1ba0a1c3647d4b83483e488c77e6d3e1778641fd0adc85512bf07f9f2628c197",
+    "mc_verify/canon.py": "21660fb6714cfe3325a202cfe8739bae0fcece43688a481fa0a80fb6c302e8db",
+    "mc_verify/check.py": "65fac118075a021cbad8f094f3231847ccf6aa4441f6f85aa24813920cf9eb08",
+    "mc_verify/checker.py": "debe36912130748921dc951019f614de440c8d99d6def5dc664fa80f6e78d14d",
+    "mc_verify/delivery.py": "6f2de679c8d0ee56e36c7af148af59b671a35cef9d6d6f45040b48af43cbd8bf",
+    "mc_verify/differential.py": "18f4acd520e8879deb4ad627bd8a5d62b589680cd4840eaf79e01080c965e65a",
+    "mc_verify/eval_analysis.py": "7a1f17d12b7947dc29182f14f98364c973f8c50ff1005e14157b9ed27a9e8fd0",
+    "mc_verify/eval_recalc.py": "2a81e7b5a1531857543fe41764a98ffa6979010a1fc10f8f4125ac1aabb40493",
+    "mc_verify/mutation_analysis.py": "2e1a4fe65ca0296f07f5d434603a57732c7b75181873c07b042daf8fcdf7338e",
+    "mc_verify/mutations.py": "b6091cbd7056bc8a4c3fd0221ce4ffb6ac31565f6aabca01607ac186bfc95cc1",
+    "mc_verify/real_check.py": "279fa1156f395a8b119204b09038d20b8cb4a399634405417370a2b1c15a34ec",
+    "mc_verify/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_verify/tests/conftest.py": "cc7645652878b8dae62e6c8c071d2b523fa8b3898c25b2328ea0c26f8057a162",
+    "mc_verify/tests/test_blindspot_family.py": "09d41717395d970cb47c17ce878b06310ac1b5be640d180da2ffbb02ef84a0f1",
+    "mc_verify/tests/test_calc.py": "cd485c1bb8a4859afcf27c11a60fc0f866bc4f533afdceedb5654ad0bad70070",
+    "mc_verify/tests/test_cli_and_evidence.py": "76b994eea1b83150682b1e528805e6bd4e61b2bd4114fbe790219aed59bedd5b",
+    "mc_verify/tests/test_eval_recalc.py": "f448963ddfab587d8b98bf80b7504c40371a2368ba02f4a80a2c010cb4379eef",
+    "mc_verify/tests/test_fixtures.py": "9427da9da3330ef48efcf08ff8e170a19cba15ff0a8fc0082509dab9ec57cf41",
+    "mc_verify/tests/test_isolation.py": "aea85ac5ea5435d600345db2b1900d1ef4c4ebec93cd8863a169789043320720",
+    "mc_verify/tests/test_no_absolute_paths.py": "5fea67e804991610d65b1e4c50b8567c6bbfcfca706993eb77ef2e511df51c11",
+    "mc_verify/tests/test_rules.py": "63a2890c3d70bf6097138cca66e7d86a62ba2769c6f1652b00cd36f80cad6830"
+  },
+  "output_files_sha256": {
+    "evidence/w7/differential.json": "cd3ba085403009b59d98becdb28e56c8b0cbbe09d31e00dcfd0f0adcbdb84a3a",
+    "evidence/w7/mutation_differential.json": "fc35e8f7f1df35fd5e616960c1d94efd287db35df84ee543b0f9ed81ed1a1187",
+    "evidence/w7/semantic_check_real.json": "30365cad7d1d2c6d08401668f50733ae5239a97de9835adba0fca848a2cb1451",
+    "evidence/w7/eval_recalc.json": "53fba0affc9fa8464fa40cca8ca7e160a0f81cefc11b4c3096c6626cc073ebd4",
+    "evidence/w7/blindspot_recalc.json": "a93da2068e912fc615e09b5041b81b9f1cc6852e7c57eb4ca9c5dee509a0f351",
+    "evidence/w7/questions.md": "81c76f4fa226e3f7a98d913842ca20c0ce31819eed959a1d1ac3bf3dcee9698c",
+    "evidence/w7/self_review.md": "a5517f2cb6e3dbaf9cf8c7a0e035947c24ba9a04fef01576e6b7e49e5879665a",
+    "evidence/w7/deferred.md": "952b9bbb1c9ef22ae6f3a665327b99b3a923993df5f8ed278cbe6b191b6b441d"
+  }
+}

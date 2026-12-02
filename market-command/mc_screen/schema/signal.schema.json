@@ -1,0 +1,595 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mc_screen.signal/0.1",
+  "title": "Выход скрининга переноса издержек: сигнал для исследования, не доказательство нарушения",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "procedure",
+    "synthetic",
+    "source",
+    "input_sha256",
+    "family",
+    "not_a_legal_finding",
+    "signals",
+    "content_hash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "mc_screen.signal/0.1"
+    },
+    "procedure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "config_sha256"
+      ],
+      "properties": {
+        "name": {
+          "const": "pts_adl_asymmetry"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "config_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "name",
+        "ref",
+        "sha256",
+        "viewed_before_declaration"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "viewed_before_declaration": {
+          "type": "boolean"
+        }
+      }
+    },
+    "input_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alpha",
+        "method",
+        "size"
+      ],
+      "properties": {
+        "alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "method": {
+          "const": "holm"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "not_a_legal_finding": {
+      "const": true
+    },
+    "signals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/signal"
+      }
+    },
+    "content_hash": {
+      "$ref": "#/$defs/sha"
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pair_id",
+        "status",
+        "n_months_used",
+        "n_input_up",
+        "n_input_down",
+        "lag_k",
+        "cpt_up",
+        "cpt_down",
+        "asymmetry",
+        "p_value",
+        "p_adjusted",
+        "explanation",
+        "limits",
+        "needed_data",
+        "details"
+      ],
+      "properties": {
+        "pair_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "signal",
+            "no_signal",
+            "insufficient_data"
+          ]
+        },
+        "n_months_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_input_up": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_input_down": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lag_k": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpt_up": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cpt_down": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "asymmetry": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "p_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "p_adjusted": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "explanation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "by_lag",
+            "episodes",
+            "text"
+          ],
+          "properties": {
+            "by_lag": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "lag",
+                  "b_up",
+                  "b_down",
+                  "difference",
+                  "cumulative_up",
+                  "cumulative_down",
+                  "cumulative_asymmetry"
+                ],
+                "properties": {
+                  "lag": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "b_up": {
+                    "type": "number"
+                  },
+                  "b_down": {
+                    "type": "number"
+                  },
+                  "difference": {
+                    "type": "number"
+                  },
+                  "cumulative_up": {
+                    "type": "number"
+                  },
+                  "cumulative_down": {
+                    "type": "number"
+                  },
+                  "cumulative_asymmetry": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "episodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "month",
+                  "window_end",
+                  "input_change",
+                  "output_change_actual",
+                  "output_change_symmetric_window",
+                  "response_to_this_decline_symmetric",
+                  "shortfall"
+                ],
+                "properties": {
+                  "month": {
+                    "$ref": "#/$defs/month"
+                  },
+                  "window_end": {
+                    "$ref": "#/$defs/month"
+                  },
+                  "input_change": {
+                    "type": "number",
+                    "exclusiveMaximum": 0
+                  },
+                  "output_change_actual": {
+                    "type": "number"
+                  },
+                  "output_change_symmetric_window": {
+                    "type": "number"
+                  },
+                  "response_to_this_decline_symmetric": {
+                    "type": "number"
+                  },
+                  "shortfall": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            },
+            "text": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "const": "Цена входа — заместитель издержек: это цена сырья из того же набора данных, а не закупочная цена производителя товара; фактические издержки производителя неизвестны."
+              }
+            },
+            {
+              "contains": {
+                "const": "Цены номинальные: поправка на общую инфляцию не делалась, общий рост цен может выглядеть как неполный перенос снижения."
+              }
+            },
+            {
+              "contains": {
+                "const": "Используются усреднённые ряды (в наборе статистики — средние цены по стране): различия между регионами, продавцами и форматами торговли не видны."
+              }
+            },
+            {
+              "contains": {
+                "const": "Сигнал не доказывает нарушение и не является юридическим выводом; это повод для исследования."
+              }
+            },
+            {
+              "contains": {
+                "const": "У асимметрии переноса есть объяснения без нарушения: запасы, купленные по прежней цене; договорные цены поставки; издержки смены цен (издержки меню); изменение иных статей себестоимости (энергия, труд, аренда, логистика, налоги)."
+              }
+            },
+            {
+              "contains": {
+                "const": "p-значение опирается на допущения метода (линейная модель с лагами 0..K, стационарные остатки с короткой зависимостью); при нарушении допущений доля ложных сигналов меняется."
+              }
+            },
+            {
+              "contains": {
+                "const": "Оценки переноса снижения опираются на небольшое число месяцев снижения цены входа (их число — поле n_input_down): несколько эпизодов могут заметно изменить оценку."
+              }
+            },
+            {
+              "contains": {
+                "const": "Тест видит суммарный перенос за месяц изменения и K следующих, а не скорость: асимметрия скорости внутри K месяцев (снижение переносится позже, но в той же сумме) не обнаруживается; перенос позже K месяцев не учитывается."
+              }
+            },
+            {
+              "contains": {
+                "const": "Цена входа измеряет издержки с ошибкой: ошибка в регрессоре смещает оценки переноса (обычно к нулю) и может менять оценку асимметрии."
+              }
+            }
+          ]
+        },
+        "needed_data": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "details": {
+          "type": "object",
+          "required": [
+            "reasons",
+            "baselines"
+          ],
+          "properties": {
+            "reasons": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "too_few_rows",
+                  "too_few_input_up",
+                  "too_few_input_down",
+                  "collinear_design"
+                ]
+              }
+            },
+            "baselines": {
+              "type": "object",
+              "required": [
+                "b1",
+                "b2"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "b1": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "n_windows",
+                    "n_input_down_windows",
+                    "n_output_not_down",
+                    "share"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "signal",
+                        "no_signal",
+                        "insufficient_data"
+                      ]
+                    },
+                    "n_windows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "n_input_down_windows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "n_output_not_down": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "share": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                },
+                "b2": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "p_value",
+                    "p_adjusted"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "signal",
+                        "no_signal",
+                        "insufficient_data"
+                      ]
+                    },
+                    "p_value": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "p_adjusted": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "insufficient_data"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "cpt_up": {
+                "type": "null"
+              },
+              "cpt_down": {
+                "type": "null"
+              },
+              "asymmetry": {
+                "type": "null"
+              },
+              "p_value": {
+                "type": "null"
+              },
+              "p_adjusted": {
+                "type": "null"
+              },
+              "explanation": {
+                "properties": {
+                  "by_lag": {
+                    "maxItems": 0
+                  },
+                  "episodes": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "details": {
+                "properties": {
+                  "reasons": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "cpt_up": {
+                "type": "number"
+              },
+              "cpt_down": {
+                "type": "number"
+              },
+              "asymmetry": {
+                "type": "number"
+              },
+              "p_value": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "p_adjusted": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "explanation": {
+                "properties": {
+                  "by_lag": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "details": {
+                "properties": {
+                  "reasons": {
+                    "maxItems": 0
+                  }
+                },
+                "required": [
+                  "t_stat",
+                  "degrees_of_freedom",
+                  "bootstrap",
+                  "symmetric_model"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "signal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "required": [
+                  "episodes_found",
+                  "decline_months_evaluated"
+                ]
+              },
+              "limits": {
+                "contains": {
+                  "const": "На собственных испытаниях автора метода доля ложных сигналов в части симметричных миров выше объявленного уровня (до 46 из 500 при уровне 0,05; в семействе из 7 пар — до 47 из 500 запусков хотя бы с одним ложным сигналом); независимая оценка — у W2."
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "explanation": {
+                "properties": {
+                  "episodes": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "kind": "blindspot_protocol_check",
+  "format_version": "1",
+  "protocol_id": "detector_insufficient",
+  "synthetic": true,
+  "design": {
+    "n": 300,
+    "alpha": 0.05,
+    "family_size": 2
+  },
+  "counts": {
+    "N0": 9500,
+    "n": 300,
+    "k": 0
+  },
+  "frame": {
+    "frame_hash": "sha256:6df173fca3264f1b7fd62b27e3b01b805ca7c951005e30c457266bc9ebb306e1",
+    "committed_frame_hash": "sha256:6df173fca3264f1b7fd62b27e3b01b805ca7c951005e30c457266bc9ebb306e1",
+    "size": 9500
+  },
+  "log": {
+    "entries": 4,
+    "head_hash": "sha256:2e6e8f70459e2e24f2e577c897be8e5b1acd645d0413b732ce4f21d810c11827",
+    "events": [
+      "frame_committed",
+      "design_fixed",
+      "seed_received",
+      "results_viewed"
+    ]
+  },
+  "results": {
+    "results_hash": "sha256:355fb44f15db6cd69ce593279dd73d489bebfd623fb53085eebafcbde659cf33",
+    "checked": 300,
+    "reference_positive": 0
+  },
+  "draw": {
+    "rule": "возрастание HMAC-SHA256(зерно, идентификатор); выборка — первые записи",
+    "seed_sha256": "d4da92045ffb1bb43df257ccda9ec27f5ab0134add0005759768d8c25a9a67a8",
+    "expected_sample_hash": "sha256:619fa95a2e985ae6d197df196db9cce69d307e4a285fe7ce47d987ca1fc64a27"
+  },
+  "roles": {
+    "frame_committed_by": "frame_owner (синтетика)",
+    "design_fixed_by": "auditor (синтетика)",
+    "seed_provided_by": "seed_provider (синтетика)",
+    "results_viewed_by": "auditor (синтетика)"
+  },
+  "preconditions": [
+    {
+      "name": "frame_committed_before_seed",
+      "status": "verified",
+      "reasons": [],
+      "covers": "одна фиксация списка до зерна; предъявленный список совпадает с фиксацией; зерно выдано под этот хеш списка другой стороной"
+    },
+    {
+      "name": "sample_matches_committed_draw",
+      "status": "verified",
+      "reasons": [],
+      "covers": "одно зерно; проверенные записи равны первым записям жребия по зафиксированному списку и зерну, без повторов"
+    },
+    {
+      "name": "fixed_n_no_interim_looks",
+      "status": "verified",
+      "reasons": [],
+      "covers": "одна фиксация объёма и уровня до зерна и до результатов; один просмотр результатов на полном объёме; предъявленные результаты равны просмотренным"
+    }
+  ],
+  "not_covered": [
+    {
+      "name": "reference_procedure_error_free",
+      "status": "declared",
+      "note": "эталонная процедура протоколом не проверяется; предпосылка остаётся заявленной"
+    }
+  ],
+  "all_verified": true,
+  "checker": {
+    "module": "mc_blindspot.verify_protocol",
+    "version": "0.2.1"
+  },
+  "inputs": {
+    "frame": {
+      "path": "evidence/w5/protocol/detector_insufficient/frame.json",
+      "file_sha256": "1df93079115688e1fae4fb1f08d010d7ac2cf1c8862be82659b256d9e776e069"
+    },
+    "log": {
+      "path": "evidence/w5/protocol/detector_insufficient/protocol_log.json",
+      "file_sha256": "84aced89f9cb3b0e433a42e0d1ddd59a9772aba6f22e70c0519ab233669041c4"
+    },
+    "results": {
+      "path": "evidence/w5/protocol/detector_insufficient/audit_results.json",
+      "file_sha256": "28f32d1d4a9054b7efc4efbc4b2a29e7e25eeb20b6fe4257c28204ee341b5c71"
+    }
+  },
+  "content_hash": "sha256:f3e6ace1e9c03ce1f940244acd0b1c65a8782a5cd0876adb7cabff1c7557fd51"
+}

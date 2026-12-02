@@ -1,0 +1,353 @@
+{
+  "schema_version": "0.3.0",
+  "stream": "w3",
+  "direction": "in",
+  "note": "реальный случай bread_flour1_202110_202210; соответствие пар real_pairs.json версии 0.2.0; издержки — показатель-заместитель; объявлено после первого просмотра данных",
+  "case": {
+    "id": "case_real_bread_flour1_202110_202210",
+    "title": "Хлеб пшеничный из муки 1-го сорта: 2022-10 к 2021-10, средние цены в магазинах, Республика Узбекистан (данные Статкомитета)",
+    "questions": [
+      {
+        "id": "q_conduct",
+        "text": "Изменилось ли поведение продавцов между периодами?",
+        "answers": [
+          {
+            "label": "conduct_changed",
+            "text": "Поведение продавцов изменилось",
+            "hypothesis_ids": [
+              "hyp_conduct_up",
+              "hyp_conduct_up_demand_up",
+              "hyp_conduct_up_demand_down",
+              "hyp_conduct_down",
+              "hyp_conduct_down_demand_up",
+              "hyp_conduct_down_demand_down",
+              "hyp_cost_up_conduct_up",
+              "hyp_cost_up_conduct_up_demand_up",
+              "hyp_cost_up_conduct_up_demand_down",
+              "hyp_cost_up_conduct_down",
+              "hyp_cost_up_conduct_down_demand_up",
+              "hyp_cost_up_conduct_down_demand_down",
+              "hyp_cost_down_conduct_up",
+              "hyp_cost_down_conduct_up_demand_up",
+              "hyp_cost_down_conduct_up_demand_down",
+              "hyp_cost_down_conduct_down",
+              "hyp_cost_down_conduct_down_demand_up",
+              "hyp_cost_down_conduct_down_demand_down"
+            ]
+          },
+          {
+            "label": "conduct_unchanged",
+            "text": "Поведение продавцов не менялось",
+            "hypothesis_ids": [
+              "hyp_none",
+              "hyp_demand_up",
+              "hyp_demand_down",
+              "hyp_cost_up",
+              "hyp_cost_up_demand_up",
+              "hyp_cost_up_demand_down",
+              "hyp_cost_down",
+              "hyp_cost_down_demand_up",
+              "hyp_cost_down_demand_down"
+            ]
+          }
+        ]
+      }
+    ],
+    "market_object": {
+      "product": "Хлеб пшеничный из муки 1-го сорта",
+      "regions": [
+        "Республика Узбекистан"
+      ],
+      "unit": "сум/кг"
+    },
+    "period": {
+      "start": "2021-10-01",
+      "end": "2022-10-31"
+    },
+    "declared_families": [
+      {
+        "id": "fam_linear_conduct",
+        "name": "Линейный спрос с параметром поведения",
+        "description": "P = a - b*Q, постоянные предельные издержки, параметр поведения theta."
+      },
+      {
+        "id": "fam_ces",
+        "name": "Спрос с постоянной эластичностью",
+        "description": "Q = A*P**(-eps), постоянные предельные издержки, параметр поведения theta."
+      }
+    ],
+    "budget": {
+      "amount": 7.0,
+      "unit": "условных единиц"
+    },
+    "created_at": "2026-11-25T19:10:00Z",
+    "synthetic": false
+  },
+  "records": [
+    {
+      "type": "observation",
+      "id": "obs_retail_price_t0",
+      "variable": "retail_price",
+      "entity": {
+        "product": "Хлеб пшеничный из муки 1-го сорта",
+        "region": "Республика Узбекистан"
+      },
+      "value": 3205.9,
+      "category": null,
+      "unit": "сум/кг",
+      "observed_period": {
+        "start": "2021-10-01",
+        "end": "2021-10-31"
+      },
+      "source": {
+        "name": "siat.stat.uz, набор 1329 — переменная источника retail_price_stores",
+        "ref": "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_1329.json ; наблюдение W1 obs_a4d77695887c2d16b8081e31faf6aa066c6076ca_r0",
+        "license": "siat_1329_20261125.LICENSE.txt sha256:439ca52600ad467dd7dfc00410adadc999b708640fd5c41a7becd9bbcf84341e"
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-25T18:20:00Z",
+      "available_at": "2026-11-25T18:20:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "published_statistic",
+      "raw_ref": {
+        "sha256": "sha256:870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e",
+        "locator": "sdmx_data_1329.json#/0/data/10/2021-М10"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": false,
+      "content_hash": "sha256:9dfa2d01fb8dc08991b255cb80c572d341ffab7b627b014a4ab72d577f121937"
+    },
+    {
+      "type": "observation",
+      "id": "obs_retail_price_t1",
+      "variable": "retail_price",
+      "entity": {
+        "product": "Хлеб пшеничный из муки 1-го сорта",
+        "region": "Республика Узбекистан"
+      },
+      "value": 5142.5,
+      "category": null,
+      "unit": "сум/кг",
+      "observed_period": {
+        "start": "2022-10-01",
+        "end": "2022-10-31"
+      },
+      "source": {
+        "name": "siat.stat.uz, набор 1329 — переменная источника retail_price_stores",
+        "ref": "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_1329.json ; наблюдение W1 obs_5634e6f217c34c1d16e74a27ac365030d517f1c3_r0",
+        "license": "siat_1329_20261125.LICENSE.txt sha256:439ca52600ad467dd7dfc00410adadc999b708640fd5c41a7becd9bbcf84341e"
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-25T18:20:00Z",
+      "available_at": "2026-11-25T18:20:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "published_statistic",
+      "raw_ref": {
+        "sha256": "sha256:870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e",
+        "locator": "sdmx_data_1329.json#/0/data/10/2022-M10"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": false,
+      "content_hash": "sha256:5ac0d3882865c716758bb7dacf5a331750705602dbb76be6d6f1da2d18471bd5"
+    },
+    {
+      "type": "observation",
+      "id": "obs_upstream_cost_t0",
+      "variable": "upstream_cost",
+      "entity": {
+        "product": "Хлеб пшеничный из муки 1-го сорта",
+        "region": "Республика Узбекистан"
+      },
+      "value": 4405.5,
+      "category": null,
+      "unit": "сум/кг",
+      "observed_period": {
+        "start": "2021-10-01",
+        "end": "2021-10-31"
+      },
+      "source": {
+        "name": "siat.stat.uz, набор 1329 — показатель-заместитель издержек: розничная цена «Мука пшеничная первого сорта»",
+        "ref": "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_1329.json ; наблюдение W1 obs_b26a035201cecf698fb78c1d2bc840a7beb9dcf7_r0",
+        "license": "siat_1329_20261125.LICENSE.txt sha256:439ca52600ad467dd7dfc00410adadc999b708640fd5c41a7becd9bbcf84341e"
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-25T18:20:00Z",
+      "available_at": "2026-11-25T18:20:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "published_statistic",
+      "raw_ref": {
+        "sha256": "sha256:870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e",
+        "locator": "sdmx_data_1329.json#/0/data/9/2021-М10"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": false,
+      "content_hash": "sha256:054f2fc3cebe516324c7e7818375b603a868176fe6abeba6cfc7a5ac25cac259"
+    },
+    {
+      "type": "observation",
+      "id": "obs_upstream_cost_t1",
+      "variable": "upstream_cost",
+      "entity": {
+        "product": "Хлеб пшеничный из муки 1-го сорта",
+        "region": "Республика Узбекистан"
+      },
+      "value": 6844.6,
+      "category": null,
+      "unit": "сум/кг",
+      "observed_period": {
+        "start": "2022-10-01",
+        "end": "2022-10-31"
+      },
+      "source": {
+        "name": "siat.stat.uz, набор 1329 — показатель-заместитель издержек: розничная цена «Мука пшеничная первого сорта»",
+        "ref": "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_1329.json ; наблюдение W1 obs_89206d246d0d93c5d06fefd6f28b5d287d266376_r0",
+        "license": "siat_1329_20261125.LICENSE.txt sha256:439ca52600ad467dd7dfc00410adadc999b708640fd5c41a7becd9bbcf84341e"
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-25T18:20:00Z",
+      "available_at": "2026-11-25T18:20:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "published_statistic",
+      "raw_ref": {
+        "sha256": "sha256:870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e",
+        "locator": "sdmx_data_1329.json#/0/data/9/2022-M10"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": false,
+      "content_hash": "sha256:8fc672f0bb321cec1a584487ad8dbe9795ecad67988e4a09fbfd7a9e622d27a9"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_retail_price",
+      "variable": "retail_price",
+      "description": "Изменение средней цены «Хлеб пшеничный из муки 1-го сорта» в магазинах, 2022-10 к 2021-10, в процентах. Объявленная полуширина шума 1.0 п.п. — допущение.",
+      "cost": {
+        "amount": 0,
+        "unit": "условных единиц",
+        "basis": "объявлено в модели сценариев"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 1.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:765234ad0e59e43131f6dadbcc8c9324e1edfcf61e0e506cd4b6986cdf4e533e"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_upstream_cost",
+      "variable": "upstream_cost",
+      "description": "Изменение розничной цены «Мука пшеничная первого сорта», 2022-10 к 2021-10, в процентах — показатель-заместитель издержек производства «Хлеб пшеничный из муки 1-го сорта». Закупочная цена производителя и прочие издержки не наблюдаются. Объявленная полуширина шума 1.0 п.п. — допущение.",
+      "cost": {
+        "amount": 2,
+        "unit": "условных единиц",
+        "basis": "объявлено в модели сценариев"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 1.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "indicator": "proxy",
+      "content_hash": "sha256:8957e241f86f34f76c86c722360f0e24c9799caa8380eab8ee743d1a1cd64dec"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_sales_volume",
+      "variable": "sales_volume",
+      "description": "Изменение объёма продаж «Хлеб пшеничный из муки 1-го сорта», 2022-10 к 2021-10. В открытом наборе отсутствует.",
+      "cost": {
+        "amount": 5,
+        "unit": "условных единиц",
+        "basis": "объявлено в модели сценариев"
+      },
+      "availability": "requires_request",
+      "legal_note": "требуется правовое основание запроса сведений; система его не оценивает",
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 1.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:5adc7f30670d002c642140517d9e9100a183505a7d1e36bf5287197d4796fecc"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_margin_share",
+      "variable": "margin_share",
+      "description": "Изменение доли маржи в цене «Хлеб пшеничный из муки 1-го сорта», 2022-10 к 2021-10. В открытом наборе отсутствует.",
+      "cost": {
+        "amount": 8,
+        "unit": "условных единиц",
+        "basis": "объявлено в модели сценариев"
+      },
+      "availability": "requires_request",
+      "legal_note": "требуется правовое основание запроса сведений; система его не оценивает",
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "dead_zone": 0.005,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:96900ed3fb4d1928fac1f4b615a522739635f7296f196c85124a143c9e84d917"
+    }
+  ]
+}

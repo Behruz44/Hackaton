@@ -1,0 +1,1587 @@
+{
+  "declared_model": "месяцев N; ряд прироста входа dc_t (в ln): D месяцев снижения и U месяцев роста размером по равномерному закону\n  [m_lo, m_hi] (больше мёртвой зоны 0,005), остальные месяцы — шум N(0, s_in), s_in = 0,002 (внутри мёртвой зоны);\n  позиции событий выбираются случайно; прирост выхода\n      dp_t = Σ_k w_k·(θ⁺·max(dc_{t−k}, 0) + θ⁻·min(dc_{t−k}, 0)) + e_t,  e_t = AR(1): ρ·e_{t−1} + N(0, σ)\n  (θ⁻ входит с тем же знаком, что в SPEC: b⁻ при min(dc, 0); асимметрия A = θ⁺ − θ⁻), w — профиль лагов (сумма 1).\n  Цены — экспонента накопленных приростов.\nБазовый мир: N=60, D=14, U=16, события [0,01; 0,05], профиль лагов 0,5/0,3/0,2 на лагах 0..2, θ⁺=0,8, A=0,4 (θ⁻=0,4),\n  σ=0,01, ρ=0. Каждый фактор варьируется поодиночке при остальных базовых; отдельно — таблица D × A.",
+  "config": {
+    "schema": "mc_screen.config/0.1",
+    "config_version": "w9-declared-1",
+    "lag_k": 3,
+    "bootstrap": {
+      "replicates": 999,
+      "block_length": 4,
+      "seed": 20261126
+    },
+    "family": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "min_data": {
+      "rows": 36,
+      "input_up": 12,
+      "input_down": 12
+    },
+    "dead_zone": 0.005,
+    "baselines": {
+      "b1": {
+        "window_months": 12,
+        "dead_zone": 0.01,
+        "min_down_windows": 3,
+        "share_threshold": 0.5
+      }
+    },
+    "explanation": {
+      "max_episodes": 5,
+      "episode_min_gap": 0.01
+    }
+  },
+  "base_world": {
+    "N": 60,
+    "D": 14,
+    "U": 16,
+    "mag": [
+      0.01,
+      0.05
+    ],
+    "lags": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "theta_up": 0.8,
+    "A": 0.4,
+    "sigma": 0.01,
+    "rho": 0.0,
+    "s_in": 0.002
+  },
+  "reps_per_cell": 300,
+  "seed_base": 20261129,
+  "cells": [
+    {
+      "factor": "число месяцев снижения входа D (при N=60, роста U=16)",
+      "value": "4",
+      "worlds": 300,
+      "insufficient_data": 300,
+      "share_insufficient": 1.0,
+      "tested": 0,
+      "detect_family1": 0,
+      "detect_family17": 0,
+      "power_all_family1": 0.0,
+      "power_all_family1_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": null,
+      "mean_n_input_down": 4.08,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "число месяцев снижения входа D (при N=60, роста U=16)",
+      "value": "8",
+      "worlds": 300,
+      "insufficient_data": 300,
+      "share_insufficient": 1.0,
+      "tested": 0,
+      "detect_family1": 0,
+      "detect_family17": 0,
+      "power_all_family1": 0.0,
+      "power_all_family1_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": null,
+      "mean_n_input_down": 7.73,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "число месяцев снижения входа D (при N=60, роста U=16)",
+      "value": "12",
+      "worlds": 300,
+      "insufficient_data": 123,
+      "share_insufficient": 0.41,
+      "tested": 177,
+      "detect_family1": 65,
+      "detect_family17": 11,
+      "power_all_family1": 0.2167,
+      "power_all_family1_ci95": [
+        0.1714,
+        0.2676
+      ],
+      "power_all_family17": 0.0367,
+      "power_all_family17_ci95": [
+        0.0184,
+        0.0647
+      ],
+      "power_tested_family1": 0.3672,
+      "mean_n_input_down": 11.61,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "число месяцев снижения входа D (при N=60, роста U=16)",
+      "value": "16",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 84,
+      "detect_family17": 7,
+      "power_all_family1": 0.28,
+      "power_all_family1_ci95": [
+        0.2299,
+        0.3345
+      ],
+      "power_all_family17": 0.0233,
+      "power_all_family17_ci95": [
+        0.0094,
+        0.0475
+      ],
+      "power_tested_family1": 0.28,
+      "mean_n_input_down": 15.38,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "число месяцев снижения входа D (при N=60, роста U=16)",
+      "value": "24",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 91,
+      "detect_family17": 12,
+      "power_all_family1": 0.3033,
+      "power_all_family1_ci95": [
+        0.2518,
+        0.3588
+      ],
+      "power_all_family17": 0.04,
+      "power_all_family17_ci95": [
+        0.0208,
+        0.0688
+      ],
+      "power_tested_family1": 0.3033,
+      "mean_n_input_down": 22.94,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "число месяцев снижения входа D (при N=60, роста U=16)",
+      "value": "36",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 72,
+      "detect_family17": 3,
+      "power_all_family1": 0.24,
+      "power_all_family1_ci95": [
+        0.1928,
+        0.2924
+      ],
+      "power_all_family17": 0.01,
+      "power_all_family17_ci95": [
+        0.0021,
+        0.0289
+      ],
+      "power_tested_family1": 0.24,
+      "mean_n_input_down": 34.21,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "длина окна N, месяцев (D и U растут пропорционально: D=N·14/60)",
+      "value": "24",
+      "worlds": 300,
+      "insufficient_data": 300,
+      "share_insufficient": 1.0,
+      "tested": 0,
+      "detect_family1": 0,
+      "detect_family17": 0,
+      "power_all_family1": 0.0,
+      "power_all_family1_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": null,
+      "mean_n_input_down": 5.22,
+      "mean_n_months_used": 20.0
+    },
+    {
+      "factor": "длина окна N, месяцев (D и U растут пропорционально: D=N·14/60)",
+      "value": "36",
+      "worlds": 300,
+      "insufficient_data": 300,
+      "share_insufficient": 1.0,
+      "tested": 0,
+      "detect_family1": 0,
+      "detect_family17": 0,
+      "power_all_family1": 0.0,
+      "power_all_family1_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": null,
+      "mean_n_input_down": 7.4,
+      "mean_n_months_used": 32.0
+    },
+    {
+      "factor": "длина окна N, месяцев (D и U растут пропорционально: D=N·14/60)",
+      "value": "48",
+      "worlds": 300,
+      "insufficient_data": 287,
+      "share_insufficient": 0.9567,
+      "tested": 13,
+      "detect_family1": 5,
+      "detect_family17": 1,
+      "power_all_family1": 0.0167,
+      "power_all_family1_ci95": [
+        0.0054,
+        0.0385
+      ],
+      "power_all_family17": 0.0033,
+      "power_all_family17_ci95": [
+        0.0001,
+        0.0184
+      ],
+      "power_tested_family1": 0.3846,
+      "mean_n_input_down": 10.49,
+      "mean_n_months_used": 44.0
+    },
+    {
+      "factor": "длина окна N, месяцев (D и U растут пропорционально: D=N·14/60)",
+      "value": "60",
+      "worlds": 300,
+      "insufficient_data": 2,
+      "share_insufficient": 0.0067,
+      "tested": 298,
+      "detect_family1": 81,
+      "detect_family17": 8,
+      "power_all_family1": 0.27,
+      "power_all_family1_ci95": [
+        0.2206,
+        0.324
+      ],
+      "power_all_family17": 0.0267,
+      "power_all_family17_ci95": [
+        0.0116,
+        0.0519
+      ],
+      "power_tested_family1": 0.2718,
+      "mean_n_input_down": 13.41,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "длина окна N, месяцев (D и U растут пропорционально: D=N·14/60)",
+      "value": "70",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 103,
+      "detect_family17": 7,
+      "power_all_family1": 0.3433,
+      "power_all_family1_ci95": [
+        0.2897,
+        0.4001
+      ],
+      "power_all_family17": 0.0233,
+      "power_all_family17_ci95": [
+        0.0094,
+        0.0475
+      ],
+      "power_tested_family1": 0.3433,
+      "mean_n_input_down": 15.52,
+      "mean_n_months_used": 66.0
+    },
+    {
+      "factor": "длина окна N, месяцев (D и U растут пропорционально: D=N·14/60)",
+      "value": "84",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 117,
+      "detect_family17": 14,
+      "power_all_family1": 0.39,
+      "power_all_family1_ci95": [
+        0.3345,
+        0.4477
+      ],
+      "power_all_family17": 0.0467,
+      "power_all_family17_ci95": [
+        0.0257,
+        0.0771
+      ],
+      "power_tested_family1": 0.39,
+      "mean_n_input_down": 19.51,
+      "mean_n_months_used": 80.0
+    },
+    {
+      "factor": "лаг: профиль весов по лагам 0..5 (ядро видит лаги 0..3)",
+      "value": "0",
+      "worlds": 300,
+      "insufficient_data": 3,
+      "share_insufficient": 0.01,
+      "tested": 297,
+      "detect_family1": 105,
+      "detect_family17": 9,
+      "power_all_family1": 0.35,
+      "power_all_family1_ci95": [
+        0.2961,
+        0.4069
+      ],
+      "power_all_family17": 0.03,
+      "power_all_family17_ci95": [
+        0.0138,
+        0.0562
+      ],
+      "power_tested_family1": 0.3535,
+      "mean_n_input_down": 13.48,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "лаг: профиль весов по лагам 0..5 (ядро видит лаги 0..3)",
+      "value": "1",
+      "worlds": 300,
+      "insufficient_data": 2,
+      "share_insufficient": 0.0067,
+      "tested": 298,
+      "detect_family1": 82,
+      "detect_family17": 8,
+      "power_all_family1": 0.2733,
+      "power_all_family1_ci95": [
+        0.2237,
+        0.3275
+      ],
+      "power_all_family17": 0.0267,
+      "power_all_family17_ci95": [
+        0.0116,
+        0.0519
+      ],
+      "power_tested_family1": 0.2752,
+      "mean_n_input_down": 13.52,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "лаг: профиль весов по лагам 0..5 (ядро видит лаги 0..3)",
+      "value": "3",
+      "worlds": 300,
+      "insufficient_data": 2,
+      "share_insufficient": 0.0067,
+      "tested": 298,
+      "detect_family1": 92,
+      "detect_family17": 12,
+      "power_all_family1": 0.3067,
+      "power_all_family1_ci95": [
+        0.255,
+        0.3622
+      ],
+      "power_all_family17": 0.04,
+      "power_all_family17_ci95": [
+        0.0208,
+        0.0688
+      ],
+      "power_tested_family1": 0.3087,
+      "mean_n_input_down": 13.55,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "лаг: профиль весов по лагам 0..5 (ядро видит лаги 0..3)",
+      "value": "0.5/0.3/0.2",
+      "worlds": 300,
+      "insufficient_data": 3,
+      "share_insufficient": 0.01,
+      "tested": 297,
+      "detect_family1": 89,
+      "detect_family17": 5,
+      "power_all_family1": 0.2967,
+      "power_all_family1_ci95": [
+        0.2455,
+        0.3519
+      ],
+      "power_all_family17": 0.0167,
+      "power_all_family17_ci95": [
+        0.0054,
+        0.0385
+      ],
+      "power_tested_family1": 0.2997,
+      "mean_n_input_down": 13.4,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "лаг: профиль весов по лагам 0..5 (ядро видит лаги 0..3)",
+      "value": "4",
+      "worlds": 300,
+      "insufficient_data": 5,
+      "share_insufficient": 0.0167,
+      "tested": 295,
+      "detect_family1": 7,
+      "detect_family17": 0,
+      "power_all_family1": 0.0233,
+      "power_all_family1_ci95": [
+        0.0094,
+        0.0475
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": 0.0237,
+      "mean_n_input_down": 13.43,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "лаг: профиль весов по лагам 0..5 (ядро видит лаги 0..3)",
+      "value": "5",
+      "worlds": 300,
+      "insufficient_data": 2,
+      "share_insufficient": 0.0067,
+      "tested": 298,
+      "detect_family1": 15,
+      "detect_family17": 0,
+      "power_all_family1": 0.05,
+      "power_all_family1_ci95": [
+        0.0283,
+        0.0811
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": 0.0503,
+      "mean_n_input_down": 13.45,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "шум выхода σ",
+      "value": "0.003",
+      "worlds": 300,
+      "insufficient_data": 2,
+      "share_insufficient": 0.0067,
+      "tested": 298,
+      "detect_family1": 291,
+      "detect_family17": 189,
+      "power_all_family1": 0.97,
+      "power_all_family1_ci95": [
+        0.9438,
+        0.9862
+      ],
+      "power_all_family17": 0.63,
+      "power_all_family17_ci95": [
+        0.5726,
+        0.6848
+      ],
+      "power_tested_family1": 0.9765,
+      "mean_n_input_down": 13.43,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "шум выхода σ",
+      "value": "0.005",
+      "worlds": 300,
+      "insufficient_data": 3,
+      "share_insufficient": 0.01,
+      "tested": 297,
+      "detect_family1": 204,
+      "detect_family17": 68,
+      "power_all_family1": 0.68,
+      "power_all_family1_ci95": [
+        0.624,
+        0.7324
+      ],
+      "power_all_family17": 0.2267,
+      "power_all_family17_ci95": [
+        0.1805,
+        0.2783
+      ],
+      "power_tested_family1": 0.6869,
+      "mean_n_input_down": 13.43,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "шум выхода σ",
+      "value": "0.01",
+      "worlds": 300,
+      "insufficient_data": 7,
+      "share_insufficient": 0.0233,
+      "tested": 293,
+      "detect_family1": 83,
+      "detect_family17": 12,
+      "power_all_family1": 0.2767,
+      "power_all_family1_ci95": [
+        0.2268,
+        0.331
+      ],
+      "power_all_family17": 0.04,
+      "power_all_family17_ci95": [
+        0.0208,
+        0.0688
+      ],
+      "power_tested_family1": 0.2833,
+      "mean_n_input_down": 13.41,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "шум выхода σ",
+      "value": "0.02",
+      "worlds": 300,
+      "insufficient_data": 1,
+      "share_insufficient": 0.0033,
+      "tested": 299,
+      "detect_family1": 37,
+      "detect_family17": 1,
+      "power_all_family1": 0.1233,
+      "power_all_family1_ci95": [
+        0.0883,
+        0.166
+      ],
+      "power_all_family17": 0.0033,
+      "power_all_family17_ci95": [
+        0.0001,
+        0.0184
+      ],
+      "power_tested_family1": 0.1237,
+      "mean_n_input_down": 13.52,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "шум выхода σ",
+      "value": "0.04",
+      "worlds": 300,
+      "insufficient_data": 4,
+      "share_insufficient": 0.0133,
+      "tested": 296,
+      "detect_family1": 33,
+      "detect_family17": 1,
+      "power_all_family1": 0.11,
+      "power_all_family1_ci95": [
+        0.0769,
+        0.151
+      ],
+      "power_all_family17": 0.0033,
+      "power_all_family17_ci95": [
+        0.0001,
+        0.0184
+      ],
+      "power_tested_family1": 0.1115,
+      "mean_n_input_down": 13.48,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "асимметрия A (θ⁺=0,8)",
+      "value": "0.0",
+      "worlds": 300,
+      "insufficient_data": 5,
+      "share_insufficient": 0.0167,
+      "tested": 295,
+      "detect_family1": 18,
+      "detect_family17": 0,
+      "power_all_family1": 0.06,
+      "power_all_family1_ci95": [
+        0.0359,
+        0.0932
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": 0.061,
+      "mean_n_input_down": 13.46,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "асимметрия A (θ⁺=0,8)",
+      "value": "0.1",
+      "worlds": 300,
+      "insufficient_data": 3,
+      "share_insufficient": 0.01,
+      "tested": 297,
+      "detect_family1": 35,
+      "detect_family17": 1,
+      "power_all_family1": 0.1167,
+      "power_all_family1_ci95": [
+        0.0826,
+        0.1585
+      ],
+      "power_all_family17": 0.0033,
+      "power_all_family17_ci95": [
+        0.0001,
+        0.0184
+      ],
+      "power_tested_family1": 0.1178,
+      "mean_n_input_down": 13.47,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "асимметрия A (θ⁺=0,8)",
+      "value": "0.2",
+      "worlds": 300,
+      "insufficient_data": 2,
+      "share_insufficient": 0.0067,
+      "tested": 298,
+      "detect_family1": 41,
+      "detect_family17": 0,
+      "power_all_family1": 0.1367,
+      "power_all_family1_ci95": [
+        0.0999,
+        0.1808
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": 0.1376,
+      "mean_n_input_down": 13.51,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "асимметрия A (θ⁺=0,8)",
+      "value": "0.4",
+      "worlds": 300,
+      "insufficient_data": 3,
+      "share_insufficient": 0.01,
+      "tested": 297,
+      "detect_family1": 84,
+      "detect_family17": 7,
+      "power_all_family1": 0.28,
+      "power_all_family1_ci95": [
+        0.2299,
+        0.3345
+      ],
+      "power_all_family17": 0.0233,
+      "power_all_family17_ci95": [
+        0.0094,
+        0.0475
+      ],
+      "power_tested_family1": 0.2828,
+      "mean_n_input_down": 13.46,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "асимметрия A (θ⁺=0,8)",
+      "value": "0.6",
+      "worlds": 300,
+      "insufficient_data": 4,
+      "share_insufficient": 0.0133,
+      "tested": 296,
+      "detect_family1": 158,
+      "detect_family17": 25,
+      "power_all_family1": 0.5267,
+      "power_all_family1_ci95": [
+        0.4685,
+        0.5843
+      ],
+      "power_all_family17": 0.0833,
+      "power_all_family17_ci95": [
+        0.0547,
+        0.1206
+      ],
+      "power_tested_family1": 0.5338,
+      "mean_n_input_down": 13.47,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "асимметрия A (θ⁺=0,8)",
+      "value": "0.8",
+      "worlds": 300,
+      "insufficient_data": 2,
+      "share_insufficient": 0.0067,
+      "tested": 298,
+      "detect_family1": 211,
+      "detect_family17": 52,
+      "power_all_family1": 0.7033,
+      "power_all_family1_ci95": [
+        0.6481,
+        0.7545
+      ],
+      "power_all_family17": 0.1733,
+      "power_all_family17_ci95": [
+        0.1322,
+        0.221
+      ],
+      "power_tested_family1": 0.7081,
+      "mean_n_input_down": 13.43,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "автокорреляция шума ρ",
+      "value": "0.0",
+      "worlds": 300,
+      "insufficient_data": 3,
+      "share_insufficient": 0.01,
+      "tested": 297,
+      "detect_family1": 80,
+      "detect_family17": 12,
+      "power_all_family1": 0.2667,
+      "power_all_family1_ci95": [
+        0.2175,
+        0.3205
+      ],
+      "power_all_family17": 0.04,
+      "power_all_family17_ci95": [
+        0.0208,
+        0.0688
+      ],
+      "power_tested_family1": 0.2694,
+      "mean_n_input_down": 13.35,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "автокорреляция шума ρ",
+      "value": "0.3",
+      "worlds": 300,
+      "insufficient_data": 3,
+      "share_insufficient": 0.01,
+      "tested": 297,
+      "detect_family1": 67,
+      "detect_family17": 9,
+      "power_all_family1": 0.2233,
+      "power_all_family1_ci95": [
+        0.1775,
+        0.2747
+      ],
+      "power_all_family17": 0.03,
+      "power_all_family17_ci95": [
+        0.0138,
+        0.0562
+      ],
+      "power_tested_family1": 0.2256,
+      "mean_n_input_down": 13.49,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "автокорреляция шума ρ",
+      "value": "0.6",
+      "worlds": 300,
+      "insufficient_data": 3,
+      "share_insufficient": 0.01,
+      "tested": 297,
+      "detect_family1": 62,
+      "detect_family17": 5,
+      "power_all_family1": 0.2067,
+      "power_all_family1_ci95": [
+        0.1623,
+        0.257
+      ],
+      "power_all_family17": 0.0167,
+      "power_all_family17_ci95": [
+        0.0054,
+        0.0385
+      ],
+      "power_tested_family1": 0.2088,
+      "mean_n_input_down": 13.43,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=8, A=0.0",
+      "worlds": 300,
+      "insufficient_data": 300,
+      "share_insufficient": 1.0,
+      "tested": 0,
+      "detect_family1": 0,
+      "detect_family17": 0,
+      "power_all_family1": 0.0,
+      "power_all_family1_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": null,
+      "mean_n_input_down": 7.74,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=8, A=0.2",
+      "worlds": 300,
+      "insufficient_data": 300,
+      "share_insufficient": 1.0,
+      "tested": 0,
+      "detect_family1": 0,
+      "detect_family17": 0,
+      "power_all_family1": 0.0,
+      "power_all_family1_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": null,
+      "mean_n_input_down": 7.81,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=8, A=0.4",
+      "worlds": 300,
+      "insufficient_data": 300,
+      "share_insufficient": 1.0,
+      "tested": 0,
+      "detect_family1": 0,
+      "detect_family17": 0,
+      "power_all_family1": 0.0,
+      "power_all_family1_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": null,
+      "mean_n_input_down": 7.81,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=8, A=0.8",
+      "worlds": 300,
+      "insufficient_data": 300,
+      "share_insufficient": 1.0,
+      "tested": 0,
+      "detect_family1": 0,
+      "detect_family17": 0,
+      "power_all_family1": 0.0,
+      "power_all_family1_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": null,
+      "mean_n_input_down": 7.82,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=14, A=0.0",
+      "worlds": 300,
+      "insufficient_data": 6,
+      "share_insufficient": 0.02,
+      "tested": 294,
+      "detect_family1": 12,
+      "detect_family17": 0,
+      "power_all_family1": 0.04,
+      "power_all_family1_ci95": [
+        0.0208,
+        0.0688
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": 0.0408,
+      "mean_n_input_down": 13.51,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=14, A=0.2",
+      "worlds": 300,
+      "insufficient_data": 4,
+      "share_insufficient": 0.0133,
+      "tested": 296,
+      "detect_family1": 51,
+      "detect_family17": 4,
+      "power_all_family1": 0.17,
+      "power_all_family1_ci95": [
+        0.1293,
+        0.2174
+      ],
+      "power_all_family17": 0.0133,
+      "power_all_family17_ci95": [
+        0.0036,
+        0.0338
+      ],
+      "power_tested_family1": 0.1723,
+      "mean_n_input_down": 13.38,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=14, A=0.4",
+      "worlds": 300,
+      "insufficient_data": 1,
+      "share_insufficient": 0.0033,
+      "tested": 299,
+      "detect_family1": 83,
+      "detect_family17": 9,
+      "power_all_family1": 0.2767,
+      "power_all_family1_ci95": [
+        0.2268,
+        0.331
+      ],
+      "power_all_family17": 0.03,
+      "power_all_family17_ci95": [
+        0.0138,
+        0.0562
+      ],
+      "power_tested_family1": 0.2776,
+      "mean_n_input_down": 13.51,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=14, A=0.8",
+      "worlds": 300,
+      "insufficient_data": 1,
+      "share_insufficient": 0.0033,
+      "tested": 299,
+      "detect_family1": 215,
+      "detect_family17": 53,
+      "power_all_family1": 0.7167,
+      "power_all_family1_ci95": [
+        0.662,
+        0.767
+      ],
+      "power_all_family17": 0.1767,
+      "power_all_family17_ci95": [
+        0.1352,
+        0.2246
+      ],
+      "power_tested_family1": 0.7191,
+      "mean_n_input_down": 13.51,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=24, A=0.0",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 19,
+      "detect_family17": 0,
+      "power_all_family1": 0.0633,
+      "power_all_family1_ci95": [
+        0.0386,
+        0.0971
+      ],
+      "power_all_family17": 0.0,
+      "power_all_family17_ci95": [
+        0.0,
+        0.0122
+      ],
+      "power_tested_family1": 0.0633,
+      "mean_n_input_down": 22.93,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=24, A=0.2",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 43,
+      "detect_family17": 3,
+      "power_all_family1": 0.1433,
+      "power_all_family1_ci95": [
+        0.1057,
+        0.1882
+      ],
+      "power_all_family17": 0.01,
+      "power_all_family17_ci95": [
+        0.0021,
+        0.0289
+      ],
+      "power_tested_family1": 0.1433,
+      "mean_n_input_down": 22.85,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=24, A=0.4",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 85,
+      "detect_family17": 8,
+      "power_all_family1": 0.2833,
+      "power_all_family1_ci95": [
+        0.233,
+        0.338
+      ],
+      "power_all_family17": 0.0267,
+      "power_all_family17_ci95": [
+        0.0116,
+        0.0519
+      ],
+      "power_tested_family1": 0.2833,
+      "mean_n_input_down": 22.89,
+      "mean_n_months_used": 56.0
+    },
+    {
+      "factor": "D × A",
+      "value": "D=24, A=0.8",
+      "worlds": 300,
+      "insufficient_data": 0,
+      "share_insufficient": 0.0,
+      "tested": 300,
+      "detect_family1": 208,
+      "detect_family17": 63,
+      "power_all_family1": 0.6933,
+      "power_all_family1_ci95": [
+        0.6378,
+        0.745
+      ],
+      "power_all_family17": 0.21,
+      "power_all_family17_ci95": [
+        0.1653,
+        0.2605
+      ],
+      "power_tested_family1": 0.6933,
+      "mean_n_input_down": 22.89,
+      "mean_n_months_used": 56.0
+    }
+  ],
+  "seconds": 147.7,
+  "not_used": "наборы W2 MVP, закрытый набор, миры mc_screen.synth; ядро и его параметры не менялись",
+  "real_inputs_descriptive": {
+    "note": "по рядам снимка 1329 (республика); окно = последние w приростов общих месяцев пары; требуется ядром: >=36 пригодных месяцев и >=12 месяцев роста и >=12 снижения входа сверх 0,005",
+    "pairs": [
+      {
+        "pair": "bread_flour1",
+        "common_months": 70,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 1,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 7,
+            "input_down": 2,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 8,
+            "input_down": 6,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 60,
+            "input_up": 23,
+            "input_down": 13,
+            "meets_min_down_12": true
+          }
+        }
+      },
+      {
+        "pair": "flour1_wheat",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 8,
+            "input_down": 2,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 17,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 19,
+            "input_down": 9,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 30,
+            "input_down": 17,
+            "meets_min_down_12": true
+          }
+        }
+      },
+      {
+        "pair": "flour_high_wheat",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 8,
+            "input_down": 2,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 17,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 19,
+            "input_down": 9,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 30,
+            "input_down": 17,
+            "meets_min_down_12": true
+          }
+        }
+      },
+      {
+        "pair": "beef_feed",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 4,
+            "input_down": 1,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 11,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 16,
+            "input_down": 7,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 29,
+            "input_down": 11,
+            "meets_min_down_12": false
+          }
+        }
+      },
+      {
+        "pair": "poultry_feed",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 4,
+            "input_down": 1,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 11,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 16,
+            "input_down": 7,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 29,
+            "input_down": 11,
+            "meets_min_down_12": false
+          }
+        }
+      },
+      {
+        "pair": "eggs_feed",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 4,
+            "input_down": 1,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 11,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 16,
+            "input_down": 7,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 29,
+            "input_down": 11,
+            "meets_min_down_12": false
+          }
+        }
+      },
+      {
+        "pair": "milk_feed",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 4,
+            "input_down": 1,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 11,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 16,
+            "input_down": 7,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 29,
+            "input_down": 11,
+            "meets_min_down_12": false
+          }
+        }
+      },
+      {
+        "pair": "feed_corn",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 3,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 15,
+            "input_down": 6,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 20,
+            "input_down": 13,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 28,
+            "input_down": 23,
+            "meets_min_down_12": true
+          }
+        }
+      },
+      {
+        "pair": "feed_meal",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 3,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 13,
+            "input_down": 5,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 20,
+            "input_down": 10,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 32,
+            "input_down": 10,
+            "meets_min_down_12": false
+          }
+        }
+      },
+      {
+        "pair": "feed_barley",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 2,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 12,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 13,
+            "input_down": 9,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 25,
+            "input_down": 14,
+            "meets_min_down_12": true
+          }
+        }
+      },
+      {
+        "pair": "feed_bran",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 8,
+            "input_down": 0,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 12,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 13,
+            "input_down": 11,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 26,
+            "input_down": 15,
+            "meets_min_down_12": true
+          }
+        }
+      },
+      {
+        "pair": "poultry_corn",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 3,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 15,
+            "input_down": 6,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 20,
+            "input_down": 13,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 28,
+            "input_down": 23,
+            "meets_min_down_12": true
+          }
+        }
+      },
+      {
+        "pair": "eggs_corn",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 3,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 15,
+            "input_down": 6,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 20,
+            "input_down": 13,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 28,
+            "input_down": 23,
+            "meets_min_down_12": true
+          }
+        }
+      },
+      {
+        "pair": "beef_meal",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 3,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 13,
+            "input_down": 5,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 20,
+            "input_down": 10,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 32,
+            "input_down": 10,
+            "meets_min_down_12": false
+          }
+        }
+      },
+      {
+        "pair": "milk_meal",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 3,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 13,
+            "input_down": 5,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 20,
+            "input_down": 10,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 32,
+            "input_down": 10,
+            "meets_min_down_12": false
+          }
+        }
+      },
+      {
+        "pair": "milk_husk",
+        "common_months": 58,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 6,
+            "input_down": 2,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 13,
+            "input_down": 5,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 17,
+            "input_down": 10,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 57,
+            "input_up": 32,
+            "input_down": 11,
+            "meets_min_down_12": false
+          }
+        }
+      },
+      {
+        "pair": "butter_milk",
+        "common_months": 70,
+        "windows": {
+          "12": {
+            "months_in_window": 12,
+            "input_up": 3,
+            "input_down": 2,
+            "meets_min_down_12": false
+          },
+          "24": {
+            "months_in_window": 24,
+            "input_up": 10,
+            "input_down": 4,
+            "meets_min_down_12": false
+          },
+          "36": {
+            "months_in_window": 36,
+            "input_up": 13,
+            "input_down": 8,
+            "meets_min_down_12": false
+          },
+          "60": {
+            "months_in_window": 60,
+            "input_up": 30,
+            "input_down": 11,
+            "meets_min_down_12": false
+          }
+        }
+      }
+    ]
+  }
+}

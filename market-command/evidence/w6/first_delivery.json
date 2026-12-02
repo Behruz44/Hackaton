@@ -1,0 +1,187 @@
+{
+  "claim": "Первая поставка W6: сборщик пакета с журналом, отчёт об одном исследовательском цикле, проверка прослеживаемости чисел. Подготовка, не конкурсное решение.",
+  "branch": "w6/journal-report",
+  "inputs": [
+    "fixtures/streams/w6.in.json",
+    "fixtures/streams/w3.out.*.json, w4.out.json, w5.out.*.json, w1.out.json",
+    "fixtures/valid/*.json (6 пакетов)",
+    "fixtures/invalid/*.json (3 файла в тестах отказа)"
+  ],
+  "verified": [
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "result": "385 passed"
+    },
+    {
+      "what": "тесты W6: сборщик 44, отчёт 62, прослеживаемость 83",
+      "command": "python -m pytest -q mc_report",
+      "result": "189 passed"
+    },
+    {
+      "what": "сборка репозитория",
+      "command": "python scripts/ci.py --out /tmp/ci_w6",
+      "result": {
+        "fixtures_reproducible": "PASS",
+        "contracts_frozen": "PASS",
+        "tests": "PASS",
+        "fixtures_validate": "PASS",
+        "handoffs_validate": "PASS",
+        "isolation": "PASS"
+      },
+      "detail": {
+        "tests": "385 passed in 22.91s",
+        "handoffs_validated": 1,
+        "isolation_findings": 0
+      }
+    },
+    {
+      "what": "handoffs/w6/bundle.json проходит валидатор",
+      "command": "python -m mc_contracts.validate handoffs/w6/bundle.json",
+      "result": "OK, код 0"
+    },
+    {
+      "what": "повторная сборка побайтно совпадает; файлы репозитория совпадают с пересозданными",
+      "command": "python -m mc_report.deliver --check",
+      "result": "PASS, файлов 23, расхождений 0"
+    },
+    {
+      "what": "сборка из отдельных передач w3.out.base + w4.out + w5.out.insufficient проходит валидатор; результат не зависит от порядка аргументов и имён файлов",
+      "command": "pytest -k 'separate_handoffs or argument_order'",
+      "result": "passed"
+    },
+    {
+      "what": "записи каждого из шести пакетов fixtures/valid пересобираются в пакет, проходящий валидатор",
+      "command": "pytest -k records_of_every_valid_bundle_reassemble",
+      "result": "6 passed"
+    },
+    {
+      "what": "отчёты построены для шести пакетов fixtures/valid и для двух собранных пакетов; в каждом девять разделов",
+      "command": "pytest -k report_is_built_with_all_sections",
+      "result": "8 passed"
+    },
+    {
+      "what": "проверка прослеживаемости на семи отчётах в репозитории",
+      "command": "python -m mc_report.trace_check <каталог отчёта> <пакет>",
+      "result": {
+        "reports": 7,
+        "numbers": 654,
+        "numbers_with_source": 654,
+        "numbers_without_source": 0,
+        "value_mismatches": 0,
+        "hidden_text_numbers": 33
+      }
+    },
+    {
+      "what": "режим без сети",
+      "command": "см. evidence/w6/offline_run.log",
+      "result": "evidence/w6/offline_check.json"
+    }
+  ],
+  "trials": {
+    "note": "Случаи подобраны автором и не являются случайной выборкой нарушений (кроме случайных текстов, которые порождены одним генератором с фиксированным зерном). Граница — односторонняя 95%-ная граница Клоппера–Пирсона доли пропусков, функция clopper_pearson_upper реестра расчётов; она описывает только нарушения того же рода, что в тестах.",
+    "items": [
+      {
+        "what": "правка одного поля одной записи журнала собранного пакета (7 полей на каждую запись)",
+        "cases": 112,
+        "missed": 0,
+        "expected": "E_JOURNAL_CHAIN",
+        "test": "test_editing_any_journal_entry_gives_journal_chain_error",
+        "upper_bound_95": 0.0264
+      },
+      {
+        "what": "удаление записи журнала и перестановка соседних записей",
+        "cases": 30,
+        "missed": 0,
+        "expected": "E_JOURNAL_CHAIN",
+        "test": "test_removing_or_swapping_journal_entries_gives_journal_error",
+        "upper_bound_95": 0.095
+      },
+      {
+        "what": "условие остановки, не следующее из записей",
+        "cases": 5,
+        "missed": 0,
+        "expected": "отказ сборщика с E_STOP",
+        "test": "test_stop_condition_that_does_not_follow_from_records_is_rejected",
+        "upper_bound_95": 0.4507
+      },
+      {
+        "what": "подложенное в report.md число без источника, включая номер раздела не по порядку",
+        "cases": 16,
+        "missed": 0,
+        "expected": "number_without_source",
+        "test": "test_planted_number_without_source_is_caught, test_free_text_numbers_are_caught, test_command_line_pass_fail_and_missing",
+        "upper_bound_95": 0.1707
+      },
+      {
+        "what": "неверный источник, значение, округление, код или дата в report.md",
+        "cases": 16,
+        "missed": 0,
+        "expected": "number_without_source, value_mismatch или date_not_in_bundle",
+        "test": "test_bad_sources_values_codes_and_dates_are_caught",
+        "upper_bound_95": 0.1707
+      },
+      {
+        "what": "подложенное в report.html или trace.json",
+        "cases": 8,
+        "missed": 0,
+        "expected": "html или trace_json",
+        "test": "test_html_with_planted_number_or_script_is_caught, test_html_text_injected_through_styles_or_attributes_is_caught, test_trace_json_mismatch_is_caught",
+        "upper_bound_95": 0.3123
+      },
+      {
+        "what": "случайные тексты записей с числами, знаками и разметкой: число без источника в отчёте",
+        "cases": 400,
+        "missed": 0,
+        "expected": "ни одного числа без источника, разбор совпадает с моделью документа",
+        "test": "test_random_record_texts_never_leak_untraced_numbers",
+        "upper_bound_95": 0.0075
+      }
+    ]
+  },
+  "trace": {
+    "report": "evidence/w6/trace_report.json",
+    "rules": "mc_report/TRACE.md",
+    "reports": 7,
+    "numbers": 654,
+    "numbers_with_source": 654,
+    "numbers_without_source": 0,
+    "value_mismatches": 0,
+    "hidden_text_numbers": 33
+  },
+  "artifacts_sha256": {
+    "handoffs/w6/bundle.json": "d67a273d3c096769da918a87ca3fee6f5949ff7ed5b6866293526df476675872",
+    "evidence/w6/trace_report.json": "f42f094a969eaaa1658b3d04a9052056e268ce213d7892441e53cc6b105a4fe0",
+    "evidence/w6/report_fixture/report.md": "de0efb2796fd1b958a005dab77e34b6e7b10f43d1de1f3a92985389a5f67d8fc",
+    "evidence/w6/report_fixture/report.html": "f4575ed54efaf5d2d9757734eb2aef24326f3289b1df8350f4c2c60aa70efc2b",
+    "evidence/w6/report_fixture/trace.json": "e9dd4354c32c5f1398cf2b7c95d328d17eff0be687007f8fe955318f816fe541",
+    "evidence/w6/offline_check.json": "520e85eeff3f20f40be07f1ac9574478de764246b2040640e573b357e4e73f3c",
+    "evidence/w6/offline_run.log": "dd973febe081f59d34464df87e5c16f94db91b7b467c7009f4db90b90ebc930d",
+    "mc_report/assemble.py": "f2db5da888038fd1d36d94276a63c507d1636e262f1196c625cc0de7c8c008a0",
+    "mc_report/report.py": "4422643f26d78738f3af7be7d70d7926a4745c75aaf9f0ab70353d82fa7f9bae",
+    "mc_report/doc.py": "0b9f0e1b193f1b560f354156fae4a5594a5f149c646164d622f93b813850e017",
+    "mc_report/trace_check.py": "8f040939fd74a544d0254838c2c6e0883318005751f1389cceb9c80273f747ea",
+    "mc_report/deliver.py": "4cc4c1f65a8ef1e0f8b714be6074e838c1ffa959bd94c485889584cfcdbf41d3",
+    "mc_report/TRACE.md": "db7aaff35451f544bfe4bd544bb9f498833387067b68c0e87a75e555d4bfccb1"
+  },
+  "reports_valid_sha256": "по файлам — в evidence/w6/trace_report.json, поле reports[].sha256",
+  "documents": [
+    "evidence/w6/self_review.md",
+    "evidence/w6/deferred.md",
+    "evidence/w6/questions.md",
+    "protocol/change_requests/2026-11-20_w6.md"
+  ],
+  "not_verified": [
+    "Реальных передач потоков W1–W5 нет (handoffs/w1…w5 пусты): сборщик и отчёт проверены только на фикстурах и производных от них вариантах.",
+    "Независимой проверки не было: тесты написаны автором кода. Вторая реализация и мутации пакета — задача W7.",
+    "Времена записей журнала о гипотезах и выборе измерения — соглашение сборщика, а не измеренные времена (CR-1).",
+    "Пересмотр вердикта через error_corrected не поддержан и не проверялся (CR-2).",
+    "Методы контроля ошибки exact_binomial и confidence_sequence, статус refuted у BLINDSPOT в отчёте не проверялись: таких записей в фикстурах нет.",
+    "Отчёт на реальных (не синтетических) данных проверен только на производном варианте фикстуры.",
+    "Скорость и объём отчёта на больших пакетах не измерялись (в фикстурах до 45 записей).",
+    "Отрисовка report.html проверена в одном браузере; печатная форма и другие браузеры — нет.",
+    "Проверка прослеживаемости не распознаёт числительные словами, римские цифры и надстрочные знаки.",
+    "Экранный интерфейс сверх report.html и запись демонстрации для показа не делались: в первую поставку не входят."
+  ],
+  "independent_pass": "нет: все проверки выполнены автором кода W6"
+}

@@ -1,0 +1,184 @@
+{
+  "task": "W1, вторая итерация: интеграция с валидатором контрактов 0.2.3",
+  "status": "подготовка; поток W1 не завершён; результат не является готовым конкурсным решением",
+  "validator_version": "0.2.3",
+  "failures_after_merge": [
+    {
+      "test": "mc_data/tests/test_pipeline.py::test_changed_value_in_second_snapshot_becomes_a_revision",
+      "step": "diff.main с --records-out",
+      "message": "D_CONTRACT E_REF <идентификатор ревизии>/supersedes: ссылка на отсутствующую запись <идентификатор ревизии 0>",
+      "cause": "правило Q8 валидатора 0.2.1: передача потока обязана быть самодостаточной по ссылкам. Передача ревизий содержала ревизию с supersedes без замещаемого наблюдения; diff проверяет свой выход валидатором перед записью и завершался кодом 2, файл ревизий не создавался"
+    },
+    {
+      "test": "mc_data/tests/test_pipeline.py::test_command_line_end_to_end",
+      "step": "python -m mc_data.diff с --records-out",
+      "message": "D_CONTRACT E_REF <идентификатор ревизии>/supersedes: ссылка на отсутствующую запись <идентификатор ревизии 0>",
+      "cause": "правило Q8 валидатора 0.2.1: передача потока обязана быть самодостаточной по ссылкам. Передача ревизий содержала ревизию с supersedes без замещаемого наблюдения; diff проверяет свой выход валидатором перед записью и завершался кодом 2, файл ревизий не создавался"
+    }
+  ],
+  "changes": [
+    "mc_data/diff.py: для записи ревизий обязателен --first-observations (передача первого снимка, выход convert); перед каждой ревизией в выход ставится замещаемое наблюдение, скопированное из неё без изменений",
+    "mc_data/diff.py: передача первого снимка проверяется валидатором (D_CONTRACT) и сверяется по каждой строке с первым плоским файлом и первым манифестом (D_BASE)",
+    "mc_data/diff.py: наблюдение, уже замещённое в передаче первого снимка, повторно не пересматривается (D_BASE)",
+    "mc_data/common.py: код отказа D_BASE в перечне",
+    "mc_data/tests/test_pipeline.py: исправлены два упавших теста и два теста записи ревизий, добавлены два теста на отказы",
+    "mc_data/tests/mutation_check.py: пять новых мутаций для новой логики",
+    "mc_data/TIDY.md, evidence/w1/deferred.md, evidence/w1/questions.md, evidence/w1/self_review.md: приведены в соответствие"
+  ],
+  "interface_change": "python -m mc_data.diff <плоский файл 1> <плоский файл 2> без записи ревизий работает как раньше. Запись ревизий теперь требует четыре параметра вместе: --first-observations, --first-manifest, --manifest, --records-out",
+  "files_changed_since_first_delivery": [
+    "mc_data/diff.py",
+    "mc_data/common.py",
+    "mc_data/TIDY.md",
+    "mc_data/tests/test_pipeline.py",
+    "mc_data/tests/mutation_check.py",
+    "evidence/w1/deferred.md",
+    "evidence/w1/questions.md",
+    "evidence/w1/self_review.md"
+  ],
+  "real_data": {
+    "present": false,
+    "statement": "Реальных данных по-прежнему нет: ни одного файла источника в среде не было, адаптер не написан, ни одна команда не запускалась на данных источника.",
+    "handoffs_w1": "не изменялся; файла observations.json нет. Синтетика за выход W1 не выдавалась."
+  },
+  "selection_criteria": {
+    "file": "evidence/w1/selection_criteria.md",
+    "applied": false,
+    "statement": "Критерии выбора товара не применялись; файл в этой итерации не менялся."
+  },
+  "needed_from_owner": [
+    "исходный файл выгрузки источника по одному товару (CSV или JSON), без правок",
+    "описание API источника, если выгрузка идёт через API",
+    "текст условий использования источника файлом",
+    "есть ли у значений дата публикации или объявленный календарь обновлений",
+    "источник и условия использования открытого показателя издержек",
+    "решение по вопросу 18 в evidence/w1/questions.md: совпадающие записи в двух передачах или один слитый файл",
+    "решения по остальным вопросам evidence/w1/questions.md, в первую очередь 6, 9, 12, 14 и 17"
+  ],
+  "verified": [
+    {
+      "what": "тесты пакета mc_data",
+      "command": "python -m pytest -q mc_data",
+      "inputs": "синтетические плоские файлы и синтетические «исходные» текстовые файлы, созданные внутри тестов во временном каталоге; это проверка конвейера, а не образец формата источника",
+      "result": {
+        "cases": 66,
+        "passed": 66,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "inputs": "фикстуры W0 и синтетические входы тестов mc_data",
+      "result": {
+        "cases": 274,
+        "passed": 274,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w1_2",
+      "inputs": "рабочее дерево ветки w1/data после слияния main",
+      "result": {
+        "steps": 6,
+        "steps_passed": 6,
+        "steps_failed": 0
+      }
+    },
+    {
+      "what": "тесты обнаруживают подложенные в код ошибки",
+      "command": "python -m mc_data.tests.mutation_check",
+      "inputs": "временная копия mc_contracts и mc_data; по одной текстовой замене на запуск тестов",
+      "result": {
+        "cases": 35,
+        "detected": 35,
+        "not_detected": 0
+      }
+    }
+  ],
+  "required_checks": {
+    "выход diff проходит валидатор 0.2.3 сам по себе": [
+      "test_changed_value_in_second_snapshot_becomes_a_revision",
+      "test_command_line_end_to_end"
+    ],
+    "замещаемое наблюдение в передаче ревизий совпадает с записью передачи первого снимка": [
+      "test_changed_value_in_second_snapshot_becomes_a_revision"
+    ],
+    "без замещаемого наблюдения валидатор даёт E_REF": [
+      "test_changed_value_in_second_snapshot_becomes_a_revision"
+    ],
+    "чужая, неполная или не проходящая валидатор передача первого снимка отклоняется": [
+      "test_revision_handoff_needs_the_first_handoff_that_matches_the_first_flat_file"
+    ],
+    "уже замещённое наблюдение повторно не пересматривается": [
+      "test_point_already_revised_in_the_first_handoff_is_not_revised_again"
+    ]
+  },
+  "statistical_statement": "Результаты записаны числом случаев. Верхняя граница доли отказов с уровнем доверия не заявляется: тесты и мутации — не случайная выборка входов. Из прохождения тестов не следует, что дефектов в коде нет.",
+  "ci_run": {
+    "command": "python scripts/ci.py --out /tmp/ci_w1_2",
+    "run": "20261119T194203Z",
+    "ok": true,
+    "validator_version": "0.2.3",
+    "steps": {
+      "fixtures_reproducible": "PASS",
+      "contracts_frozen": "PASS",
+      "tests": "PASS",
+      "fixtures_validate": "PASS",
+      "handoffs_validate": "PASS",
+      "isolation": "PASS"
+    },
+    "tests_step_result": "274 passed in 76.80s (0:01:16)",
+    "handoff_files_validated": 0,
+    "isolation": {
+      "files_scanned": 156,
+      "findings": 0
+    },
+    "python": "3.13.18",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "pytest": "9.1.1"
+    },
+    "platform": "Linux",
+    "evidence_folder": "вне репозитория (/tmp/ci_w1_2): исполнителю разрешено менять только mc_data/ и evidence/w1/",
+    "order": "этот запуск выполнен до записи настоящего файла. После записи файла сборка запускалась ещё раз; итог повторного запуска сообщён координатору в отчёте исполнителя и в этот файл не внесён"
+  },
+  "artifacts_sha256": {
+    "mc_data/__init__.py": "b746a2100307fba6791b5ed2442450c2963d90b61ad70c0dcb18185ceab5c8aa",
+    "mc_data/common.py": "709be98c009b054a6d08d02e0c87e6efecf814be91f0b98c9b8b201cd7184da7",
+    "mc_data/tidy.py": "c0bf9ee31d72c3426110dbd058ff33a68a50435c27fa1fbd87bb74c43ca4d7c8",
+    "mc_data/snapshot.py": "4573e751e5eabfb8de213da9a96ea6d9ff2d571cde107919b524c8f6e3b24446",
+    "mc_data/convert.py": "452621c7c02a06b6ef6d5834e7d7a9ebc7a6dde38f6a8934bdc70901aed711fc",
+    "mc_data/diff.py": "64a3762c74a84e354a26ba257865def191fd64f83934788a07ff038c39a12cce",
+    "mc_data/quality.py": "f80f03db02bcd69b966b98bfd2d89e64017958b22f7e6b4ab2e6539cff9b4479",
+    "mc_data/TIDY.md": "1df12a610359c462ef1fd5a9fa3f96f985a95346c29581f9308f692f50d684a3",
+    "mc_data/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_data/tests/test_pipeline.py": "5022b3496b0c8df2dc3554ff3ccb3a717fd2c24dca1db6d802e9288720013112",
+    "mc_data/tests/mutation_check.py": "3d0487ebce40c61daf707afa1e8e1641f080b33d97199edf08d8ac2f0452307b",
+    "evidence/w1/selection_criteria.md": "9dba2d0888b2288dd39289f6b65f0a5b693ea89b649d7ddfa4d7b3e438b4f026",
+    "evidence/w1/questions.md": "89d7f62d99c6e1598d50468121853901fb71fbd4566914922b4837ed474904d5",
+    "evidence/w1/deferred.md": "b38b08cbf3a81d983c65a6c8ba23c46f79dda86658efc5f0bd9b22e380032482",
+    "evidence/w1/self_review.md": "ca298f69d5ba6896f39eff0a9e94e71f810ecc8c829967987cc9a78703d4493b",
+    "evidence/w1/first_delivery.json": "f413b3067b90945d01c534b461caf82cc565b2e3f8a5c6ecd13f41096603242c"
+  },
+  "first_delivery": "evidence/w1/first_delivery.json не изменялся и описывает первую поставку; его хеши для файлов из files_changed_since_first_delivery устарели, актуальные — в artifacts_sha256 этого файла",
+  "handoff_outputs_sha256": {},
+  "not_verified": [
+    "Работа на данных источника: ни одна команда не запускалась на реальном файле.",
+    "Цепочка из трёх и более снимков не строится (deferred.md, DEF-1); сборки общей передачи нет, а замещаемое наблюдение теперь лежит в двух передачах (deferred.md, DEF-2).",
+    "Метод ревизии не сверяется с методом замещаемого наблюдения (deferred.md, DEF-11).",
+    "Файлы первого снимка на диске при записи ревизий не перечитываются: сверяются передача, плоский файл и манифест.",
+    "Одновременная замена исходного файла и манифеста не обнаруживается (deferred.md, DEF-3).",
+    "Изменения W0 вне валидатора не читались: calc.py, build_fixtures.py, tests/test_contracts.py, power_analysis.py, фикстуры.",
+    "Другие версии Python и другие операционные системы; скорость и память на больших файлах.",
+    "Независимой проверки изменений не было."
+  ],
+  "self_review": "evidence/w1/self_review.md, раздел «Вторая итерация»",
+  "deferred": "evidence/w1/deferred.md",
+  "questions": "evidence/w1/questions.md",
+  "code_review_ultra": "недоступна в среде; заменена самопроверкой автора",
+  "independent_pass": "нет: все проверки выполнены автором кода"
+}

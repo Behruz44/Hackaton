@@ -1,0 +1,94 @@
+{
+  "bat_dry_check": {
+    "checked": "сухая проверка: .bat на Windows не запускался",
+    "ok": true,
+    "problems": []
+  },
+  "excluded_by_design": [
+    "сырой файл 1329 (вне git, контакты в метаданных)",
+    "всё из закрытого каталога оценщика (в git не лежит)"
+  ],
+  "external_dependency": "jsonschema==4.26.0",
+  "files": 2256,
+  "head": "bc80658f5c7f74e0f82b5bead096ba87e6c28b6b",
+  "ok": false,
+  "package": "MARKET_COMMAND_mvp_bc80658f5c.zip",
+  "repository": "mvp-data",
+  "scanner": {
+    "files_scanned": 2256,
+    "findings": [
+      {
+        "detail": "номер из поля контакта сырого файла (не печатается) (после склейки строковых литералов)",
+        "file": "market-command/scripts/build_defense_pkg.py",
+        "kind": "raw_file_contact_phone"
+      },
+      {
+        "detail": "смещение 11812 (после склейки строковых литералов)",
+        "file": "market-command/scripts/build_defense_pkg.py",
+        "kind": "phone"
+      },
+      {
+        "detail": "смещение 934 (после склейки строковых литералов)",
+        "file": "market-command/tests/test_public_export.py",
+        "kind": "email"
+      }
+    ],
+    "note": "поиск по значениям метаданных сырого файла, шаблонам почты/телефона, имени и sha256 файла",
+    "raw_file_available_for_contact_scan": true,
+    "selftest": {
+      "caught": [
+        "three_literals.py",
+        "two_literals.py",
+        "whole.txt"
+      ],
+      "clean_file_not_flagged": true,
+      "expected": [
+        "three_literals.py",
+        "two_literals.py",
+        "whole.txt"
+      ],
+      "ok": true,
+      "ran": true
+    }
+  },
+  "total_seconds": 12.56,
+  "unpacked_run_under_unshare_n": {
+    "health_http_code": 200,
+    "isolation": "unshare -n",
+    "network": "внешний адрес недоступен (Network is unreachable)",
+    "ok": true,
+    "port": 59267,
+    "seconds_run_demo_to_health": 3.436,
+    "seconds_total_step": 3.972,
+    "seconds_unpack": 0.291,
+    "seconds_unpack_to_health": 3.727,
+    "selfcheck_failed_text": false,
+    "selfcheck_passed_text": true,
+    "server_exit": null,
+    "workbench_http_code": 200
+  },
+  "wheels": [
+    "attrs-26.1.0-py3-none-any.whl",
+    "jsonschema-4.26.0-py3-none-any.whl",
+    "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+    "referencing-0.37.0-py3-none-any.whl",
+    "rpds_py-2026.9.1-cp312-cp312-macosx_10_12_x86_64.whl",
+    "rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl",
+    "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "rpds_py-2026.9.1-cp312-cp312-win_amd64.whl",
+    "rpds_py-2026.9.1-cp313-cp313-macosx_10_12_x86_64.whl",
+    "rpds_py-2026.9.1-cp313-cp313-macosx_11_0_arm64.whl",
+    "rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "rpds_py-2026.9.1-cp313-cp313-win_amd64.whl"
+  ],
+  "windows_note": "run_demo.bat запустить нельзя (нет Windows): проверены только пути, команды, CRLF и ASCII",
+  "zip_bytes": 24096046,
+  "zip_sha256": "8c629b7cf565f2c0435df517b7b8743761edd58163989ad55e2763b02337bde6",
+  "zip_vs_manifest": {
+    "manifest_entries": 2256,
+    "members": 2257,
+    "mismatch": [],
+    "missing": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "task": "W1, первая поставка: часть конвейера данных, не зависящая от формата источника",
+  "status": "подготовка; поток W1 не завершён; результат не является готовым конкурсным решением",
+  "real_data": {
+    "present": false,
+    "statement": "Реальных данных нет. В среде исполнителя не было ни одного файла источника и не было сети. Формат выгрузки источника неизвестен и не предполагался; адаптер источника не написан. Ни одна команда поставки не запускалась на данных источника.",
+    "handoffs_w1": "не изменялся; файла observations.json нет. Синтетика за выход W1 не выдавалась.",
+    "data_quality_json": "evidence/w1/data_quality.json не создан: отчёт о качестве строится только по реальному плоскому файлу"
+  },
+  "selection_criteria": {
+    "file": "evidence/w1/selection_criteria.md",
+    "applied": false,
+    "statement": "Критерии выбора товара из tasks/W1.md ещё не применялись: применять их не к чему. Предлагаемые критерии с числовыми порогами записаны до просмотра каких-либо данных о ценах; пороги владельцем не утверждены."
+  },
+  "needed_from_owner": [
+    "исходный файл выгрузки источника по одному товару (CSV или JSON), без правок",
+    "описание API источника: адрес, параметры, ограничения, если выгрузка идёт через API",
+    "текст условий использования источника файлом",
+    "есть ли у значений дата публикации (поле, наличие времени, часовой пояс) или объявленный источником календарь обновлений",
+    "источник и условия использования открытого показателя издержек",
+    "решения по вопросам evidence/w1/questions.md, в первую очередь 6, 9, 12, 14 и 17"
+  ],
+  "delivered": {
+    "mc_data/TIDY.md": "плоский формат строк, не зависящий от источника",
+    "mc_data/tidy.py": "строгий читатель плоского файла",
+    "mc_data/snapshot.py": "python -m mc_data.snapshot: манифест снимка",
+    "mc_data/convert.py": "python -m mc_data.convert: строки -> записи observation передачи W1",
+    "mc_data/diff.py": "python -m mc_data.diff: сравнение двух снимков, ревизии",
+    "mc_data/quality.py": "python -m mc_data.quality: отчёт о качестве",
+    "mc_data/common.py": "общие части: коды отказа, хеши, запись JSON",
+    "mc_data/tests/test_pipeline.py": "тесты на синтетических плоских файлах",
+    "mc_data/tests/mutation_check.py": "проверка самих тестов подложенными ошибками (в сборку не входит)",
+    "evidence/w1/selection_criteria.md": "предлагаемые критерии выбора товара",
+    "evidence/w1/self_review.md": "самопроверка с находками по классам",
+    "evidence/w1/deferred.md": "отложенные дефекты с причинами",
+    "evidence/w1/questions.md": "вопросы владельцу и принятые консервативные решения"
+  },
+  "verified": [
+    {
+      "what": "тесты пакета mc_data",
+      "command": "python -m pytest -q mc_data",
+      "inputs": "синтетические плоские файлы и синтетические «исходные» текстовые файлы, созданные внутри тестов во временном каталоге; это проверка конвейера, а не образец формата источника",
+      "result": {
+        "cases": 64,
+        "passed": 64,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "inputs": "фикстуры W0 и синтетические входы тестов mc_data",
+      "result": {
+        "cases": 260,
+        "passed": 260,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w1",
+      "inputs": "рабочее дерево ветки w1/data",
+      "result": {
+        "steps": 6,
+        "steps_passed": 6,
+        "steps_failed": 0
+      }
+    },
+    {
+      "what": "тесты обнаруживают подложенные в код ошибки",
+      "command": "python -m mc_data.tests.mutation_check",
+      "inputs": "временная копия mc_contracts и mc_data; по одной текстовой замене на запуск тестов",
+      "result": {
+        "cases": 30,
+        "detected": 30,
+        "not_detected": 0
+      }
+    }
+  ],
+  "required_checks": {
+    "число наблюдений равно числу строк": [
+      "test_one_observation_per_row_in_row_order"
+    ],
+    "повторный запуск побайтно совпадает": [
+      "test_rerun_is_byte_identical",
+      "test_command_line_end_to_end"
+    ],
+    "raw_ref находится в снимке и хеш совпадает": [
+      "test_raw_ref_is_found_in_snapshot_and_hash_matches"
+    ],
+    "каждое из трёх оснований доступности даёт выход, проходящий валидатор": [
+      "test_each_availability_basis_passes_the_validator"
+    ],
+    "изменённое значение во втором снимке даёт ревизию": [
+      "test_changed_value_in_second_snapshot_becomes_a_revision"
+    ],
+    "подмена исходного файла после снимка обнаруживается": [
+      "test_source_file_replaced_after_snapshot_is_detected",
+      "test_diff_detects_tampered_second_snapshot_and_duplicates",
+      "test_snapshot_rerun_is_identical_and_never_overwrites_a_different_manifest"
+    ],
+    "отчёт о качестве находит подложенные пропуск, дубль, смену единиц": [
+      "test_quality_report_finds_planted_gap_duplicate_and_unit_change"
+    ]
+  },
+  "statistical_statement": "Результаты записаны числом случаев. Верхняя граница доли отказов с уровнем доверия не заявляется: тесты и мутации — не случайная выборка входов, расчёт границы из реестра к ним неприменим. Из прохождения тестов не следует, что дефектов в коде нет.",
+  "ci_run": {
+    "command": "python scripts/ci.py --out /tmp/ci_w1",
+    "run": "20261119T185413Z",
+    "ok": true,
+    "steps": {
+      "fixtures_reproducible": "PASS",
+      "contracts_frozen": "PASS",
+      "tests": "PASS",
+      "fixtures_validate": "PASS",
+      "handoffs_validate": "PASS",
+      "isolation": "PASS"
+    },
+    "tests_step_result": "260 passed in 16.47s",
+    "handoff_files_validated": 0,
+    "isolation": {
+      "files_scanned": 150,
+      "findings": 0
+    },
+    "python": "3.13.18",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "pytest": "9.1.1"
+    },
+    "platform": "Linux",
+    "evidence_folder": "вне репозитория (/tmp/ci_w1): исполнителю разрешено менять только mc_data/ и evidence/w1/, поэтому папки прогона в evidence/ci/ нет; её должен создать запуск координатора",
+    "order": "этот запуск выполнен до записи настоящего файла. После записи файла сборка запускалась ещё раз; итог повторного запуска сообщён координатору в отчёте исполнителя и в этот файл не внесён, иначе файл изменился бы после проверки"
+  },
+  "artifacts_sha256": {
+    "mc_data/__init__.py": "b746a2100307fba6791b5ed2442450c2963d90b61ad70c0dcb18185ceab5c8aa",
+    "mc_data/common.py": "b4efa16a4632c717ab6cec27e7a50e66cb32974cdf4a771aa42d54a6499b8a51",
+    "mc_data/tidy.py": "c0bf9ee31d72c3426110dbd058ff33a68a50435c27fa1fbd87bb74c43ca4d7c8",
+    "mc_data/snapshot.py": "4573e751e5eabfb8de213da9a96ea6d9ff2d571cde107919b524c8f6e3b24446",
+    "mc_data/convert.py": "452621c7c02a06b6ef6d5834e7d7a9ebc7a6dde38f6a8934bdc70901aed711fc",
+    "mc_data/diff.py": "0b8ce0c4e2337264fe7233aa79a143ed29d830a48459f2dfe7ab0e34f534a563",
+    "mc_data/quality.py": "f80f03db02bcd69b966b98bfd2d89e64017958b22f7e6b4ab2e6539cff9b4479",
+    "mc_data/TIDY.md": "4ff51281f28172e035bea889d8f43bbcef518ae571d87f0b2d85d5400568cf05",
+    "mc_data/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_data/tests/test_pipeline.py": "b420a064ec00927234fa35839b800bfac0479d939ce87a2a4db6ac0875af98b5",
+    "mc_data/tests/mutation_check.py": "c6c47182874f68e77522a701257f31a952e3578eb68d1d7fe4936dc08c5ffd24",
+    "evidence/w1/selection_criteria.md": "9dba2d0888b2288dd39289f6b65f0a5b693ea89b649d7ddfa4d7b3e438b4f026",
+    "evidence/w1/questions.md": "cd8e842f2a20881824dadcddf894104f5958c79e76992ccf881279c4068e504d",
+    "evidence/w1/deferred.md": "dbdbd868b9dcb3b3ccffcf786173317f86839f018d4205f1bab91d1d3b432588",
+    "evidence/w1/self_review.md": "2c817cacbc73bcfc1238bdbd195cf3d7d6318c6627ff25e5105c3c04d2bb2702"
+  },
+  "handoff_outputs_sha256": {},
+  "not_verified": [
+    "Работа на данных источника: ни одна команда не запускалась на реальном файле.",
+    "Достаточность десяти столбцов плоского формата для реальной выгрузки (сорта товара, виды цен, несколько единиц): станет известно только из реального файла.",
+    "Соответствие плоских строк ячейкам исходного файла: это задача адаптера, которого нет.",
+    "Подлинность источника и неизменность манифеста: обнаруживается подмена файла при неизменном манифесте, одновременная замена файла и манифеста не обнаруживается (deferred.md, DEF-3).",
+    "Цепочка из трёх и более снимков и сборка итоговой передачи из нескольких файлов (deferred.md, DEF-1 и DEF-2).",
+    "Работа без сети в изолированной среде отдельно не испытывалась: сетевых вызовов в модулях нет по построению, тест ищет их по тексту модулей.",
+    "Другие версии Python и другие операционные системы.",
+    "Скорость и память на больших файлах.",
+    "Пять граничных случаев проверены только вручную и тестами не закреплены (self_review.md).",
+    "Часть чужого кода, на который опирается поставка, не прочитана: перечень в self_review.md.",
+    "Пороги критериев выбора товара данными не обоснованы."
+  ],
+  "self_review": "evidence/w1/self_review.md",
+  "deferred": "evidence/w1/deferred.md",
+  "questions": "evidence/w1/questions.md",
+  "code_review_ultra": "недоступна в среде; заменена самопроверкой автора",
+  "independent_pass": "нет: все проверки выполнены автором кода"
+}

@@ -1,0 +1,310 @@
+{
+ "kind": "mvp_f5_text_modifier_holdout",
+ "task": "T-F5-6",
+ "recorded_before_fix": true,
+ "reason": "W7-D14: название товара не из каталога, содержащее слово каталога, молча заменяется товаром каталога (другая фасовка/вид)",
+ "rule": "not_ready: product не в fields, ready_for_check False, причина названа (уточнение вида/фасовки); ready:X: product = X, ready_for_check True. Контроль c01-c18 — товары каталога в обычном окружении",
+ "known_limit": "узбекские определения перед существительным (без окончаний) и русские заимствованные уточнения без окончания прилагательного распознаются только списком; не все случаи ожидаются пойманными",
+ "cases": [
+  {
+   "id": "r01",
+   "lang": "ru",
+   "text": "Цена говядины мраморной выросла на 5% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r02",
+   "lang": "ru",
+   "text": "Цена копчёной баранины выросла на 5% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r03",
+   "lang": "ru",
+   "text": "Картофель молодой подорожал на 7% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r04",
+   "lang": "ru",
+   "text": "Цена на свежую рыбу выросла на 4% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r05",
+   "lang": "ru",
+   "text": "Молоко топлёное (1 литр) подорожало на 4% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r06",
+   "lang": "ru",
+   "text": "Масло подсолнечное (2 литра) подешевело на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r07",
+   "lang": "ru",
+   "text": "Яйца (30 штук) подорожали на 6% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r08",
+   "lang": "ru",
+   "text": "Цена перепелиных яиц выросла на 6% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r09",
+   "lang": "ru",
+   "text": "Рис басмати подорожал на 5% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r10",
+   "lang": "ru",
+   "text": "Картофель фри подорожал на 9% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r11",
+   "lang": "ru",
+   "text": "Цена на мясо птицы копчёное выросла на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r12",
+   "lang": "ru",
+   "text": "Мёд липовый подорожал на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r13",
+   "lang": "ru",
+   "text": "Лук красный подорожал на 8% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r14",
+   "lang": "ru",
+   "text": "Цена на лимоны сушёные выросла на 4% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r15",
+   "lang": "ru",
+   "text": "Яблоки зелёные подорожали на 4% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r16",
+   "lang": "ru",
+   "text": "Помидоры вяленые подорожали на 6% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r17",
+   "lang": "ru",
+   "text": "Цена на яйца (20 штук) выросла на 6% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r18",
+   "lang": "ru",
+   "text": "Огурцы маринованные подорожали на 2% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r19",
+   "lang": "ru",
+   "text": "Сахар тростниковый подорожал на 5% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r20",
+   "lang": "ru",
+   "text": "Горох колотый подорожал на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r21",
+   "lang": "ru",
+   "text": "Цена на морковь по-корейски выросла на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "r22",
+   "lang": "ru",
+   "text": "Капуста квашеная подорожала на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u01",
+   "lang": "uz",
+   "text": "Tuxum (30 dona) narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u02",
+   "lang": "uz",
+   "text": "Nonushta narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u03",
+   "lang": "uz",
+   "text": "Nonvoyxona narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u04",
+   "lang": "uz",
+   "text": "Sutli shokolad narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u05",
+   "lang": "uz",
+   "text": "Olmaxon narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u06",
+   "lang": "uz",
+   "text": "Guruchli sho'rva narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u07",
+   "lang": "uz",
+   "text": "Tuxum (20 dona) narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u08",
+   "lang": "uz",
+   "text": "Unvon narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u09",
+   "lang": "uz",
+   "text": "Arpabodiyon narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "u10",
+   "lang": "uz",
+   "text": "Kartoshkali pirog narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "not_ready"
+  },
+  {
+   "id": "c01",
+   "lang": "ru",
+   "text": "Картофель подорожал на 5% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Картофель"
+  },
+  {
+   "id": "c02",
+   "lang": "ru",
+   "text": "Цена на рис снизилась на 3% в октябре 2026 года к сентябрю 2026 года.",
+   "expect": "ready:Рис"
+  },
+  {
+   "id": "c03",
+   "lang": "ru",
+   "text": "Яблоки в октябре 2026 года подорожали на 4% по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Яблоки"
+  },
+  {
+   "id": "c04",
+   "lang": "ru",
+   "text": "Стоимость молока (1 литр) выросла на 2% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Молоко свежее (1 литр)"
+  },
+  {
+   "id": "c05",
+   "lang": "ru",
+   "text": "Яйца (10 штук) подорожали на 6% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Яйца (10 штук)"
+  },
+  {
+   "id": "c06",
+   "lang": "ru",
+   "text": "Цена мяса птицы выросла на 5% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Мясо птицы"
+  },
+  {
+   "id": "c07",
+   "lang": "ru",
+   "text": "Лук репчатый подорожал на 8% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Лук репчатый"
+  },
+  {
+   "id": "c08",
+   "lang": "ru",
+   "text": "Цена подсолнечного масла (1 литр) выросла на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Масло подсолнечное (1 литр)"
+  },
+  {
+   "id": "c09",
+   "lang": "ru",
+   "text": "Цена на яйца (10 штук) в октябре 2026 года выросла на 6% по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Яйца (10 штук)"
+  },
+  {
+   "id": "c10",
+   "lang": "ru",
+   "text": "Говядина подешевела на 2% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Говядина"
+  },
+  {
+   "id": "c11",
+   "lang": "ru",
+   "text": "Цена на сахар-песок выросла на 3% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Сахар песок"
+  },
+  {
+   "id": "c12",
+   "lang": "ru",
+   "text": "Огурцы в цене выросли на 4% в октябре 2026 года по сравнению с сентябрем 2026 года.",
+   "expect": "ready:Огурцы"
+  },
+  {
+   "id": "c13",
+   "lang": "uz",
+   "text": "Tuxum (10 dona) narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "ready:Яйца (10 штук)"
+  },
+  {
+   "id": "c14",
+   "lang": "uz",
+   "text": "Kartoshka narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "ready:Картофель"
+  },
+  {
+   "id": "c15",
+   "lang": "uz",
+   "text": "Kartoshkaning narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "ready:Картофель"
+  },
+  {
+   "id": "c16",
+   "lang": "uz",
+   "text": "Guruchning narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "ready:Рис"
+  },
+  {
+   "id": "c17",
+   "lang": "uz",
+   "text": "Pomidorlar narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "ready:Помидоры"
+  },
+  {
+   "id": "c18",
+   "lang": "uz",
+   "text": "Tuxumning narxi 2026-yil oktyabrda 2026-yil sentyabrga nisbatan 4% oshdi.",
+   "expect": "ready:Яйца (10 штук)"
+  }
+ ]
+}

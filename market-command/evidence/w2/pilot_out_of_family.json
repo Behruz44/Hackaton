@@ -1,0 +1,203 @@
+{
+  "status": "ПРОБНАЯ оценка третьего закрытого комплекта (hidden-0.3.0); не финальная; PASS/FAIL не выносится",
+  "why_not_final": "пороги не зафиксированы; ядро не заморожено (core_freeze нет); зерно выбрано W2 и не выведено из соли и core_freeze",
+  "kit_commitment": "1b03da9eee967c4ebc0081c3e05928af9aaa12bb64e39f937fdee12761a333ee",
+  "families": 5,
+  "scenarios_per_mode": 1000,
+  "seed": "отдельное, не связано с солью; хранится в закрытом каталоге",
+  "core": {
+    "command": "python -m mc_core.batch <входы> <выходы>",
+    "integration_head": "56f83af"
+  },
+  "classes_note": "вне модели неверный определённый ответ = missed_alarm; тревога model_rejected = correct_alarm; отказ классифицируется по оракулу объявленной модели без шума",
+  "modes": {
+    "base": {
+      "label": "доступность и бюджет как в учебном наборе",
+      "scenarios": 1000,
+      "counts": {
+        "correct_determinate": 16,
+        "wrong_determinate": 0,
+        "correct_refusal": 972,
+        "unnecessary_refusal": 8,
+        "correct_alarm": 0,
+        "false_alarm": 0,
+        "missed_alarm": 4,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "invalid_output": 0,
+      "coverage": {
+        "numerator": 20,
+        "denominator": 1000,
+        "value": 0.02,
+        "upper_95": 0.028930122851397087
+      },
+      "wrong_determinate_among_determinate": {
+        "numerator": 4,
+        "denominator": 20,
+        "value": 0.2,
+        "upper_95": 0.40102811733197485
+      },
+      "wrong_determinate_among_all": {
+        "numerator": 4,
+        "denominator": 1000,
+        "value": 0.004,
+        "upper_95": 0.009129952563870482
+      },
+      "wrong_answered_changed": 4,
+      "wrong_answered_unchanged": 0,
+      "answered_changed": 20,
+      "answered_unchanged": 0,
+      "false_changed_among_all": {
+        "numerator": 4,
+        "denominator": 1000,
+        "value": 0.004,
+        "upper_95": 0.009129952563870482
+      },
+      "correct_alarm_among_all": {
+        "numerator": 0,
+        "denominator": 1000,
+        "value": 0.0,
+        "upper_95": 0.0029912495450952962
+      },
+      "oracle_alarm_detectable": {
+        "numerator": 0,
+        "denominator": 1000,
+        "value": 0.0,
+        "upper_95": 0.0029912495450952962
+      },
+      "core_alarm_when_oracle_detectable": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "upper_95": null,
+        "note": "знаменатель 0"
+      },
+      "oracle_misleading": {
+        "numerator": 5,
+        "denominator": 1000,
+        "value": 0.005,
+        "upper_95": 0.010484076911415278
+      },
+      "core_wrong_when_misleading": {
+        "numerator": 4,
+        "denominator": 5,
+        "value": 0.8,
+        "upper_95": 0.9897937816869886
+      },
+      "wrong_not_misleading": 0,
+      "refusals": {
+        "refusal_attainable": 0,
+        "refusal_unattainable": 0,
+        "refusal_attainability_unknown": 980,
+        "by_stop_condition": {
+          "budget_exhausted": 305,
+          "data_unavailable": 446,
+          "noise_limited": 75,
+          "non_identifiable": 154
+        }
+      },
+      "by_noise_wrong": {
+        "0": 2,
+        "1": 1,
+        "2": 1
+      },
+      "inputs_sha256": "9165dce733b7292b341242d543d409b9855e82d712e235ffdb2e815d0a161560",
+      "core_outputs_sha256": "d9ed8d31752d5c1fbb9eddf55f53773a63ec2360a9e9cf4b831bb3b9663f842f"
+    },
+    "open": {
+      "label": "чувствительность: те же миры и шум, все измерения открыты, бюджет не ограничен",
+      "scenarios": 1000,
+      "counts": {
+        "correct_determinate": 151,
+        "wrong_determinate": 0,
+        "correct_refusal": 745,
+        "unnecessary_refusal": 68,
+        "correct_alarm": 0,
+        "false_alarm": 0,
+        "missed_alarm": 36,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "invalid_output": 0,
+      "coverage": {
+        "numerator": 187,
+        "denominator": 1000,
+        "value": 0.187,
+        "upper_95": 0.20845698700703924
+      },
+      "wrong_determinate_among_determinate": {
+        "numerator": 36,
+        "denominator": 187,
+        "value": 0.1925133689839572,
+        "upper_95": 0.2461635417897799
+      },
+      "wrong_determinate_among_all": {
+        "numerator": 36,
+        "denominator": 1000,
+        "value": 0.036,
+        "upper_95": 0.04726510664571514
+      },
+      "wrong_answered_changed": 35,
+      "wrong_answered_unchanged": 1,
+      "answered_changed": 175,
+      "answered_unchanged": 12,
+      "false_changed_among_all": {
+        "numerator": 35,
+        "denominator": 1000,
+        "value": 0.035,
+        "upper_95": 0.046138336093646225
+      },
+      "correct_alarm_among_all": {
+        "numerator": 0,
+        "denominator": 1000,
+        "value": 0.0,
+        "upper_95": 0.0029912495450952962
+      },
+      "oracle_alarm_detectable": {
+        "numerator": 0,
+        "denominator": 1000,
+        "value": 0.0,
+        "upper_95": 0.0029912495450952962
+      },
+      "core_alarm_when_oracle_detectable": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "upper_95": null,
+        "note": "знаменатель 0"
+      },
+      "oracle_misleading": {
+        "numerator": 51,
+        "denominator": 1000,
+        "value": 0.051,
+        "upper_95": 0.06396699976771167
+      },
+      "core_wrong_when_misleading": {
+        "numerator": 36,
+        "denominator": 51,
+        "value": 0.7058823529411765,
+        "upper_95": 0.8091540712008002
+      },
+      "wrong_not_misleading": 0,
+      "refusals": {
+        "refusal_attainable": 0,
+        "refusal_unattainable": 0,
+        "refusal_attainability_unknown": 813,
+        "by_stop_condition": {
+          "noise_limited": 125,
+          "non_identifiable": 688
+        }
+      },
+      "by_noise_wrong": {
+        "0": 19,
+        "1": 9,
+        "2": 8
+      },
+      "inputs_sha256": "1bc5b55d40260d1d9a10459a5cf47c5a7e92bae4a6163cb1538aa96ece37450f",
+      "core_outputs_sha256": "f6a7e84806e2e4ae8c16ed4c489d82d40ebdf384c95ac73cfe370f27f9b9fb01"
+    }
+  }
+}

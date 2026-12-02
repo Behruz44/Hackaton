@@ -1,0 +1,497 @@
+{
+ "title": "MARKET COMMAND: измеренные результаты",
+ "intro": [
+  "Состояние на 26.11.2026. Это подготовительные измерения на открытых наборах, не финальная оценка: закрытые наборы независимого оценщика запечатаны (`protocol/freeze/`) и не запускались; финальный PASS/FAIL не проводился, потому что ядро и протокол ещё не заморожены.",
+  "У каждого раздела указан статус. «Независимая оценка» — считал исполнитель, который не писал метод. «Самооценка автора» — считал автор метода на собственных мирах. «Применение, не проверка» — данные были просмотрены до объявления процедуры. Граница — односторонняя 95% Клоппера–Пирсона. Конечное число испытаний не даёт нулевой вероятности ошибки.",
+  "Зелёная сборка и совпадение двух реализаций показывают согласованность кода с объявленными правилами; исследовательскую корректность самих правил они не доказывают."
+ ],
+ "sections": [
+  {
+   "title": "PROOF ENGINE: три класса дефектов, которые раньше пропускались",
+   "status": "самооценка автора на синтетике; повторено координатором независимым прогоном (1800 случаев, тот же итог)",
+   "note": "Набор не слепой: правила проверки и варианты дефектов писал один автор. «Было» — движок прошлой волны на случаях этих классов.",
+   "file": "evidence/w4/wave3.json",
+   "rows": [
+    {
+     "label": "Чужой базовый период — было: поддержано ошибочно",
+     "path": "defects.three_classes.text_names_other_base.wave2_main_suite.missed",
+     "of": "defects.three_classes.text_names_other_base.wave2_main_suite.cases"
+    },
+    {
+     "label": "Чужой базовый период — стало: поддержано ошибочно",
+     "path": "defects.three_classes.text_names_other_base.wave3_coverage_suite.missed",
+     "of": "defects.three_classes.text_names_other_base.wave3_coverage_suite.cases",
+     "upper": "defects.three_classes.text_names_other_base.wave3_coverage_suite.upper_bound_95"
+    },
+    {
+     "label": "Чужой регион — было",
+     "path": "defects.three_classes.all_obs_other_region.wave2_main_suite.missed",
+     "of": "defects.three_classes.all_obs_other_region.wave2_main_suite.cases"
+    },
+    {
+     "label": "Чужой регион — стало",
+     "path": "defects.three_classes.all_obs_other_region.wave3_coverage_suite.missed",
+     "of": "defects.three_classes.all_obs_other_region.wave3_coverage_suite.cases",
+     "upper": "defects.three_classes.all_obs_other_region.wave3_coverage_suite.upper_bound_95"
+    },
+    {
+     "label": "Две соседние недели вместо двух месяцев — было",
+     "path": "defects.three_classes.adjacent_weeks_presented_as_months.wave2_main_suite.missed",
+     "of": "defects.three_classes.adjacent_weeks_presented_as_months.wave2_main_suite.cases"
+    },
+    {
+     "label": "Две соседние недели вместо двух месяцев — стало",
+     "path": "defects.three_classes.adjacent_weeks_presented_as_months.wave3_coverage_suite.missed",
+     "of": "defects.three_classes.adjacent_weeks_presented_as_months.wave3_coverage_suite.cases",
+     "upper": "defects.three_classes.adjacent_weeks_presented_as_months.wave3_coverage_suite.upper_bound_95"
+    },
+    {
+     "label": "Ложные отказы на верных утверждениях (год к году, лишние ряды в наборе) — было",
+     "path": "false_refusals_on_correct_claims.coverage_clean_200.before_wave2_engine"
+    },
+    {
+     "label": "Ложные отказы на верных утверждениях — стало",
+     "path": "false_refusals_on_correct_claims.coverage_clean_200.after",
+     "upper": "false_refusals_on_correct_claims.coverage_clean_200.after_upper_bound_95"
+    },
+    {
+     "label": "Известных xfail в пакете",
+     "path": "xfail_remaining"
+    },
+    {
+     "label": "Утверждений на реальных данных набора 1329 (применение, не проверка)",
+     "path": "real_claims_1329.claims"
+    }
+   ]
+  },
+  {
+   "title": "Скрининг переноса издержек: открытая часть бенчмарка независимого оценщика",
+   "status": "независимый оценщик W2, открытые миры (автор метода мог их видеть) — не финальная оценка",
+   "note": "Семейство — 7 пар одного запуска. Нулевые миры: перенос симметричен (9 типов, включая общую тенденцию, сезонность, смену режима, нелинейность, шум измерения). Простое правило B1 — счёт окон «вход подешевел, товар не подешевел»; B2 — та же регрессия с обычной t-статистикой. B1 и B2 здесь в определении оценщика.",
+   "file": "evidence/w2/screening_open.json",
+   "rows": [
+    {
+     "label": "Метод: ложный сигнал хотя бы по одной паре семейства",
+     "path": "method.all_null.false_signal_per_family.numerator",
+     "of": "method.all_null.false_signal_per_family.denominator",
+     "upper": "method.all_null.false_signal_per_family.upper_95"
+    },
+    {
+     "label": "Правило B2: то же",
+     "path": "B2.all_null.false_signal_per_family.numerator",
+     "of": "B2.all_null.false_signal_per_family.denominator",
+     "upper": "B2.all_null.false_signal_per_family.upper_95"
+    },
+    {
+     "label": "Правило B1: то же",
+     "path": "B1.all_null.false_signal_per_family.numerator",
+     "of": "B1.all_null.false_signal_per_family.denominator",
+     "upper": "B1.all_null.false_signal_per_family.upper_95"
+    },
+    {
+     "label": "Метод: обнаружение при большой асимметрии (около 0,6)",
+     "path": "method.alt_mag_large.detection_per_pair.numerator",
+     "of": "method.alt_mag_large.detection_per_pair.denominator",
+     "upper": "method.alt_mag_large.detection_per_pair.upper_95"
+    },
+    {
+     "label": "Метод: обнаружение при средней асимметрии (около 0,3)",
+     "path": "method.alt_mag_medium.detection_per_pair.numerator",
+     "of": "method.alt_mag_medium.detection_per_pair.denominator",
+     "upper": "method.alt_mag_medium.detection_per_pair.upper_95"
+    },
+    {
+     "label": "Метод: обнаружение при малой асимметрии (около 0,15)",
+     "path": "method.alt_mag_small.detection_per_pair.numerator",
+     "of": "method.alt_mag_small.detection_per_pair.denominator",
+     "upper": "method.alt_mag_small.detection_per_pair.upper_95"
+    },
+    {
+     "label": "Метод: обнаружение асимметрии скорости (по построению почти не видна)",
+     "path": "method.alt_speed.detection_per_pair.numerator",
+     "of": "method.alt_speed.detection_per_pair.denominator",
+     "upper": "method.alt_speed.detection_per_pair.upper_95"
+    },
+    {
+     "label": "Метод: «недостаточно данных» на нулевых мирах",
+     "path": "method.all_null.insufficient_data.numerator",
+     "of": "method.all_null.insufficient_data.denominator"
+    },
+    {
+     "label": "Время метода на весь открытый набор",
+     "path": "seconds.method",
+     "unit": "с"
+    }
+   ]
+  },
+  {
+   "title": "Скрининг: собственные испытания автора метода",
+   "status": "самооценка автора W9 на собственных мирах",
+   "note": "Каждый мир — 500 запусков по одной паре. В части симметричных миров доля ложных сигналов выше объявленного уровня 0,05 — это записано в ограничениях каждого сигнала.",
+   "file": "evidence/w9/eval_null.json",
+   "rows": [
+    {
+     "label": "Базовый симметричный мир: запусков с сигналом",
+     "path": "worlds[world=null_base].main.runs_with_signal",
+     "of": "worlds[world=null_base].runs",
+     "upper": "worlds[world=null_base].main.runs_with_signal_cp_upper95"
+    },
+    {
+     "label": "Положительная автокорреляция шума",
+     "path": "worlds[world=null_noise_ar_pos].main.runs_with_signal",
+     "of": "worlds[world=null_noise_ar_pos].runs",
+     "upper": "worlds[world=null_noise_ar_pos].main.runs_with_signal_cp_upper95"
+    },
+    {
+     "label": "Лаги длиннее объявленного K (худший из миров)",
+     "path": "worlds[world=null_long_lag].main.runs_with_signal",
+     "of": "worlds[world=null_long_lag].runs",
+     "upper": "worlds[world=null_long_lag].main.runs_with_signal_cp_upper95"
+    },
+    {
+     "label": "Общая тенденция двух рядов",
+     "path": "worlds[world=null_trend].main.runs_with_signal",
+     "of": "worlds[world=null_trend].runs",
+     "upper": "worlds[world=null_trend].main.runs_with_signal_cp_upper95"
+    },
+    {
+     "label": "Мало месяцев снижения цены входа",
+     "path": "worlds[world=null_few_declines].main.runs_with_signal",
+     "of": "worlds[world=null_few_declines].runs",
+     "upper": "worlds[world=null_few_declines].main.runs_with_signal_cp_upper95"
+    }
+   ]
+  },
+  {
+   "title": "Скрининг: независимый пересчёт сигналов по тексту спецификации",
+   "status": "независимая проверка W7 в чистой комнате (без доступа к коду автора метода); повторено координатором на интеграции",
+   "note": "Сравнивались статусы, счётчики, оценки, p-значения (число повторов бутстрапа совпало точно), эпизоды и ограничения по семи парам набора 1329. Совпадение показывает, что код автора следует его спецификации; правильность метода оно не доказывает. Наблюдение проверяющего: у пары «мука 1 сорта ← пшеница» p = 0,010 при пороге 0,0083 — статус этой пары зависит от объявленного зерна.",
+   "file": "evidence/w7/screening_recalc.json",
+   "rows": [
+    {
+     "label": "Пар",
+     "path": "summary.pairs"
+    },
+    {
+     "label": "Полей совпало",
+     "path": "summary.fields_matched",
+     "of": "summary.fields_compared"
+    },
+    {
+     "label": "Совпало только в пределах допуска, не точно",
+     "path": "summary.fields_matched_within_tolerance_not_identical"
+    }
+   ]
+  },
+  {
+   "title": "Правила вывода статусов: две независимые реализации",
+   "status": "независимая проверка W7 (вторая реализация написана по тексту правил, без доступа к коду валидатора)",
+   "note": "Ожидания по 27 ручным примерам зафиксированы до первого запуска валидатора 0.3.0: валидатор совпал с ними в 25, два расхождения были ошибкой валидатора (исправлена в 0.3.2). Совпадение двух реализаций снижает риск ошибки реализации, но не доказывает правильность самих правил: обе следуют одному тексту.",
+   "file": "evidence/w7/differential.json",
+   "rows": [
+    {
+     "label": "Фикстур сравнено",
+     "path": "files_compared"
+    },
+    {
+     "label": "Расхождений по вердикту",
+     "path": "divergences_count",
+     "of": "files_compared"
+    },
+    {
+     "label": "Необъяснённых расхождений",
+     "path": "unexplained_divergences"
+    }
+   ]
+  },
+  {
+   "title": "Правила вывода статусов: мутации корректных пакетов",
+   "status": "независимая проверка W7",
+   "file": "evidence/w7/mutation_differential.json",
+   "rows": [
+    {
+     "label": "Мутаций",
+     "path": "mutations_total"
+    },
+    {
+     "label": "Расхождений вердикта между реализациями",
+     "path": "verdict_disagreements",
+     "of": "mutations_total"
+    },
+    {
+     "label": "Обе нашли нарушение",
+     "path": "both_found_violation"
+    },
+    {
+     "label": "Различается только набор кодов",
+     "path": "code_set_differences_with_same_verdict"
+    }
+   ]
+  },
+  {
+   "title": "Ядро 0.4.0 на открытых наборах независимого оценщика",
+   "status": "истина и оценка — независимого оценщика W2; прогон его инструментом выполнил координатор; открытые наборы — не финальная оценка",
+   "note": "3000 синтетических сценариев: внутри объявленных семейств, вне модели, с подложенными противоречиями. Определённый ответ ядро даёт редко; показатель безопасности — неверные определённые ответы и ложные тревоги.",
+   "file": "evidence/w2/open_core_0_4_0.json",
+   "rows": [
+    {
+     "label": "Сценариев",
+     "path": "runs[set=large].report.overall.scenarios"
+    },
+    {
+     "label": "Неверных определённых ответов",
+     "path": "runs[set=large].report.overall.wrong_among_determinate.numerator",
+     "of": "runs[set=large].report.overall.wrong_among_determinate.denominator",
+     "upper": "runs[set=large].report.overall.wrong_among_determinate.upper_95"
+    },
+    {
+     "label": "Ложных тревог внутри объявленных семейств",
+     "path": "runs[set=large].report.overall.false_alarm_among_in_family.numerator",
+     "of": "runs[set=large].report.overall.false_alarm_among_in_family.denominator",
+     "upper": "runs[set=large].report.overall.false_alarm_among_in_family.upper_95"
+    },
+    {
+     "label": "Подложенные противоречия: тревога поднята",
+     "path": "runs[set=large].report.stratum=contradiction.counts.correct_alarm",
+     "of": "runs[set=large].report.stratum=contradiction.scenarios"
+    },
+    {
+     "label": "Подложенные противоречия: тревога пропущена",
+     "path": "runs[set=large].report.stratum=contradiction.counts.missed_alarm",
+     "of": "runs[set=large].report.stratum=contradiction.scenarios"
+    },
+    {
+     "label": "Вне модели: неверных определённых ответов",
+     "path": "runs[set=large].report.stratum=out_of_model.counts.wrong_determinate",
+     "of": "runs[set=large].report.stratum=out_of_model.scenarios"
+    },
+    {
+     "label": "Лишний отказ там, где ответ был возможен",
+     "path": "runs[set=large].report.overall.unnecessary_refusal_among_resolvable.numerator",
+     "of": "runs[set=large].report.overall.unnecessary_refusal_among_resolvable.denominator",
+     "upper": "runs[set=large].report.overall.unnecessary_refusal_among_resolvable.upper_95"
+    },
+    {
+     "label": "Профиль реальных данных: определённых ответов",
+     "path": "runs[set=large].report.stratum=in_family|sub=real_profile.counts.correct_determinate",
+     "of": "runs[set=large].report.stratum=in_family|sub=real_profile.scenarios"
+    },
+    {
+     "label": "Сбоев ядра",
+     "path": "runs[set=large].report.overall.counts.core_failure",
+     "of": "runs[set=large].report.overall.scenarios"
+    },
+    {
+     "label": "Время ядра на 3000 сценариев",
+     "path": "runs[set=large].core.seconds",
+     "unit": "с"
+    }
+   ]
+  },
+  {
+   "title": "Таблица совместных исходов ядра: независимая сверка",
+   "status": "независимый оценщик W2 (его оракул и его таблица); прогон выполнил координатор",
+   "note": "Нарушение — рынок внутри модели, чьё сочетание знаков отсутствует в множестве истинной гипотезы у ядра. Отсутствие нарушений на выборке не доказывает полноту таблицы.",
+   "file": "evidence/w2/joint_check_w3_table.json",
+   "rows": [
+    {
+     "label": "Рынков проверено",
+     "path": "worlds"
+    },
+    {
+     "label": "Нарушений",
+     "path": "violations",
+     "of": "worlds",
+     "upper": "violation_rate.upper_95"
+    },
+    {
+     "label": "Сочетаний, которые есть у оценщика и нет у ядра",
+     "path": "comparison_with_w2_table.only_w2_count"
+    },
+    {
+     "label": "Сочетаний, которые есть только у ядра (запас в безопасную сторону)",
+     "path": "comparison_with_w2_table.only_other_count"
+    }
+   ]
+  },
+  {
+   "title": "Ядро: что вообще можно узнать в объявленной модели (оракул оценщика)",
+   "status": "независимый оценщик W2, расчёт без ядра — верхний предел для любого метода в этой модели",
+   "note": "Оракул знает истинный мир без шума и применяет те же правила совместных исходов. «Разрешимо» — существует определённый ответ при объявленных доступности данных и бюджете.",
+   "file": "evidence/w2/oracle_summary.json",
+   "rows": [
+    {
+     "label": "Внутри объявленных семейств: разрешимо при объявленном бюджете",
+     "path": "groups.stratum=in_family.resolvable.numerator",
+     "of": "groups.stratum=in_family.resolvable.denominator",
+     "upper": "groups.stratum=in_family.resolvable.upper_95"
+    },
+    {
+     "label": "Внутри семейств: ответ достижим при полной информации",
+     "path": "groups.stratum=in_family.attainable_full_information.numerator",
+     "of": "groups.stratum=in_family.attainable_full_information.denominator",
+     "upper": "groups.stratum=in_family.attainable_full_information.upper_95"
+    },
+    {
+     "label": "Профиль реальных данных (издержки — заместитель): разрешимо",
+     "path": "groups.stratum=in_family|sub=real_profile.resolvable.numerator",
+     "of": "groups.stratum=in_family|sub=real_profile.resolvable.denominator",
+     "upper": "groups.stratum=in_family|sub=real_profile.resolvable.upper_95"
+    },
+    {
+     "label": "Подложенные противоречия: тревога обнаружима",
+     "path": "groups.stratum=contradiction.alarm_detectable.numerator",
+     "of": "groups.stratum=contradiction.alarm_detectable.denominator"
+    },
+    {
+     "label": "Сочетаний исходов четырёх измерений с определённым ответом «поведение изменилось»",
+     "path": "joint_summary.vector_classes.determinate:conduct_changed"
+    },
+    {
+     "label": "… с ответом «не менялось»",
+     "path": "joint_summary.vector_classes.determinate:conduct_unchanged"
+    },
+    {
+     "label": "… с отказом",
+     "path": "joint_summary.vector_classes.refusal"
+    },
+    {
+     "label": "… с противоречием модели",
+     "path": "joint_summary.vector_classes.contradiction"
+    }
+   ]
+  },
+  {
+   "title": "Какие данные нужны, чтобы перейти от сигнала к выводу",
+   "status": "независимый оценщик W2, 5000 синтетических миров без шума и без ограничения бюджета",
+   "note": "Показатель издержек — заместитель и по правилам гипотез не исключает. Вывод для запроса сведений: одного объёма продаж недостаточно, нужны объём и доля маржи вместе.",
+   "file": "evidence/w2/real_profile_oracle.json",
+   "rows": [
+    {
+     "label": "Только цена: миров с определённым ответом",
+     "path": "price_only (издержки — заместитель).numerator",
+     "of": "price_only (издержки — заместитель).denominator",
+     "upper": "price_only (издержки — заместитель).upper_95"
+    },
+    {
+     "label": "Цена и объём продаж",
+     "path": "price_and_volume (заместитель издержек, объём по запросу получен).numerator",
+     "of": "price_and_volume (заместитель издержек, объём по запросу получен).denominator",
+     "upper": "price_and_volume (заместитель издержек, объём по запросу получен).upper_95"
+    },
+    {
+     "label": "Цена, объём и доля маржи",
+     "path": "price_volume_margin (без прямых издержек).numerator",
+     "of": "price_volume_margin (без прямых издержек).denominator",
+     "upper": "price_volume_margin (без прямых издержек).upper_95"
+    },
+    {
+     "label": "Все четыре измерения, включая прямые издержки",
+     "path": "all_four.numerator",
+     "of": "all_four.denominator",
+     "upper": "all_four.upper_95"
+    }
+   ]
+  },
+  {
+   "title": "Реальные окна: ядро и два независимых проверяющих",
+   "status": "применение, не проверка (соответствие пар и пороги записаны после первого просмотра рядов)",
+   "note": "334 годовых окна семи пар «товар ← вход» набора 1329. Показатель издержек — заместитель, поэтому определённого вывода нет ни в одном окне. Каждый выход ядра проверен валидатором и независимой реализацией правил.",
+   "file": "evidence/integration/real_windows.json",
+   "rows": [
+    {
+     "label": "Окон",
+     "path": "windows"
+    },
+    {
+     "label": "Оба проверяющих согласны с выходом ядра",
+     "path": "both_checkers_ok",
+     "of": "windows"
+    },
+    {
+     "label": "Отказ: показатель издержек — заместитель; названы нужные данные",
+     "path": "by_status[stop_condition=proxy_limited].windows",
+     "of": "windows"
+    },
+    {
+     "label": "Отказ: шум измерения перекрывает порог",
+     "path": "by_status[stop_condition=noise_limited].windows",
+     "of": "windows"
+    },
+    {
+     "label": "Сбоев ядра",
+     "path": "core_failures"
+    }
+   ]
+  },
+  {
+   "title": "Исправление причины отказа: совместные исходы гипотез",
+   "status": "самооценка автора ядра W3; согласие с правилами проверено двумя проверяющими (раздел выше)",
+   "note": "Раньше 185 окон получали причину «ответ недостижим», хотя объём продаж и доля маржи вместе могли дать ответ. Контрфактический режим (издержки как прямой показатель) в продукте не используется и посчитан только чтобы отделить эффект совместных исходов от правила заместителя.",
+   "file": "evidence/w3/real_windows_0_3_0.json",
+   "rows": [
+    {
+     "label": "Окон с неверно названной причиной — было",
+     "path": "previously_unattainable.windows",
+     "of": "windows"
+    },
+    {
+     "label": "Из них действительно недостижимых по правилам",
+     "path": "previously_unattainable.truly_unattainable_rules",
+     "of": "previously_unattainable.windows"
+    },
+    {
+     "label": "… и в контрфактическом режиме",
+     "path": "previously_unattainable.truly_unattainable_counterfactual",
+     "of": "previously_unattainable.windows"
+    },
+    {
+     "label": "Выходов, сверенных с переборным эталоном правил",
+     "path": "reference_check.outputs"
+    },
+    {
+     "label": "Расхождений с эталоном",
+     "path": "reference_check.mismatches",
+     "of": "reference_check.outputs"
+    }
+   ]
+  },
+  {
+   "title": "Индекс цен: независимый пересчёт",
+   "status": "повторный расчёт отдельным кодом в потоке данных W1 (тот же исполнитель) и ранее — независимой проверкой W7",
+   "note": "Экспериментальный невзвешенный индекс Джевонса по открытым средним ценам. Не является официальным ИПЦ.",
+   "file": "evidence/w1/index_recalc.json",
+   "rows": [
+    {
+     "label": "Значений индекса совпало",
+     "path": "values_matched",
+     "of": "values_expected"
+    },
+    {
+     "label": "Наибольшее относительное расхождение",
+     "path": "max_rel_diff"
+    }
+   ]
+  },
+  {
+   "title": "BLINDSPOT: повторные прогоны не обходят уровень ошибки",
+   "status": "самооценка автора W5",
+   "file": "evidence/w5/wave3.json",
+   "rows": [
+    {
+     "label": "Попыток выдать вердикт с нарушением семейства прогонов",
+     "path": "negative_controls_s2.cases"
+    },
+    {
+     "label": "Из них выдано вердиктов",
+     "path": "negative_controls_s2.verdicts_issued",
+     "of": "negative_controls_s2.cases",
+     "upper": "negative_controls_s2_upper_bound_95"
+    }
+   ]
+  }
+ ],
+ "closing": [
+  "Чего здесь нет: финальной оценки на закрытых наборах; независимой оценки PROOF ENGINE слепым набором; проверки скрининга на реальных данных, которых никто не видел до объявления процедуры; замера скорости с повторами (ядро: один попутный замер, 31,5 → 23,0 сценария в секунду — `evidence/w3/speed_0_4_0.json`)."
+ ]
+}

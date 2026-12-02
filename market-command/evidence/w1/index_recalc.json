@@ -1,0 +1,87 @@
+{
+  "tool": "mc_data.index_recalc",
+  "inputs": {
+    "observations": {
+      "file": "siat_1329_observations.json",
+      "sha256": "sha256:75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937"
+    },
+    "index": {
+      "file": "siat_1329_index.json",
+      "sha256": "sha256:82641142594395fabacce4e151324629a283758341991afcf10248031e235a7a"
+    },
+    "declared": {
+      "file": "siat_1329.json",
+      "sha256": "sha256:0440542fa0a4938685843da8c00b2a47627ad7ec0a501472237453fc4143459a"
+    },
+    "products": {
+      "file": "adapter_journal_1329.json",
+      "sha256": "sha256:e912546c78fd5506c532d2f0285a9a6eeff3dcd7e5344bb719adcee6c511f3b3"
+    }
+  },
+  "method": "фиксированная корзина и окно определены заново по наблюдениям; значение = base · exp(среднее ln(p_t / p_базы)) в десятичной арифметике, 50 значащих цифр; mc_data.index и jevons_index не вызываются",
+  "tolerance": "1e-9",
+  "window": {
+    "start": "2022-01",
+    "end": "2026-10",
+    "months": 58,
+    "base": "2022-01",
+    "base_value": 100
+  },
+  "values_expected": 290,
+  "values_in_handoff": 290,
+  "values_matched": 290,
+  "values_mismatched": 0,
+  "calculations_not_expected": 0,
+  "max_rel_diff": "2.434e-16",
+  "max_rel_diff_at": {
+    "basket": "nonseasonal",
+    "month": "2026-01"
+  },
+  "observations_in_handoff": 2262,
+  "observations_differ_from_source": 0,
+  "label": {
+    "expected": "Экспериментальный невзвешенный индекс Джевонса по открытым средним ценам. Не является официальным индексом потребительских цен (ИПЦ) и не заменяет его: нет весов потребления, 25 товаров в базовой корзине, средние по стране, номинальные цены.",
+    "in_note": true
+  },
+  "baskets": [
+    {
+      "id": "nonseasonal",
+      "n_products": 25,
+      "values_expected": 58,
+      "matched": 58,
+      "max_rel_diff": "2.434e-16"
+    },
+    {
+      "id": "grain_flour_bread",
+      "n_products": 7,
+      "values_expected": 58,
+      "matched": 58,
+      "max_rel_diff": "1.819e-16"
+    },
+    {
+      "id": "meat_milk_eggs",
+      "n_products": 5,
+      "values_expected": 58,
+      "matched": 58,
+      "max_rel_diff": "2.257e-16"
+    },
+    {
+      "id": "oils_sugar",
+      "n_products": 4,
+      "values_expected": 58,
+      "matched": 58,
+      "max_rel_diff": "1.718e-16"
+    },
+    {
+      "id": "vegetables_fruits",
+      "n_products": 14,
+      "values_expected": 58,
+      "matched": 58,
+      "max_rel_diff": "1.921e-16"
+    }
+  ],
+  "mismatches": [],
+  "calculations_not_expected_ids": [],
+  "observations_differ_from_source_ids": [],
+  "all_matched": true
+}

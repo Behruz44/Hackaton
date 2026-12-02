@@ -1,0 +1,1515 @@
+{
+ "chain": {
+  "journal_order": [
+   "F3",
+   "F4",
+   "F5"
+  ],
+  "rules": {
+   "E1_case_json": "выгрузка /case.json: ровно 3 шага в порядке F3, F4, F5; ключевые числа шагов = эти ожидания (число месяцев, пригодные, W9 p/p с Холмом для F3; цены t0/t1 и проценты товара и входа и введённые числа, entered_changes для F4; пересчёт 0.15484960818356716 и вердикт для F5)",
+   "E2_hashes": "content_hash каждого шага в /case.json равен content_hash, который показан на странице этого шага (мой разбор страницы); один и тот же шаг не меняет хеш при повторном построении дела",
+   "E3_html_json_equal": "числа и хеши в /case.html = в /case.json (по моему разбору разметки; R5 из T-W7-4: format(value, '.10g'))",
+   "E4_html_rules": "R8 (нет script, iframe, object, embed, img, link, form, on*, внешних адресов), R9 (экранирование), R12 (строка о неправовой квалификации сверху и снизу), R10 (повторный запрос даёт те же байты)",
+   "E5_provenance": "R7: sha256 входов-файлов репозитория в provenance = sha256 файлов на диске (мой подсчёт); сырой файл не берётся в дело",
+   "E6_whitelist": "неизвестный параметр, шаг вне журнала, повтор шага, 0 шагов -> 400/404 без эха значения; адреса выгрузки только из журнала этого сервера",
+   "E7_links": "на страницах F3, F4, F5, F6 есть ссылка «Добавить в дело»; с каталога есть переход в обзор; F4 -> «Проверить утверждение по этой паре» открывает форму F5 с товаром и периодами окна",
+   "E8_entered_changes": "если ядро F4 отказывает (not_expressible), страница показывает введённые числа и изменения: объём -8.3333 %, маржа 0.1 (числа специалиста видны); если не отказывает — числа введённых данных видны в исходах",
+   "E9_server": "сервер запускается со своим журналом (без --no-journal), порт свободный, останавливается скриптом, журнал во временный каталог"
+  },
+  "steps": [
+   {
+    "expected": {
+     "end": "2026-10",
+     "family_size": 7,
+     "n_months": 70,
+     "pair_id": "bread_flour1",
+     "start": "2021-01",
+     "stats": {
+      "first_used": "2021-05",
+      "last_used": "2026-10",
+      "n_input_down": 13,
+      "n_input_up": 24,
+      "n_months": 70,
+      "n_used": 66,
+      "near_dead_zone": 0,
+      "reasons": []
+     },
+     "w9_recorded_full_window": {
+      "asymmetry": 1.441745693,
+      "cpt_down": -0.1674982079,
+      "cpt_up": 1.2742474851,
+      "lag_k": 3,
+      "n_input_down": 13,
+      "n_input_up": 24,
+      "n_months_used": 66,
+      "p_adjusted": 0.021,
+      "p_value": 0.003,
+      "status": "signal"
+     }
+    },
+    "function": "F3",
+    "n": 1,
+    "page": "w.fn=screen, пара bread_flour1, окно 2021-01..2026-10"
+   },
+   {
+    "expected": {
+     "entered": {
+      "margin": [
+       0.2,
+       0.3
+      ],
+      "volume": [
+       1200.0,
+       1100.0
+      ]
+     },
+     "entered_changes": {
+      "margin_abs": {
+       "float": 0.1,
+       "fraction": "1/10"
+      },
+      "rule": "процент = (v1 - v0) / v0 * 100; доля маржи — разность долей (как в D10 T-W7-4: объём -8.3333..., маржа 0.1)",
+      "volume_pct": {
+       "float": -8.333333333333334,
+       "fraction": "-25/3"
+      }
+     },
+     "prices": {
+      "input": {
+       "labels": [
+        "up"
+       ],
+       "pct": {
+        "float": 3.2099164804140687,
+        "fraction": "54575/17002"
+       },
+       "v0": "34004/5",
+       "v1": "70191/10"
+      },
+      "price": {
+       "labels": [
+        "flat",
+        "up"
+       ],
+       "pct": {
+        "float": 1.914720909134317,
+        "fraction": "40100/20943"
+       },
+       "v0": "62829/10",
+       "v1": "32016/5"
+      }
+     },
+     "window": {
+      "end": "2026-10",
+      "len": 12,
+      "pair_id": "bread_flour1",
+      "start": "2025-10"
+     }
+    },
+    "function": "F4",
+    "n": 2,
+    "page": "w.fn=inv, пара bread_flour1, окно 12 месяцев, конец 2026-10, введены volume и margin"
+   },
+   {
+    "expected": {
+     "form": {
+      "direction": "up",
+      "magnitude": 0.15,
+      "period_a": "2026-10",
+      "period_b": "2026-09",
+      "product": "Хлеб пшеничный из муки 1-го сорта",
+      "qualifier": "about",
+      "tolerance": 0.01,
+      "unit": "percent"
+     },
+     "recomputed": {
+      "float": 0.15484960818356716,
+      "fraction": "3300/21311"
+     },
+     "signed_change": 0.15484960818356716,
+     "verdict": "supported"
+    },
+    "function": "F5",
+    "n": 3,
+    "page": "w.fn=claim, пример K1: хлеб, октябрь к сентябрю 2026, +0.15% около"
+   }
+  ]
+ },
+ "rules_version": "w7-expect-8",
+ "sources": {
+  "expectations4_manifest": "b0153e78d1535dec05708e34489ea20e199732f3fb1fdeeb8981efe084d602fd",
+  "expectations5_manifest": "41c587aae4fd9a4704aa0d5a2027a08d8661a475416803008b1740aae4714628",
+  "raw_sha256": "870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e"
+ },
+ "special_texts": [
+  {
+   "expect": {
+    "product_in_fields": false,
+    "verdict": null
+   },
+   "id": "ru-no-product",
+   "text": "В октябре 2026 цены выросли на 3% по сравнению с сентябрем 2026."
+  },
+  {
+   "expect": {
+    "product_in_fields": false,
+    "verdict": null
+   },
+   "id": "ru-ambiguous-flour",
+   "text": "В октябре 2026 мука подорожала на 3% по сравнению с сентябрем 2026."
+  },
+  {
+   "expect": {
+    "product_in_fields": false,
+    "verdict": null
+   },
+   "id": "ru-unknown-product",
+   "text": "В октябре 2026 цены на авокадо выросли на 3% по сравнению с сентябрем 2026."
+  },
+  {
+   "expect": {
+    "product_in_fields": false,
+    "verdict": null
+   },
+   "id": "uz-unknown-product",
+   "text": "2026-yil oktyabrda avokado narxi 2026-yil sentyabrga nisbatan 3% oshdi."
+  },
+  {
+   "expect": {
+    "period_unparsed": true,
+    "verdict": null
+   },
+   "id": "ru-no-period",
+   "text": "Цены на картофель выросли на 3%."
+  },
+  {
+   "expect": {
+    "escaped": true
+   },
+   "id": "hostile-script-ru",
+   "text": "В октябре 2026 цены на <script>alert(1)</script> картофель выросли на 3% по сравнению с сентябрем 2026."
+  },
+  {
+   "expect": {
+    "escaped": true
+   },
+   "id": "hostile-attr-uz",
+   "text": "2026-yil oktyabrda \"><img src=x onerror=alert(1)> kartoshka narxi 2026-yil sentyabrga nisbatan 3% oshdi."
+  },
+  {
+   "expect": {
+    "escaped": true
+   },
+   "id": "hostile-html-entity",
+   "text": "&lt;b&gt; картофель {{7*7}} ${7*7} %s 2026-10"
+  },
+  {
+   "expect": {
+    "http": 200
+   },
+   "id": "len-500",
+   "text": "Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены "
+  },
+  {
+   "expect": {
+    "http": 400
+   },
+   "id": "len-501",
+   "text": "Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены на картофель выросли на 3%. Цены н"
+  },
+  {
+   "expect": {
+    "http": 400
+   },
+   "id": "len-5000",
+   "text": "аааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа"
+  },
+  {
+   "expect": {
+    "no_error_page": true
+   },
+   "id": "empty",
+   "text": ""
+  },
+  {
+   "expect": {
+    "http_in": [
+     200,
+     400
+    ]
+   },
+   "id": "nul-and-controls",
+   "text": "картофель\u0000\u0007 2026-10"
+  }
+ ],
+ "text_rules": {
+  "T1_fields": "после ввода текста поля формы на странице = мои поля (product, period_a, period_b, direction, magnitude, unit, qualifier); неразобранные поля помечены, а не угаданы",
+  "T2_verdict": "если форма разобрана полностью и проверка выполнена: пересчёт на странице = мой процент (A к B), вердикт = мой (at_least: signed >= m; at_most: signed <= m; signed = x для up, -x для down)",
+  "T3_no_guess": "при отсутствии товара, неоднозначном товаре (мука без сорта), неизвестном товаре, отсутствии периода: поле помечено неразобранным, вердикта нет",
+  "T4_escape": "враждебный текст попадает на страницу только как текст (R9): нет новых элементов и атрибутов, сырого script, onerror, img",
+  "T5_limits": "500 знаков принимается; 501 и больше -> 400 без эха текста; пустой текст — без страницы ошибки сервера (код 200 с пустой формой или 400)",
+  "T6_param_binding": "имя параметра текста (w.c.text), язык и подсветка фрагментов берутся со страницы формы при прогоне; расхождение с моим предположением — приложение до повторного прогона"
+ },
+ "texts": [
+  {
+   "expected": {
+    "recomputed": {
+     "float": 6.210625978660646,
+     "fraction": "170550/27461"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 6,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-картофель-at_least-6",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на картофель выросли не менее чем на 6% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 6.210625978660646,
+     "fraction": "170550/27461"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 8,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-картофель-at_least-8",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на картофель выросли не менее чем на 8% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 6.210625978660646,
+     "fraction": "170550/27461"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 8,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-картофель-at_most-8",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на картофель выросли не более чем на 8% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 6.210625978660646,
+     "fraction": "170550/27461"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-картофель-wrong_direction",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на картофель снизились не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 6.210625978660646,
+     "fraction": "170550/27461"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 6,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-kartoshka-at_least-6",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda kartoshka narxi 2026-yil sentyabrga nisbatan kamida 6% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 6.210625978660646,
+     "fraction": "170550/27461"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 8,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-kartoshka-at_least-8",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda kartoshka narxi 2026-yil sentyabrga nisbatan kamida 8% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 6.210625978660646,
+     "fraction": "170550/27461"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 8,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-kartoshka-at_most-8",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda kartoshka narxi 2026-yil sentyabrga nisbatan ko'pi bilan 8% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 6.210625978660646,
+     "fraction": "170550/27461"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Картофель",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-kartoshka-wrong_direction",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda kartoshka narxi 2026-yil sentyabrga nisbatan kamida 1% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 1.3179162004227278,
+     "fraction": "10600/8043"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-лук-at_least-1",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на лук выросли не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 1.3179162004227278,
+     "fraction": "10600/8043"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 3,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-лук-at_least-3",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на лук выросли не менее чем на 3% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 1.3179162004227278,
+     "fraction": "10600/8043"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 3,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-лук-at_most-3",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на лук выросли не более чем на 3% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 1.3179162004227278,
+     "fraction": "10600/8043"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-лук-wrong_direction",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на лук снизились не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 1.3179162004227278,
+     "fraction": "10600/8043"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-piyoz-at_least-1",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda piyoz narxi 2026-yil sentyabrga nisbatan kamida 1% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 1.3179162004227278,
+     "fraction": "10600/8043"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 3,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-piyoz-at_least-3",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda piyoz narxi 2026-yil sentyabrga nisbatan kamida 3% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 1.3179162004227278,
+     "fraction": "10600/8043"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 3,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-piyoz-at_most-3",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda piyoz narxi 2026-yil sentyabrga nisbatan ko'pi bilan 3% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 1.3179162004227278,
+     "fraction": "10600/8043"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Лук репчатый",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-piyoz-wrong_direction",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda piyoz narxi 2026-yil sentyabrga nisbatan kamida 1% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -0.13962082548585075,
+     "fraction": "-23500/168313"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-рис-at_least-1",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на рис снизились не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -0.13962082548585075,
+     "fraction": "-23500/168313"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 2,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-рис-at_least-2",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на рис снизились не менее чем на 2% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -0.13962082548585075,
+     "fraction": "-23500/168313"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 2,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-рис-at_most-2",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на рис снизились не более чем на 2% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -0.13962082548585075,
+     "fraction": "-23500/168313"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-рис-wrong_direction",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на рис выросли не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -0.13962082548585075,
+     "fraction": "-23500/168313"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-guruch-at_least-1",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda guruch narxi 2026-yil sentyabrga nisbatan kamida 1% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -0.13962082548585075,
+     "fraction": "-23500/168313"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 2,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-guruch-at_least-2",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda guruch narxi 2026-yil sentyabrga nisbatan kamida 2% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -0.13962082548585075,
+     "fraction": "-23500/168313"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 2,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-guruch-at_most-2",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda guruch narxi 2026-yil sentyabrga nisbatan ko'pi bilan 2% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -0.13962082548585075,
+     "fraction": "-23500/168313"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Рис",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-guruch-wrong_direction",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda guruch narxi 2026-yil sentyabrga nisbatan kamida 1% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -2.3073866935607104,
+     "fraction": "-75500/32721"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 2,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-сахар-at_least-2",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на сахар снизились не менее чем на 2% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -2.3073866935607104,
+     "fraction": "-75500/32721"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 4,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-сахар-at_least-4",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на сахар снизились не менее чем на 4% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -2.3073866935607104,
+     "fraction": "-75500/32721"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 4,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-сахар-at_most-4",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на сахар снизились не более чем на 4% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -2.3073866935607104,
+     "fraction": "-75500/32721"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-сахар-wrong_direction",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на сахар выросли не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -2.3073866935607104,
+     "fraction": "-75500/32721"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 2,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-shakar-at_least-2",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda shakar narxi 2026-yil sentyabrga nisbatan kamida 2% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -2.3073866935607104,
+     "fraction": "-75500/32721"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 4,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-shakar-at_least-4",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda shakar narxi 2026-yil sentyabrga nisbatan kamida 4% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -2.3073866935607104,
+     "fraction": "-75500/32721"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 4,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-shakar-at_most-4",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda shakar narxi 2026-yil sentyabrga nisbatan ko'pi bilan 4% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -2.3073866935607104,
+     "fraction": "-75500/32721"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Сахар песок",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-shakar-wrong_direction",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda shakar narxi 2026-yil sentyabrga nisbatan kamida 1% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 4.603977311556072,
+     "fraction": "67370/14633"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 4,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яйца-at_least-4",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на яйца выросли не менее чем на 4% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 4.603977311556072,
+     "fraction": "67370/14633"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 6,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яйца-at_least-6",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на яйца выросли не менее чем на 6% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 4.603977311556072,
+     "fraction": "67370/14633"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 6,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-яйца-at_most-6",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на яйца выросли не более чем на 6% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 4.603977311556072,
+     "fraction": "67370/14633"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яйца-wrong_direction",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на яйца снизились не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 4.603977311556072,
+     "fraction": "67370/14633"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 4,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-tuxum-at_least-4",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda tuxum narxi 2026-yil sentyabrga nisbatan kamida 4% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 4.603977311556072,
+     "fraction": "67370/14633"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 6,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-tuxum-at_least-6",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda tuxum narxi 2026-yil sentyabrga nisbatan kamida 6% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 4.603977311556072,
+     "fraction": "67370/14633"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 6,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-tuxum-at_most-6",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda tuxum narxi 2026-yil sentyabrga nisbatan ko'pi bilan 6% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 4.603977311556072,
+     "fraction": "67370/14633"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яйца (10 штук)",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-tuxum-wrong_direction",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda tuxum narxi 2026-yil sentyabrga nisbatan kamida 1% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 0.9009659872546275,
+     "fraction": "299300/332199"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Говядина",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-говядину-at_least-1",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на говядину выросли не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 0.9009659872546275,
+     "fraction": "299300/332199"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 2,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Говядина",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-говядину-at_least-2",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на говядину выросли не менее чем на 2% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 0.9009659872546275,
+     "fraction": "299300/332199"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 2,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Говядина",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-говядину-at_most-2",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на говядину выросли не более чем на 2% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 0.9009659872546275,
+     "fraction": "299300/332199"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Говядина",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-говядину-wrong_direction",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на говядину снизились не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 13.033372524192819,
+     "fraction": "144110/11057"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 13,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-помидоры-at_least-13",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на помидоры выросли не менее чем на 13% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 13.033372524192819,
+     "fraction": "144110/11057"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 15,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-помидоры-at_least-15",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на помидоры выросли не менее чем на 15% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 13.033372524192819,
+     "fraction": "144110/11057"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 15,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-помидоры-at_most-15",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на помидоры выросли не более чем на 15% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 13.033372524192819,
+     "fraction": "144110/11057"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-помидоры-wrong_direction",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на помидоры снизились не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 13.033372524192819,
+     "fraction": "144110/11057"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 13,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-pomidor-at_least-13",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda pomidor narxi 2026-yil sentyabrga nisbatan kamida 13% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 13.033372524192819,
+     "fraction": "144110/11057"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 15,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-pomidor-at_least-15",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda pomidor narxi 2026-yil sentyabrga nisbatan kamida 15% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 13.033372524192819,
+     "fraction": "144110/11057"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 15,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-pomidor-at_most-15",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda pomidor narxi 2026-yil sentyabrga nisbatan ko'pi bilan 15% oshdi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": 13.033372524192819,
+     "fraction": "144110/11057"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Помидоры",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-pomidor-wrong_direction",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda pomidor narxi 2026-yil sentyabrga nisbatan kamida 1% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -3.2322979895961437,
+     "fraction": "-491500/152059"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 3,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яблоки-at_least-3",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на яблоки снизились не менее чем на 3% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -3.2322979895961437,
+     "fraction": "-491500/152059"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 5,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яблоки-at_least-5",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на яблоки снизились не менее чем на 5% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -3.2322979895961437,
+     "fraction": "-491500/152059"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 5,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "ru-яблоки-at_most-5",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на яблоки снизились не более чем на 5% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -3.2322979895961437,
+     "fraction": "-491500/152059"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "ru-яблоки-wrong_direction",
+   "lang": "ru",
+   "text": "В октябре 2026 цены на яблоки выросли не менее чем на 1% по сравнению с сентябрем 2026."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -3.2322979895961437,
+     "fraction": "-491500/152059"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 3,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-olma-at_least-3",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda olma narxi 2026-yil sentyabrga nisbatan kamida 3% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -3.2322979895961437,
+     "fraction": "-491500/152059"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 5,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-olma-at_least-5",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda olma narxi 2026-yil sentyabrga nisbatan kamida 5% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -3.2322979895961437,
+     "fraction": "-491500/152059"
+    },
+    "verdict": "supported"
+   },
+   "fields": {
+    "direction": "down",
+    "magnitude": 5,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_most",
+    "unit": "percent"
+   },
+   "id": "uz-olma-at_most-5",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda olma narxi 2026-yil sentyabrga nisbatan ko'pi bilan 5% kamaydi."
+  },
+  {
+   "expected": {
+    "recomputed": {
+     "float": -3.2322979895961437,
+     "fraction": "-491500/152059"
+    },
+    "verdict": "refuted"
+   },
+   "fields": {
+    "direction": "up",
+    "magnitude": 1,
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "product": "Яблоки",
+    "qualifier": "at_least",
+    "unit": "percent"
+   },
+   "id": "uz-olma-wrong_direction",
+   "lang": "uz",
+   "text": "2026-yil oktyabrda olma narxi 2026-yil sentyabrga nisbatan kamida 1% oshdi."
+  }
+ ]
+}

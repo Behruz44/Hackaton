@@ -1,0 +1,2737 @@
+{
+  "tool": "mc_data.adapters.siat_sdmx",
+  "journal_version": 1,
+  "input": {
+    "file": "sdmx_data_1329.json",
+    "source_file": "sdmx_data_1329.json",
+    "bytes": 68803,
+    "sha256": "sha256:870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e"
+  },
+  "parameters": {
+    "region": "Республика Узбекистан",
+    "variable": "retail_price_stores",
+    "name_lang": "ru"
+  },
+  "dataset": {
+    "first_publication_date": {
+      "uz": "2022-08-10",
+      "ru": "2022-08-10",
+      "en": "2022-08-10",
+      "uzc": "2022-08-10"
+    },
+    "last_modified_date": {
+      "uz": "2026-11-16",
+      "ru": "2026-11-16",
+      "en": "2026-11-16",
+      "uzc": "2026-11-16"
+    },
+    "indicator_code": {
+      "uz": "1.11.03.0003",
+      "ru": "1.11.03.0003",
+      "en": "1.11.03.0003",
+      "uzc": "1.11.03.0003"
+    },
+    "indicator_name": {
+      "uz": "Do‘konlardagi ayrim tovarlarning o‘rtacha narxlari dinamikasi",
+      "ru": "Динамика средних цен на отдельные товары в магазинах",
+      "en": "Dynamics of average prices of some goods in stores",
+      "uzc": "Дўконлардаги айрим товарларнинг ўртача нархлари динамикаси"
+    },
+    "periodicity": {
+      "uz": "oylik",
+      "ru": "ежемесячный",
+      "en": "monthly",
+      "uzc": "ойлик"
+    },
+    "unit_of_measurement": {
+      "uz": "1 kg so‘mda",
+      "ru": "В сумах за кг",
+      "en": "In soums for kilogram",
+      "uzc": "1 кг сўмда"
+    },
+    "preparer": {
+      "uz": "O‘zbekiston Respublikasi Milliy statistika qo‘mitasi",
+      "ru": "Национальный комитет Республики Узбекистан по статистике",
+      "en": "National Statistics Committee of the Republic of Uzbekistan",
+      "uzc": "Ўзбекистон Республикаси Миллий статистика қўмитаси"
+    },
+    "primary_source": {
+      "uz": "O‘zbekiston Respublikasi Milliy statistika qo‘mitasining kuzatuv shakli",
+      "ru": "Форма наблюдения Национального комитета Республики Узбекистан по статистике",
+      "en": "Оbservation form of the National committee of the Republic of Uzbekistan on statistics",
+      "uzc": "Ўзбекистон Республикаси Миллий статистика қўмитасининг кузатув шакли"
+    },
+    "note": {
+      "uz": "Mavsumiy xususiyatga ega ayrim turdagi meva-sabzavotlar narxlari ko‘rsatilmagan; Kuzatuvga 2022- yildan qo‘shilgan; Hisob-kitoblar 2021- yildan boshlab olib borilgan",
+      "ru": "Отсутствие цен на некоторые виды плодоовоўных товаров связано с фактором сезонности; Наблюдение велась с 2022 года; Расчеты ведутся с 2021 года",
+      "en": "The lack of prices for some types of fruits and vegetables is related to the seasonality factor; Added to survey from 2022; Calculations have been carried out since 2021",
+      "uzc": "Мавсумий хусусиятга эга айрим турдаги мева-сабзавотлар нархлари кўрсатилмаган; Кузатувга 2022- йилдан қўшилган; Ҳисоб-китоблар 2021- йилдан бошлаб олиб борилган"
+    },
+    "methodology": {
+      "uz": "O‘rtacha narx ma’lum vaqt yoki makondagi bir turga mansub tovarlar guruhidagi narxlarning o‘zgarishini umumlashtirish xarakteridagi narx. Statistik tajribalarga asosan, dastlabki ma’lumotlar hamda ularning shakllantirish tartibiga ko‘ra o‘rtacha narxlarni hisoblashning turli usullari mavjud.",
+      "ru": "Средняя цена обобщающая характеристика для цен однородной товарной группы, варьирующих во времени или пространстве. В статистической практике имеют место разные способы расчета средних цен, выбор которых зависит от наличия исходной информации и способа ее сбора.",
+      "en": "The average price is a generalizing characteristic for prices of a homogeneous commodity group that vary in time or space. In statistical practice, there are different ways to calculate average prices, the choice of which depends on the availability of initial information and the way it is collected.",
+      "uzc": "Ўртача нарх маълум вақт ёки макондаги бир турга мансуб товарлар гуруҳидаги нархларнинг ўзгаришини умумлаштириш характеридаги нарх. Статистик тажрибаларга асосан, дастлабки маълумотлар ҳамда уларнинг шакллантириш тартибига кўра ўртача нархларни ҳисоблашнинг турли усуллари мавжуд."
+    },
+    "metadata_entries": 14,
+    "metadata_entries_not_copied": [
+      "Name of department",
+      "Responsible officer name",
+      "Phone number :",
+      "Email"
+    ],
+    "unit": "сум/кг"
+  },
+  "counts": {
+    "products": 42,
+    "cells": 2940,
+    "rows": 2797,
+    "missing": 143,
+    "findings": 21,
+    "cyrillic_period_keys": 12,
+    "cyrillic_period_key_places": 504
+  },
+  "rules": {
+    "missing": "значение 0 — отсутствие наблюдения: строкой не становится, перечислено в missing",
+    "period": "ключ ГГГГ-MММ, буква M латинская или кириллическая; период — календарный месяц",
+    "unit": "из скобок в названии товара, иначе из метаданных набора",
+    "value": "число переносится в записи источника, без пересчёта"
+  },
+  "products": [
+    {
+      "index": 0,
+      "code": "001",
+      "product": "Рис",
+      "names": {
+        "uz": "Guruch",
+        "ru": "Рис",
+        "en": "Rice",
+        "uzc": "Гуруч"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 1,
+      "code": "003",
+      "product": "Ячмень",
+      "names": {
+        "uz": "Arpa",
+        "ru": "Ячмень",
+        "en": "Barley",
+        "uzc": "Арпа"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 58,
+      "missing": 12,
+      "first_period": "2022-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 2,
+      "code": "0004",
+      "product": "Пшеница",
+      "names": {
+        "uz": "Bug'doy",
+        "ru": "Пшеница",
+        "en": "Wheat",
+        "uzc": "Буғдой"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 58,
+      "missing": 12,
+      "first_period": "2022-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 3,
+      "code": "005",
+      "product": "Кукуруза",
+      "names": {
+        "uz": "Jo'hori",
+        "ru": "Кукуруза",
+        "en": "Corn",
+        "uzc": "Жўҳори"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 58,
+      "missing": 12,
+      "first_period": "2022-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 4,
+      "code": "006",
+      "product": "Отруби",
+      "names": {
+        "uz": "Kepak",
+        "ru": "Отруби",
+        "en": "Bran",
+        "uzc": "Кепак"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 58,
+      "missing": 12,
+      "first_period": "2022-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 5,
+      "code": "0008",
+      "product": "Шрот",
+      "names": {
+        "uz": "Shrot",
+        "ru": "Шрот",
+        "en": "Schroth",
+        "uzc": "Шрот"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 58,
+      "missing": 12,
+      "first_period": "2022-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 6,
+      "code": "009",
+      "product": "Шелуха",
+      "names": {
+        "uz": "Shulxa",
+        "ru": "Шелуха",
+        "en": "Husk",
+        "uzc": "Шулха"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 58,
+      "missing": 12,
+      "first_period": "2022-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 7,
+      "code": "010",
+      "product": "Комбикорм",
+      "names": {
+        "uz": "Kombikorm",
+        "ru": "Комбикорм",
+        "en": "Compound feed",
+        "uzc": "Комбикорм"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 58,
+      "missing": 12,
+      "first_period": "2022-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 8,
+      "code": "011",
+      "product": "Мука пшеничная высшего сорта",
+      "names": {
+        "uz": "Oliy navli bug'doy uni",
+        "ru": "Мука пшеничная высшего сорта",
+        "en": "High-grade wheat flour",
+        "uzc": "Олий навли буғдой уни"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 9,
+      "code": "0012",
+      "product": "Мука пшеничная первого сорта",
+      "names": {
+        "uz": "1-navli bug'doy uni",
+        "ru": "Мука пшеничная первого сорта",
+        "en": "First grade wheat flour",
+        "uzc": "1-навли буғдой уни"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 10,
+      "code": "013",
+      "product": "Хлеб пшеничный из муки 1-го сорта",
+      "names": {
+        "uz": "1-nav bug'doy unidan non",
+        "ru": "Хлеб пшеничный из муки 1-го сорта",
+        "en": "Wheat bread from 1st grade flour",
+        "uzc": "1-нав буғдой унидан нон"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 11,
+      "code": "017",
+      "product": "Говядина",
+      "names": {
+        "uz": "Mol go'shti",
+        "ru": "Говядина",
+        "en": "Beef",
+        "uzc": "Мол гўшти"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 12,
+      "code": "0020",
+      "product": "Баранина",
+      "names": {
+        "uz": "Qo'y go'shti",
+        "ru": "Баранина",
+        "en": "Mutton",
+        "uzc": "Қўй гўшти"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 13,
+      "code": "022",
+      "product": "Мясо птицы",
+      "names": {
+        "uz": "Tovuq go'shti",
+        "ru": "Мясо птицы",
+        "en": "Poultry",
+        "uzc": "Товуқ гўшти"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 14,
+      "code": "026",
+      "product": "Рыба всякая",
+      "names": {
+        "uz": "Turli baliqlar",
+        "ru": "Рыба всякая",
+        "en": "Fish of all kinds",
+        "uzc": "Турли балиқлар"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 15,
+      "code": "027",
+      "product": "Молоко свежее (1 литр)",
+      "names": {
+        "uz": "Yangi sog'ilgan sut (1 litr)",
+        "ru": "Молоко свежее (1 литр)",
+        "en": "Fresh milk (1 liter)",
+        "uzc": "Янги соғилган сут (1 литр)"
+      },
+      "unit": "сум/л",
+      "unit_source": "name",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 16,
+      "code": "034",
+      "product": "Яйца (10 штук)",
+      "names": {
+        "uz": "Tuxum (10 dona)",
+        "ru": "Яйца (10 штук)",
+        "en": "Eggs (10 pieces )",
+        "uzc": "Тухум (10 дона)"
+      },
+      "unit": "сум/10 шт",
+      "unit_source": "name",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 17,
+      "code": "035",
+      "product": "Масло хлопковое (1 литр)",
+      "names": {
+        "uz": "Paxta yog'i (1 litr)",
+        "ru": "Масло хлопковое (1 литр)",
+        "en": "Cottonseed oil (1 liter)",
+        "uzc": "Пахта ёғи (1 литр)"
+      },
+      "unit": "сум/л",
+      "unit_source": "name",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 18,
+      "code": "0036",
+      "product": "Масло подсолнечное (1 литр)",
+      "names": {
+        "uz": "Kungaboqar yog'i (1 litr)",
+        "ru": "Масло подсолнечное (1 литр)",
+        "en": "Sunflower oil (1 liter)",
+        "uzc": "Кунгабоқар ёғи (1 литр)"
+      },
+      "unit": "сум/л",
+      "unit_source": "name",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 19,
+      "code": "037",
+      "product": "Масло сливочное",
+      "names": {
+        "uz": "Sariyog'",
+        "ru": "Масло сливочное",
+        "en": "Butter",
+        "uzc": "Сариёғ"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 20,
+      "code": "039",
+      "product": "Лимоны",
+      "names": {
+        "uz": "Limon",
+        "ru": "Лимоны",
+        "en": "Lemons",
+        "uzc": "Лимон"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 21,
+      "code": "0040",
+      "product": "Яблоки",
+      "names": {
+        "uz": "Olma",
+        "ru": "Яблоки",
+        "en": "Apples",
+        "uzc": "Олма"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 22,
+      "code": "041",
+      "product": "Груши",
+      "names": {
+        "uz": "Nok",
+        "ru": "Груши",
+        "en": "Pears",
+        "uzc": "Нок"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 23,
+      "code": "049",
+      "product": "Виноград",
+      "names": {
+        "uz": "Uzum",
+        "ru": "Виноград",
+        "en": "Grape",
+        "uzc": "Узум"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 24,
+      "code": "0050",
+      "product": "Арбуз",
+      "names": {
+        "uz": "Tarvuz",
+        "ru": "Арбуз",
+        "en": "Watermelon",
+        "uzc": "Тарвуз"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 65,
+      "missing": 5,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 25,
+      "code": "0051",
+      "product": "Дыня",
+      "names": {
+        "uz": "Qovun",
+        "ru": "Дыня",
+        "en": "Melon",
+        "uzc": "Қовун"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 68,
+      "missing": 2,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 26,
+      "code": "053",
+      "product": "Кишмиш",
+      "names": {
+        "uz": "Mayiz",
+        "ru": "Кишмиш",
+        "en": "Kishmish",
+        "uzc": "Майиз"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 27,
+      "code": "055",
+      "product": "Капуста",
+      "names": {
+        "uz": "Karam",
+        "ru": "Капуста",
+        "en": "Cabbage",
+        "uzc": "Карам"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 28,
+      "code": "057",
+      "product": "Огурцы",
+      "names": {
+        "uz": "Bodring",
+        "ru": "Огурцы",
+        "en": "Cucumbers",
+        "uzc": "Бодринг"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 29,
+      "code": "058",
+      "product": "Помидоры",
+      "names": {
+        "uz": "Pomidor",
+        "ru": "Помидоры",
+        "en": "Tomatoes",
+        "uzc": "Помидор"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 30,
+      "code": "059",
+      "product": "Баклажаны",
+      "names": {
+        "uz": "Baqlajon",
+        "ru": "Баклажаны",
+        "en": "Eggplant",
+        "uzc": "Бақлажон"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 31,
+      "code": "0060",
+      "product": "Перец болгарский",
+      "names": {
+        "uz": "Bulg'or qalampiri",
+        "ru": "Перец болгарский",
+        "en": "Bell pepper",
+        "uzc": "Булғор қалампири"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 32,
+      "code": "061",
+      "product": "Тыква",
+      "names": {
+        "uz": "Qovoq",
+        "ru": "Тыква",
+        "en": "Pumpkin",
+        "uzc": "Қовоқ"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 33,
+      "code": "063",
+      "product": "Морковь",
+      "names": {
+        "uz": "Sabzi",
+        "ru": "Морковь",
+        "en": "Carrot",
+        "uzc": "Сабзи"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 34,
+      "code": "065",
+      "product": "Чеснок",
+      "names": {
+        "uz": "Sarimsoq",
+        "ru": "Чеснок",
+        "en": "Garlic",
+        "uzc": "Саримсоқ"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 58,
+      "missing": 12,
+      "first_period": "2022-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 35,
+      "code": "066",
+      "product": "Лук репчатый",
+      "names": {
+        "uz": "Piyoz",
+        "ru": "Лук репчатый",
+        "en": "Onion",
+        "uzc": "Пиёз"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 36,
+      "code": "069",
+      "product": "Картофель",
+      "names": {
+        "uz": "Kartoshka",
+        "ru": "Картофель",
+        "en": "Potatoes",
+        "uzc": "Картошка"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 37,
+      "code": "0070",
+      "product": "Фасоль",
+      "names": {
+        "uz": "Loviya",
+        "ru": "Фасоль",
+        "en": "Beans",
+        "uzc": "Ловия"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 38,
+      "code": "071",
+      "product": "Горох",
+      "names": {
+        "uz": "No'xot",
+        "ru": "Горох",
+        "en": "Peas",
+        "uzc": "Нўхот"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 39,
+      "code": "0072",
+      "product": "Маш",
+      "names": {
+        "uz": "Mosh",
+        "ru": "Маш",
+        "en": "Mash",
+        "uzc": "Мош"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 40,
+      "code": "073",
+      "product": "Сахар песок",
+      "names": {
+        "uz": "Shakar",
+        "ru": "Сахар песок",
+        "en": "Sugar",
+        "uzc": "Шакар"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 70,
+      "missing": 0,
+      "first_period": "2021-01",
+      "last_period": "2026-10"
+    },
+    {
+      "index": 41,
+      "code": "002",
+      "product": "Крупа манная",
+      "names": {
+        "uz": "Kruppa yormasi",
+        "ru": "Крупа манная",
+        "en": "Semolina",
+        "uzc": "Круппа ёрмаси"
+      },
+      "unit": "сум/кг",
+      "unit_source": "metadata",
+      "period_keys": 70,
+      "rows": 30,
+      "missing": 40,
+      "first_period": "2022-01",
+      "last_period": "2024-06"
+    }
+  ],
+  "findings": [
+    {
+      "kind": "mixed_script_word",
+      "where": "/0/metadata/8/name_ru",
+      "word": "Oтветственный"
+    },
+    {
+      "kind": "mixed_script_word",
+      "where": "/0/metadata/11/value_en",
+      "word": "Оbservation"
+    },
+    {
+      "kind": "unit_in_name_differs_from_metadata",
+      "where": "/0/data/15 (код 027)",
+      "code": "027",
+      "name_hints": {
+        "uz": "1 litr",
+        "ru": "1 литр",
+        "en": "1 liter",
+        "uzc": "1 литр"
+      },
+      "unit_from_name": "сум/л",
+      "unit_from_metadata": "сум/кг"
+    },
+    {
+      "kind": "unit_in_name_differs_from_metadata",
+      "where": "/0/data/16 (код 034)",
+      "code": "034",
+      "name_hints": {
+        "uz": "10 dona",
+        "ru": "10 штук",
+        "en": "10 pieces",
+        "uzc": "10 дона"
+      },
+      "unit_from_name": "сум/10 шт",
+      "unit_from_metadata": "сум/кг"
+    },
+    {
+      "kind": "unit_in_name_differs_from_metadata",
+      "where": "/0/data/17 (код 035)",
+      "code": "035",
+      "name_hints": {
+        "uz": "1 litr",
+        "ru": "1 литр",
+        "en": "1 liter",
+        "uzc": "1 литр"
+      },
+      "unit_from_name": "сум/л",
+      "unit_from_metadata": "сум/кг"
+    },
+    {
+      "kind": "unit_in_name_differs_from_metadata",
+      "where": "/0/data/18 (код 0036)",
+      "code": "0036",
+      "name_hints": {
+        "uz": "1 litr",
+        "ru": "1 литр",
+        "en": "1 liter",
+        "uzc": "1 литр"
+      },
+      "unit_from_name": "сум/л",
+      "unit_from_metadata": "сум/кг"
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М01",
+      "normalized": "2021-M01",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М02",
+      "normalized": "2021-M02",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М03",
+      "normalized": "2021-M03",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М04",
+      "normalized": "2021-M04",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М05",
+      "normalized": "2021-M05",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М06",
+      "normalized": "2021-M06",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М07",
+      "normalized": "2021-M07",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М08",
+      "normalized": "2021-M08",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М09",
+      "normalized": "2021-M09",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М10",
+      "normalized": "2021-M10",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М11",
+      "normalized": "2021-M11",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "cyrillic_letter_in_period_key",
+      "key": "2021-М12",
+      "normalized": "2021-M12",
+      "item_indexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "places": 42
+    },
+    {
+      "kind": "code_width_inconsistent",
+      "widths": [
+        3,
+        4
+      ],
+      "codes_by_width": {
+        "3": [
+          "001",
+          "003",
+          "005",
+          "006",
+          "009",
+          "010",
+          "011",
+          "013",
+          "017",
+          "022",
+          "026",
+          "027",
+          "034",
+          "035",
+          "037",
+          "039",
+          "041",
+          "049",
+          "053",
+          "055",
+          "057",
+          "058",
+          "059",
+          "061",
+          "063",
+          "065",
+          "066",
+          "069",
+          "071",
+          "073",
+          "002"
+        ],
+        "4": [
+          "0004",
+          "0008",
+          "0012",
+          "0020",
+          "0036",
+          "0040",
+          "0050",
+          "0051",
+          "0060",
+          "0070",
+          "0072"
+        ]
+      }
+    },
+    {
+      "kind": "region_not_in_source",
+      "region": "Республика Узбекистан",
+      "note": "территории в файле нет; регион задан параметром адаптера"
+    },
+    {
+      "kind": "no_publication_date_per_value",
+      "note": "у значений нет своей даты публикации; published_at пуст, даты уровня набора — в dataset"
+    }
+  ],
+  "missing": [
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М01"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М02"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М03"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М04"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М05"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М06"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М07"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М08"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М09"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М10"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М11"
+    },
+    {
+      "code": "003",
+      "product": "Ячмень",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/1/2021-М12"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М01"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М02"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М03"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М04"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М05"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М06"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М07"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М08"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М09"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М10"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М11"
+    },
+    {
+      "code": "0004",
+      "product": "Пшеница",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/2/2021-М12"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М01"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М02"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М03"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М04"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М05"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М06"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М07"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М08"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М09"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М10"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М11"
+    },
+    {
+      "code": "005",
+      "product": "Кукуруза",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/3/2021-М12"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М01"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М02"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М03"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М04"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М05"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М06"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М07"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М08"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М09"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М10"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М11"
+    },
+    {
+      "code": "006",
+      "product": "Отруби",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/4/2021-М12"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М01"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М02"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М03"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М04"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М05"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М06"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М07"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М08"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М09"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М10"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М11"
+    },
+    {
+      "code": "0008",
+      "product": "Шрот",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/5/2021-М12"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М01"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М02"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М03"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М04"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М05"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М06"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М07"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М08"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М09"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М10"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М11"
+    },
+    {
+      "code": "009",
+      "product": "Шелуха",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/6/2021-М12"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М01"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М02"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М03"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М04"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М05"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М06"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М07"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М08"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М09"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М10"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М11"
+    },
+    {
+      "code": "010",
+      "product": "Комбикорм",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/7/2021-М12"
+    },
+    {
+      "code": "0050",
+      "product": "Арбуз",
+      "period": "2025-03",
+      "key": "2025-M03",
+      "raw_value": "0.0",
+      "locator": "/0/data/24/2025-M03"
+    },
+    {
+      "code": "0050",
+      "product": "Арбуз",
+      "period": "2025-04",
+      "key": "2025-M04",
+      "raw_value": "0.0",
+      "locator": "/0/data/24/2025-M04"
+    },
+    {
+      "code": "0050",
+      "product": "Арбуз",
+      "period": "2026-02",
+      "key": "2026-M02",
+      "raw_value": "0.0",
+      "locator": "/0/data/24/2026-M02"
+    },
+    {
+      "code": "0050",
+      "product": "Арбуз",
+      "period": "2026-03",
+      "key": "2026-M03",
+      "raw_value": "0.0",
+      "locator": "/0/data/24/2026-M03"
+    },
+    {
+      "code": "0050",
+      "product": "Арбуз",
+      "period": "2026-04",
+      "key": "2026-M04",
+      "raw_value": "0.0",
+      "locator": "/0/data/24/2026-M04"
+    },
+    {
+      "code": "0051",
+      "product": "Дыня",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/25/2021-М04"
+    },
+    {
+      "code": "0051",
+      "product": "Дыня",
+      "period": "2025-04",
+      "key": "2025-M04",
+      "raw_value": "0.0",
+      "locator": "/0/data/25/2025-M04"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М01"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М02"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М03"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М04"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М05"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М06"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М07"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М08"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М09"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М10"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М11"
+    },
+    {
+      "code": "065",
+      "product": "Чеснок",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/34/2021-М12"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-01",
+      "key": "2021-М01",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М01"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-02",
+      "key": "2021-М02",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М02"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-03",
+      "key": "2021-М03",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М03"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-04",
+      "key": "2021-М04",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М04"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-05",
+      "key": "2021-М05",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М05"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-06",
+      "key": "2021-М06",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М06"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-07",
+      "key": "2021-М07",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М07"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-08",
+      "key": "2021-М08",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М08"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-09",
+      "key": "2021-М09",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М09"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-10",
+      "key": "2021-М10",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М10"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-11",
+      "key": "2021-М11",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М11"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2021-12",
+      "key": "2021-М12",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2021-М12"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2024-07",
+      "key": "2024-M07",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2024-M07"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2024-08",
+      "key": "2024-M08",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2024-M08"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2024-09",
+      "key": "2024-M09",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2024-M09"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2024-10",
+      "key": "2024-M10",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2024-M10"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2024-11",
+      "key": "2024-M11",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2024-M11"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2024-12",
+      "key": "2024-M12",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2024-M12"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-01",
+      "key": "2025-M01",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M01"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-02",
+      "key": "2025-M02",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M02"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-03",
+      "key": "2025-M03",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M03"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-04",
+      "key": "2025-M04",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M04"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-05",
+      "key": "2025-M05",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M05"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-06",
+      "key": "2025-M06",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M06"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-07",
+      "key": "2025-M07",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M07"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-08",
+      "key": "2025-M08",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M08"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-09",
+      "key": "2025-M09",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M09"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-10",
+      "key": "2025-M10",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M10"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-11",
+      "key": "2025-M11",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M11"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2025-12",
+      "key": "2025-M12",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2025-M12"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-01",
+      "key": "2026-M01",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M01"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-02",
+      "key": "2026-M02",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M02"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-03",
+      "key": "2026-M03",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M03"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-04",
+      "key": "2026-M04",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M04"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-05",
+      "key": "2026-M05",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M05"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-06",
+      "key": "2026-M06",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M06"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-07",
+      "key": "2026-M07",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M07"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-08",
+      "key": "2026-M08",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M08"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-09",
+      "key": "2026-M09",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M09"
+    },
+    {
+      "code": "002",
+      "product": "Крупа манная",
+      "period": "2026-10",
+      "key": "2026-M10",
+      "raw_value": "0.0",
+      "locator": "/0/data/41/2026-M10"
+    }
+  ],
+  "output": {
+    "file": "siat_1329_20261125.csv",
+    "sha256": "sha256:04a27d453f6c69c20d5fd963e5bb7b6eb235081018f1255d474e7e13686be810",
+    "rows": 2797
+  }
+}

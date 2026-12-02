@@ -1,0 +1,237 @@
+{
+  "schema_version": "0.3.0",
+  "stream": "w4",
+  "direction": "out",
+  "note": "расчёт, доказательство, утверждение со ссылкой на расчёт, вердикт",
+  "records": [
+    {
+      "type": "observation",
+      "id": "obs_price_a_sep",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 20000,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_price_a_sep.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-10-10T00:00:00Z",
+      "availability_basis": "declared_lag",
+      "declared_lag_days": 10,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:543394cfa6f06183a2f8079ce4323633e1455bf618c033d0cdd63390fb45e3ec",
+        "locator": "fixtures/raw/obs_price_a_sep.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:b5797843364b3981c32890311ae89908ac96af592403b0b8297f6a1652d6ddfb"
+    },
+    {
+      "type": "observation",
+      "id": "obs_price_a_oct",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 25000,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_price_a_oct.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-10T00:00:00Z",
+      "availability_basis": "declared_lag",
+      "declared_lag_days": 10,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:ee1f52edb1077e95760b8cab5a437787ef35652ef4cf5fc3f24307d58158afb4",
+        "locator": "fixtures/raw/obs_price_a_oct.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:256a33ca39b1af96f87dcc6b1c3b3ac6eeb3369609ab4122d3a2d3b82e6a6547"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_price_change_a",
+      "function": {
+        "name": "pct_change",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_price_a_oct",
+        "obs_price_a_sep"
+      ],
+      "params": {},
+      "as_of": "2026-11-12T10:00:00Z",
+      "output": {
+        "value": 25.0,
+        "unit": "процент"
+      },
+      "content_hash": "sha256:5b6f952b483bde80bb99fe66d51a12dae7c517b6aa2ce2660580742332c0ecf3"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_prices_a",
+      "items": [
+        "obs_price_a_sep",
+        "obs_price_a_oct",
+        "calc_price_change_a"
+      ],
+      "coverage": {
+        "product": "товар X (синтетика)",
+        "regions": [
+          "region_a"
+        ],
+        "period": {
+          "start": "2026-09-01",
+          "end": "2026-10-31"
+        }
+      },
+      "provenance": {
+        "independence_group": "synthetic_prices",
+        "attestation": "none",
+        "attested_by": null
+      },
+      "content_hash": "sha256:c7aad8bd1fc8fa442028513a46d81304d93b9bdfaf384ff91fbd5350a38402e2"
+    },
+    {
+      "type": "claim",
+      "id": "clm_price_rise",
+      "text": "Розничная цена товара X в регионе A в октябре выросла на 25% к сентябрю.",
+      "claim_type": "descriptive_quantity",
+      "quantitative": true,
+      "formal": {
+        "metric": "pct_change",
+        "population": "region_a, октябрь к сентябрю 2026",
+        "unit": "процент",
+        "operator": "eq",
+        "value": 25.0,
+        "interval": null,
+        "tolerance": 0.05,
+        "scope": {
+          "variable": "retail_price",
+          "product": "товар X (синтетика)",
+          "regions": [
+            "region_a"
+          ],
+          "period": {
+            "start": "2026-10-01",
+            "end": "2026-10-31"
+          },
+          "base_period": {
+            "start": "2026-09-01",
+            "end": "2026-09-30"
+          }
+        }
+      },
+      "calculation_id": "calc_price_change_a",
+      "evidence_ids": [
+        "ev_prices_a"
+      ],
+      "hypothesis_ids": [],
+      "epistemic_status": "computed",
+      "stated_by": {
+        "kind": "external",
+        "name": "вымышленный отчёт"
+      },
+      "stated_at": "2026-11-12T08:00:00Z",
+      "readings": [],
+      "content_hash": "sha256:85439cb1662560d35500f675da2eb1140c71891496d1beb6fbd0a026ee7530fd"
+    },
+    {
+      "type": "verdict",
+      "id": "vrd_price_rise",
+      "subject": {
+        "type": "claim",
+        "id": "clm_price_rise"
+      },
+      "status": "supported_within_limits",
+      "answer": null,
+      "axes": {
+        "source_authenticity": {
+          "result": "not_applicable",
+          "note": "синтетическая фикстура, внешнего источника нет"
+        },
+        "data_quality": {
+          "result": "pass",
+          "note": "значения в допустимых диапазонах, пропусков нет"
+        },
+        "formula_correctness": {
+          "result": "pass",
+          "note": "расчёт воспроизведён реестром функций"
+        },
+        "statistical_sufficiency": {
+          "result": "not_applicable",
+          "note": "выборочный вывод не используется"
+        },
+        "coverage_match": {
+          "result": "pass",
+          "note": "охват доказательств совпадает с предметом"
+        },
+        "causal_interpretation": {
+          "result": "not_applicable",
+          "note": "причинный вывод не делается"
+        }
+      },
+      "error_control": {
+        "method": "recomputation",
+        "alpha": null,
+        "prespecified": true,
+        "family_size": 1,
+        "stopping_rule": null,
+        "preconditions": []
+      },
+      "computed_by": {
+        "engine": "proof_engine",
+        "version": "0.0.0-fixture"
+      },
+      "calculation_ids": [
+        "calc_price_change_a"
+      ],
+      "evidence_ids": [
+        "ev_prices_a"
+      ],
+      "assumptions": [],
+      "limits": [
+        "синтетические данные: вердикт относится к фикстуре, а не к реальному рынку",
+        "проверено только соответствие заявленной величины наблюдениям региона A"
+      ],
+      "what_would_suffice": null,
+      "blocking_reason": null,
+      "measurements_that_would_identify": [],
+      "data_basis": "synthetic",
+      "supersedes": null,
+      "issued_at": "2026-11-12T11:00:00Z",
+      "not_a_legal_finding": true,
+      "content_hash": "sha256:dcd109c26446c9609c2b6ba12e3a11a1e37f2aa91a0875c462eb3a3b10d9d0c9"
+    }
+  ]
+}

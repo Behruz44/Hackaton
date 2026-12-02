@@ -1,0 +1,763 @@
+{
+ "tool": "evidence/w0/prefreeze/claims_scan.py",
+ "method": "cd <корень репозитория>\n    python evidence/w0/prefreeze/claims_scan.py --out evidence/w0/prefreeze/claims_scan.json\n\nQ40: ищутся заявления о достаточности (и необходимости) данных — «хватило бы», «без которых не решается»,\n«изменят ответ» и их узбекские соответствия — и, для сравнения, разрешённая формулировка «может/могут дать».\nQ44: (а) по всем реальным выходам ядра — нет ли определённого вердикта (resolved_within_limits);\n(б) подписан ли показатель издержек как заместитель в записях реальных дел; (в) тексты, где цена входа\nназывается издержками без пометки. Поиск по шаблонам ловит только записанные шаблоны: это список мест, а не\nдоказательство отсутствия других формулировок.",
+ "files_scanned": 80,
+ "scope": [
+  "mc_demo",
+  "mc_report",
+  "mc_core/engine.py",
+  "docs",
+  "demo",
+  "README.md",
+  "mc_contracts/README.md",
+  "mc_model/README.md",
+  "handoffs",
+  "evidence/w6/report_real",
+  "evidence/w6/report_fixture",
+  "evidence/w6/screens"
+ ],
+ "q40": {
+  "rules": [
+   {
+    "pattern": "[Чч]его хватило бы",
+    "class": "violates",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "pattern": "yetarli bo'lardi",
+    "class": "violates",
+    "assessment": "узбекская подпись «что было бы достаточно» — то же"
+   },
+   {
+    "pattern": "без которых вопрос не решается",
+    "class": "violates",
+    "assessment": "заявление необходимости каждого измерения списка M*: по D6 член M* входит хотя бы в один минимальный достаточный набор, но не обязательно необходим"
+   },
+   {
+    "pattern": "ularsiz savol hal bo'lmaydigan",
+    "class": "violates",
+    "assessment": "узбекское соответствие — то же"
+   },
+   {
+    "pattern": "без него нельзя ответить",
+    "class": "violates",
+    "assessment": "заголовок основания в проекте запроса сведений: заявление необходимости измерения"
+   },
+   {
+    "pattern": "usiz javob berib bo'lmaydi",
+    "class": "violates",
+    "assessment": "узбекское соответствие — то же"
+   },
+   {
+    "pattern": "изменят ответ",
+    "class": "violates",
+    "assessment": "презентация: «какие именно данные изменят ответ» — заявление достаточности"
+   },
+   {
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "class": "term",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "class": "complies",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   }
+  ],
+  "counts": {
+   "violates": 15,
+   "term": 13,
+   "complies": 14,
+   "comment_only": 1
+  },
+  "hits": [
+   {
+    "file": "demo/README.md",
+    "line": 35,
+    "class": "violates",
+    "pattern": "[Чч]его хватило бы",
+    "text": "овым окнам и синтетический случай. По шагам: наблюдения → объяснения → измерения → итог → чего хватило бы. Живой пересчёт |",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "file": "docs/pitch_deck/slides/idea.html",
+    "line": 4,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "зать, на чём основан ответ, а если ответа нет — назвать минимальный набор данных, который может его дать.</aside>",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "docs/pitch_deck/slides/loop.html",
+    "line": 7,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "iv class=\"step\"><h3>4. Что измерить</h3><p class=\"text\">Минимальный набор данных, который может дать ответ</p></div>",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "docs/pitch_deck/slides/need.html",
+    "line": 9,
+    "class": "violates",
+    "pattern": "изменят ответ",
+    "text": "для запроса сведений. Система не говорит «данных мало», она говорит, какие именно данные изменят ответ и в какой доле случаев это вообще возможно.</aside>",
+    "assessment": "презентация: «какие именно данные изменят ответ» — заявление достаточности"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.html",
+    "line": 411,
+    "class": "violates",
+    "pattern": "[Чч]его хватило бы",
+    "text": "<li><strong>Чего хватило бы:</strong> Новая простая случайная выборка без возвращения не менее <span class=\"num\" data",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.md",
+    "line": 155,
+    "class": "violates",
+    "pattern": "[Чч]его хватило бы",
+    "text": "- **Чего хватило бы:** Новая простая случайная выборка без возвращения не менее 1033 [calc_required_n] записе",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "file": "evidence/w6/report_real/report.html",
+    "line": 283,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "= up → <code>conduct_<wbr>changed</code>. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: <code>msr_<wbr>firm_<wbr>margin</code>. Что мешает их получить — не открыты, доступность",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "evidence/w6/report_real/report.html",
+    "line": 283,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "yp_<wbr>cost</code>, <code>hyp_<wbr>cost_<wbr>and_<wbr>conduct</code>. Ответ достижим: он может определиться при таких исходах открытых измерений: <code>msr_<wbr>firm_<wbr>margin</code> = up → <code",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "evidence/w6/report_real/report.html",
+    "line": 412,
+    "class": "violates",
+    "pattern": "[Чч]его хватило бы",
+    "text": "<li><strong>Чего хватило бы:</strong> Ни поддержка, ни опровержение не достигнуты на уровне alpha / family_size. Нужн",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "file": "evidence/w6/report_real/report.md",
+    "line": 100,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "msr_firm_margin` = up → `conduct_changed`. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: `msr_firm_margin`. Что мешает их получить — не открыты, доступность: `msr_firm_margin` (",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "evidence/w6/report_real/report.md",
+    "line": 100,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "ые ответы. Неисключённые гипотезы: `hyp_cost`, `hyp_cost_and_conduct`. Ответ достижим: он может определиться при таких исходах открытых измерений: `msr_firm_margin` = up → `conduct_changed`. Названы",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "evidence/w6/report_real/report.md",
+    "line": 158,
+    "class": "violates",
+    "pattern": "[Чч]его хватило бы",
+    "text": "- **Чего хватило бы:** Ни поддержка, ни опровержение не достигнуты на уровне alpha / family\\_size. Нужна нова",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "file": "handoffs/w3/base.json",
+    "line": 755,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "й: msr_firm_margin = up → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_firm_margin. Что мешает их получить — не открыты, доступность: msr_firm_margin (requ",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w3/base.json",
+    "line": 755,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "разные ответы. Неисключённые гипотезы: hyp_cost, hyp_cost_and_conduct. Ответ достижим: он может определиться при таких исходах открытых измерений: msr_firm_margin = up → conduct_changed. Названы все",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "handoffs/w3/budget.json",
+    "line": 755,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "й: msr_firm_margin = up → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_firm_margin. Что мешает их получить — открыты, но стоят больше остатка бюджета: msr_",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w3/budget.json",
+    "line": 755,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "разные ответы. Неисключённые гипотезы: hyp_cost, hyp_cost_and_conduct. Ответ достижим: он может определиться при таких исходах открытых измерений: msr_firm_margin = up → conduct_changed. Названы все",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "handoffs/w3/joint.json",
+    "line": 769,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "й: msr_firm_margin = up → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_firm_margin. Что мешает их получить — не открыты, доступность: msr_firm_margin (requ",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w3/joint.json",
+    "line": 769,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "ы. Неисключённые гипотезы: hyp_cost, hyp_cost_and_conduct, hyp_demand. Ответ достижим: он может определиться при таких исходах открытых измерений: msr_firm_margin = up → conduct_changed. Названы все",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "handoffs/w3/joint_pair.json",
+    "line": 796,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "msr_sales_volume = flat → cost_sufficient. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_firm_margin, msr_sales_volume. Что мешает их получить — не открыты, доступность: msr",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w3/joint_pair.json",
+    "line": 796,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "разные ответы. Неисключённые гипотезы: hyp_cost, hyp_cost_and_conduct. Ответ достижим: он может определиться при таких исходах открытых измерений: msr_firm_margin = down и msr_sales_volume = down →",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "handoffs/w3/noise.json",
+    "line": 742,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "msr_wholesale_cost = up → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_firm_margin, msr_sales_volume, msr_wholesale_cost. Что мешает их получить — выполнен",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w3/noise.json",
+    "line": 742,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "ные гипотезы: hyp_conduct, hyp_cost, hyp_cost_and_conduct, hyp_demand. Ответ достижим: он может определиться при таких исходах открытых измерений: msr_sales_volume = up → demand_driven; msr_firm_mar",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "handoffs/w3/proxy.json",
+    "line": 743,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "msr_wholesale_cost = up → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_firm_margin, msr_sales_volume, msr_wholesale_cost. Что мешает их получить — выполнен",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w3/proxy.json",
+    "line": 743,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "ные гипотезы: hyp_conduct, hyp_cost, hyp_cost_and_conduct, hyp_demand. Ответ достижим: он может определиться при таких исходах открытых измерений: msr_sales_volume = up → demand_driven; msr_firm_mar",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "handoffs/w3/real_bread_flour1_202110_202210.json",
+    "line": 3102,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "sr_upstream_cost = flat → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_margin_share, msr_sales_volume, msr_upstream_cost. Что мешает их получить — выполнен",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w3/real_bread_flour1_202110_202210.json",
+    "line": 3102,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "потез 19: они перечислены в записях гипотез (состояние не eliminated). Ответ достижим: он может определиться при таких исходах открытых измерений: msr_margin_share = up и msr_sales_volume = down → c",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "handoffs/w3/real_bread_flour1_202210_202310.json",
+    "line": 3102,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "sr_upstream_cost = flat → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_margin_share, msr_sales_volume, msr_upstream_cost. Что мешает их получить — выполнен",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w3/real_bread_flour1_202210_202310.json",
+    "line": 3102,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "потез 19: они перечислены в записях гипотез (состояние не eliminated). Ответ достижим: он может определиться при таких исходах открытых измерений: msr_margin_share = up и msr_sales_volume = down → c",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "handoffs/w6/bundle_real.json",
+    "line": 1190,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "й: msr_firm_margin = up → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_firm_margin. Что мешает их получить — не открыты, доступность: msr_firm_margin (requ",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "handoffs/w6/bundle_real.json",
+    "line": 1190,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "разные ответы. Неисключённые гипотезы: hyp_cost, hyp_cost_and_conduct. Ответ достижим: он может определиться при таких исходах открытых измерений: msr_firm_margin = up → conduct_changed. Названы все",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "mc_contracts/README.md",
+    "line": 94,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "присутствующее в `M*`; список называет все измерения, которые входят хотя бы в один минимальный достаточный набор.",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "mc_core/engine.py",
+    "line": 546,
+    "class": "term",
+    "pattern": "минимальный\\s+достаточный набор|минимальн\\w+ достаточн\\w+ набор",
+    "text": "reject = \"не информативно и не входит ни в один минимальный достаточный набор\"",
+    "assessment": "термин контракта D5/D6 в тексте вердикта ядра; по-русски читается как «достаточно», определение — «существует исход»"
+   },
+   {
+    "file": "mc_core/engine.py",
+    "line": 788,
+    "class": "complies",
+    "pattern": "может дать|могут дать|может определиться|может его дать|могут помочь|может помочь",
+    "text": "f\"{who}. Ответ достижим: он может определиться при таких исходах открытых измерений: \"",
+    "assessment": "разрешённая форма: данные могут дать ответ"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 158,
+    "class": "violates",
+    "pattern": "[Чч]его хватило бы",
+    "text": "\"step_next\": (\"Чего хватило бы\", \"Nima yetarli bo'lardi\"),",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 158,
+    "class": "violates",
+    "pattern": "yetarli bo'lardi",
+    "text": "\"step_next\": (\"Чего хватило бы\", \"Nima yetarli bo'lardi\"),",
+    "assessment": "узбекская подпись «что было бы достаточно» — то же"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 237,
+    "class": "violates",
+    "pattern": "без которых вопрос не решается",
+    "text": "\"real_needs_note\": (\"Список из записи вердикта: измерения, без которых вопрос не решается.\",",
+    "assessment": "заявление необходимости каждого измерения списка M*: по D6 член M* входит хотя бы в один минимальный достаточный набор, но не обязательно необходим"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 238,
+    "class": "violates",
+    "pattern": "ularsiz savol hal bo'lmaydigan",
+    "text": "\"Hukm yozuvidagi ro'yxat: ularsiz savol hal bo'lmaydigan o'lchovlar.\"),",
+    "assessment": "узбекское соответствие — то же"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 327,
+    "class": "violates",
+    "pattern": "[Чч]его хватило бы",
+    "text": "\"wws\": (\"Чего хватило бы\", \"Nima yetarli bo'lardi\"),",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 327,
+    "class": "violates",
+    "pattern": "yetarli bo'lardi",
+    "text": "\"wws\": (\"Чего хватило бы\", \"Nima yetarli bo'lardi\"),",
+    "assessment": "узбекская подпись «что было бы достаточно» — то же"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 357,
+    "class": "violates",
+    "pattern": "без него нельзя ответить",
+    "text": "\"req_basis\": (\"Почему без него нельзя ответить\", \"Nega usiz javob berib bo'lmaydi\"),",
+    "assessment": "заголовок основания в проекте запроса сведений: заявление необходимости измерения"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 357,
+    "class": "violates",
+    "pattern": "usiz javob berib bo'lmaydi",
+    "text": "\"req_basis\": (\"Почему без него нельзя ответить\", \"Nega usiz javob berib bo'lmaydi\"),",
+    "assessment": "узбекское соответствие — то же"
+   },
+   {
+    "file": "mc_demo/verdicts.py",
+    "line": 134,
+    "class": "comment_only",
+    "pattern": "[Чч]его хватило бы",
+    "text": "# ---------- «чего хватило бы» ----------",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   },
+   {
+    "file": "mc_report/report.py",
+    "line": 552,
+    "class": "violates",
+    "pattern": "[Чч]его хватило бы",
+    "text": "nodes.append(kv(\"Чего хватило бы\", v.text(wws[\"description\"], vd, \"what_would_suffice.description\")))",
+    "assessment": "подпись списка M* или what_would_suffice как достаточного: по D5 набор «может дать» ответ, а не «хватит» (решение 1)"
+   }
+  ]
+ },
+ "q44": {
+  "real_outputs": {
+   "files": [
+    {
+     "file": "handoffs/w3/real_bread_flour1_202110_202210.json",
+     "status": "insufficient_evidence",
+     "answer": null,
+     "data_basis": "real",
+     "proxy_limit_in_limits": true
+    },
+    {
+     "file": "handoffs/w3/real_bread_flour1_202210_202310.json",
+     "status": "insufficient_evidence",
+     "answer": null,
+     "data_basis": "real",
+     "proxy_limit_in_limits": true
+    }
+   ],
+   "determinate": [],
+   "proxy_checks": [
+    {
+     "file": "handoffs/w3/real_bread_flour1_202110_202210.json",
+     "measurement": "msr_upstream_cost",
+     "indicator": "proxy",
+     "description_says_proxy": true
+    },
+    {
+     "file": "handoffs/w3/real_bread_flour1_202210_202310.json",
+     "measurement": "msr_upstream_cost",
+     "indicator": "proxy",
+     "description_says_proxy": true
+    }
+   ],
+   "integration_real_windows": {
+    "file": "evidence/integration/real_windows.json",
+    "windows": 334,
+    "by_status": [
+     {
+      "status": "insufficient_evidence",
+      "stop_condition": "proxy_limited",
+      "answer": null,
+      "windows": 279
+     },
+     {
+      "status": "insufficient_evidence",
+      "stop_condition": "noise_limited",
+      "answer": null,
+      "windows": 55
+     }
+    ],
+    "determinate": 0
+   },
+   "w3_real_windows_two_modes": {
+    "file": "evidence/w3/real_windows_0_3_0.json",
+    "resolved_in_rules_mode": [],
+    "distribution_counterfactual": [
+     {
+      "outcome": "non_identifiable / data_unavailable / [msr_margin_share, msr_sales_volume]",
+      "windows": 202
+     },
+     {
+      "outcome": "non_identifiable / data_unavailable / [msr_sales_volume]",
+      "windows": 82
+     },
+     {
+      "outcome": "insufficient_evidence / noise_limited / [msr_margin_share, msr_retail_price, msr_sales_volume, msr_upstream_cost]",
+      "windows": 18
+     },
+     {
+      "outcome": "insufficient_evidence / noise_limited / [msr_margin_share, msr_sales_volume, msr_upstream_cost]",
+      "windows": 18
+     },
+     {
+      "outcome": "insufficient_evidence / noise_limited / [msr_margin_share, msr_retail_price, msr_sales_volume]",
+      "windows": 14
+     }
+    ],
+    "counterfactual_note": "режим (б): контрфактический режим, в продукте не используется: издержки считаются прямым показателем"
+   },
+   "real_pairs_declares_proxy": {
+    "file": "mc_model/real_pairs.json",
+    "indicators": {
+     "msr_upstream_cost": "proxy"
+    },
+    "builder": "mc_model/real_case.py переносит indicators в запись измерения (rec['indicator'])"
+   },
+   "bundle_real_verdicts": [
+    {
+     "id": "vrd_cost_only",
+     "status": "non_identifiable",
+     "answer": null,
+     "data_basis": "synthetic"
+    },
+    {
+     "id": "vrd_detector_fnr",
+     "status": "insufficient_evidence",
+     "answer": null,
+     "data_basis": "synthetic"
+    },
+    {
+     "id": "vrd_price_rise",
+     "status": "supported_within_limits",
+     "answer": null,
+     "data_basis": "synthetic"
+    }
+   ]
+  },
+  "text_rules": [
+   {
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "class": "label",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "class": "label",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "pattern": "поведение продавцов изменилось|поведение изменилось",
+    "class": "context",
+    "assessment": "упоминание ответа «изменилось»: проверить, не вывод ли это на реальных данных"
+   }
+  ],
+  "text_hits": [
+   {
+    "file": "demo/README.md",
+    "line": 25,
+    "class": "label",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "Файлы других потоков читаются как есть, их код не импортируется: сигналы переноса издержек — `handoffs/w9/*.json`",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "demo/README.md",
+    "line": 34,
+    "class": "label",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "| Сигналы переноса издержек | Таблица пар «товар ← прямой вход»: статус, CPT⁺, CPT⁻, асимметрия, p с поправкой, число",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "demo/README.md",
+    "line": 50,
+    "class": "context",
+    "pattern": "поведение продавцов изменилось|поведение изменилось",
+    "text": "- Определённый вывод «поведение продавцов изменилось» на реальных данных не показывается никогда: вместо него сигнал, оставшиеся гипотезы, огр",
+    "assessment": "упоминание ответа «изменилось»: проверить, не вывод ли это на реальных данных"
+   },
+   {
+    "file": "demo/SCRIPT.md",
+    "line": 14,
+    "class": "label",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "| 0:40–1:25 | Сигналы переноса издержек | Вкладка «Сигналы переноса издержек». Показать постоянную подпись «Сигнал для исследован",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "demo/SCRIPT.md",
+    "line": 14,
+    "class": "label",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "| 0:40–1:25 | Сигналы переноса издержек | Вкладка «Сигналы переноса издержек». Показать постоянную подпись «Сигнал для исследования. Не является доказательством наруш",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "docs/benchmark.md",
+    "line": 141,
+    "class": "context",
+    "pattern": "поведение продавцов изменилось|поведение изменилось",
+    "text": "| Сочетаний исходов четырёх измерений с определённым ответом «поведение изменилось» | 22 | — | — |",
+    "assessment": "упоминание ответа «изменилось»: проверить, не вывод ли это на реальных данных"
+   },
+   {
+    "file": "docs/benchmark_sources.json",
+    "line": 347,
+    "class": "context",
+    "pattern": "поведение продавцов изменилось|поведение изменилось",
+    "text": "\"label\": \"Сочетаний исходов четырёх измерений с определённым ответом «поведение изменилось»\",",
+    "assessment": "упоминание ответа «изменилось»: проверить, не вывод ли это на реальных данных"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.html",
+    "line": 361,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "й период: <a href=\"#rec-obs_price_a_sep\"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a>; издержки, новый период: <a href=\"#rec-obs_cost_a_oct\"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; издержки,",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.html",
+    "line": 361,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "вый период: <a href=\"#rec-obs_cost_a_oct\"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; издержки, базовый период: <a href=\"#rec-obs_cost_a_sep\"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.html",
+    "line": 1215,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "й период: <a href=\"#rec-obs_price_a_sep\"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a>; издержки, новый период: <a href=\"#rec-obs_cost_a_oct\"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; издержки,",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.html",
+    "line": 1215,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "вый период: <a href=\"#rec-obs_cost_a_oct\"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; издержки, базовый период: <a href=\"#rec-obs_cost_a_sep\"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.md",
+    "line": 130,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "я | нет | цена, новый период: `obs_price_a_oct`; цена, базовый период: `obs_price_a_sep`; издержки, новый период: `obs_cost_a_oct`; издержки, базовый период: `obs_cost_a_sep` |",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.md",
+    "line": 130,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "_oct`; цена, базовый период: `obs_price_a_sep`; издержки, новый период: `obs_cost_a_oct`; издержки, базовый период: `obs_cost_a_sep` |",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.md",
+    "line": 392,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "я | нет | цена, новый период: `obs_price_a_oct`; цена, базовый период: `obs_price_a_sep`; издержки, новый период: `obs_cost_a_oct`; издержки, базовый период: `obs_cost_a_sep` |",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "evidence/w6/report_fixture/report.md",
+    "line": 392,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "_oct`; цена, базовый период: `obs_price_a_sep`; издержки, новый период: `obs_cost_a_oct`; издержки, базовый период: `obs_cost_a_sep` |",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 14,
+    "class": "label",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "\"nav_signals\": (\"Сигналы переноса издержек\", \"Xarajatlarning narxga o'tishi signallari\"),",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 80,
+    "class": "comment_only",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "# волна 3: плашки, сигналы переноса издержек, индекс",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 86,
+    "class": "label",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "\"sig_title\": (\"Сигналы переноса издержек\", \"Xarajatlarning narxga o'tishi signallari\"),",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 215,
+    "class": "context",
+    "pattern": "поведение продавцов изменилось|поведение изменилось",
+    "text": "\"«поведение изменилось». Ответ «не менялось» возможен при одном сочетании. Остальное — отказ или тревога.\",",
+    "assessment": "упоминание ответа «изменилось»: проверить, не вывод ли это на реальных данных"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 221,
+    "class": "context",
+    "pattern": "поведение продавцов изменилось|поведение изменилось",
+    "text": "\"mod_changed\": (\"ответ «поведение изменилось»\", \"«xatti-harakat o'zgardi» javobi\"),",
+    "assessment": "упоминание ответа «изменилось»: проверить, не вывод ли это на реальных данных"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 516,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "\"издержки, новый период\": \"xarajatlar, yangi davr\", \"издержки, базовый период\": \"xarajatlar, asos davr\",",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "mc_demo/i18n.py",
+    "line": 516,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "\"издержки, новый период\": \"xarajatlar, yangi davr\", \"издержки, базовый период\": \"xarajatlar, asos davr\",",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "mc_demo/signals.py",
+    "line": 1,
+    "class": "label",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "\"\"\"Сигналы переноса издержек: чтение файла формата mc_screen.signal/0.1 (интерфейс скрининга, версия 0.1).",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "mc_demo/views.py",
+    "line": 448,
+    "class": "comment_only",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "# ---------- «Сигналы переноса издержек» ----------",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "mc_demo/views.py",
+    "line": 585,
+    "class": "label",
+    "pattern": "Сигналы переноса издержек|сигналы переноса издержек",
+    "text": "\"\"\"Экран «Сигналы переноса издержек»: по секции на каждый файл сигналов; происхождение подписано в секции.\"\"\"",
+    "assessment": "название экрана скрининга: вход скрининга — цена входа в магазинах (заместитель), а в названии — «издержки»"
+   },
+   {
+    "file": "mc_report/report.py",
+    "line": 122,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "\"pass_through\": (\"цена, новый период\", \"цена, базовый период\", \"издержки, новый период\", \"издержки, базовый период\"),",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   },
+   {
+    "file": "mc_report/report.py",
+    "line": 122,
+    "class": "label",
+    "pattern": "издержки, новый период|издержки, базовый период",
+    "text": "\"pass_through\": (\"цена, новый период\", \"цена, базовый период\", \"издержки, новый период\", \"издержки, базовый период\"),",
+    "assessment": "роли входов функции pass_through называют вход «издержками»; pass_through есть только в синтетическом пакете"
+   }
+  ]
+ }
+}

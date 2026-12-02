@@ -1,0 +1,15 @@
+{
+ "F4_entered": "E8: числа введённых данных видны на странице (-8,33 % и 0,1 в блоке entered_changes), в JSON дела result.entered_changes: volume -8.3333333333, margin 0.1, исходы down и up",
+ "base": "expectations8/e8.json (8a4dc84)",
+ "binding": {
+  "F3": "w.fn=screen&w.in=<код ряда входа>&w.out=<код ряда товара>&w.from=2021-01&w.to=2026-10 (коды рядов — со страницы каталога)",
+  "F4": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.volume=1&w.volume0=1200&w.volume1=1100&w.margin=1&w.margin0=0.2&w.margin1=0.3",
+  "F5": "w.fn=claim&w.c.ex=supported (пример команды = мой K1: хлеб, 2026-10 к 2026-09, +0.15 около 0.01)",
+  "case": "w.fn=case&w.add=<номер шага из ссылки «Добавить в дело» на странице шага>; выгрузка /case.html и /case.json без параметров",
+  "server": "python -m mc_demo.serve --port <свободный> --journal <мой временный файл> --quiet (без --no-journal)",
+  "text": "w.fn=claim&w.c.text=<текст ≤500>&w.c.tl=ru|uz; разобранные поля — таблица «Что взято из текста» (поле, значение, фрагмент)"
+ },
+ "note": "привязка к интерфейсу после слияния T-UI-2/T-UI-3 (integration 42780f8); содержание ожиданий не менялось",
+ "rules_version": "w7-expect-8-addendum-A",
+ "step_hash": "в /case.json у шага два хеша: hash и result_sha256; ожидание E2: оба или hash показаны на странице шага (мой разбор страницы); что именно показано — записывается в отчёт"
+}

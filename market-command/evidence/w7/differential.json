@@ -1,0 +1,2694 @@
+{
+  "what": "Дифференциальное испытание mc_verify против валидатора mc_contracts.validate (чёрный ящик) и expected.json",
+  "iteration": "2: валидатор 0.2.3, README с уточнениями 0.2.1; mc_verify реализует их по тексту README",
+  "previous_iteration": "1: 69 файлов, 1 расхождение (E_STOP__premature_stop..., Q1) — закрыто в 0.2.3",
+  "command": "python -m mc_verify.differential",
+  "files_compared": 103,
+  "files_by_dir": {
+    "valid": 11,
+    "invalid": 68,
+    "streams": 24
+  },
+  "skipped_files": [
+    "fixtures/invalid/expected.json",
+    "fixtures/streams/expected.json (метаданные, не пакеты; статусы сверены в stream_expectations)"
+  ],
+  "divergences_count": 0,
+  "divergent_files": [],
+  "unexplained_divergences": [],
+  "mc_verify_vs_validator_mismatches": 0,
+  "mc_verify_vs_expected_mismatches": 0,
+  "validator_vs_expected_mismatches": 0,
+  "invalid_files_where_expected_code_found_by_mc_verify": 68,
+  "invalid_files_total": 68,
+  "stream_expectations": {
+    "w3.in.base.json": {
+      "input": "w3.in.base.json",
+      "reference_output": "w3.out.base.json",
+      "subject": "q_cost_only",
+      "expected_status": "non_identifiable",
+      "reference_status": "non_identifiable",
+      "status_matches": true,
+      "expected_stop_condition": "data_unavailable",
+      "reference_stop_condition": "data_unavailable",
+      "stop_matches": true,
+      "mc_verify_derived": {
+        "rule": "R6",
+        "status": "non_identifiable",
+        "stop": "data_unavailable",
+        "named": [
+          "msr_firm_margin"
+        ]
+      },
+      "mc_verify_derivation_matches": true
+    },
+    "w3.in.contradiction.json": {
+      "input": "w3.in.contradiction.json",
+      "reference_output": "w3.out.contradiction.json",
+      "subject": "q_cost_only",
+      "expected_status": "model_rejected",
+      "reference_status": "model_rejected",
+      "status_matches": true,
+      "expected_stop_condition": "model_rejected",
+      "reference_stop_condition": "model_rejected",
+      "stop_matches": true,
+      "mc_verify_derived": {
+        "rule": "R1",
+        "status": "model_rejected",
+        "stop": "model_rejected",
+        "named": []
+      },
+      "mc_verify_derivation_matches": true
+    },
+    "w3.in.noise.json": {
+      "input": "w3.in.noise.json",
+      "reference_output": "w3.out.noise.json",
+      "subject": "q_cost_only",
+      "expected_status": "insufficient_evidence",
+      "reference_status": "insufficient_evidence",
+      "status_matches": true,
+      "expected_stop_condition": "noise_limited",
+      "reference_stop_condition": "noise_limited",
+      "stop_matches": true,
+      "mc_verify_derived": {
+        "rule": "R5",
+        "status": "insufficient_evidence",
+        "stop": "noise_limited",
+        "named": [
+          "msr_firm_margin",
+          "msr_sales_volume",
+          "msr_wholesale_cost"
+        ]
+      },
+      "mc_verify_derivation_matches": true
+    },
+    "w3.in.budget.json": {
+      "input": "w3.in.budget.json",
+      "reference_output": "w3.out.budget.json",
+      "subject": "q_cost_only",
+      "expected_status": "insufficient_evidence",
+      "reference_status": "insufficient_evidence",
+      "status_matches": true,
+      "expected_stop_condition": "budget_exhausted",
+      "reference_stop_condition": "budget_exhausted",
+      "stop_matches": true,
+      "mc_verify_derived": {
+        "rule": "R4",
+        "status": "insufficient_evidence",
+        "stop": "budget_exhausted",
+        "named": [
+          "msr_firm_margin"
+        ]
+      },
+      "mc_verify_derivation_matches": true
+    },
+    "w3.in.unattainable.json": {
+      "input": "w3.in.unattainable.json",
+      "reference_output": "w3.out.unattainable.json",
+      "subject": "q_cost_only",
+      "expected_status": "non_identifiable",
+      "reference_status": "non_identifiable",
+      "status_matches": true,
+      "expected_stop_condition": "non_identifiable",
+      "reference_stop_condition": "non_identifiable",
+      "stop_matches": true,
+      "mc_verify_derived": {
+        "rule": "R7",
+        "status": "non_identifiable",
+        "stop": "non_identifiable",
+        "named": []
+      },
+      "mc_verify_derivation_matches": true
+    },
+    "w3.in.joint.json": {
+      "input": "w3.in.joint.json",
+      "reference_output": "w3.out.joint.json",
+      "subject": "q_cost_only",
+      "expected_status": "non_identifiable",
+      "reference_status": "non_identifiable",
+      "status_matches": true,
+      "expected_stop_condition": "data_unavailable",
+      "reference_stop_condition": "data_unavailable",
+      "stop_matches": true,
+      "mc_verify_derived": {
+        "rule": "R6",
+        "status": "non_identifiable",
+        "stop": "data_unavailable",
+        "named": [
+          "msr_firm_margin"
+        ]
+      },
+      "mc_verify_derivation_matches": true
+    },
+    "w3.in.joint_pair.json": {
+      "input": "w3.in.joint_pair.json",
+      "reference_output": "w3.out.joint_pair.json",
+      "subject": "q_cost_only",
+      "expected_status": "non_identifiable",
+      "reference_status": "non_identifiable",
+      "status_matches": true,
+      "expected_stop_condition": "data_unavailable",
+      "reference_stop_condition": "data_unavailable",
+      "stop_matches": true,
+      "mc_verify_derived": {
+        "rule": "R6",
+        "status": "non_identifiable",
+        "stop": "data_unavailable",
+        "named": [
+          "msr_firm_margin",
+          "msr_sales_volume"
+        ]
+      },
+      "mc_verify_derivation_matches": true
+    },
+    "w3.in.proxy.json": {
+      "input": "w3.in.proxy.json",
+      "reference_output": "w3.out.proxy.json",
+      "subject": "q_cost_only",
+      "expected_status": "insufficient_evidence",
+      "reference_status": "insufficient_evidence",
+      "status_matches": true,
+      "expected_stop_condition": "proxy_limited",
+      "reference_stop_condition": "proxy_limited",
+      "stop_matches": true,
+      "mc_verify_derived": {
+        "rule": "RP",
+        "status": "insufficient_evidence",
+        "stop": "proxy_limited",
+        "named": [
+          "msr_firm_margin",
+          "msr_sales_volume",
+          "msr_wholesale_cost"
+        ]
+      },
+      "mc_verify_derivation_matches": true
+    },
+    "w5.in.insufficient.json": {
+      "input": "w5.in.insufficient.json",
+      "reference_output": "w5.out.insufficient.json",
+      "subject": "clm_detector_fnr",
+      "expected_status": "insufficient_evidence",
+      "reference_status": "insufficient_evidence",
+      "status_matches": true
+    },
+    "w5.in.supported.json": {
+      "input": "w5.in.supported.json",
+      "reference_output": "w5.out.supported.json",
+      "subject": "clm_detector_fnr",
+      "expected_status": "supported_within_limits",
+      "reference_status": "supported_within_limits",
+      "status_matches": true
+    }
+  },
+  "probes": {
+    "probe_r3_verdict_without_stop": {
+      "description": "bundle_valid.json: msr_firm_margin.availability requires_request → available_public; запись stopped удалена",
+      "mc_verify_reading": "E_VERDICT_RULE (README 0.2.1, Q1)",
+      "mc_verify": [
+        "E_VERDICT_RULE vrd_cost_only: вердикт запрещён (R3): доступно информативное измерение в пределах бюджета ['msr_firm_margin']"
+      ],
+      "validator": [
+        "E_VERDICT_RULE vrd_cost_only: вердикт выдан, хотя в пределах бюджета доступно информативное измерение ['msr_firm_margin']"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    },
+    "probe_handoff_missing_ref": {
+      "description": "w3.out.base.json: удалено наблюдение obs_price_a_oct, на которое ссылаются расчёты и доказательства",
+      "mc_verify_reading": "E_REF (README 0.2.1, Q8)",
+      "mc_verify": [
+        "E_REF calc_pass_through_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)",
+        "E_REF calc_price_change_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)",
+        "E_REF ev_prices_a/items[1]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)"
+      ],
+      "validator": [
+        "E_REF calc_pass_through_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct",
+        "E_REF calc_price_change_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct",
+        "E_REF ev_prices_a/items[1]: ссылка на отсутствующую запись obs_price_a_oct"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    },
+    "probe_external_quantitative_claim_without_calc": {
+      "description": "bundle_valid.json: добавлено внешнее непроверенное количественное утверждение без calculation_id и без вердикта",
+      "mc_verify_reading": "нарушения нет: unverified может не иметь расчёта (README 0.2.1, Q9)",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    },
+    "probe_claim_tolerance_absolute": {
+      "description": "bundle_valid.json: clm_index (системное) formal.value 114.56 → 114.7 при tolerance 0.01 (абсолютное отклонение 0.136, относительное 0.0012)",
+      "mc_verify_reading": "E_CALC_MISMATCH: tolerance — абсолютный допуск (README 0.2.1, Q10)",
+      "mc_verify": [
+        "E_CALC_MISMATCH clm_index: расчёт calc_index_jevons = 114.56439237389606 не соответствует утверждению"
+      ],
+      "validator": [
+        "E_CALC_MISMATCH clm_index: расчёт calc_index_jevons = 114.564392373896 не соответствует заявленной величине"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    },
+    "probe_available_at_equal_period_end": {
+      "description": "bundle_valid.json: obs_price_a_oct declared_lag_days 10 → 0, available_at = 2026-10-31T00:00:00Z (дата end)",
+      "mc_verify_reading": "нарушения нет: конец периода — дата end, 00:00 UTC (README 0.2.1, Q11)",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    },
+    "probe_budget_other_unit": {
+      "description": "bundle_valid.json: стоимость выполненного msr_wholesale_cost в единице «записей», бюджет в «условных единицах»",
+      "mc_verify_reading": "E_BUDGET: стоимость знакового измерения — в единице бюджета (README 0.2.1, Q12)",
+      "mc_verify": [
+        "E_BUDGET msr_wholesale_cost: стоимость знакового измерения в «записей», бюджет в «условных единиц»"
+      ],
+      "validator": [
+        "E_BUDGET msr_wholesale_cost: стоимость знакового измерения задана не в единице бюджета"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    },
+    "probe_consistent_without_tests": {
+      "description": "w3.in.base.json: hyp_cost open → consistent, хотя ни одно измерение не выполнено",
+      "mc_verify_reading": "нарушения нет: допустимы open и consistent (README 0.2.1, Q13)",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    },
+    "probe_retrieved_before_available": {
+      "description": "bundle_valid.json: obs_price_a_oct (basis=declared_lag, available_at 2026-11-10) retrieved_at → 2026-11-09T00:00:00Z",
+      "mc_verify_reading": "E_AVAIL (README 0.2.1, Q6)",
+      "mc_verify": [
+        "E_AVAIL obs_price_a_oct: retrieved_at раньше available_at"
+      ],
+      "validator": [
+        "E_AVAIL obs_price_a_oct: retrieved_at раньше available_at: данные получены до того, как стали доступны"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    },
+    "probe_status_vs_availability": {
+      "description": "bundle_valid.json: msr_firm_margin.status candidate → unavailable при availability = requires_request",
+      "mc_verify_reading": "E_MSR_STATE (README 0.2.1, Q2)",
+      "mc_verify": [
+        "E_MSR_STATE msr_firm_margin: status=unavailable и availability=requires_request: unavailable должно совпадать"
+      ],
+      "validator": [
+        "E_MSR_STATE msr_firm_margin: status=unavailable и availability=unavailable должны совпадать"
+      ],
+      "agree_on_violation": true,
+      "same_codes": true
+    }
+  },
+  "attainability_probes_0_2_5": {
+    "attain_no_implication": {
+      "description": "Гипотеза без следствия для переменной: bundle_valid, у hyp_cost удалено следствие по марже → обе гипотезы допускают всё.",
+      "mc_verify_derivation": {
+        "q_cost_only": {
+          "answer": null,
+          "minimal_sets": [],
+          "C": [
+            "hyp_cost",
+            "hyp_cost_and_conduct"
+          ],
+          "rule": "R7",
+          "status": "non_identifiable",
+          "stop": "non_identifiable",
+          "named": []
+        }
+      },
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true
+    },
+    "attain_explicit_full_set": {
+      "description": "То же, но следствие явно задано всеми тремя исходами — должно вести себя так же, как отсутствие следствия.",
+      "mc_verify_derivation": {
+        "q_cost_only": {
+          "answer": null,
+          "minimal_sets": [],
+          "C": [
+            "hyp_cost",
+            "hyp_cost_and_conduct"
+          ],
+          "rule": "R7",
+          "status": "non_identifiable",
+          "stop": "non_identifiable",
+          "named": []
+        }
+      },
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true
+    },
+    "attain_noisy_only_unobtained_resolves": {
+      "description": "Шумное выполненное измерение: разрешил бы только исход, которого нет среди полученных.\nbundle_noise_limited: wholesale дал {flat, up}; hyp_cost допускает {up, flat, down}, остальные — {up, flat};\nпродажи и маржа ничего не различают. Исход down оставил бы одну hyp_cost, но он не получен.",
+      "mc_verify_derivation": {
+        "q_cost_only": {
+          "answer": null,
+          "minimal_sets": [],
+          "C": [
+            "hyp_conduct",
+            "hyp_cost",
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "rule": "R7",
+          "status": "non_identifiable",
+          "stop": "non_identifiable",
+          "named": []
+        }
+      },
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true
+    },
+    "attain_noisy_obtained_resolves": {
+      "description": "Контроль к предыдущему: разрешает полученный исход up (hyp_cost допускает только up среди {flat, up}).",
+      "mc_verify_derivation": {
+        "q_cost_only": {
+          "answer": null,
+          "minimal_sets": [
+            [
+              "msr_wholesale_cost"
+            ]
+          ],
+          "C": [
+            "hyp_conduct",
+            "hyp_cost",
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "rule": "R5",
+          "status": "insufficient_evidence",
+          "stop": "noise_limited",
+          "named": [
+            "msr_wholesale_cost"
+          ]
+        }
+      },
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true
+    },
+    "attain_count_measurement": {
+      "description": "Измерение типа count без объявленных исходов, но со следствиями гипотез по его переменной.\nbundle_unattainable: hyp_cost → zero, hyp_cost_and_conduct → positive по audit_reference_positive.\nВместе с маржой (down) это оставляет одну hyp_cost — ответ достижим, если исходы count берутся из следствий.",
+      "mc_verify_derivation": {
+        "q_cost_only": {
+          "answer": null,
+          "minimal_sets": [],
+          "C": [
+            "hyp_cost",
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "rule": "R7",
+          "status": "non_identifiable",
+          "stop": "non_identifiable",
+          "named": []
+        }
+      },
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true
+    },
+    "attain_empty_consistent_only": {
+      "description": "Единственное «разрешающее» сочетание исходов — то, при котором не остаётся ни одной гипотезы.\nbundle_unattainable как есть: продажи up исключают все три гипотезы C. Пустое множество не считается ответом.",
+      "mc_verify_derivation": {
+        "q_cost_only": {
+          "answer": null,
+          "minimal_sets": [],
+          "C": [
+            "hyp_cost",
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "rule": "R7",
+          "status": "non_identifiable",
+          "stop": "non_identifiable",
+          "named": []
+        }
+      },
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true
+    },
+    "attain_two_questions": {
+      "description": "Два вопроса в одном кейсе: q_cost_only недостижим (R7), q_cost_role — достижим (R6, маржа down оставит\nhyp_cost и hyp_cost_and_conduct, оба в классе cost_involved).",
+      "mc_verify_derivation": {
+        "q_cost_only": {
+          "answer": null,
+          "minimal_sets": [],
+          "C": [
+            "hyp_cost",
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "rule": "R7",
+          "status": "non_identifiable",
+          "stop": "non_identifiable",
+          "named": []
+        },
+        "q_cost_role": {
+          "answer": null,
+          "minimal_sets": [
+            [
+              "msr_firm_margin"
+            ]
+          ],
+          "C": [
+            "hyp_cost",
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "rule": "R6",
+          "status": "non_identifiable",
+          "stop": "data_unavailable",
+          "named": [
+            "msr_firm_margin"
+          ]
+        }
+      },
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": true
+    },
+    "attain_two_questions_one_stop": {
+      "description": "Два вопроса с разными условиями остановки (R7 и R6) и одной записью stopped на оба: одно поле stop_condition\nне может выразить два условия, а вторая запись stopped нарушила бы «stopped — последняя» (Q5).",
+      "mc_verify_derivation": {
+        "q_cost_only": {
+          "answer": null,
+          "minimal_sets": [],
+          "C": [
+            "hyp_cost",
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "rule": "R7",
+          "status": "non_identifiable",
+          "stop": "non_identifiable",
+          "named": []
+        },
+        "q_cost_role": {
+          "answer": null,
+          "minimal_sets": [
+            [
+              "msr_firm_margin"
+            ]
+          ],
+          "C": [
+            "hyp_cost",
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "rule": "R6",
+          "status": "non_identifiable",
+          "stop": "data_unavailable",
+          "named": [
+            "msr_firm_margin"
+          ]
+        }
+      },
+      "mc_verify": [
+        "E_STOP journal[13](jrn_014): stop_condition=data_unavailable, из записей по q_cost_only выводится non_identifiable (R7)"
+      ],
+      "validator": [
+        "OK"
+      ],
+      "agree_on_violation": false
+    }
+  },
+  "caveat": "Совпадение двух реализаций, написанных по одной спецификации, не доказывает правильность самих правил: обе могут разделять ошибку спецификации. Совпадение снижает только риск ошибки реализации на этих файлах.",
+  "rules_not_implemented_in_mc_verify": [
+    "Подлинность источника, честность выборки аудита, верность экономических следствий (README: «Чего валидатор не проверяет»).",
+    "Совпадение raw_ref.sha256 с сырыми файлами: сырых файлов в чистой комнате нет.",
+    "Соответствие осей вердикта (data_quality, coverage_match и т. п.) фактическому содержимому данных: проверяется только запрет fail/not_assessed для определённых статусов и Q4 для refuted.",
+    "Вывод статуса для метода confidence_sequence: функции реестра для него нет; проверяются только предпосылки.",
+    "Соответствие формального утверждения о детекторе (fnr) значению calc_m_upper напрямую: проверяется через S1 (p-значения) и через tau = formal.value.",
+    "Время записи журнала относительно issued_at/stated_at/retrieved_at соответствующей записи.",
+    "Корректность supersedes/revision у наблюдений сверх ссылочной целостности.",
+    "Что измерение из what_would_suffice не нарушает предпосылок гарантии (например, расширение просмотренной выборки): в README нет; отмечается в semantic_check_real.json как замечание."
+  ],
+  "files": [
+    {
+      "file": "fixtures/valid/bundle_blindspot_supported.json",
+      "sha256": "8a0cd5f845d4f958841046c2f11681ec7ad46ce3c6fc1edc3b16bed0bbb0070d",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_budget_exhausted.json",
+      "sha256": "d9a040fcc69d6ebef6d1fbbe57c805e94205db817e6eacf7db9fd9d83d062332",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_joint.json",
+      "sha256": "d8c13d029139c8258e0f09e017a825a7a50e73aa073e02c2926b725090cdc94c",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_joint_pair.json",
+      "sha256": "5cce2f54f7194464f911a8b886e894f805b9b556c13ca64e5566cd1e5821521f",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_joint_resolved.json",
+      "sha256": "5dcb35b261b186c8233254d8c9b616b5db826ab0bffaa6812cfa65d5fce1ea84",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_model_rejected.json",
+      "sha256": "284ebda6cef5b3923906e7a4630857be6d8bba02b4f7e15c34d9d3cbcee1ab08",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_noise_limited.json",
+      "sha256": "743b3179c2e465dfa80a8bea9bd2f4042fd5da1117b82c864a3bb2fe72df1475",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_proxy.json",
+      "sha256": "a9c0faa5a53a6f556426d2220b9471737d44a9b4f744f131aed075dfe5790d4a",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_unattainable.json",
+      "sha256": "6c0c6b88a80e51aa18c58cc837a1cdf14f63d6004120cb2c545e1be7c2582efc",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_valid.json",
+      "sha256": "23a591f4cb1476c22b18975b44a8841f0587e26e31420605423308c7d18beda8",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/valid/bundle_with_revision.json",
+      "sha256": "7c6fdeb4103024bb2e424bb79db903333b4a2ee75cbd35ba99f640d664384b09",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/invalid/E_AVAIL__available_before_period_end.json",
+      "sha256": "c7d856f375cb6dbd94839ffbc9ef4a28b2e82586eec35ca5c510d12c1dcdd04a",
+      "expected_codes": [
+        "E_AVAIL"
+      ],
+      "mc_verify_codes": [
+        "E_AVAIL"
+      ],
+      "validator_codes": [
+        "E_AVAIL"
+      ],
+      "validator_output": [
+        "E_AVAIL obs_price_a_oct: basis=declared_lag требует available_at == конец периода + declared_lag_days",
+        "E_AVAIL obs_price_a_oct: available_at раньше конца наблюдаемого периода"
+      ],
+      "mc_verify_findings": [
+        "E_AVAIL obs_price_a_oct: basis=declared_lag требует available_at == end + declared_lag_days",
+        "E_AVAIL obs_price_a_oct: available_at раньше конца наблюдаемого периода"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_BUDGET__cost_unit_differs_from_budget_unit.json",
+      "sha256": "fe7125f6f3ac1b2d105972f7518fead7d2f3a939a48d509f9761aec73a632255",
+      "expected_codes": [
+        "E_BUDGET"
+      ],
+      "mc_verify_codes": [
+        "E_BUDGET"
+      ],
+      "validator_codes": [
+        "E_BUDGET"
+      ],
+      "validator_output": [
+        "E_BUDGET msr_sales_volume: стоимость знакового измерения задана не в единице бюджета"
+      ],
+      "mc_verify_findings": [
+        "E_BUDGET msr_sales_volume: стоимость знакового измерения в «часов», бюджет в «условных единиц»"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_BUDGET__executed_measurements_exceed_budget.json",
+      "sha256": "dc80652e6db6434e03a82a31f38d05b1e536268e4fc7d3d0eb651e8e2a4fbec8",
+      "expected_codes": [
+        "E_BUDGET"
+      ],
+      "mc_verify_codes": [
+        "E_BUDGET"
+      ],
+      "validator_codes": [
+        "E_BUDGET"
+      ],
+      "validator_output": [
+        "E_BUDGET case/budget: стоимость выполненных измерений 2 превышает бюджет 1"
+      ],
+      "mc_verify_findings": [
+        "E_BUDGET case/budget: стоимость выполненных измерений 2 превышает бюджет 1"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_CALC_MISMATCH__declared_output_wrong.json",
+      "sha256": "79ca34147100c5abc0652588de5b67cc2cf7307a2e31f135ea7626baef5ea9c4",
+      "expected_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "mc_verify_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_output": [
+        "E_CALC_MISMATCH calc_price_change_a: заявлено 30.0, пересчёт даёт 25.0"
+      ],
+      "mc_verify_findings": [
+        "E_CALC_MISMATCH calc_price_change_a: заявлено 30.0, пересчёт даёт 25.0"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_CALC_MISMATCH__detector_claim_threshold_differs_from_calculation.json",
+      "sha256": "320195c2d40eba792ad895c941727ea3eb62b18011518d271bccae8cebb07452",
+      "expected_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "mc_verify_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_output": [
+        "E_CALC_MISMATCH vrd_detector_fnr: порог tau=0.2 расчёта не равен заявленной величине утверждения clm_detector_fnr: расчёты проверяют другое утверждение"
+      ],
+      "mc_verify_findings": [
+        "E_CALC_MISMATCH clm_detector_fnr: порог tau=0.2 расчёта calc_m_star не совпадает с утверждением 0.22"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_CALC_MISMATCH__outcome_labels_differ_from_calculation.json",
+      "sha256": "55d1a2129a72071e473eb36224ba29f6684ecd4c2bf554052466c6df10c3b569",
+      "expected_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "mc_verify_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_output": [
+        "E_CALC_MISMATCH msr_wholesale_cost: исходы ['flat'] не совпадают с расчётом calc_cost_outcome"
+      ],
+      "mc_verify_findings": [
+        "E_CALC_MISMATCH msr_wholesale_cost: исходы ['flat'] не совпадают с пересчётом calc_cost_outcome: ['up']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_CALC_MISMATCH__required_n_differs_from_calculation.json",
+      "sha256": "918787ae6e16ad2d90467da3042b20d31322966634a6668980fe82f35cdd0883",
+      "expected_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "mc_verify_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_output": [
+        "E_CALC_MISMATCH vrd_detector_fnr: required_n=500 не совпадает с расчётом 1033"
+      ],
+      "mc_verify_findings": [
+        "E_CALC_MISMATCH vrd_detector_fnr: required_n=500 не совпадает с расчётом calc_required_n = 1033"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_CALC_MISMATCH__system_claim_contradicts_calculation.json",
+      "sha256": "d9efc37f234fb9915d7b1ef424498e5ac18c6c38b8eb4c2a15b05af31e307a8b",
+      "expected_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "mc_verify_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_codes": [
+        "E_CALC_MISMATCH"
+      ],
+      "validator_output": [
+        "E_CALC_MISMATCH clm_index: расчёт calc_index_jevons = 114.564392373896 не соответствует заявленной величине"
+      ],
+      "mc_verify_findings": [
+        "E_CALC_MISMATCH clm_index: расчёт calc_index_jevons = 114.56439237389606 не соответствует утверждению"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_CALC_REQUIRED__quantitative_claim_without_calculation.json",
+      "sha256": "b85dc38a828416099108bfec30449c99f392f6374cdb55ed38ef424eb2a83100",
+      "expected_codes": [
+        "E_CALC_REQUIRED"
+      ],
+      "mc_verify_codes": [
+        "E_CALC_REQUIRED"
+      ],
+      "validator_codes": [
+        "E_CALC_REQUIRED"
+      ],
+      "validator_output": [
+        "E_CALC_REQUIRED clm_index: количественное утверждение без ссылки на воспроизводимый расчёт"
+      ],
+      "mc_verify_findings": [
+        "E_CALC_REQUIRED clm_index: количественное утверждение без ссылки на расчёт"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_CALC_REQUIRED__required_n_without_calculation.json",
+      "sha256": "abae06618870de1f045eb66f825369860797ef8457599c0f590047e63c6e9fb6",
+      "expected_codes": [
+        "E_CALC_REQUIRED"
+      ],
+      "mc_verify_codes": [
+        "E_CALC_REQUIRED"
+      ],
+      "validator_codes": [
+        "E_CALC_REQUIRED"
+      ],
+      "validator_output": [
+        "E_CALC_REQUIRED vrd_detector_fnr: required_n без ссылки на воспроизводимый расчёт"
+      ],
+      "mc_verify_findings": [
+        "E_CALC_REQUIRED vrd_detector_fnr: required_n без ссылки на расчёт"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_CALC_UNKNOWN_FN__function_not_in_registry.json",
+      "sha256": "aa785839f4674f1603991390a07a3f491d6282072ce2c9a7c3be4c038f9eb292",
+      "expected_codes": [
+        "E_CALC_UNKNOWN_FN"
+      ],
+      "mc_verify_codes": [
+        "E_CALC_UNKNOWN_FN"
+      ],
+      "validator_codes": [
+        "E_CALC_UNKNOWN_FN"
+      ],
+      "validator_output": [
+        "E_CALC_UNKNOWN_FN calc_index_jevons: функции magic_index@0.2.0 нет в реестре"
+      ],
+      "mc_verify_findings": [
+        "E_CALC_UNKNOWN_FN calc_index_jevons: функции magic_index@0.2.0 нет в реестре"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_DUP_ID__duplicate_observation.json",
+      "sha256": "3396e1a28fa92ab0b4210848bdb58ec8aa2d6357a988e76761711de624840b62",
+      "expected_codes": [
+        "E_DUP_ID"
+      ],
+      "mc_verify_codes": [
+        "E_DUP_ID"
+      ],
+      "validator_codes": [
+        "E_DUP_ID"
+      ],
+      "validator_output": [
+        "E_DUP_ID records[39]: повтор идентификатора obs_price_b_sep"
+      ],
+      "mc_verify_findings": [
+        "E_DUP_ID records[39]: повтор идентификатора obs_price_b_sep (впервые records[2])"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_EPISTEMIC__assumption_marked_supported.json",
+      "sha256": "f1638ead8d58817aeddee79843a3ad3cf08f1a4f06d92aaea15caf4f2f5c0082",
+      "expected_codes": [
+        "E_EPISTEMIC"
+      ],
+      "mc_verify_codes": [
+        "E_EPISTEMIC"
+      ],
+      "validator_codes": [
+        "E_EPISTEMIC"
+      ],
+      "validator_output": [
+        "E_EPISTEMIC vrd_price_rise: поддержано утверждение со статусом assumption"
+      ],
+      "mc_verify_findings": [
+        "E_EPISTEMIC vrd_price_rise: поддержано утверждение со статусом assumption"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_EPISTEMIC__synthetic_presented_as_real.json",
+      "sha256": "9fd33b6a83a6565ec31ca1a786105770242f7041cea5a55e0a5fc13a4200e69b",
+      "expected_codes": [
+        "E_EPISTEMIC"
+      ],
+      "mc_verify_codes": [
+        "E_EPISTEMIC"
+      ],
+      "validator_codes": [
+        "E_EPISTEMIC"
+      ],
+      "validator_output": [
+        "E_EPISTEMIC vrd_price_rise: data_basis=real, по составу наблюдений должно быть synthetic"
+      ],
+      "mc_verify_findings": [
+        "E_EPISTEMIC vrd_price_rise: data_basis=real, по составу наблюдений должно быть synthetic",
+        "E_EPISTEMIC vrd_price_rise: data_basis=real в синтетическом кейсе"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HASH__source_reference_tampered.json",
+      "sha256": "56a6844b32411262e09dc026c9e40f14c363e4fb68b5b2b3188299665efae2a0",
+      "expected_codes": [
+        "E_HASH"
+      ],
+      "mc_verify_codes": [
+        "E_HASH"
+      ],
+      "validator_codes": [
+        "E_HASH"
+      ],
+      "validator_output": [
+        "E_HASH records[1](obs_price_a_oct): content_hash не соответствует содержимому"
+      ],
+      "mc_verify_findings": [
+        "E_HASH records[1](obs_price_a_oct): content_hash не соответствует содержимому"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__consistent_with_elimination_record.json",
+      "sha256": "83f0e829605140f99a0ad719faa2d5126ff335dc91b2c4436eb2c637ee9af617",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_cost: eliminated_by задано при состоянии consistent"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_cost: eliminated_by задано при состоянии consistent"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__contradicted_but_not_eliminated.json",
+      "sha256": "0e9d6f7259a50887b3de92b1a7711e8c217d18faf4fedf6210c091beed556a3f",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_demand: исход измерения msr_wholesale_cost вне предсказанного множества: гипотеза должна быть исключена"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_demand: гипотеза не согласована со свидетельством (D3): должна быть исключена"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__eliminated_by_non_contradicting_outcome.json",
+      "sha256": "57bf0fa1fcd4fbc9eb923a86208b40c58ae14424a4dd746d4c451df5eb0ab7e8",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_cost_and_conduct: исключение не подтверждается: гипотеза согласована с выполненными прямыми измерениями"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_cost_and_conduct: исключение не подтверждается: гипотеза согласована со свидетельством (D3)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__eliminated_by_proxy_measurement.json",
+      "sha256": "44dca009854605f89688e5692b8eaf508a3fc31e2a8a328e75955ba30f947cb7",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_conduct: исключение не подтверждается: гипотеза согласована с выполненными прямыми измерениями"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_conduct: исключение не подтверждается: гипотеза согласована со свидетельством (D3)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__eliminated_without_observation.json",
+      "sha256": "1bf5e62fde9f68b42b1a048ac363f79fdf5a863462b3ae6ff9963e69a57c6dc2",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_conduct: гипотеза исключена без указания наблюдения и следствия"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_conduct: гипотеза исключена без eliminated_by"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__excluded_by_joint_outcomes_but_not_eliminated.json",
+      "sha256": "f59492bd44e325381182663323e4e6f9ab71df8ddb7e7fbdf54dd318438baa58",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_demand: исходы выполненных измерений вместе не входят в допустимые сочетания: гипотеза должна быть исключена"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_demand: гипотеза не согласована со свидетельством (D3): должна быть исключена"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__joint_elimination_cites_single_implication.json",
+      "sha256": "8dedb225fa64e91d9892ba02ac5e3ecfad0efe1af291a3ad2d40820ec08370a8",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_demand: исключение совместными исходами: implication_index должен быть null, а наблюдения — из выполненных прямых измерений переменных гипотезы"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_demand: исключение только совместными исходами: implication_index обязан быть null"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__joint_projection_differs_from_predicted.json",
+      "sha256": "954de722ffb2e27a520a1b5335ade5edaad4988a0de62f3c229127b7e7786728",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_demand: joint_implications: проекция allowed на wholesale_cost не равна predicted этой переменной"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_demand: проекция joint_implications на wholesale_cost = ['down', 'flat', 'up'] не равна predicted ['flat', 'up']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_HYP_STATE__two_implications_for_one_variable.json",
+      "sha256": "17029046ca71bde2c6a237a885f56b1606098640d96210b4162bd52409083549",
+      "expected_codes": [
+        "E_HYP_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_codes": [
+        "E_HYP_STATE"
+      ],
+      "validator_output": [
+        "E_HYP_STATE hyp_cost: у гипотезы несколько следствий для одной переменной"
+      ],
+      "mc_verify_findings": [
+        "E_HYP_STATE hyp_cost: несколько следствий для одной переменной: ['wholesale_cost']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_JOURNAL_CHAIN__entry_edited_after_the_fact.json",
+      "sha256": "e5555a26f3e5f3ae8312620ecd9de47da3e47e3e2359192b7b8be6a1da3f1edf",
+      "expected_codes": [
+        "E_JOURNAL_CHAIN"
+      ],
+      "mc_verify_codes": [
+        "E_JOURNAL_CHAIN"
+      ],
+      "validator_codes": [
+        "E_JOURNAL_CHAIN"
+      ],
+      "validator_output": [
+        "E_JOURNAL_CHAIN journal[5](jrn_006): entry_hash не соответствует содержимому записи"
+      ],
+      "mc_verify_findings": [
+        "E_JOURNAL_CHAIN journal[5](jrn_006): entry_hash не соответствует содержимому записи"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_JOURNAL_SEQ__sequence_gap.json",
+      "sha256": "6c423a5039c56f58660d02299fd25dca7343af3148c600bf2dac78376418d718",
+      "expected_codes": [
+        "E_JOURNAL_SEQ"
+      ],
+      "mc_verify_codes": [
+        "E_JOURNAL_SEQ"
+      ],
+      "validator_codes": [
+        "E_JOURNAL_SEQ"
+      ],
+      "validator_output": [
+        "E_JOURNAL_SEQ journal[5](jrn_006): ожидался seq=6, найден 99"
+      ],
+      "mc_verify_findings": [
+        "E_JOURNAL_SEQ journal[5](jrn_006): ожидался seq=6, найден 99"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_MSR_STATE__dead_zone_changed_after_measurement.json",
+      "sha256": "ce3eaec59caea54e37b2bbd35951b13935bef47a510907afad17749f8dffab7b",
+      "expected_codes": [
+        "E_MSR_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_output": [
+        "E_MSR_STATE msr_wholesale_cost: пороги расчёта исхода не совпадают с объявленными в измерении"
+      ],
+      "mc_verify_findings": [
+        "E_MSR_STATE msr_wholesale_cost: пороги расчёта исхода не совпадают с объявленными в измерении"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_MSR_STATE__executed_before_selected.json",
+      "sha256": "9aff931d94ba3e9e7e41b5c6c301780ff4ccd692374492a47a4cafcf75d443a1",
+      "expected_codes": [
+        "E_MSR_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_output": [
+        "E_MSR_STATE msr_wholesale_cost: измерение выполнено раньше, чем обоснован его выбор"
+      ],
+      "mc_verify_findings": [
+        "E_MSR_STATE msr_wholesale_cost: измерение выполнено раньше, чем обоснован его выбор"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_MSR_STATE__executed_without_result.json",
+      "sha256": "62550d10edfcde070a710e53fa35921b9e895eb3bc99a5f95e5288c5f3af44c6",
+      "expected_codes": [
+        "E_MSR_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_output": [
+        "E_MSR_STATE msr_wholesale_cost: измерение выполнено без наблюдений-результатов",
+        "E_MSR_STATE msr_wholesale_cost: исход рассчитан не по наблюдениям-результатам этого измерения"
+      ],
+      "mc_verify_findings": [
+        "E_MSR_STATE msr_wholesale_cost: измерение выполнено без наблюдений-результатов",
+        "E_MSR_STATE msr_wholesale_cost: исход рассчитан не по наблюдениям-результатам этого измерения"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_MSR_STATE__selected_without_basis.json",
+      "sha256": "52426092e91758fe56b10593924c5f1bfcf3abcffc6dad8f2d6db942a1b63ebd",
+      "expected_codes": [
+        "E_MSR_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_output": [
+        "E_MSR_STATE msr_wholesale_cost: измерение выбрано без обоснования выбора (selection_basis)"
+      ],
+      "mc_verify_findings": [
+        "E_MSR_STATE msr_wholesale_cost: измерение выбрано без обоснования выбора (selection_basis)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_MSR_STATE__separability_contradicts_implications.json",
+      "sha256": "3049b54aea2f96b0144db7e73864f76df67186295e062fbf57176a3d6ad32d3b",
+      "expected_codes": [
+        "E_MSR_STATE"
+      ],
+      "mc_verify_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_codes": [
+        "E_MSR_STATE"
+      ],
+      "validator_output": [
+        "E_MSR_STATE msr_wholesale_cost: discriminates[4]: заявлено yes, из следствий гипотез выводится no"
+      ],
+      "mc_verify_findings": [
+        "E_MSR_STATE msr_wholesale_cost/discriminates[4]: заявлено yes, из следствий выводится no"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_PIT__calculation_uses_future_observation.json",
+      "sha256": "9603c4bc1722f45875feb2f281d298d256770eaa0f72898dd9004b1d8e6666e7",
+      "expected_codes": [
+        "E_PIT"
+      ],
+      "mc_verify_codes": [
+        "E_PIT"
+      ],
+      "validator_codes": [
+        "E_PIT"
+      ],
+      "validator_output": [
+        "E_PIT calc_price_change_a: вход obs_price_a_oct доступен с 2026-11-10T00:00:00Z, позже as_of расчёта 2026-11-05T00:00:00Z"
+      ],
+      "mc_verify_findings": [
+        "E_PIT calc_price_change_a: вход obs_price_a_oct доступен с 2026-11-10T00:00:00Z, позже as_of расчёта 2026-11-05T00:00:00Z"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_REF__evidence_item_missing.json",
+      "sha256": "eba632a68f63e9febf85192a963288e507281f5715ab8cbf920f2a9ab756105c",
+      "expected_codes": [
+        "E_REF"
+      ],
+      "mc_verify_codes": [
+        "E_REF"
+      ],
+      "validator_codes": [
+        "E_REF"
+      ],
+      "validator_output": [
+        "E_REF ev_prices_a/items[3]: ссылка на отсутствующую запись obs_missing_record"
+      ],
+      "mc_verify_findings": [
+        "E_REF ev_prices_a/items[3]: ссылка на отсутствующую запись obs_missing_record (ожидался тип observation/calculation)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_REF__handoff_references_missing_record.json",
+      "sha256": "6968a9511f6e7fbdd2f9f6223e19d799affca6f687828043b586d0a1ae87a34a",
+      "expected_codes": [
+        "E_REF"
+      ],
+      "mc_verify_codes": [
+        "E_REF"
+      ],
+      "validator_codes": [
+        "E_REF"
+      ],
+      "validator_output": [
+        "E_REF calc_pass_through_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct",
+        "E_REF calc_price_change_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct",
+        "E_REF ev_prices_a/items[1]: ссылка на отсутствующую запись obs_price_a_oct"
+      ],
+      "mc_verify_findings": [
+        "E_REF calc_pass_through_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)",
+        "E_REF calc_price_change_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)",
+        "E_REF ev_prices_a/items[1]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_REVISION__verdict_revised_without_new_evidence.json",
+      "sha256": "5537d4961161b0b3125820d4b56a1eb83c5a5dd80046eb1f7cf1f59f0b223a59",
+      "expected_codes": [
+        "E_REVISION"
+      ],
+      "mc_verify_codes": [
+        "E_REVISION"
+      ],
+      "validator_codes": [
+        "E_REVISION"
+      ],
+      "validator_output": [
+        "E_REVISION vrd_cost_only_v2: вердикт пересмотрен без новых наблюдений и без записи error_corrected"
+      ],
+      "mc_verify_findings": [
+        "E_REVISION vrd_cost_only_v2: вердикт пересмотрен без новых наблюдений и без записи error_corrected"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCHEMA__observation_without_available_at.json",
+      "sha256": "5c94d543c2305fb85b59aff2f06484dd7ba6ea56971fa63ef907940096d2528a",
+      "expected_codes": [
+        "E_SCHEMA"
+      ],
+      "mc_verify_codes": [
+        "E_SCHEMA"
+      ],
+      "validator_codes": [
+        "E_SCHEMA"
+      ],
+      "validator_output": [
+        "E_SCHEMA records[1](obs_price_a_oct): 'available_at' is a required property"
+      ],
+      "mc_verify_findings": [
+        "E_SCHEMA records[1](obs_price_a_oct): 'available_at' is a required property"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCHEMA__unknown_verdict_status.json",
+      "sha256": "1f665c16ea6e88a57da807ada35acfccaf41174cfcdd818b3a010ec15f130e2c",
+      "expected_codes": [
+        "E_SCHEMA"
+      ],
+      "mc_verify_codes": [
+        "E_SCHEMA"
+      ],
+      "validator_codes": [
+        "E_SCHEMA"
+      ],
+      "validator_output": [
+        "E_SCHEMA records[36](vrd_price_rise)/status: 'proven' is not one of ['supported_within_limits', 'refuted', 'resolved_within_limits', 'insufficient_evidence', 'non_identifiable', 'model_rejected', 'depends_on_reading']"
+      ],
+      "mc_verify_findings": [
+        "E_SCHEMA records[36](vrd_price_rise)/status: 'proven' is not one of ['supported_within_limits', 'refuted', 'resolved_within_limits', 'insufficient_evidence', 'non_identifiable', 'model_rejected', 'depends_on_reading']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCHEMA__verdict_marked_as_legal_finding.json",
+      "sha256": "aa72da156869e417d9fa0b06f417bedd66e559854f3631fa2ebb133c9433a767",
+      "expected_codes": [
+        "E_SCHEMA"
+      ],
+      "mc_verify_codes": [
+        "E_SCHEMA"
+      ],
+      "validator_codes": [
+        "E_SCHEMA"
+      ],
+      "validator_output": [
+        "E_SCHEMA records[36](vrd_price_rise)/not_a_legal_finding: True was expected"
+      ],
+      "mc_verify_findings": [
+        "E_SCHEMA records[36](vrd_price_rise)/not_a_legal_finding: True was expected"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCOPE__claim_names_other_base_period.json",
+      "sha256": "eec48b1383b485db7e77f46e05d73f161cf469ec3eb071546de44b9dca3acfa5",
+      "expected_codes": [
+        "E_SCOPE"
+      ],
+      "mc_verify_codes": [
+        "E_SCOPE"
+      ],
+      "validator_codes": [
+        "E_SCOPE"
+      ],
+      "validator_output": [
+        "E_SCOPE vrd_price_rise: наблюдения основания вне области утверждения: ['obs_price_a_sep']",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_a не покрывают base_period 2026-08-01..2026-08-31: нет данных с 2026-08-01"
+      ],
+      "mc_verify_findings": [
+        "E_SCOPE vrd_price_rise: наблюдение obs_price_a_sep вне области утверждения: период 2026-09-01…2026-09-30",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_a не покрывают scope.base_period"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCOPE__observations_from_other_region.json",
+      "sha256": "d1d9dd6370bda30fad93f3fd470f0af16bc123ff5853481fe96bf41959a42464",
+      "expected_codes": [
+        "E_SCOPE"
+      ],
+      "mc_verify_codes": [
+        "E_SCOPE"
+      ],
+      "validator_codes": [
+        "E_SCOPE"
+      ],
+      "validator_output": [
+        "E_SCOPE vrd_price_rise: наблюдения основания вне области утверждения: ['obs_price_a_oct', 'obs_price_a_sep']",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_b не покрывают period 2026-10-01..2026-10-31: нет данных с 2026-10-01",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_b не покрывают base_period 2026-09-01..2026-09-30: нет данных с 2026-09-01"
+      ],
+      "mc_verify_findings": [
+        "E_SCOPE vrd_price_rise: наблюдение obs_price_a_oct вне области утверждения: регион region_a",
+        "E_SCOPE vrd_price_rise: наблюдение obs_price_a_sep вне области утверждения: регион region_a",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_b не покрывают scope.period 2026-10-01…2026-10-31",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_b не покрывают scope.base_period"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCOPE__observations_of_other_product.json",
+      "sha256": "e57ab9727fdf98dd3446c7ff9c710584dafc109f1fb6ee36b92d2152d07b2cdc",
+      "expected_codes": [
+        "E_SCOPE"
+      ],
+      "mc_verify_codes": [
+        "E_SCOPE"
+      ],
+      "validator_codes": [
+        "E_SCOPE"
+      ],
+      "validator_output": [
+        "E_SCOPE vrd_price_rise: наблюдения основания вне области утверждения: ['obs_price_a_oct', 'obs_price_a_sep']",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_a не покрывают period 2026-10-01..2026-10-31: нет данных с 2026-10-01",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_a не покрывают base_period 2026-09-01..2026-09-30: нет данных с 2026-09-01"
+      ],
+      "mc_verify_findings": [
+        "E_SCOPE vrd_price_rise: наблюдение obs_price_a_oct вне области утверждения: товар товар X (синтетика)",
+        "E_SCOPE vrd_price_rise: наблюдение obs_price_a_sep вне области утверждения: товар товар X (синтетика)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCOPE__observations_of_other_variable.json",
+      "sha256": "f3a4a9fcf53134185ce1bc7597ac8c79de2239f1fdd37345158709ad83aaed74",
+      "expected_codes": [
+        "E_SCOPE"
+      ],
+      "mc_verify_codes": [
+        "E_SCOPE"
+      ],
+      "validator_codes": [
+        "E_SCOPE"
+      ],
+      "validator_output": [
+        "E_SCOPE vrd_price_rise: наблюдения основания вне области утверждения: ['obs_price_a_oct', 'obs_price_a_sep']",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_a не покрывают period 2026-10-01..2026-10-31: нет данных с 2026-10-01",
+        "E_SCOPE vrd_price_rise: наблюдения региона region_a не покрывают base_period 2026-09-01..2026-09-30: нет данных с 2026-09-01"
+      ],
+      "mc_verify_findings": [
+        "E_SCOPE vrd_price_rise: наблюдение obs_price_a_oct вне области утверждения: variable retail_price",
+        "E_SCOPE vrd_price_rise: наблюдение obs_price_a_sep вне области утверждения: variable retail_price"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCOPE__period_not_covered_by_observations.json",
+      "sha256": "ba97c0ca7583c3869080728997a72889e1822f606cbd66e95ebd8c4eaa2b7500",
+      "expected_codes": [
+        "E_SCOPE"
+      ],
+      "mc_verify_codes": [
+        "E_SCOPE"
+      ],
+      "validator_codes": [
+        "E_SCOPE"
+      ],
+      "validator_output": [
+        "E_SCOPE vrd_price_rise: наблюдения региона region_a не покрывают period 2026-10-01..2026-11-30: нет данных с 2026-11-01"
+      ],
+      "mc_verify_findings": [
+        "E_SCOPE vrd_price_rise: наблюдения региона region_a не покрывают scope.period 2026-10-01…2026-11-30"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_SCOPE__supported_without_scope.json",
+      "sha256": "307afe86083380e43c84e2aea9054711def1b8f136e448bae1c017f0edffc6d8",
+      "expected_codes": [
+        "E_SCOPE"
+      ],
+      "mc_verify_codes": [
+        "E_SCOPE"
+      ],
+      "validator_codes": [
+        "E_SCOPE"
+      ],
+      "validator_output": [
+        "E_SCOPE vrd_price_rise: вердикт supported_within_limits по утверждению clm_price_rise без области утверждения (formal.scope)"
+      ],
+      "mc_verify_findings": [
+        "E_SCOPE vrd_price_rise: supported_within_limits по утверждению clm_price_rise без formal.scope"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_STOP__premature_stop_with_affordable_measurement.json",
+      "sha256": "b37f99c87fbae0cd9a8fbc571ee47cc7f9736953e42cac424b7e2846fb7e5c94",
+      "expected_codes": [
+        "E_STOP",
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_STOP",
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_STOP",
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_STOP journal: преждевременная остановка по q_cost_only: в пределах бюджета доступно информативное измерение ['msr_firm_margin']",
+        "E_VERDICT_RULE vrd_cost_only: вердикт выдан, хотя в пределах бюджета доступно информативное измерение ['msr_firm_margin']"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_cost_only: вердикт запрещён (R3): доступно информативное измерение в пределах бюджета ['msr_firm_margin']",
+        "E_STOP journal[14](jrn_015): преждевременная остановка по q_cost_only: в пределах бюджета доступно информативное измерение ['msr_firm_margin']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_STOP__proxy_limit_reported_as_data_unavailable.json",
+      "sha256": "6cc4cebf1f1c868e8f5b6ec2a407a578865f75348502345d9b53618708e8dca0",
+      "expected_codes": [
+        "E_STOP"
+      ],
+      "mc_verify_codes": [
+        "E_STOP"
+      ],
+      "validator_codes": [
+        "E_STOP"
+      ],
+      "validator_output": [
+        "E_STOP journal: stop_condition=data_unavailable, из записей выводится ['proxy_limited']"
+      ],
+      "mc_verify_findings": [
+        "E_STOP journal[12](jrn_013): stop_condition=data_unavailable, из записей по q_cost_only выводится proxy_limited (RP)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_STOP__stop_condition_contradicts_records.json",
+      "sha256": "cb663711755b5a027b4af39bb1f4d22d5b83cbc701b4afb5e022f1d43d625262",
+      "expected_codes": [
+        "E_STOP"
+      ],
+      "mc_verify_codes": [
+        "E_STOP"
+      ],
+      "validator_codes": [
+        "E_STOP"
+      ],
+      "validator_output": [
+        "E_STOP journal: stop_condition=non_identifiable, из записей выводится ['data_unavailable']"
+      ],
+      "mc_verify_findings": [
+        "E_STOP journal[14](jrn_015): stop_condition=non_identifiable, из записей по q_cost_only выводится data_unavailable (R6)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_STOP__stopped_without_condition.json",
+      "sha256": "ee21c51a77736abb761844a9b4127fe9c4a80ce4458567750d76e353f716154b",
+      "expected_codes": [
+        "E_STOP"
+      ],
+      "mc_verify_codes": [
+        "E_STOP"
+      ],
+      "validator_codes": [
+        "E_STOP"
+      ],
+      "validator_output": [
+        "E_STOP journal[14](jrn_015): stop_condition задаётся только и обязательно при действии stopped"
+      ],
+      "mc_verify_findings": [
+        "E_STOP journal[14](jrn_015): stop_condition задаётся только и обязательно при действии stopped"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_STOP__stopped_without_verdict_for_question.json",
+      "sha256": "34a4c247e08e7ef2690ecfb970a70c36f9c91d197f85023e5dfb20a6b3088d95",
+      "expected_codes": [
+        "E_STOP"
+      ],
+      "mc_verify_codes": [
+        "E_STOP"
+      ],
+      "validator_codes": [
+        "E_STOP"
+      ],
+      "validator_output": [
+        "E_STOP journal: остановка без действующего вердикта по вопросам: ['q_cost_only']"
+      ],
+      "mc_verify_findings": [
+        "E_STOP journal[13](jrn_015): остановка без действующего вердикта по вопросам: ['q_cost_only']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_UNJOURNALED__verdict_missing_from_journal.json",
+      "sha256": "61b0d7426c7770b160937266872a7fe3081f4bbd28716c22396a3b6bfe4b3765",
+      "expected_codes": [
+        "E_UNJOURNALED"
+      ],
+      "mc_verify_codes": [
+        "E_UNJOURNALED"
+      ],
+      "validator_codes": [
+        "E_UNJOURNALED"
+      ],
+      "validator_output": [
+        "E_UNJOURNALED vrd_detector_fnr: вердикт не отражён в журнале действием verdict_issued"
+      ],
+      "mc_verify_findings": [
+        "E_UNJOURNALED vrd_detector_fnr: вердикт не отражён в журнале действием verdict_issued"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__insufficient_mixed_with_blocking_reason.json",
+      "sha256": "c03d75262d4b26d03bd0b11b15a08c59cc2b516d8cb17baf5c6d0c7f4e839cab",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_detector_fnr: insufficient_evidence не совмещается с blocking_reason (это статус non_identifiable)"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_detector_fnr: insufficient_evidence не совмещается с blocking_reason"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__insufficient_without_what_would_suffice.json",
+      "sha256": "1a63273652b41e046922324a543223674c2e67e7bedbc6c14908d64ee589a2af",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_detector_fnr: insufficient_evidence обязан указать, каких данных хватило бы"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_detector_fnr: insufficient_evidence обязан указать what_would_suffice"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__list_is_proper_subset_of_canonical.json",
+      "sha256": "fcca5ce593082f70be5cd69cc718068773568927e527868133ca7ece06f1914c",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_cost_only: measurements_that_would_identify должен равняться каноническому списку ['msr_firm_margin', 'msr_sales_volume']"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_cost_only: measurements_that_would_identify=['msr_firm_margin'], по R6 должны быть ['msr_firm_margin', 'msr_sales_volume']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__list_names_measurement_outside_canonical.json",
+      "sha256": "d46834810e23a55459817e770222181745b9541621c5aedaffd2494ca530a5c5",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_cost_only: measurements_that_would_identify должен равняться каноническому списку ['msr_firm_margin']"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_cost_only: measurements_that_would_identify=['msr_firm_margin', 'msr_sales_volume'], по R6 должны быть ['msr_firm_margin']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__names_measurement_although_answer_unattainable.json",
+      "sha256": "dca9f3049a26ff67518d1b72d6836e74d96095f81f3d758fab78d7b24838b714",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_cost_only: ответ недостижим ни при каком исходе оставшихся измерений: список measurements_that_would_identify должен быть пуст"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_cost_only: measurements_that_would_identify=['msr_firm_margin'], по R7 должны быть []"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__noise_list_omits_other_minimal_set.json",
+      "sha256": "73ec35ce2f165ba26cce4c4de2f2b6d258ffe4186d085246e5353604dc540366",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_cost_only: what_would_suffice.measurement_ids должен равняться каноническому списку ['msr_firm_margin', 'msr_sales_volume', 'msr_wholesale_cost']"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_cost_only: what_would_suffice.measurement_ids=['msr_wholesale_cost'], по R5 должны быть ['msr_firm_margin', 'msr_sales_volume', 'msr_wholesale_cost']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__non_identifiable_without_blocking_reason.json",
+      "sha256": "1762774418760dd8d07aa9edb836209f8aafb1df27ea404fd7f9d34755a9bb63",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_cost_only: non_identifiable обязан назвать блокирующую причину"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_cost_only: non_identifiable обязан назвать blocking_reason"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__precondition_verified_without_evidence.json",
+      "sha256": "b4fef307ad97cbf05dc130c419d470b7ee36fe540f04a5718aec7035f8f23511",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_detector_fnr: предпосылка frame_committed_before_seed помечена verified без evidence_ref"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_detector_fnr: предпосылка frame_committed_before_seed помечена verified без evidence_ref"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__refuted_although_recomputation_confirms.json",
+      "sha256": "b9a9f976eb1b683d4a2ba390ae8fc605e4236534b3df2a774203ece26d401c74",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_price_rise: опровергнуто утверждение, которое пересчёт подтверждает, и ни одна ось не провалена"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_price_rise: опровергнуто утверждение, которое подтверждает пересчёт"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__resolved_while_hypotheses_disagree.json",
+      "sha256": "152d1dd45713cb37d1c31395e96075e7873da29ad228b822ff1375245fc8875b",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_cost_only: статус resolved_within_limits не следует из записей: по гипотезам и измерениям должен быть non_identifiable"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_cost_only: статус resolved_within_limits не следует из записей: по гипотезам и измерениям должен быть non_identifiable (R6)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__status_contradicts_pvalues.json",
+      "sha256": "f1da547460c07016c6204872248d21c3ce53f794d98d22bfdbdeadf08ea2fa9b",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_detector_fnr: статус refuted не следует из расчётов и предпосылок: должен быть insufficient_evidence"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_detector_fnr: статус refuted не следует из расчётов и предпосылок: должен быть insufficient_evidence"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__superseded_verdict_did_not_follow_from_records.json",
+      "sha256": "1ba76716a298ab358eca0e81c903a354916f17785f2ad075c3ceeddf5da44fd5",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_cost_only: статус model_rejected не следует из записей: по гипотезам и измерениям должен быть non_identifiable"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_cost_only: статус model_rejected не следует из записей: по гипотезам и измерениям должен быть non_identifiable (R6)"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__supported_against_recomputation.json",
+      "sha256": "0009df173a56b1d86c2fd587476fe4ee66b1d5d6abc70a61619645952fa84bf5",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_price_rise: поддержано утверждение, которому противоречит пересчёт"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_price_rise: поддержано утверждение, которому противоречит пересчёт"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__supported_despite_violated_sampling_protocol.json",
+      "sha256": "81483e7e476c81ad4888309100d563b7b9eb56cf5148ee3185b5401ac1699197",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_detector_fnr: статистическая гарантия неприменима: предпосылки не проверены или нарушены",
+        "E_VERDICT_RULE vrd_detector_fnr: статус supported_within_limits не следует из расчётов и предпосылок: должен быть insufficient_evidence"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_detector_fnr: статистическая гарантия неприменима: предпосылки не проверены или нарушены",
+        "E_VERDICT_RULE vrd_detector_fnr: статус supported_within_limits не следует из расчётов и предпосылок: должен быть insufficient_evidence"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__supported_with_failed_axis.json",
+      "sha256": "d054c5c96deb78e50d38f47f738740233478d5922b232cbbc442e60b84d4dacd",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_price_rise: определённый вердикт при непройденных или непроверенных осях: ['data_quality']"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_price_rise: определённый вердикт при непройденных или непроверенных осях: ['data_quality']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__supported_without_error_control.json",
+      "sha256": "4fd3c377b4e82e4bd5106e94cedc986840c1e6dd18ee40b91fe922ecee3a54c5",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_price_rise: определённый вердикт без метода контроля ошибки"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_price_rise: поддержка без метода контроля ошибки"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__supported_without_limits.json",
+      "sha256": "34096dc9d87aa6fa120fe036b9b88dfc3c1577f6bc811c648f0324f53e339426",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE vrd_price_rise: вердикт «в пределах ограничений» без перечня ограничений"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE vrd_price_rise: вердикт «в пределах ограничений» без перечня ограничений"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/invalid/E_VERDICT_RULE__two_live_verdicts_for_one_claim.json",
+      "sha256": "228b71de72c7908c756e86e323949955517b85d16b34994e1d1f27d81d9239de",
+      "expected_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "mc_verify_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_codes": [
+        "E_VERDICT_RULE"
+      ],
+      "validator_output": [
+        "E_VERDICT_RULE clm_price_rise: несколько действующих вердиктов по одному предмету: ['vrd_price_rise', 'vrd_price_rise_second']"
+      ],
+      "mc_verify_findings": [
+        "E_VERDICT_RULE clm_price_rise: несколько действующих вердиктов по одному предмету: ['vrd_price_rise', 'vrd_price_rise_second']"
+      ],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": true
+    },
+    {
+      "file": "fixtures/streams/w1.out.json",
+      "sha256": "a31c02c559fd2dd418fea21e1e61f094a86eedc90b098662d959c349078251b3",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.in.base.json",
+      "sha256": "634e0acb1d5414fc5da62f4e3e4c83dcc6102d9c729177a7ab50ced5c890b3f7",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.in.budget.json",
+      "sha256": "a225541cacbe1bcf88da53af8f82c06fe8e8bf0e7ed23f8cc31ad58b53d18f4b",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.in.contradiction.json",
+      "sha256": "4d3dd5bd93185aa89c58fb97718c93000aba10f7b6fa4d22bb6729224dee247d",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.in.joint.json",
+      "sha256": "c3076cf4735bdc38bff197a9752db1e454df7d78c2492c1ac2d7f4736eedb4fa",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.in.joint_pair.json",
+      "sha256": "27b6d9064bbfd35ab562f105136a1d128a21033158381e0245d937f71d849483",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.in.noise.json",
+      "sha256": "31bcaaa6a821e073b84f82477c4d304273522373235f2d3f1f090c1ab7b91577",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.in.proxy.json",
+      "sha256": "b29bdd2d4d8cedd34fde55ad9556f1a7723ffcabf808dd29b9464445e618ca9f",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.in.unattainable.json",
+      "sha256": "2c9c86965dc2a470256a90a3fecc14442074a79a08c7a90333d02fa91a514c4b",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.out.base.json",
+      "sha256": "2808d6cff231280082ba3ed4f444c3562b2d8196950def14fb9f2f11c1189538",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.out.budget.json",
+      "sha256": "5ddf04a4a98353113e87c60c60e68eda7cb873ff1db779161c009c9f090ca16e",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.out.contradiction.json",
+      "sha256": "1cfb94f8ce4fda2480cc2eb73cd1561458cdfedd69c7881676bdfa9b10775090",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.out.joint.json",
+      "sha256": "6f2c80cc2bc941a810179f65ef273a110394a2f8d115c66bd9769ff9b9269153",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.out.joint_pair.json",
+      "sha256": "b2029ea53b63e7905546363e624a09417f16e76023177a85ce002093838f8ffd",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.out.noise.json",
+      "sha256": "19e011bc95cc6e796fba0814f5347d7f1d946c750d4dd5be99071a267a1d4f1c",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.out.proxy.json",
+      "sha256": "a160487af96f35d01ac77802c998c13f528feae21f71e34cd4cefd37717848b3",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w3.out.unattainable.json",
+      "sha256": "332b7be520c5678ba4a702f98d0a3c70494393ab0456c2d645b5efcb2acf4f2a",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w4.in.json",
+      "sha256": "70e089712538fe5880c9eb7f82115da655d76d8b261434f1dbb15f07026b87c7",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w4.out.json",
+      "sha256": "f9721f23fe2e262c2439e8c0f805d9d5c189b800cffb34802e419e13fbde15bc",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w5.in.insufficient.json",
+      "sha256": "2f9712227829fc195a41036a531ca324d99de9b6fe3183330712d16bef242016",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w5.in.supported.json",
+      "sha256": "997e26c6a881c507e1c8aaa821a08330b6002ccece4ed0b6f78c3d853c96a7ab",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w5.out.insufficient.json",
+      "sha256": "88257c7f23c8788a8531851afc2d712f187b457ee7dbfb08311a78bf434f95be",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w5.out.supported.json",
+      "sha256": "f690293524ece4b8769832f2c4b0ffa096e7a1899fd321de2cee6a91edf7dc42",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    },
+    {
+      "file": "fixtures/streams/w6.in.json",
+      "sha256": "0e81f053a310e179cb543a95930fcb55d90bc9910625ad9805104918a429a757",
+      "expected_codes": [],
+      "mc_verify_codes": [],
+      "validator_codes": [],
+      "validator_output": [
+        "OK"
+      ],
+      "mc_verify_findings": [],
+      "mc_verify_vs_validator": "совпадает",
+      "mc_verify_vs_expected": "совпадает",
+      "validator_vs_expected": "совпадает",
+      "expected_code_found_by_mc_verify": null
+    }
+  ]
+}

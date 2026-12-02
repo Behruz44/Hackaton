@@ -1,0 +1,231 @@
+{
+ "kind": "mvp_e2e_scenario",
+ "repo": "integration",
+ "branch": "integration",
+ "head": "7ebb8d56",
+ "server_stopped": true,
+ "total_seconds": 5.23,
+ "counts": {
+  "PASS": 17,
+  "FAIL": 0,
+  "MISSING": 0
+ },
+ "steps": [
+  {
+   "id": "health",
+   "title": "Сервер отвечает",
+   "address": "/health",
+   "status": "PASS",
+   "seconds": 0.001,
+   "evidence": "HTTP 200 ok"
+  },
+  {
+   "id": "selfcheck",
+   "title": "F9 Самопроверка при старте пройдена",
+   "address": "/view/workbench?w.fn=status",
+   "status": "PASS",
+   "seconds": 0.169,
+   "evidence": "Самопроверка пройдена Замороженное ядро без изменений и данные на месте — проверено при запуске сервера. 1 Заморозка ядра и данные Манифест заморозки protocol/ freeze/ core_ freeze_ 1_ 0.json · без из"
+  },
+  {
+   "id": "catalog",
+   "title": "F1 Каталог: 42 ряда",
+   "address": "/view/workbench?w.fn=catalog",
+   "status": "PASS",
+   "seconds": 0.044,
+   "evidence": "рядов на странице: 42; функция: 42"
+  },
+  {
+   "id": "screen",
+   "title": "F3 Скрининг flour_first → bread_first: signal",
+   "address": "/view/workbench?w.fn=screen&w.in=flour_first&w.out=bread_first",
+   "status": "PASS",
+   "seconds": 0.299,
+   "evidence": "status signal refusal_reason — notice Сигнал для исследования, не доказательство нарушения. Это исследовательский скрининг: доля ложных сигналов, мощность и ограничения показаны отдельно (calibration,"
+  },
+  {
+   "id": "investigate",
+   "title": "F4 Расследование bread_flour1, 12 мес., конец 2026-10",
+   "address": "/view/workbench?w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10",
+   "status": "PASS",
+   "seconds": 0.209,
+   "evidence": "ОТКАЗ: данных недостаточно Отказ — это результат, а не ошибка: ниже названо, чего не хватает. vrd_ conduct Условие остановки исход выполненного измерения неоднозначен из-за шума ( noise_ limited ) Про"
+  },
+  {
+   "id": "claim",
+   "title": "F5 Утверждение (пример supported) даёт статус",
+   "address": "/view/workbench?w.fn=claim&w.c.ex=supported",
+   "status": "PASS",
+   "seconds": 0.085,
+   "evidence": "статус модуля: supported_within_limits 1 Проверка утверждения status checked refusal_field — refusal_reason — claim id clm_form_ca52f300dcb9a93c text Цена товара «Хлеб пшеничный из муки 1-го сорта» (Р"
+  },
+  {
+   "id": "claim_text_ui",
+   "title": "F5 Ввод утверждения текстом в интерфейсе",
+   "address": "/view/workbench?w.fn=claim",
+   "status": "PASS",
+   "seconds": 0.014,
+   "evidence": "поле ввода текста на форме есть"
+  },
+  {
+   "id": "claim_parsed",
+   "title": "F5 Поля из разбора текста → форма → проверка",
+   "address": "/view/workbench?w.fn=claim&w.c.product=%D0%A5%D0%BB%D0%B5%D0%B1+%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9+%D0%B8%D0%B7+%D0%BC%D1%83%D0%BA%D0%B8+1-%D0%B3%D0%BE+%D1%81%D0%BE%D1%80%D1%82%D0%B0&w.c.period_a=2026-10&w.c.period_b=2026-09&w.c.magnitude=15&w.c.unit=percent&w.c.direction=up",
+   "status": "PASS",
+   "seconds": 0.093,
+   "evidence": "разбор: parsed; страница refuted; функция refuted"
+  },
+  {
+   "id": "econ",
+   "title": "F8 Справка экономиста: bread_flour1",
+   "address": "/view/workbench?w.fn=econ&w.pair=bread_flour1",
+   "status": "PASS",
+   "seconds": 0.01,
+   "evidence": "статус ok; разделов в функции 5, не найдено на странице 0"
+  },
+  {
+   "id": "detector_synthetic",
+   "title": "F6 Пример без журнала протокола: insufficient_evidence, причина «не проверены»",
+   "address": "/view/workbench?w.fn=det&w.d.ex=supported",
+   "status": "PASS",
+   "seconds": 0.058,
+   "evidence": "insufficient_evidence; предпосылки заявлены в форме, не проверены: журнал протокола не приложен",
+   "note": "пример без журнала: вердикта нет, причина названа"
+  },
+  {
+   "id": "detector_journal",
+   "title": "F6 Пример с демонстрационным журналом (protocol_journal): определённый вердикт",
+   "address": "blindspot_live.check(example_claim)",
+   "status": "PASS",
+   "seconds": 0.0,
+   "evidence": "supported: supported_within_limits; refuted: refuted; no_verdict: insufficient_evidence",
+   "note": "проверено функцией: в интерфейсе журнал приложить нельзя (поле protocol_journal на странице не принимается)"
+  },
+  {
+   "id": "detector_real",
+   "title": "F6 План проверки для реальных данных, без вердикта",
+   "address": "/view/workbench?w.fn=det&w.d.ex=supported&w.d.data_kind=real",
+   "status": "PASS",
+   "seconds": 0.048,
+   "evidence": "План проверки на реальных данных status plan definite нет verdict — refusal_reason — boundary_ru ядро 1.0 даёт вердикт только на синтетических данных; для реальных — план выборки (функция plan): верди"
+  },
+  {
+   "id": "limits",
+   "title": "Экран «Качество и границы»: закрытая оценка FAIL видна",
+   "address": "/view/limits",
+   "status": "PASS",
+   "seconds": 0.178,
+   "evidence": "Закрытая финальная оценка ( 28.11.2026 ) FAIL Итог протокола. PASS — только если выполнены все критерии. Не выполнены критерии оценщика: Пропуск тревоги среди определённых ответов, истина вне семейств"
+  },
+  {
+   "id": "case_file",
+   "title": "F7 Дело: F3 → F4 с числами → F5 текстом → «Добавить в дело» → /case.json, /case.html",
+   "address": "/?screen=workbench&w.fn=case; /case.json; /case.html",
+   "status": "PASS",
+   "seconds": 0.045000000000000005,
+   "evidence": "в JSON 3 шага в порядке F3, F4, F5, хеши равны страницам; в /case.html нет внешних ресурсов"
+  },
+  {
+   "id": "investigate_entered",
+   "title": "F4 с введёнными volume+margin (bread_flour1, 2024-03…2025-03): числа специалиста видны",
+   "address": "/view/workbench?w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2025-03&w.volume=1&w.volume0=1200&w.volume1=1100&w.margin=1&w.margin0=0.2&w.margin1=0.3",
+   "status": "PASS",
+   "seconds": 0.021,
+   "evidence": "функция: статус refused, entered_changes 2; на странице показано 5 из 5 чисел"
+  },
+  {
+   "id": "contacts_absent",
+   "title": "Контакты метаданных сырого файла не показаны ни на одной странице",
+   "address": "все просмотренные страницы",
+   "status": "PASS",
+   "seconds": 2.025,
+   "evidence": "просмотрено страниц: 54; совпадений с контактами: 0",
+   "note": "сверка по почте, телефону и имени; значения не печатаются"
+  },
+  {
+   "id": "overview",
+   "title": "Обзор всех пар каталога одной таблицей",
+   "address": "/view/workbench?w.fn=overview",
+   "status": "PASS",
+   "seconds": 0.474,
+   "evidence": "строк 17; ссылок «Исследовать эту пару» 17; «Подробно» 17; Холм есть"
+  }
+ ],
+ "incompatibilities": [],
+ "function_probe": {
+  "catalog_n": 42,
+  "claim_status": "supported_within_limits",
+  "det": {
+   "status": "plan",
+   "required_n": 1255,
+   "m_star": 25,
+   "check_real": "refused",
+   "check_synth": "insufficient_evidence",
+   "journal": {
+    "supported": {
+     "got": "supported_within_limits",
+     "want": "supported_within_limits"
+    },
+    "refuted": {
+     "got": "refuted",
+     "want": "refuted"
+    },
+    "no_verdict": {
+     "got": "insufficient_evidence",
+     "want": "insufficient_evidence"
+    }
+   }
+  },
+  "screen": {
+   "status": "signal"
+  },
+  "claim_text": {
+   "fields": {
+    "product": "Хлеб пшеничный из муки 1-го сорта",
+    "period_a": "2026-10",
+    "period_b": "2026-09",
+    "magnitude": 15,
+    "unit": "percent",
+    "direction": "up"
+   },
+   "ready": true,
+   "parse_status": "parsed",
+   "verdict_status": "refuted"
+  },
+  "econ": {
+   "status": "ok",
+   "titles": [
+    "Устройство рынка в Узбекистане",
+    "Как цена входа передаётся в цену товара и типичные лаги",
+    "Почему розничная цена входа — лишь заместитель издержек",
+    "Какие официальные данные дали бы прямые издержки",
+    "Другие объяснения сигнала, которые нужно проверить первыми"
+   ],
+   "sources": 21
+  },
+  "entered": {
+   "status": "refused",
+   "n": 2,
+   "volume_change": -8.333333333333334
+  },
+  "pair_ids": [
+   "bread_flour1",
+   "flour1_wheat",
+   "flour_high_wheat",
+   "beef_feed",
+   "poultry_feed",
+   "eggs_feed",
+   "milk_feed",
+   "feed_corn",
+   "feed_meal",
+   "feed_barley",
+   "feed_bran",
+   "poultry_corn",
+   "eggs_corn",
+   "beef_meal",
+   "milk_meal",
+   "milk_husk",
+   "butter_milk"
+  ]
+ }
+}

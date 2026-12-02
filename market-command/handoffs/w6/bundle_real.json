@@ -1,0 +1,1641 @@
+{
+  "schema_version": "0.3.0",
+  "case": {
+    "id": "case_demo_synthetic_01",
+    "title": "Синтетический пример: рост розничной цены товара X в регионе A",
+    "questions": [
+      {
+        "id": "q_cost_only",
+        "text": "Достаточно ли роста издержек, чтобы объяснить рост цены, или изменилось поведение продавцов?",
+        "answers": [
+          {
+            "label": "cost_sufficient",
+            "text": "Роста издержек достаточно",
+            "hypothesis_ids": [
+              "hyp_cost"
+            ]
+          },
+          {
+            "label": "conduct_changed",
+            "text": "Изменилось поведение продавцов",
+            "hypothesis_ids": [
+              "hyp_cost_and_conduct",
+              "hyp_conduct"
+            ]
+          },
+          {
+            "label": "demand_driven",
+            "text": "Рост цены вызван спросом",
+            "hypothesis_ids": [
+              "hyp_demand"
+            ]
+          }
+        ]
+      }
+    ],
+    "market_object": {
+      "product": "товар X (синтетика)",
+      "regions": [
+        "region_a",
+        "region_b"
+      ],
+      "unit": "UZS/кг"
+    },
+    "period": {
+      "start": "2026-09-01",
+      "end": "2026-10-31"
+    },
+    "declared_families": [
+      {
+        "id": "fam_linear_conduct",
+        "name": "Линейный спрос с параметром поведения",
+        "description": "Линейный спрос, постоянные предельные издержки, параметр поведения theta."
+      },
+      {
+        "id": "fam_ces",
+        "name": "Спрос с постоянной эластичностью",
+        "description": "CES-спрос, постоянная относительная наценка при неизменном поведении."
+      }
+    ],
+    "budget": {
+      "amount": 8,
+      "unit": "условных единиц"
+    },
+    "created_at": "2026-11-12T08:00:00Z",
+    "synthetic": true
+  },
+  "records": [
+    {
+      "type": "observation",
+      "id": "obs_audit_frame_n0",
+      "variable": "unflagged_records",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 9500,
+      "category": null,
+      "unit": "записей",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_audit_frame_n0.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-13T09:00:00Z",
+      "available_at": "2026-11-13T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "audit_sample",
+      "raw_ref": {
+        "sha256": "sha256:324c4d80d8e5680809f17d64aba889a5c2506c88d37021a2e73db483aceff80f",
+        "locator": "fixtures/raw/obs_audit_frame_n0.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:011d5b1c500873c72fe89da70866328c9573ed871395b38f911e956afab300db"
+    },
+    {
+      "type": "observation",
+      "id": "obs_audit_positive_k",
+      "variable": "audit_reference_positive",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 0,
+      "category": null,
+      "unit": "записей",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_audit_positive_k.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-13T09:00:00Z",
+      "available_at": "2026-11-13T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "audit_sample",
+      "raw_ref": {
+        "sha256": "sha256:0a21c49d231445673aea0e5301a498244eacb9969a23e675c94f121e3281160c",
+        "locator": "fixtures/raw/obs_audit_positive_k.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:dffbf6762f3074969b39a14d0076eef480415bd872e7e7458469bb4370aa23b1"
+    },
+    {
+      "type": "observation",
+      "id": "obs_audit_sample_n",
+      "variable": "audit_sample_size",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 300,
+      "category": null,
+      "unit": "записей",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_audit_sample_n.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-13T09:00:00Z",
+      "available_at": "2026-11-13T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "audit_sample",
+      "raw_ref": {
+        "sha256": "sha256:de4a591c9cbfb2ae08ba573c68fee12162a2b074abe8cc308e8a5387aad49186",
+        "locator": "fixtures/raw/obs_audit_sample_n.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:601d309e407900f63023cd67609b4eba62cc285e037fe31c8a242c59c3d8fafc"
+    },
+    {
+      "type": "observation",
+      "id": "obs_cost_a_oct",
+      "variable": "wholesale_cost",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 19000,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_cost_a_oct.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T12:00:00Z",
+      "available_at": "2026-11-12T12:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:fb8912f73cb87444acf6b4507a00dfd2e07bf71dc332f54db8f3e1889f6d3dc9",
+        "locator": "fixtures/raw/obs_cost_a_oct.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:19be0771db785ab5f24544ed8f22c3edb7e87e1fb826748e5384c3323879999e"
+    },
+    {
+      "type": "observation",
+      "id": "obs_cost_a_sep",
+      "variable": "wholesale_cost",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 15000,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_cost_a_sep.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T12:00:00Z",
+      "available_at": "2026-11-12T12:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:5977bf9bfa6b2e1d3ce5f769b3b63217392d47ae779228a97e11f30e2e9252ad",
+        "locator": "fixtures/raw/obs_cost_a_sep.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:065aa95e839a501935afb5be41f6a1bc7e826f456476cef292ed49e86f9fe20e"
+    },
+    {
+      "type": "observation",
+      "id": "obs_flagged_positive_t1",
+      "variable": "flagged_reference_positive",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 100,
+      "category": null,
+      "unit": "записей",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_flagged_positive_t1.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-13T09:00:00Z",
+      "available_at": "2026-11-13T09:00:00Z",
+      "availability_basis": "retrieved_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "audit_sample",
+      "raw_ref": {
+        "sha256": "sha256:3a54414f726fb171cd70504ff6e4dab58dcba05c30cfdd6fd223b15cc58565e3",
+        "locator": "fixtures/raw/obs_flagged_positive_t1.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:9df817a600a68bb87e05083a765d3416364a8ce4451ec15ebc05cc19c9290528"
+    },
+    {
+      "type": "observation",
+      "id": "obs_price_a_oct",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 25000,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_price_a_oct.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-10T00:00:00Z",
+      "availability_basis": "declared_lag",
+      "declared_lag_days": 10,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:ee1f52edb1077e95760b8cab5a437787ef35652ef4cf5fc3f24307d58158afb4",
+        "locator": "fixtures/raw/obs_price_a_oct.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:256a33ca39b1af96f87dcc6b1c3b3ac6eeb3369609ab4122d3a2d3b82e6a6547"
+    },
+    {
+      "type": "observation",
+      "id": "obs_price_a_sep",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_a"
+      },
+      "value": 20000,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_price_a_sep.json",
+        "license": null
+      },
+      "published_at": null,
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-10-10T00:00:00Z",
+      "availability_basis": "declared_lag",
+      "declared_lag_days": 10,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:543394cfa6f06183a2f8079ce4323633e1455bf618c033d0cdd63390fb45e3ec",
+        "locator": "fixtures/raw/obs_price_a_sep.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:b5797843364b3981c32890311ae89908ac96af592403b0b8297f6a1652d6ddfb"
+    },
+    {
+      "type": "observation",
+      "id": "obs_price_b_oct",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_b"
+      },
+      "value": 21000,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-10-01",
+        "end": "2026-10-31"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_price_b_oct.json",
+        "license": null
+      },
+      "published_at": "2026-11-09T06:00:00Z",
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-11-09T06:00:00Z",
+      "availability_basis": "published_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:effb766a06ff46f6553bbeb4c036ed52042e1cc6c8ce7d139dac2e1abbcdd885",
+        "locator": "fixtures/raw/obs_price_b_oct.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:0dc29ee87fbadcd753fadfbdb407d3937082ea5163c6708d8ec7fe7e590bdd52"
+    },
+    {
+      "type": "observation",
+      "id": "obs_price_b_sep",
+      "variable": "retail_price",
+      "entity": {
+        "product": "товар X (синтетика)",
+        "region": "region_b"
+      },
+      "value": 20000,
+      "category": null,
+      "unit": "UZS/кг",
+      "observed_period": {
+        "start": "2026-09-01",
+        "end": "2026-09-30"
+      },
+      "source": {
+        "name": "synthetic_fixture",
+        "ref": "fixtures/raw/obs_price_b_sep.json",
+        "license": null
+      },
+      "published_at": "2026-10-08T06:00:00Z",
+      "retrieved_at": "2026-11-12T09:00:00Z",
+      "available_at": "2026-10-08T06:00:00Z",
+      "availability_basis": "published_at",
+      "declared_lag_days": null,
+      "revision": 0,
+      "supersedes": null,
+      "method": "synthetic_generator",
+      "raw_ref": {
+        "sha256": "sha256:74722d1727bd5181724789182eeba0ef047e84d01f61c5dc224fd140ebbfe8e7",
+        "locator": "fixtures/raw/obs_price_b_sep.json"
+      },
+      "uncertainty": null,
+      "epistemic_status": "observed",
+      "synthetic": true,
+      "content_hash": "sha256:1fa17b88cfbf8f6c5e90909cf773a1106b00bdae6ab6913fbc85e0f21afe9294"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_m_star",
+      "function": {
+        "name": "fnr_threshold_count",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_flagged_positive_t1"
+      ],
+      "params": {
+        "tau": 0.2
+      },
+      "as_of": "2026-11-13T10:00:00Z",
+      "output": {
+        "value": 25,
+        "unit": "записей"
+      },
+      "content_hash": "sha256:3d743062f70124d88fb16b0714bdfd06ebd643cb24f520499f806a0226091aad"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_m_upper",
+      "function": {
+        "name": "hypergeom_upper_bound",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_audit_frame_n0",
+        "obs_audit_sample_n",
+        "obs_audit_positive_k"
+      ],
+      "params": {
+        "alpha": 0.025
+      },
+      "as_of": "2026-11-13T10:00:00Z",
+      "output": {
+        "value": 114,
+        "unit": "записей"
+      },
+      "content_hash": "sha256:24e4daae398e23e20836fc65692287622e706df4af9b6fa0b0b6c8abbfb60dba"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_price_rise",
+      "function": {
+        "name": "pct_change",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_price_a_oct",
+        "obs_price_a_sep"
+      ],
+      "params": {},
+      "as_of": "2026-11-12T09:00:00Z",
+      "output": {
+        "value": 25.0,
+        "unit": "процент"
+      },
+      "content_hash": "sha256:bad1365b7f6282c9a29a81a251d4a0584420e3c7bff7623122e00c785d49636f"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_refute_pvalue",
+      "function": {
+        "name": "hypergeom_refute_pvalue",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_audit_frame_n0",
+        "obs_audit_sample_n",
+        "obs_audit_positive_k",
+        "calc_m_star"
+      ],
+      "params": {},
+      "as_of": "2026-11-13T10:00:00Z",
+      "output": {
+        "value": 1.0,
+        "unit": "вероятность"
+      },
+      "content_hash": "sha256:aecc43789650235f90d61be4ead6d58b2055c3aad6352a4fddc08ee076de4ca6"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_required_n",
+      "function": {
+        "name": "hypergeom_min_n_support",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_audit_frame_n0",
+        "calc_m_star"
+      ],
+      "params": {
+        "alpha": 0.025,
+        "k": 0
+      },
+      "as_of": "2026-11-13T10:00:00Z",
+      "output": {
+        "value": 1255,
+        "unit": "записей"
+      },
+      "content_hash": "sha256:9ba8a752d8c15f96c698523502a6b979a8df566490438e56651a02a968c6e752"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_support_pvalue",
+      "function": {
+        "name": "hypergeom_support_pvalue",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_audit_frame_n0",
+        "obs_audit_sample_n",
+        "obs_audit_positive_k",
+        "calc_m_star"
+      ],
+      "params": {},
+      "as_of": "2026-11-13T10:00:00Z",
+      "output": {
+        "value": 0.43369499347767165,
+        "unit": "вероятность"
+      },
+      "content_hash": "sha256:33fe0547092fc4da243ca85b9511e937bb1ceb1e38141095eeb96b528013e7bb"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_unflagged_share_upper",
+      "function": {
+        "name": "ratio",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "calc_m_upper",
+        "obs_audit_frame_n0"
+      ],
+      "params": {},
+      "as_of": "2026-11-13T10:00:00Z",
+      "output": {
+        "value": 0.012,
+        "unit": "доля неотобранного сегмента"
+      },
+      "content_hash": "sha256:7cb9acb17351d6a2f6608e239368eec4da9f22a66adb643b4cefc456dfb5cc84"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_wholesale_cost_change",
+      "function": {
+        "name": "pct_change",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "obs_cost_a_oct",
+        "obs_cost_a_sep"
+      ],
+      "params": {},
+      "as_of": "2026-11-12T12:00:00Z",
+      "output": {
+        "value": 26.666666666666668,
+        "unit": "процент"
+      },
+      "content_hash": "sha256:a54366d095a3f05258f3555851db279983bc908e9360cb5b622e3c4a8e91de5b"
+    },
+    {
+      "type": "calculation",
+      "id": "calc_wholesale_cost_outcome",
+      "function": {
+        "name": "outcome_set_sign",
+        "version": "0.2.0"
+      },
+      "inputs": [
+        "calc_wholesale_cost_change"
+      ],
+      "params": {
+        "dead_zone": 2.0,
+        "noise_halfwidth": 0.0
+      },
+      "as_of": "2026-11-12T12:01:00Z",
+      "output": {
+        "value": 4,
+        "unit": "маска исходов"
+      },
+      "content_hash": "sha256:84057e40a452a6d98fdf69263b7e26037664919f300718f710cc633d180d8870"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_audit",
+      "items": [
+        "obs_audit_frame_n0",
+        "obs_flagged_positive_t1",
+        "obs_audit_sample_n",
+        "obs_audit_positive_k"
+      ],
+      "coverage": {
+        "product": "товар X (синтетика)",
+        "regions": [
+          "region_a"
+        ],
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        }
+      },
+      "provenance": {
+        "independence_group": "synthetic_audit",
+        "attestation": "none",
+        "attested_by": null
+      },
+      "content_hash": "sha256:3643238e0a0e59589e07fddf19c6cb6f6da2909a0945f53ed81790cf2ce63a37"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_price_rise",
+      "items": [
+        "obs_price_a_sep",
+        "obs_price_a_oct",
+        "calc_price_rise"
+      ],
+      "coverage": {
+        "product": "товар X (синтетика)",
+        "regions": [
+          "region_a"
+        ],
+        "period": {
+          "start": "2026-09-01",
+          "end": "2026-10-31"
+        }
+      },
+      "provenance": {
+        "independence_group": "synthetic_fixture",
+        "attestation": "none",
+        "attested_by": null
+      },
+      "content_hash": "sha256:4ea8a2114c5d75475e9e13f85cd83fed0a7740fc5e3761c4f53b7bf2304e745d"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_wholesale_cost",
+      "items": [
+        "obs_cost_a_sep",
+        "obs_cost_a_oct",
+        "calc_wholesale_cost_change",
+        "calc_wholesale_cost_outcome"
+      ],
+      "coverage": {
+        "product": "товар X (синтетика)",
+        "regions": [
+          "region_a"
+        ],
+        "period": {
+          "start": "2026-09-01",
+          "end": "2026-10-31"
+        }
+      },
+      "provenance": {
+        "independence_group": "synthetic_fixture",
+        "attestation": "none",
+        "attested_by": null
+      },
+      "content_hash": "sha256:da6886d08d6da13cc21646af21682d4b85f9bd7332a91f565390bd41ae260981"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_conduct",
+      "label": "Только изменение поведения",
+      "description": "Издержки не менялись, выросла наценка.",
+      "mechanism": [
+        "conduct"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "wholesale_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "analytic"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "analytic"
+        },
+        {
+          "variable": "firm_unit_margin_share",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "analytic"
+        }
+      ],
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_cost_a_sep",
+          "obs_cost_a_oct"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_wholesale_cost ['up'] вне предсказанного множества ['flat'] (calc_wholesale_cost_outcome)"
+      },
+      "content_hash": "sha256:eab4d312060c64e5bc701b14ebb6deafaffeca5003c49575fdb0570490d4dbba"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost",
+      "label": "Только рост издержек",
+      "description": "Цена выросла из-за роста издержек при неизменном поведении продавцов.",
+      "mechanism": [
+        "cost"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "wholesale_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "analytic"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "analytic"
+        },
+        {
+          "variable": "firm_unit_margin_share",
+          "predicted": [
+            "flat",
+            "down"
+          ],
+          "derived_by": "analytic"
+        }
+      ],
+      "state": "consistent",
+      "eliminated_by": null,
+      "content_hash": "sha256:9ade351237cdf230df1b7042e6bb3d3fc5d05230c4cad0913063cd564bb6d8db"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_cost_and_conduct",
+      "label": "Рост издержек и изменение поведения",
+      "description": "Рост издержек сопровождался ослаблением конкуренции.",
+      "mechanism": [
+        "cost",
+        "conduct"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "wholesale_cost",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "analytic"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "down"
+          ],
+          "derived_by": "analytic"
+        },
+        {
+          "variable": "firm_unit_margin_share",
+          "predicted": [
+            "up",
+            "flat",
+            "down"
+          ],
+          "derived_by": "analytic"
+        }
+      ],
+      "state": "consistent",
+      "eliminated_by": null,
+      "content_hash": "sha256:dbf072c78904f6547ebfd703eb3ffa20f4dbdecf2e15e346463b7c4790144e65"
+    },
+    {
+      "type": "hypothesis",
+      "id": "hyp_demand",
+      "label": "Только рост спроса",
+      "description": "Издержки не менялись, вырос спрос.",
+      "mechanism": [
+        "demand"
+      ],
+      "model_family_ids": [
+        "fam_linear_conduct",
+        "fam_ces"
+      ],
+      "implications": [
+        {
+          "variable": "wholesale_cost",
+          "predicted": [
+            "flat"
+          ],
+          "derived_by": "analytic"
+        },
+        {
+          "variable": "sales_volume",
+          "predicted": [
+            "up"
+          ],
+          "derived_by": "analytic"
+        },
+        {
+          "variable": "firm_unit_margin_share",
+          "predicted": [
+            "up",
+            "flat"
+          ],
+          "derived_by": "analytic"
+        }
+      ],
+      "state": "eliminated",
+      "eliminated_by": {
+        "observation_ids": [
+          "obs_cost_a_sep",
+          "obs_cost_a_oct"
+        ],
+        "implication_index": 0,
+        "reason": "исход измерения msr_wholesale_cost ['up'] вне предсказанного множества ['flat'] (calc_wholesale_cost_outcome)"
+      },
+      "content_hash": "sha256:e419d08574642bc6cf75768300ecff64e237cc2637af013ec1ce2ca273b6804e"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_audit_new_sample",
+      "variable": "audit_reference_positive",
+      "description": "Новая простая случайная выборка без возвращения из неотобранного сегмента по новому протоколу: фиксация списка, зерно от стороны, не готовившей список, объём до зерна, один просмотр результатов. Не дополнение уже просмотренной выборки.",
+      "cost": {
+        "amount": 1255,
+        "unit": "записей",
+        "basis": "проверки эталонной процедурой; объём — по расчёту calc_required_n"
+      },
+      "availability": "requires_audit",
+      "legal_note": null,
+      "resolution": {
+        "type": "count",
+        "outcomes": [],
+        "dead_zone": null,
+        "noise_halfwidth": null
+      },
+      "discriminates": [],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:1b9b146fd4703b5620edd217259eacd109bd4f41f6f6b002f12d097bb7aa9f1c"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_firm_margin",
+      "variable": "firm_unit_margin_share",
+      "description": "Доля маржи в цене по данным продавцов с полной структурой издержек.",
+      "cost": {
+        "amount": 5,
+        "unit": "условных единиц",
+        "basis": "запрос и обработка ответов"
+      },
+      "availability": "requires_request",
+      "legal_note": "требуется правовое основание запроса; система его не оценивает",
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "up",
+          "flat",
+          "down"
+        ],
+        "dead_zone": 0.005,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [
+        {
+          "pair": [
+            "hyp_cost",
+            "hyp_cost_and_conduct"
+          ],
+          "separable": "outcome_dependent"
+        }
+      ],
+      "status": "candidate",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:aad19b39f0802c3e95f568b5e626304fd210ed6103da6e8d95697ecab8692c65"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_sales_volume",
+      "variable": "sales_volume",
+      "description": "Объём продаж по региону.",
+      "cost": {
+        "amount": 1,
+        "unit": "условных единиц",
+        "basis": "трудозатраты"
+      },
+      "availability": "unavailable",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "up",
+          "flat",
+          "down"
+        ],
+        "dead_zone": 2.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [
+        {
+          "pair": [
+            "hyp_cost",
+            "hyp_demand"
+          ],
+          "separable": "yes"
+        }
+      ],
+      "status": "unavailable",
+      "selection_basis": null,
+      "result_observation_ids": [],
+      "outcome": null,
+      "content_hash": "sha256:322d8dbb1ce43dcfaf861cbee01c256144003d5017ef8a64215c0dd5e89d0199"
+    },
+    {
+      "type": "measurement",
+      "id": "msr_wholesale_cost",
+      "variable": "wholesale_cost",
+      "description": "Оптовая цена как показатель издержек, открытые данные.",
+      "cost": {
+        "amount": 2,
+        "unit": "условных единиц",
+        "basis": "трудозатраты на загрузку и проверку"
+      },
+      "availability": "available_public",
+      "legal_note": null,
+      "resolution": {
+        "type": "sign",
+        "outcomes": [
+          "up",
+          "flat",
+          "down"
+        ],
+        "dead_zone": 2.0,
+        "noise_halfwidth": 0.0
+      },
+      "discriminates": [
+        {
+          "pair": [
+            "hyp_cost",
+            "hyp_conduct"
+          ],
+          "separable": "yes"
+        },
+        {
+          "pair": [
+            "hyp_cost",
+            "hyp_demand"
+          ],
+          "separable": "yes"
+        },
+        {
+          "pair": [
+            "hyp_cost_and_conduct",
+            "hyp_conduct"
+          ],
+          "separable": "yes"
+        },
+        {
+          "pair": [
+            "hyp_cost_and_conduct",
+            "hyp_demand"
+          ],
+          "separable": "yes"
+        },
+        {
+          "pair": [
+            "hyp_cost",
+            "hyp_cost_and_conduct"
+          ],
+          "separable": "no"
+        }
+      ],
+      "status": "executed",
+      "selection_basis": {
+        "rule": "mc_core.select_v2 (этап различения: кандидаты — информативные измерения и измерения из достаточных наборов; наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости, согласованность по совместным исходам; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных)",
+        "reason": "этап различения: единственное открытое измерение в пределах остатка бюджета, которое информативно или входит в достаточный набор; отвергнуты: msr_firm_margin — доступность requires_request; msr_sales_volume — доступность unavailable",
+        "alternatives": [
+          "msr_firm_margin",
+          "msr_sales_volume"
+        ]
+      },
+      "result_observation_ids": [
+        "obs_cost_a_sep",
+        "obs_cost_a_oct"
+      ],
+      "outcome": {
+        "calculation_id": "calc_wholesale_cost_outcome",
+        "labels": [
+          "up"
+        ]
+      },
+      "content_hash": "sha256:5e904b818019c2849b1af6d14456b73bafda2981f7eaae20f47d4d22b7ea390a"
+    },
+    {
+      "type": "claim",
+      "id": "clm_detector_fnr",
+      "text": "Доля пропусков детектора ценовых аномалий не превышает 20%.",
+      "claim_type": "detector_performance",
+      "quantitative": true,
+      "formal": {
+        "metric": "fnr",
+        "population": "записи региона A за октябрь 2026",
+        "unit": "доля",
+        "operator": "le",
+        "value": 0.2,
+        "interval": null,
+        "tolerance": 0.0
+      },
+      "calculation_id": "calc_m_star",
+      "evidence_ids": [],
+      "hypothesis_ids": [],
+      "epistemic_status": "unverified",
+      "stated_by": {
+        "kind": "external",
+        "name": "вымышленный поставщик детектора"
+      },
+      "stated_at": "2026-11-12T08:00:00Z",
+      "readings": [],
+      "content_hash": "sha256:82087c17934d78e367dc0073159856c2e07fe34549191031efb95e9f9e734760"
+    },
+    {
+      "type": "claim",
+      "id": "clm_price_rise",
+      "text": "Розничная цена товара X в регионе A в октябре выросла на 25% к сентябрю.",
+      "claim_type": "descriptive_quantity",
+      "quantitative": true,
+      "formal": {
+        "metric": "pct_change",
+        "population": "region_a, октябрь к сентябрю 2026",
+        "unit": "процент",
+        "operator": "eq",
+        "value": 25.0,
+        "interval": null,
+        "tolerance": 0.05,
+        "scope": {
+          "variable": "retail_price",
+          "product": "товар X (синтетика)",
+          "regions": [
+            "region_a"
+          ],
+          "period": {
+            "start": "2026-10-01",
+            "end": "2026-10-31"
+          },
+          "base_period": {
+            "start": "2026-09-01",
+            "end": "2026-09-30"
+          }
+        }
+      },
+      "calculation_id": "calc_price_rise",
+      "evidence_ids": [
+        "ev_price_rise"
+      ],
+      "hypothesis_ids": [],
+      "epistemic_status": "computed",
+      "stated_by": {
+        "kind": "external",
+        "name": "вымышленный отчёт"
+      },
+      "stated_at": "2026-11-12T08:00:00Z",
+      "readings": [],
+      "content_hash": "sha256:49c78d95dc4a560f7028561cb2d2403bafa3707807fe7dece2d94e344bb650b0"
+    },
+    {
+      "type": "verdict",
+      "id": "vrd_cost_only",
+      "subject": {
+        "type": "question",
+        "id": "q_cost_only"
+      },
+      "status": "non_identifiable",
+      "answer": null,
+      "axes": {
+        "source_authenticity": {
+          "result": "not_applicable",
+          "note": "синтетические данные, внешнего источника нет"
+        },
+        "data_quality": {
+          "result": "pass",
+          "note": "для каждого выполненного измерения есть по одному числовому наблюдению на период в одних единицах, изменение вычислимо; иные свойства качества данных ядро не проверяет"
+        },
+        "formula_correctness": {
+          "result": "pass",
+          "note": "все величины получены функциями реестра расчётов 0.2.0 и пересчитываются валидатором"
+        },
+        "statistical_sufficiency": {
+          "result": "not_applicable",
+          "note": "выборочный вывод не используется; шум учтён множеством исходов (N1)"
+        },
+        "coverage_match": {
+          "result": "pass",
+          "note": "товар, регион и периоды, объявленные в записях наблюдений выполненных измерений (entity, observed_period), лежат в пределах предмета исследования; соответствует ли объявленное тому, что измерено на деле, ядро не проверяет"
+        },
+        "causal_interpretation": {
+          "result": "fail",
+          "note": "открытые измерения не разделяют оставшиеся гипотезы"
+        }
+      },
+      "error_control": {
+        "method": "set_consistency",
+        "alpha": null,
+        "prespecified": true,
+        "family_size": 1,
+        "stopping_rule": "остановка, когда кандидатов продолжения нет, ответ достижим, а в достаточные наборы входят только невыполненные измерения с доступностью по запросу, по аудиту или недоступные (R6)",
+        "preconditions": []
+      },
+      "computed_by": {
+        "engine": "discrimination",
+        "version": "0.4.0"
+      },
+      "calculation_ids": [
+        "calc_wholesale_cost_change",
+        "calc_wholesale_cost_outcome"
+      ],
+      "evidence_ids": [
+        "ev_wholesale_cost"
+      ],
+      "assumptions": [
+        "истинный механизм принадлежит объединению объявленных семейств: fam_linear_conduct, fam_ces",
+        "набор гипотез ограничен объявленными: hyp_conduct, hyp_cost, hyp_cost_and_conduct, hyp_demand",
+        "шум каждого измерения не превышает объявленной полуширины noise_halfwidth",
+        "следствия гипотез приняты такими, как заданы во входе",
+        "измерение msr_wholesale_cost: Оптовая цена как показатель издержек, открытые данные."
+      ],
+      "limits": [
+        "синтетические данные: вердикт относится к сценарию, а не к реальному рынку",
+        "противоречие обнаруживается только по выполненным измерениям: истина вне объявленных семейств, повторяющая следствия оставшихся гипотез, не обнаруживается"
+      ],
+      "what_would_suffice": null,
+      "blocking_reason": "Определённый ответ не выдаётся: неисключённые гипотезы дают разные ответы. Неисключённые гипотезы: hyp_cost, hyp_cost_and_conduct. Ответ достижим: он может определиться при таких исходах открытых измерений: msr_firm_margin = up → conduct_changed. Названы все измерения, входящие хотя бы в один минимальный достаточный набор: msr_firm_margin. Что мешает их получить — не открыты, доступность: msr_firm_margin (requires_request).",
+      "measurements_that_would_identify": [
+        "msr_firm_margin"
+      ],
+      "data_basis": "synthetic",
+      "supersedes": null,
+      "issued_at": "2026-11-12T12:02:00Z",
+      "not_a_legal_finding": true,
+      "content_hash": "sha256:55aaf6eef5fa16c43637f9b7e6fa2c1eb10d26e4e5f8feda4a6101f78b615006"
+    },
+    {
+      "type": "verdict",
+      "id": "vrd_detector_fnr",
+      "subject": {
+        "type": "claim",
+        "id": "clm_detector_fnr"
+      },
+      "status": "insufficient_evidence",
+      "answer": null,
+      "axes": {
+        "source_authenticity": {
+          "result": "not_applicable",
+          "note": "синтетические данные, внешнего источника нет"
+        },
+        "data_quality": {
+          "result": "pass",
+          "note": "целые значения в допустимых диапазонах: 0 <= k <= n <= N0, T1 >= 1; наблюдения относятся к одному объекту и периоду"
+        },
+        "formula_correctness": {
+          "result": "pass",
+          "note": "расчёты выполнены функциями реестра и воспроизводятся валидатором"
+        },
+        "statistical_sufficiency": {
+          "result": "fail",
+          "note": "ни p-значение поддержки (calc_support_pvalue), ни p-значение опровержения (calc_refute_pvalue) не достигают уровня alpha / family_size; объём выборки — obs_audit_sample_n, минимальный объём для поддержки — calc_required_n"
+        },
+        "coverage_match": {
+          "result": "pass",
+          "note": "охват доказательств совпадает с объектом и периодом наблюдений аудита; описание совокупности в утверждении сверяется человеком"
+        },
+        "causal_interpretation": {
+          "result": "not_applicable",
+          "note": "причинный вывод не делается"
+        }
+      },
+      "error_control": {
+        "method": "exact_hypergeometric",
+        "alpha": 0.05,
+        "prespecified": true,
+        "family_size": 2,
+        "stopping_rule": "прогон 1 семейства, family_size = 2: фиксированный объём n = 300, один просмотр результатов после проверки всех записей выборки; уровень на одну проверку alpha / family_size",
+        "preconditions": [
+          {
+            "name": "frame_committed_before_seed",
+            "status": "verified",
+            "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+          },
+          {
+            "name": "sample_matches_committed_draw",
+            "status": "verified",
+            "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+          },
+          {
+            "name": "fixed_n_no_interim_looks",
+            "status": "verified",
+            "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+          },
+          {
+            "name": "reference_procedure_error_free",
+            "status": "declared",
+            "evidence_ref": null
+          },
+          {
+            "name": "prior_runs_counted_in_family",
+            "status": "declared",
+            "evidence_ref": null
+          }
+        ]
+      },
+      "computed_by": {
+        "engine": "blindspot",
+        "version": "0.2.1"
+      },
+      "calculation_ids": [
+        "calc_m_star",
+        "calc_m_upper",
+        "calc_support_pvalue",
+        "calc_refute_pvalue",
+        "calc_required_n",
+        "calc_unflagged_share_upper"
+      ],
+      "evidence_ids": [
+        "ev_audit"
+      ],
+      "assumptions": [
+        "простая случайная выборка без возвращения из зафиксированной совокупности (проверяется протоколом выборки, статусы — в предпосылках)",
+        "эталонная процедура проверки безошибочна (reference_procedure_error_free): заявлено, протоколом выборки не проверяется",
+        "число положительных среди отобранных детектором (obs_flagged_positive_t1) получено сплошной эталонной проверкой отобранного сегмента и известно точно",
+        "это первая проверка утверждения на этой совокупности (prior_runs_counted_in_family): заявлено, не проверяется; прежний прогон, если он был, передаётся параметром --prior"
+      ],
+      "limits": [
+        "синтетические данные: вердикт относится к фикстуре, а не к реальному рынку",
+        "гарантия действует только при проверенном протоколе выборки и безошибочной эталонной процедуре",
+        "вывод относится к зафиксированной совокупности записей, не к будущим периодам и не к другим сегментам",
+        "решение принято по числу пропусков в неотобранном сегменте (порог calc_m_star, верхняя граница calc_m_upper); доля пропусков в неотобранном сегменте (calc_unflagged_share_upper) и доля пропусков детектора — другие величины; верхняя граница доли пропусков детектора числом не выдаётся: в реестре расчётов нет такой функции",
+        "соответствие текстового описания совокупности в утверждении (formal.population) зафиксированному списку записей автоматически не проверяется",
+        "прежние проверки этого утверждения на этой совокупности не предъявлены; если они были, размер семейства занижен и гарантия не действует",
+        "порядок событий и роли сторон взяты из журнала протокола; незаписанный просмотр результатов и пересборка журнала его автором протоколом не обнаруживаются",
+        "протокол выборки демонстрационный (синтетика): список, зерно и результаты порождены одним генератором, независимость стороны, выдавшей зерно, не подтверждена",
+        "поправка Бонферрони: уровень на одну проверку alpha / family_size; в семейство входят все утверждения входа и все прогоны по ним на этой совокупности"
+      ],
+      "what_would_suffice": {
+        "description": "Ни поддержка, ни опровержение не достигнуты на уровне alpha / family_size. Нужна новая выборка по новому протоколу — простая случайная без возвращения: новая фиксация списка, зерно от стороны, не готовившей список, объём до зерна, один просмотр результатов. Это будет следующий прогон того же семейства: family_size = 2, уровень на одну проверку alpha / family_size. Минимальный объём, при котором поддержка возможна (ноль пропусков в выборке): 1255; при k > 0 требуемый объём больше. Дополнять уже просмотренную выборку нельзя: это промежуточный просмотр при фиксированном объёме.",
+        "measurement_ids": [
+          "msr_audit_new_sample"
+        ],
+        "required_n": 1255,
+        "required_n_calculation_id": "calc_required_n"
+      },
+      "blocking_reason": null,
+      "measurements_that_would_identify": [],
+      "data_basis": "synthetic",
+      "supersedes": null,
+      "issued_at": "2026-11-13T11:00:00Z",
+      "not_a_legal_finding": true,
+      "content_hash": "sha256:c1226eefc2ab3d5be41be493f548db566efd89ec27256efd1af30bde76ea32ea"
+    },
+    {
+      "type": "verdict",
+      "id": "vrd_price_rise",
+      "subject": {
+        "type": "claim",
+        "id": "clm_price_rise"
+      },
+      "status": "supported_within_limits",
+      "answer": null,
+      "axes": {
+        "source_authenticity": {
+          "result": "not_applicable",
+          "note": "[SA-1] все входы расчёта синтетические, внешнего источника нет"
+        },
+        "data_quality": {
+          "result": "pass",
+          "note": "[DQ-1] оба входа имеют статус observed; [DQ-2] единица входов одна: UZS/кг; [DQ-3] оба входа доступны не позже момента утверждения 2026-11-12T08:00:00Z; [DQ-4] база относительного изменения положительна; [DQ-5] входы — последние ревизии в наборе"
+        },
+        "formula_correctness": {
+          "result": "pass",
+          "note": "[FC-1] метрика pct_change: входы [текущий период, базовый период]; [FC-2] пересчёт функцией реестра: 25.0 (процент); [FC-3] единица утверждения совпадает с единицей результата; [FC-5] пересчёт удовлетворяет записи eq 25.0 при допуске 0.05"
+        },
+        "statistical_sufficiency": {
+          "result": "not_applicable",
+          "note": "[SS-1] выборочный вывод не используется, неопределённость входов не объявлена"
+        },
+        "coverage_match": {
+          "result": "pass",
+          "note": "[CM-1] область утверждения: retail_price, товар «товар X (синтетика)», регион region_a, период 2026-10-01..2026-10-31 к базовому периоду 2026-09-01..2026-09-30; [CM-2] область пригодна для сравнения двух периодов одного ряда; [CM-3] период 2026-10-01..2026-10-31 покрыт: obs_price_a_oct; [CM-4] базовый период 2026-09-01..2026-09-30 покрыт: obs_price_a_sep; [CM-5] в каждом периоде одно наблюдение, оно покрывает период целиком; [CM-7] данные покрывают область целиком; что область верно передаёт текст утверждения, подтверждает человек"
+        },
+        "causal_interpretation": {
+          "result": "not_applicable",
+          "note": "[CI-1] причинный вывод не делается: утверждение описывает величину, гипотезы не привязаны"
+        }
+      },
+      "error_control": {
+        "method": "recomputation",
+        "alpha": null,
+        "prespecified": true,
+        "family_size": 1,
+        "stopping_rule": null,
+        "preconditions": []
+      },
+      "computed_by": {
+        "engine": "proof_engine",
+        "version": "0.2.0"
+      },
+      "calculation_ids": [
+        "calc_price_rise"
+      ],
+      "evidence_ids": [
+        "ev_price_rise"
+      ],
+      "assumptions": [
+        "область утверждения (formal.scope) верно передаёт текст утверждения",
+        "во входном документе присутствуют последние ревизии наблюдений области"
+      ],
+      "limits": [
+        "синтетические данные: вердикт относится к синтетическому набору, а не к реальному рынку",
+        "пересчёт относится к наблюдениям набора: retail_price, товар X (синтетика), region_a, период 2026-10-01..2026-10-31 к периоду 2026-09-01..2026-09-30",
+        "область утверждения (formal.scope) записана человеком по тексту утверждения; движок текст не читает и не проверяет, что область записана верно",
+        "вердикт относится только к числовой величине; причины изменения и правовая квалификация не оцениваются"
+      ],
+      "what_would_suffice": null,
+      "blocking_reason": null,
+      "measurements_that_would_identify": [],
+      "data_basis": "synthetic",
+      "supersedes": null,
+      "issued_at": "2026-11-12T09:00:00Z",
+      "not_a_legal_finding": true,
+      "content_hash": "sha256:5aba951c6c4988bae11304b9c3a1ed25fbb3386c55841c33c4f70d116dcceb23"
+    }
+  ],
+  "journal": [
+    {
+      "id": "jrn_0001",
+      "seq": 1,
+      "at": "2026-11-12T08:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "question_opened",
+      "refs": [
+        "q_cost_only"
+      ],
+      "reason": "открыт исследовательский вопрос; время — создание case",
+      "stop_condition": null,
+      "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "sha256:a1b485359b0ea64b5819ad573dd263256684f8c911689023ab9a906d76498d88"
+    },
+    {
+      "id": "jrn_0002",
+      "seq": 2,
+      "at": "2026-11-12T08:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "hypothesis_added",
+      "refs": [
+        "hyp_cost",
+        "hyp_cost_and_conduct",
+        "hyp_conduct",
+        "hyp_demand"
+      ],
+      "reason": "объявлены конкурирующие объяснения; в записях гипотез нет метки времени, принято время создания case",
+      "stop_condition": null,
+      "prev_hash": "sha256:a1b485359b0ea64b5819ad573dd263256684f8c911689023ab9a906d76498d88",
+      "entry_hash": "sha256:264075a1945b2749976908c82f519720efa9a2ceb8646224440c5805e26ea1fe"
+    },
+    {
+      "id": "jrn_0003",
+      "seq": 3,
+      "at": "2026-11-12T08:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "claim_stated",
+      "refs": [
+        "clm_price_rise"
+      ],
+      "reason": "зарегистрировано утверждение; автор: внешний источник «вымышленный отчёт»; время — stated_at утверждения",
+      "stop_condition": null,
+      "prev_hash": "sha256:264075a1945b2749976908c82f519720efa9a2ceb8646224440c5805e26ea1fe",
+      "entry_hash": "sha256:4b1c9a6058a72d28a9a5b5de6e365111dbdb3ff74056112b2fcd331875fb6bb7"
+    },
+    {
+      "id": "jrn_0004",
+      "seq": 4,
+      "at": "2026-11-12T08:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "claim_stated",
+      "refs": [
+        "clm_detector_fnr"
+      ],
+      "reason": "зарегистрировано утверждение; автор: внешний источник «вымышленный поставщик детектора»; время — stated_at утверждения",
+      "stop_condition": null,
+      "prev_hash": "sha256:4b1c9a6058a72d28a9a5b5de6e365111dbdb3ff74056112b2fcd331875fb6bb7",
+      "entry_hash": "sha256:05d51e17aecdd8de1fb05e5dc95116e24b464ba3e3c81576925926147bc576d2"
+    },
+    {
+      "id": "jrn_0005",
+      "seq": 5,
+      "at": "2026-11-12T09:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "observation_added",
+      "refs": [
+        "obs_price_a_oct",
+        "obs_price_a_sep",
+        "obs_price_b_oct",
+        "obs_price_b_sep"
+      ],
+      "reason": "добавлены наблюдения; переменные: retail_price; источник: synthetic_fixture; время — retrieved_at наблюдений",
+      "stop_condition": null,
+      "prev_hash": "sha256:05d51e17aecdd8de1fb05e5dc95116e24b464ba3e3c81576925926147bc576d2",
+      "entry_hash": "sha256:ff38d7f049db5bdcabefe86e674a7cc8fb1559c6d44bd9c0695a044929aad196"
+    },
+    {
+      "id": "jrn_0006",
+      "seq": 6,
+      "at": "2026-11-12T09:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "verdict_issued",
+      "refs": [
+        "vrd_price_rise"
+      ],
+      "reason": "вердикт по clm_price_rise: статус supported_within_limits; время — issued_at вердикта",
+      "stop_condition": null,
+      "prev_hash": "sha256:ff38d7f049db5bdcabefe86e674a7cc8fb1559c6d44bd9c0695a044929aad196",
+      "entry_hash": "sha256:49e4407eb30380156180343c373008a323f4844864e565b64435d2d0d7701535"
+    },
+    {
+      "id": "jrn_0007",
+      "seq": 7,
+      "at": "2026-11-12T12:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "measurement_selected",
+      "refs": [
+        "msr_wholesale_cost"
+      ],
+      "reason": "правило mc_core.select_v2 (этап различения: кандидаты — информативные измерения и измерения из достаточных наборов; наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости, согласованность по совместным исходам; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных): этап различения: единственное открытое измерение в пределах остатка бюджета, которое информативно или входит в достаточный набор; отвергнуты: msr_firm_margin — доступность requires_request; msr_sales_volume — доступность unavailable; отвергнутые альтернативы: msr_firm_margin, msr_sales_volume; в записи измерения нет метки времени выбора: принята верхняя граница — получение первого результата",
+      "stop_condition": null,
+      "prev_hash": "sha256:49e4407eb30380156180343c373008a323f4844864e565b64435d2d0d7701535",
+      "entry_hash": "sha256:1a11168d2d9c55443d62413ef1f821cd8a2ff045e96122c6cf650e6b69eaf32f"
+    },
+    {
+      "id": "jrn_0008",
+      "seq": 8,
+      "at": "2026-11-12T12:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "measurement_executed",
+      "refs": [
+        "msr_wholesale_cost"
+      ],
+      "reason": "получены результаты измерения: наблюдения obs_cost_a_sep, obs_cost_a_oct; время — наибольшее retrieved_at результатов",
+      "stop_condition": null,
+      "prev_hash": "sha256:1a11168d2d9c55443d62413ef1f821cd8a2ff045e96122c6cf650e6b69eaf32f",
+      "entry_hash": "sha256:1b141c6da56dfb23bc1fc19db1d206a6ef812711646126fcbbcbc369602b0726"
+    },
+    {
+      "id": "jrn_0009",
+      "seq": 9,
+      "at": "2026-11-12T12:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "observation_added",
+      "refs": [
+        "obs_cost_a_sep",
+        "obs_cost_a_oct"
+      ],
+      "reason": "результаты измерения msr_wholesale_cost; время — retrieved_at наблюдений",
+      "stop_condition": null,
+      "prev_hash": "sha256:1b141c6da56dfb23bc1fc19db1d206a6ef812711646126fcbbcbc369602b0726",
+      "entry_hash": "sha256:91f4d03c1561c49af85e73bab26dff744dab98eb2d90f12f886a7a830c72f8b6"
+    },
+    {
+      "id": "jrn_0010",
+      "seq": 10,
+      "at": "2026-11-12T12:01:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "hypothesis_eliminated",
+      "refs": [
+        "hyp_conduct",
+        "hyp_demand"
+      ],
+      "reason": "исход измерения msr_wholesale_cost ['up'] вне предсказанного множества ['flat'] (calc_wholesale_cost_outcome); наблюдения: obs_cost_a_sep, obs_cost_a_oct; время — расчёт исхода calc_wholesale_cost_outcome",
+      "stop_condition": null,
+      "prev_hash": "sha256:91f4d03c1561c49af85e73bab26dff744dab98eb2d90f12f886a7a830c72f8b6",
+      "entry_hash": "sha256:c86836cc4be3a39cb076324f85c0af60d953a89b26f3e67a3d8ba18637fb1a39"
+    },
+    {
+      "id": "jrn_0011",
+      "seq": 11,
+      "at": "2026-11-12T12:02:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "verdict_issued",
+      "refs": [
+        "vrd_cost_only"
+      ],
+      "reason": "вердикт по q_cost_only: статус non_identifiable; время — issued_at вердикта",
+      "stop_condition": null,
+      "prev_hash": "sha256:c86836cc4be3a39cb076324f85c0af60d953a89b26f3e67a3d8ba18637fb1a39",
+      "entry_hash": "sha256:1c703e32d051980fc39d373e911d6f1cbaae640cd1e0fe87e9e2b847d614e08b"
+    },
+    {
+      "id": "jrn_0012",
+      "seq": 12,
+      "at": "2026-11-13T09:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "observation_added",
+      "refs": [
+        "obs_audit_frame_n0",
+        "obs_audit_positive_k",
+        "obs_audit_sample_n",
+        "obs_flagged_positive_t1"
+      ],
+      "reason": "добавлены наблюдения; переменные: audit_reference_positive, audit_sample_size, flagged_reference_positive, unflagged_records; источник: synthetic_fixture; время — retrieved_at наблюдений",
+      "stop_condition": null,
+      "prev_hash": "sha256:1c703e32d051980fc39d373e911d6f1cbaae640cd1e0fe87e9e2b847d614e08b",
+      "entry_hash": "sha256:77a06d8154565ebf39b1ac97df9f7b2a9ed990ab012976144a12b840f49d81cb"
+    },
+    {
+      "id": "jrn_0013",
+      "seq": 13,
+      "at": "2026-11-13T11:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "verdict_issued",
+      "refs": [
+        "vrd_detector_fnr"
+      ],
+      "reason": "вердикт по clm_detector_fnr: статус insufficient_evidence; время — issued_at вердикта",
+      "stop_condition": null,
+      "prev_hash": "sha256:77a06d8154565ebf39b1ac97df9f7b2a9ed990ab012976144a12b840f49d81cb",
+      "entry_hash": "sha256:2f1052c0100784cde89212c0b47e2ea734303b52922bc3e31b55dae57a83451e"
+    },
+    {
+      "id": "jrn_0014",
+      "seq": 14,
+      "at": "2026-11-13T11:00:00Z",
+      "actor": {
+        "kind": "system",
+        "name": "mc_report.assemble"
+      },
+      "action": "stopped",
+      "refs": [
+        "q_cost_only"
+      ],
+      "reason": "условие остановки data_unavailable заявлено: передача потока W3; валидатор сверяет его с выводимым из записей",
+      "stop_condition": "data_unavailable",
+      "prev_hash": "sha256:2f1052c0100784cde89212c0b47e2ea734303b52922bc3e31b55dae57a83451e",
+      "entry_hash": "sha256:97e83ac439a903d4f59ceb9c5478d472ccf02157b23d1f2307db42ee193b0f16"
+    }
+  ]
+}

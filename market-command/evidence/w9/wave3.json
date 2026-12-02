@@ -1,0 +1,841 @@
+{
+  "stream": "W9",
+  "wave": 3,
+  "date": "2026-11-26",
+  "status_note": "подготовка; не готовое конкурсное решение. Сигнал — повод для исследования, не доказательство нарушения.",
+  "worked": [
+    "mc_screen: вход mc_screen.input/0.1 -> выход mc_screen.signal/0.1, python -m mc_screen.run и mc_screen.screen(doc, config)",
+    "МНК с лагами 0..3, CPT+, CPT-, A; p-значение A>0 круговым блочным бутстрапом остатков симметричной модели (L=4, R=999, зерно пары из sha256)",
+    "поправка Холма на все пары запуска; insufficient_data по минимуму данных (36 месяцев, по 12 месяцев роста и снижения входа сверх 0,5%) и при вырожденной матрице",
+    "baseline B1 (окна 12 мес.) и B2 (t Стьюдента) на тех же мирах и в каждом выходе",
+    "объяснение: вклад по лагам, эпизоды, текст, 6 обязательных ограничений (+ пометка о просмотре), нужные данные",
+    "SPEC.md для независимой реализации: порядок случайных чисел, тестовые векторы, допуски совпадения",
+    "медленная запись «в лоб» (tests/reference.py) даёт тот же count_ge, что основная реализация, на 5 мирах"
+  ],
+  "commands": {
+    "tests": {
+      "cmd": "python -m pytest mc_screen -q",
+      "result": "33 passed"
+    },
+    "ci_with_handoff": {
+      "cmd": "python scripts/ci.py --out evidence/w9/ci_with_handoff",
+      "result": "FAIL только handoffs_validate (Q1: валидатор контрактов не знает mc_screen.signal/0.1); остальные 5 шагов PASS, tests 267 passed"
+    },
+    "ci_without_handoff": {
+      "cmd": "python scripts/ci.py --out evidence/w9/ci_without_handoff (файл signals_1329.json временно вынесен)",
+      "result": "PASS все шаги"
+    },
+    "determinism": {
+      "cmd": "python -m mc_screen.run --input <7 синтетических пар по 70 мес.> --config mc_screen/declared.json -o out1|out2",
+      "result": "побайтно одинаково, sha256 b4627baaff349ac320e7f16117d341723ea82a830d1df17293b73050f8616d66"
+    },
+    "timing_7x70": {
+      "result": "screen() 0,24–0,27 с (5 запусков); командная строка 0,63–0,64 с; запуск на 1329 — 0,75 с",
+      "machine": "2 ядра среды потока"
+    },
+    "eval_null": "python -m mc_screen.evaluate --worlds null stress --n 500 --config mc_screen/declared.json --jobs 2 -o evidence/w9/eval_null.json",
+    "eval_alt": "python -m mc_screen.evaluate --worlds alt --n 500 --config mc_screen/declared.json --jobs 2 -o evidence/w9/eval_alt.json",
+    "eval_family7": "python -m mc_screen.evaluate --worlds null_base null_noise_ar_pos --family 7 --n 500 --seed-base 100000 --config mc_screen/declared.json --jobs 2 -o evidence/w9/eval_family7.json"
+  },
+  "measurements_note": "собственные синтетические миры W9 (разработка, не независимая оценка); число запусков с хотя бы одним сигналом; односторонние 95% границы Клоппера–Пирсона (верхняя через реестр calc, нижняя = 1 − upper(n−x, n))",
+  "false_signals_null_family1": {
+    "null_base": {
+      "main": {
+        "runs_with_signal": 27,
+        "runs": 500,
+        "cp_upper95": 0.0737,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 150,
+        "runs": 500,
+        "cp_upper95": 0.3355,
+        "pairs_insufficient": 15
+      },
+      "b2": {
+        "runs_with_signal": 23,
+        "runs": 500,
+        "cp_upper95": 0.0645,
+        "pairs_insufficient": 0
+      }
+    },
+    "null_noise_ar_pos": {
+      "main": {
+        "runs_with_signal": 44,
+        "runs": 500,
+        "cp_upper95": 0.1117,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 159,
+        "runs": 500,
+        "cp_upper95": 0.354,
+        "pairs_insufficient": 24
+      },
+      "b2": {
+        "runs_with_signal": 70,
+        "runs": 500,
+        "cp_upper95": 0.1681,
+        "pairs_insufficient": 0
+      }
+    },
+    "null_noise_ar_neg": {
+      "main": {
+        "runs_with_signal": 22,
+        "runs": 500,
+        "cp_upper95": 0.0622,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 132,
+        "runs": 500,
+        "cp_upper95": 0.2984,
+        "pairs_insufficient": 24
+      },
+      "b2": {
+        "runs_with_signal": 8,
+        "runs": 500,
+        "cp_upper95": 0.0287,
+        "pairs_insufficient": 0
+      }
+    },
+    "null_trend": {
+      "main": {
+        "runs_with_signal": 27,
+        "runs": 500,
+        "cp_upper95": 0.0737,
+        "pairs_insufficient": 12
+      },
+      "b1": {
+        "runs_with_signal": 370,
+        "runs": 500,
+        "cp_upper95": 0.7721,
+        "pairs_insufficient": 101
+      },
+      "b2": {
+        "runs_with_signal": 22,
+        "runs": 500,
+        "cp_upper95": 0.0622,
+        "pairs_insufficient": 12
+      }
+    },
+    "null_heavy_noise": {
+      "main": {
+        "runs_with_signal": 20,
+        "runs": 500,
+        "cp_upper95": 0.0576,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 137,
+        "runs": 500,
+        "cp_upper95": 0.3088,
+        "pairs_insufficient": 17
+      },
+      "b2": {
+        "runs_with_signal": 18,
+        "runs": 500,
+        "cp_upper95": 0.0529,
+        "pairs_insufficient": 0
+      }
+    },
+    "null_hetero_noise": {
+      "main": {
+        "runs_with_signal": 45,
+        "runs": 500,
+        "cp_upper95": 0.1139,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 167,
+        "runs": 500,
+        "cp_upper95": 0.3704,
+        "pairs_insufficient": 20
+      },
+      "b2": {
+        "runs_with_signal": 45,
+        "runs": 500,
+        "cp_upper95": 0.1139,
+        "pairs_insufficient": 0
+      }
+    },
+    "null_long_lag": {
+      "main": {
+        "runs_with_signal": 46,
+        "runs": 500,
+        "cp_upper95": 0.1161,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 193,
+        "runs": 500,
+        "cp_upper95": 0.4232,
+        "pairs_insufficient": 14
+      },
+      "b2": {
+        "runs_with_signal": 50,
+        "runs": 500,
+        "cp_upper95": 0.1249,
+        "pairs_insufficient": 0
+      }
+    },
+    "null_no_passthrough": {
+      "main": {
+        "runs_with_signal": 31,
+        "runs": 500,
+        "cp_upper95": 0.0828,
+        "pairs_insufficient": 1
+      },
+      "b1": {
+        "runs_with_signal": 449,
+        "runs": 500,
+        "cp_upper95": 0.9195,
+        "pairs_insufficient": 24
+      },
+      "b2": {
+        "runs_with_signal": 28,
+        "runs": 500,
+        "cp_upper95": 0.076,
+        "pairs_insufficient": 1
+      }
+    },
+    "null_missing": {
+      "main": {
+        "runs_with_signal": 22,
+        "runs": 500,
+        "cp_upper95": 0.0622,
+        "pairs_insufficient": 12
+      },
+      "b1": {
+        "runs_with_signal": 148,
+        "runs": 500,
+        "cp_upper95": 0.3314,
+        "pairs_insufficient": 17
+      },
+      "b2": {
+        "runs_with_signal": 21,
+        "runs": 500,
+        "cp_upper95": 0.0599,
+        "pairs_insufficient": 12
+      }
+    },
+    "null_noisy": {
+      "main": {
+        "runs_with_signal": 20,
+        "runs": 500,
+        "cp_upper95": 0.0576,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 200,
+        "runs": 500,
+        "cp_upper95": 0.4374,
+        "pairs_insufficient": 19
+      },
+      "b2": {
+        "runs_with_signal": 17,
+        "runs": 500,
+        "cp_upper95": 0.0506,
+        "pairs_insufficient": 0
+      }
+    },
+    "null_few_declines": {
+      "main": {
+        "runs_with_signal": 18,
+        "runs": 500,
+        "cp_upper95": 0.0529,
+        "pairs_insufficient": 144
+      },
+      "b1": {
+        "runs_with_signal": 86,
+        "runs": 500,
+        "cp_upper95": 0.2022,
+        "pairs_insufficient": 361
+      },
+      "b2": {
+        "runs_with_signal": 19,
+        "runs": 500,
+        "cp_upper95": 0.0553,
+        "pairs_insufficient": 144
+      }
+    },
+    "stress_common_factor": {
+      "main": {
+        "runs_with_signal": 38,
+        "runs": 500,
+        "cp_upper95": 0.0984,
+        "pairs_insufficient": 32
+      },
+      "b1": {
+        "runs_with_signal": 232,
+        "runs": 500,
+        "cp_upper95": 0.5018,
+        "pairs_insufficient": 241
+      },
+      "b2": {
+        "runs_with_signal": 29,
+        "runs": 500,
+        "cp_upper95": 0.0782,
+        "pairs_insufficient": 32
+      }
+    }
+  },
+  "false_signals_null_family7": {
+    "null_base": {
+      "main": {
+        "runs_with_signal": 21,
+        "runs": 500,
+        "cp_upper95": 0.0599,
+        "pairs_insufficient": 2
+      },
+      "b1": {
+        "runs_with_signal": 454,
+        "runs": 500,
+        "cp_upper95": 0.9284,
+        "pairs_insufficient": 170
+      },
+      "b2": {
+        "runs_with_signal": 25,
+        "runs": 500,
+        "cp_upper95": 0.0691,
+        "pairs_insufficient": 2
+      }
+    },
+    "null_noise_ar_pos": {
+      "main": {
+        "runs_with_signal": 47,
+        "runs": 500,
+        "cp_upper95": 0.1183,
+        "pairs_insufficient": 4
+      },
+      "b1": {
+        "runs_with_signal": 475,
+        "runs": 500,
+        "cp_upper95": 0.965,
+        "pairs_insufficient": 161
+      },
+      "b2": {
+        "runs_with_signal": 129,
+        "runs": 500,
+        "cp_upper95": 0.2922,
+        "pairs_insufficient": 4
+      }
+    }
+  },
+  "detection_alt_family1": {
+    "alt_magnitude": {
+      "main": {
+        "runs_with_signal": 201,
+        "runs": 500,
+        "cp_lower95": 0.3654,
+        "pairs_insufficient": 1
+      },
+      "b1": {
+        "runs_with_signal": 463,
+        "runs": 500,
+        "cp_lower95": 0.9038,
+        "pairs_insufficient": 21
+      },
+      "b2": {
+        "runs_with_signal": 206,
+        "runs": 500,
+        "cp_lower95": 0.3753,
+        "pairs_insufficient": 1
+      }
+    },
+    "alt_magnitude_small": {
+      "main": {
+        "runs_with_signal": 101,
+        "runs": 500,
+        "cp_lower95": 0.1728,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 351,
+        "runs": 500,
+        "cp_lower95": 0.6665,
+        "pairs_insufficient": 16
+      },
+      "b2": {
+        "runs_with_signal": 95,
+        "runs": 500,
+        "cp_lower95": 0.1616,
+        "pairs_insufficient": 0
+      }
+    },
+    "alt_magnitude_noisy": {
+      "main": {
+        "runs_with_signal": 63,
+        "runs": 500,
+        "cp_lower95": 0.1023,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 370,
+        "runs": 500,
+        "cp_lower95": 0.7057,
+        "pairs_insufficient": 20
+      },
+      "b2": {
+        "runs_with_signal": 57,
+        "runs": 500,
+        "cp_lower95": 0.0914,
+        "pairs_insufficient": 0
+      }
+    },
+    "alt_magnitude_quiet": {
+      "main": {
+        "runs_with_signal": 497,
+        "runs": 500,
+        "cp_lower95": 0.9846,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 474,
+        "runs": 500,
+        "cp_lower95": 0.9286,
+        "pairs_insufficient": 25
+      },
+      "b2": {
+        "runs_with_signal": 498,
+        "runs": 500,
+        "cp_lower95": 0.9875,
+        "pairs_insufficient": 0
+      }
+    },
+    "alt_magnitude_ar": {
+      "main": {
+        "runs_with_signal": 166,
+        "runs": 500,
+        "cp_lower95": 0.2972,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 444,
+        "runs": 500,
+        "cp_lower95": 0.8621,
+        "pairs_insufficient": 14
+      },
+      "b2": {
+        "runs_with_signal": 223,
+        "runs": 500,
+        "cp_lower95": 0.4087,
+        "pairs_insufficient": 0
+      }
+    },
+    "alt_magnitude_trend": {
+      "main": {
+        "runs_with_signal": 195,
+        "runs": 500,
+        "cp_lower95": 0.3537,
+        "pairs_insufficient": 6
+      },
+      "b1": {
+        "runs_with_signal": 375,
+        "runs": 500,
+        "cp_lower95": 0.7161,
+        "pairs_insufficient": 125
+      },
+      "b2": {
+        "runs_with_signal": 188,
+        "runs": 500,
+        "cp_lower95": 0.34,
+        "pairs_insufficient": 6
+      }
+    },
+    "alt_magnitude_missing": {
+      "main": {
+        "runs_with_signal": 178,
+        "runs": 500,
+        "cp_lower95": 0.3205,
+        "pairs_insufficient": 9
+      },
+      "b1": {
+        "runs_with_signal": 463,
+        "runs": 500,
+        "cp_lower95": 0.9038,
+        "pairs_insufficient": 26
+      },
+      "b2": {
+        "runs_with_signal": 173,
+        "runs": 500,
+        "cp_lower95": 0.3108,
+        "pairs_insufficient": 9
+      }
+    },
+    "alt_lag0_only": {
+      "main": {
+        "runs_with_signal": 228,
+        "runs": 500,
+        "cp_lower95": 0.4186,
+        "pairs_insufficient": 1
+      },
+      "b1": {
+        "runs_with_signal": 469,
+        "runs": 500,
+        "cp_lower95": 0.9172,
+        "pairs_insufficient": 17
+      },
+      "b2": {
+        "runs_with_signal": 229,
+        "runs": 500,
+        "cp_lower95": 0.4206,
+        "pairs_insufficient": 1
+      }
+    },
+    "alt_lag3_only": {
+      "main": {
+        "runs_with_signal": 236,
+        "runs": 500,
+        "cp_lower95": 0.4345,
+        "pairs_insufficient": 1
+      },
+      "b1": {
+        "runs_with_signal": 476,
+        "runs": 500,
+        "cp_lower95": 0.9332,
+        "pairs_insufficient": 17
+      },
+      "b2": {
+        "runs_with_signal": 225,
+        "runs": 500,
+        "cp_lower95": 0.4127,
+        "pairs_insufficient": 1
+      }
+    },
+    "alt_speed_inside_k": {
+      "main": {
+        "runs_with_signal": 23,
+        "runs": 500,
+        "cp_lower95": 0.0316,
+        "pairs_insufficient": 1
+      },
+      "b1": {
+        "runs_with_signal": 174,
+        "runs": 500,
+        "cp_lower95": 0.3127,
+        "pairs_insufficient": 20
+      },
+      "b2": {
+        "runs_with_signal": 21,
+        "runs": 500,
+        "cp_lower95": 0.0283,
+        "pairs_insufficient": 1
+      }
+    },
+    "alt_speed_beyond_k": {
+      "main": {
+        "runs_with_signal": 210,
+        "runs": 500,
+        "cp_lower95": 0.3831,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 189,
+        "runs": 500,
+        "cp_lower95": 0.3419,
+        "pairs_insufficient": 13
+      },
+      "b2": {
+        "runs_with_signal": 221,
+        "runs": 500,
+        "cp_lower95": 0.4048,
+        "pairs_insufficient": 0
+      }
+    },
+    "alt_few_declines": {
+      "main": {
+        "runs_with_signal": 117,
+        "runs": 500,
+        "cp_lower95": 0.2031,
+        "pairs_insufficient": 156
+      },
+      "b1": {
+        "runs_with_signal": 133,
+        "runs": 500,
+        "cp_lower95": 0.2336,
+        "pairs_insufficient": 365
+      },
+      "b2": {
+        "runs_with_signal": 113,
+        "runs": 500,
+        "cp_lower95": 0.1955,
+        "pairs_insufficient": 156
+      }
+    },
+    "alt_short_series": {
+      "main": {
+        "runs_with_signal": 0,
+        "runs": 500,
+        "cp_lower95": 0.0,
+        "pairs_insufficient": 500
+      },
+      "b1": {
+        "runs_with_signal": 347,
+        "runs": 500,
+        "cp_lower95": 0.6583,
+        "pairs_insufficient": 135
+      },
+      "b2": {
+        "runs_with_signal": 0,
+        "runs": 500,
+        "cp_lower95": 0.0,
+        "pairs_insufficient": 500
+      }
+    },
+    "alt_long_series": {
+      "main": {
+        "runs_with_signal": 315,
+        "runs": 500,
+        "cp_lower95": 0.593,
+        "pairs_insufficient": 0
+      },
+      "b1": {
+        "runs_with_signal": 496,
+        "runs": 500,
+        "cp_lower95": 0.9818,
+        "pairs_insufficient": 1
+      },
+      "b2": {
+        "runs_with_signal": 320,
+        "runs": 500,
+        "cp_lower95": 0.6031,
+        "pairs_insufficient": 0
+      }
+    }
+  },
+  "real_1329": {
+    "label": "применение, не проверка: данные набора 1329 просмотрены проектом до объявления процедуры (viewed_before_declaration: true)",
+    "input": "handoffs/w1/screen_input_1329.json рабочего каталога W1, sha256 f43364232570b6aedb129a671ee2cd264d0661f672e4fd0df2be820272481106",
+    "runs": 1,
+    "run_utc": "2026-11-26T12:50:59Z",
+    "declared_utc": "2026-11-26T12:40:52Z",
+    "pairs": [
+      {
+        "pair_id": "bread_flour1",
+        "status": "signal",
+        "reasons": [],
+        "n_months_used": 66,
+        "n_input_up": 24,
+        "n_input_down": 13,
+        "cpt_up": 1.2742474851,
+        "cpt_down": -0.1674982079,
+        "asymmetry": 1.441745693,
+        "p_value": 0.003,
+        "p_adjusted": 0.021,
+        "b1": "signal",
+        "b2": "signal",
+        "b2_p_adjusted": 0.0003802982
+      },
+      {
+        "pair_id": "flour1_wheat",
+        "status": "no_signal",
+        "reasons": [],
+        "n_months_used": 54,
+        "n_input_up": 27,
+        "n_input_down": 17,
+        "cpt_up": 1.624131666,
+        "cpt_down": -0.4421093557,
+        "asymmetry": 2.0662410218,
+        "p_value": 0.01,
+        "p_adjusted": 0.06,
+        "b1": "signal",
+        "b2": "signal",
+        "b2_p_adjusted": 0.0074919052
+      },
+      {
+        "pair_id": "flour_high_wheat",
+        "status": "no_signal",
+        "reasons": [],
+        "n_months_used": 54,
+        "n_input_up": 27,
+        "n_input_down": 17,
+        "cpt_up": 0.9020786252,
+        "cpt_down": -0.0865024336,
+        "asymmetry": 0.9885810588,
+        "p_value": 0.073,
+        "p_adjusted": 0.365,
+        "b1": "signal",
+        "b2": "no_signal",
+        "b2_p_adjusted": 0.2149602915
+      },
+      {
+        "pair_id": "beef_feed",
+        "status": "insufficient_data",
+        "reasons": [
+          "too_few_input_down"
+        ],
+        "n_months_used": 54,
+        "n_input_up": 26,
+        "n_input_down": 11,
+        "cpt_up": null,
+        "cpt_down": null,
+        "asymmetry": null,
+        "p_value": null,
+        "p_adjusted": null,
+        "b1": "signal",
+        "b2": "insufficient_data",
+        "b2_p_adjusted": null
+      },
+      {
+        "pair_id": "poultry_feed",
+        "status": "insufficient_data",
+        "reasons": [
+          "too_few_input_down"
+        ],
+        "n_months_used": 54,
+        "n_input_up": 26,
+        "n_input_down": 11,
+        "cpt_up": null,
+        "cpt_down": null,
+        "asymmetry": null,
+        "p_value": null,
+        "p_adjusted": null,
+        "b1": "signal",
+        "b2": "insufficient_data",
+        "b2_p_adjusted": null
+      },
+      {
+        "pair_id": "eggs_feed",
+        "status": "insufficient_data",
+        "reasons": [
+          "too_few_input_down"
+        ],
+        "n_months_used": 54,
+        "n_input_up": 26,
+        "n_input_down": 11,
+        "cpt_up": null,
+        "cpt_down": null,
+        "asymmetry": null,
+        "p_value": null,
+        "p_adjusted": null,
+        "b1": "no_signal",
+        "b2": "insufficient_data",
+        "b2_p_adjusted": null
+      },
+      {
+        "pair_id": "milk_feed",
+        "status": "insufficient_data",
+        "reasons": [
+          "too_few_input_down"
+        ],
+        "n_months_used": 54,
+        "n_input_up": 26,
+        "n_input_down": 11,
+        "cpt_up": null,
+        "cpt_down": null,
+        "asymmetry": null,
+        "p_value": null,
+        "p_adjusted": null,
+        "b1": "no_signal",
+        "b2": "insufficient_data",
+        "b2_p_adjusted": null
+      }
+    ]
+  },
+  "not_proven": [
+    "независимая оценка: закрытая часть W2 и независимая реализация W7 по SPEC не выполнялись этим потоком",
+    "что доля ложных сигналов ≤ 5% вне своих миров; на своих мирах с положительной автокорреляцией шума, гетероскедастичностью и лагами длиннее K она выше номинала (M2)",
+    "что сигнал по «хлеб ← мука 1 сорта» вызван поведением продавцов: цена входа — заместитель издержек, цены номинальные и средние по стране",
+    "асимметрия скорости внутри K при равном суммарном переносе не обнаруживается (alt_speed_inside_k 23/500)"
+  ],
+  "defects": {
+    "critical": [],
+    "high": [],
+    "medium": [
+      "M1 текст эпизода — исправлено в 0.1.1",
+      "M2 доля ложных сигналов выше номинала на части нулевых миров (свойство метода, отложен)"
+    ],
+    "low": [
+      "L1 sumprod/версии Python",
+      "L2 блоки через пропуск",
+      "L3 мощность при 66 месяцах"
+    ],
+    "fixed": [
+      "тест сверки и все тесты пакета написаны заново (каталог tests был пуст)",
+      "SPEC.md и declared.json написаны (их не было)"
+    ]
+  },
+  "worse": "ничего; CI зелёный целиком после решения Q1 в main",
+  "inherited": {
+    "from_previous_executor": [
+      "prep.py",
+      "linalg.py",
+      "model.py",
+      "screen.py",
+      "baselines.py",
+      "explain.py",
+      "synth.py",
+      "evaluate.py",
+      "run.py",
+      "__init__.py",
+      "schema/config.schema.json",
+      "schema/input.schema.json",
+      "schema/signal.schema.json"
+    ],
+    "reread_and_checked": "все 13 файлов прочитаны полностью; model/linalg сверены с независимой записью «в лоб» (нормальные уравнения, полная переоценка повторов) — совпадение count_ge; формулы tau, g, v проверены выкладкой; baselines.student_t_sf сверен с табличными квантилями; prep — тестами пропусков и отказов входа; схемы — проверкой выхода на всех трёх статусах",
+    "accepted_as_is": "тексты explain.py (кроме найденной M1), набор миров synth.py — приняты по чтению, отдельной независимой проверки нет",
+    "written_by_me": [
+      "SPEC.md",
+      "declared.json",
+      "tests/reference.py",
+      "tests/test_screen.py",
+      "evidence/w9/*"
+    ]
+  },
+  "code_review": "/code-review ultra в среде исполнителя недоступна (нет такой команды среди доступных инструментов); вместо неё прочитаны полностью: mc_screen/__init__.py, prep.py, linalg.py, model.py, screen.py, baselines.py, explain.py, synth.py, evaluate.py, run.py, schema/*.json (3), tests/reference.py, tests/test_screen.py, SPEC.md, declared.json",
+  "sha256": {
+    "mc_screen/SPEC.md": "12f1b9d57ac1290a048aee564bf66eaeac5af5cfbc5ef09a2da0c0989b699251",
+    "mc_screen/declared.json": "03d7fe2da3b77ba7bfe43fb330e3c947408fa9d273982da3b123e5840f0156ad",
+    "handoffs/w9/signals_1329.json": "4fcb31c6d29551a3e67a1c2314e6f71864bfa77929ffbbcf516a34d79f8770d9",
+    "evidence/w9/declaration.json": "0cc2751b48c1080ea3d8b2e98d97813f362c8b237b2383a44235b3d3d5b0243b",
+    "evidence/w9/eval_null.json": "87a7bb2aa69f9d43e87a483a5534474164d3b830b337e139c4ebf9f01fe1ac10",
+    "evidence/w9/eval_alt.json": "fe9df3c2c222414b54ce697907410a7aa5817d40e91bc2ce088a641127c1555d",
+    "evidence/w9/eval_family7.json": "754a54ff8c013faa8e862f495bb26a776a1e5b543067cc736905a2fa0b500603",
+    "evidence/w9/deferred.md": "dfce17f6db67b4d54485f004ec84349892385fba3fc56b291742a4d269e3389b",
+    "evidence/w9/questions.md": "b94ce146bc25a048be637c0da84af073b8ffa18ffb3dd8fc44021d064b59a17c",
+    "mc_screen/__init__.py": "d58997e7b8b80b56204cb5f09e9e40c26ee5e8f84af89021804664770c6420f2",
+    "mc_screen/baselines.py": "0b04ea11b5fc7ef5858d4ba04cb3ece276eb3a27466d91240fab0422e29b1023",
+    "mc_screen/evaluate.py": "bf2ce25444424724f94a16044e1b21f7b1aa2dc68cb62bbe9183eaacf6b34ae8",
+    "mc_screen/explain.py": "e86bee70addc588e1ef10185fcaa4880a73a5c4d3a2aba73ebe110897b6bc265",
+    "mc_screen/linalg.py": "6e85b788ebc2d1b34ba1549432c14b4ac786c04505d5945a7205d6ae340204cb",
+    "mc_screen/model.py": "c82470bea1099ae3223f1d7fbd756249680112fde9d042e790d34c8ce1b6f1d3",
+    "mc_screen/prep.py": "36c4cdbda0354f048a2cf023a783ffcbda51508ba074a197424dd4d7ba4807db",
+    "mc_screen/run.py": "21c179e596257cf2a53cd64946eea6f8a87201916838092cc6f8d2d0db9de8dc",
+    "mc_screen/schema/config.schema.json": "ba28fab38d718a13877cb145f1f014ce278236d918b3f6549c3665cef291f37d",
+    "mc_screen/schema/input.schema.json": "55625f912d69684cb5d7ae3cecae1df4a32bd5f5adb2d2eafc1cf993b6015e62",
+    "mc_screen/schema/signal.schema.json": "eae229c2d003d62a3d30f34f9df7f11d8e2a24bbf2110821c2bb2f289c455320",
+    "mc_screen/screen.py": "7d5d5e1a9dbd18348ceed7d0585c33e390da1aa3e05452f9f371c7d2b6b2bf56",
+    "mc_screen/synth.py": "8e05581d21ec634c3ea82be962f8137d29ed1daaec6ab4049d4f99149108054c",
+    "mc_screen/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_screen/tests/reference.py": "9cf6466b3698ad1351d9173040b30b418595ab2a546d793f2c04672d092fb82c",
+    "mc_screen/tests/test_screen.py": "55626e4bd4a54bfd62974ddec8e9e15692248813bec8e746f8f3a6e912e06ea0",
+    "evidence/w9/signals_1329_v0_1_0.json": "6176762383a7e76ed3ed648e2b7f373622d0f8485b8511ffa7e8d92523d69135",
+    "evidence/w9/rerun_0_1_1.json": "e0abb4c1fd7d808b42c6ed291d8a941ffc7567f28a7efaa212c56659e9a8f10f"
+  },
+  "questions": "evidence/w9/questions.md (Q1–Q4)",
+  "update_0_1_1": {
+    "date": "2026-11-26",
+    "decision": "W0: Q2 разрешено, находки W7 по методу внести в SPEC и ограничения",
+    "changed": [
+      "объяснение эпизодов: output_change_symmetric -> output_change_symmetric_window (+ response_to_this_decline_symmetric), текст говорит, что в подгонке окна учтены все изменения входа в окне",
+      "ограничения 7–9 в каждом сигнале: мало месяцев снижения, сумма а не скорость, ошибка измерения входа",
+      "ограничение 10 и фраза в тексте каждого signal о собственных испытаниях (46/500 и 47/500 из evidence)",
+      "SPEC: версии, 5 (разрывы), 8.1 (разрешение p), 10 (B2 при автокорреляции), 11.2–11.4, 13, 13.1 (множественность, повторные запуски, просмотр всех семи пар)",
+      "procedure.version 0.1.1; declared.json не менялся"
+    ],
+    "rerun_1329": {
+      "runs": 2,
+      "note": "первый 13:06:25Z до правки фразы о числе эпизодов, второй 13:07:09Z окончательный; оба сверены",
+      "all_pairs_match": true,
+      "file": "evidence/w9/rerun_0_1_1.json",
+      "label": "применение, не проверка"
+    },
+    "old_output": "evidence/w9/signals_1329_v0_1_0.json",
+    "tests": "python -m pytest mc_screen -q: 33 passed",
+    "ci": "python scripts/ci.py --out evidence/w9/ci_0_1_1: PASS все 6 шагов",
+    "determinism": "7 синтетических пар по 70 мес., два запуска побайтно одинаковы, sha256 d67b2dcbd7bba865d3cae85a4b1ab7fd5b535225a3ab834395b872c5830be1c4",
+    "lower_bound_formula": "cp_lower95(x, n) = 1 − clopper_pearson_upper(n − x, n), alpha 0,05",
+    "review": "/code-review ultra недоступна; перечитан весь diff 0.1.1: explain.py, screen.py, __init__.py, schema/signal.schema.json, tests/test_screen.py, SPEC.md"
+  }
+}

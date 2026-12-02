@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mc_screen.input/0.1",
+  "title": "Вход скрининга переноса издержек",
+  "type": "object",
+  "required": ["schema", "synthetic", "source", "pairs"],
+  "properties": {
+    "schema": {"const": "mc_screen.input/0.1"},
+    "synthetic": {"type": "boolean"},
+    "source": {"$ref": "#/$defs/source"},
+    "pairs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/pair"}}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["name", "ref", "sha256", "viewed_before_declaration"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "ref": {"type": "string"},
+        "sha256": {"type": ["string", "null"]},
+        "viewed_before_declaration": {"type": "boolean"}
+      }
+    },
+    "price": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "pair": {
+      "type": "object",
+      "required": ["pair_id", "output_name", "input_name", "months", "output_price", "input_price"],
+      "properties": {
+        "pair_id": {"type": "string", "minLength": 1},
+        "output_name": {"type": "string", "minLength": 1},
+        "input_name": {"type": "string", "minLength": 1},
+        "months": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"}},
+        "output_price": {"type": "array", "items": {"$ref": "#/$defs/price"}},
+        "input_price": {"type": "array", "items": {"$ref": "#/$defs/price"}}
+      }
+    }
+  }
+}

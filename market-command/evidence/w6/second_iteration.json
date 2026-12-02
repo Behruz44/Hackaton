@@ -1,0 +1,201 @@
+{
+  "claim": "Вторая итерация W6: выходы пересозданы по фикстурам валидатора 0.2.3; из реальных передач W3, W4, W5 собран сквозной пакет, он проходит валидатор, по нему построен отчёт. Подготовка, не конкурсное решение.",
+  "branch": "w6/journal-report",
+  "base": "слияние main e1727fe (валидатор 0.2.3)",
+  "inputs": [
+    "fixtures/ (валидатор 0.2.3)",
+    "evidence/w6/real_inputs/w3_base.json",
+    "evidence/w6/real_inputs/w4_price_rise.json",
+    "evidence/w6/real_inputs/w5_detector_insufficient.json"
+  ],
+  "changed": [
+    {
+      "files": "handoffs/w6/bundle.json, evidence/w6/report_fixture/, evidence/w6/reports_valid/, evidence/w6/trace_report.json",
+      "why": "пересозданы командой python -m mc_report.deliver: фикстуры изменились (новая выборка аудита вместо расширения прежней)"
+    },
+    {
+      "files": "handoffs/w6/bundle_real.json, evidence/w6/report_real/, evidence/w6/real_assembly.json",
+      "why": "новые: сквозной пакет из реальных передач, отчёт по нему, запись о сборке"
+    },
+    {
+      "files": "mc_report/deliver.py",
+      "why": "при наличии evidence/w6/real_inputs/ пересоздаёт и сквозной пакет с отчётом и записью о сборке; при конфликте записей пишет только запись с точной причиной"
+    },
+    {
+      "files": "mc_report/doc.py, mc_report/trace_check.py, mc_report/TRACE.md",
+      "why": "в текстах записей распознаются обозначения закрытого списка (R6, N1 и т. п.) и версия, дословно равная полю пакета (0.2.0): раньше их цифры скрывались; в закрытый список добавлены обозначения потоков W1–W8"
+    },
+    {
+      "files": "mc_report/assemble.py",
+      "why": "в причине записи stopped поток назван обозначением из закрытого списка (W3 вместо w3): иначе цифра в собственном тексте сборщика скрывалась в отчёте"
+    },
+    {
+      "files": "mc_report/tests/test_real_assembly.py, mc_report/tests/test_trace_check.py, mc_report/tests/test_report.py",
+      "why": "тесты сквозного пакета и записи о сборке (включая путь с конфликтом), новых правил текста; в закрытый список импортов добавлен collections"
+    },
+    {
+      "files": "evidence/w6/offline_run.log, evidence/w6/offline_check.json",
+      "why": "прогон без сети повторён для нового состояния"
+    }
+  ],
+  "verified": [
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "result": "409 passed"
+    },
+    {
+      "what": "тесты W6: сборщик 44, отчёт 62, прослеживаемость 89, сквозной пакет 6",
+      "command": "python -m pytest -q mc_report",
+      "result": "201 passed"
+    },
+    {
+      "what": "сборка репозитория",
+      "command": "python scripts/ci.py --out /tmp/ci_w6_2",
+      "result": {
+        "fixtures_reproducible": "PASS",
+        "contracts_frozen": "PASS",
+        "tests": "PASS",
+        "fixtures_validate": "PASS",
+        "handoffs_validate": "PASS",
+        "isolation": "PASS"
+      },
+      "detail": {
+        "tests": "409 passed in 72.07s (0:01:12)",
+        "handoffs_validated": 2,
+        "invalid_fixtures": 52,
+        "isolation_findings": 0
+      }
+    },
+    {
+      "what": "файлы репозитория побайтно совпадают с пересозданными",
+      "command": "python -m mc_report.deliver --check",
+      "result": "PASS, файлов 28, расхождений 0"
+    },
+    {
+      "what": "сквозной пакет из реальных передач проходит валидатор",
+      "command": "python -m mc_contracts.validate handoffs/w6/bundle_real.json",
+      "result": "OK, код 0"
+    },
+    {
+      "what": "команда координатора даёт побайтно тот же пакет, что лежит в репозитории",
+      "command": "python -m mc_report.assemble evidence/w6/real_inputs/w3_base.json evidence/w6/real_inputs/w4_price_rise.json evidence/w6/real_inputs/w5_detector_insufficient.json -o handoffs/w6/bundle_real.json",
+      "result": "sha256 998908bf66d8b1c6c30ceebc2fe998b795000ff2f8314c3ed446e7828174150c"
+    },
+    {
+      "what": "проверка прослеживаемости отчёта по сквозному пакету",
+      "command": "python -m mc_report.trace_check evidence/w6/report_real handoffs/w6/bundle_real.json",
+      "result": {
+        "result": "PASS",
+        "numbers": 71,
+        "numbers_with_source": 71,
+        "numbers_without_source": 0,
+        "value_mismatches": 0
+      }
+    },
+    {
+      "what": "проверка прослеживаемости семи отчётов по фикстурам",
+      "command": "python -m mc_report.deliver",
+      "result": {
+        "reports": 7,
+        "numbers": 654,
+        "numbers_with_source": 654,
+        "numbers_without_source": 0,
+        "value_mismatches": 0,
+        "hidden_text_numbers": 33
+      }
+    },
+    {
+      "what": "прогон без сети, включая сквозной пакет",
+      "command": "см. evidence/w6/offline_run.log",
+      "result": "evidence/w6/offline_check.json"
+    }
+  ],
+  "real_assembly": {
+    "record": "evidence/w6/real_assembly.json",
+    "assembled": true,
+    "conflicts": [],
+    "records": 35,
+    "records_by_type": {
+      "calculation": 9,
+      "claim": 2,
+      "evidence": 3,
+      "hypothesis": 4,
+      "measurement": 4,
+      "observation": 10,
+      "verdict": 3
+    },
+    "journal_entries": 14,
+    "stop_condition": "data_unavailable"
+  },
+  "incompatibilities_between_streams": [
+    {
+      "id": "N1",
+      "severity": "нет",
+      "what": "Конфликтов записей нет. Две общие записи W3 и W4 (obs_price_a_sep, obs_price_a_oct) совпадают по content_hash и слиты."
+    },
+    {
+      "id": "N2",
+      "severity": "Medium",
+      "what": "Ни один поток не передаёт расчёт индекса цен (jevons_index): в сквозном отчёте раздел AI-14 показывает только наблюдения цен, раскрывать нечего. Наблюдения obs_price_b_oct, obs_price_b_sep из передачи W3 не использует ни одна запись. Нужно решить, какой поток поставляет индекс."
+    },
+    {
+      "id": "N3",
+      "severity": "Medium",
+      "what": "W4 пишет в примечаниях осей обозначения своих правил вида [DQ-1] — 19 вхождений. Это не число реестра и не идентификатор пакета, поэтому по правилам прослеживаемости цифра в отчёте скрывается пометкой и текст читается плохо. Варианты: W4 убирает обозначения из текста или пишет их без цифр; либо владелец разрешает явное правило исключения для обозначений правил потоков."
+    },
+    {
+      "id": "N4",
+      "severity": "Low",
+      "what": "W3 кладёт в selection_basis.rule имя правила вместе с описанием (289 знаков). Отчёт показывает короткое имя как идентификатор, а длинный текст — как свободный: цифра в имени mc_core.select_v1 скрывается. Удобнее короткое имя в rule и описание в reason."
+    },
+    {
+      "id": "N5",
+      "severity": "Low",
+      "what": "W5 в примечании оси data_quality пишет неравенство с обозначениями N0, T1 и числами; в отчёте их цифры скрыты."
+    },
+    {
+      "id": "N6",
+      "severity": "Medium",
+      "what": "Сведения о происхождении из поля note передач (версии движков, хеш проверки протокола выборки W5) в пакет не попадают: в формате пакета для них нет места. Файл, на который ссылаются предпосылки вердикта BLINDSPOT (evidence/w5/protocol_check_detector_insufficient.json), в рабочем дереве W6 отсутствует: сборщик его не видит и не сверяет."
+    },
+    {
+      "id": "N7",
+      "severity": "Low",
+      "what": "Вердикт W4 выдан в ту же секунду, когда получены его наблюдения (issued_at = retrieved_at): правило сборщика C2 это допускает, но запас нулевой — сдвиг времени вердикта на секунду раньше отклонит сборку."
+    }
+  ],
+  "artifacts_sha256": {
+    "handoffs/w6/bundle.json": "f537fdc06497faa3511bdc763842831d0f334d761bd0a653bc5b95ae39d3278f",
+    "handoffs/w6/bundle_real.json": "998908bf66d8b1c6c30ceebc2fe998b795000ff2f8314c3ed446e7828174150c",
+    "evidence/w6/real_assembly.json": "716b77d14af42cb9d172e82dcc8f632dbaf616f93fcd88a2c221d8e5d34daba2",
+    "evidence/w6/report_real/report.md": "9f2b6564e23c1aad5ea249d745cdf8b9f43341b8c8165cc7729f32c3e720d688",
+    "evidence/w6/report_real/report.html": "5d22093fd9195f52a9bd2def0bd6d803495270d63f59ea3c83aa48df87b8c85b",
+    "evidence/w6/report_real/trace.json": "f1d1716f35e4b56b3a543508126be8271045a9bc32e3839c0803bba1584dfba0",
+    "evidence/w6/trace_report.json": "2d02d0fe12ea78a8de47f489518e8d3645cc65775d26b9164815c3e82f89530b",
+    "evidence/w6/offline_check.json": "524cda2ad2806469239a0906443a6e4c7e9819894f09314b32754c94d3221875",
+    "evidence/w6/offline_run.log": "b6cef3c0724fdda2754f72b0837ec2854ee93f00058db638e6d3274c873af221",
+    "mc_report/assemble.py": "25ce65aedac5994d181849b19cd55ee96e5e28a014a505d12323c8e082909604",
+    "mc_report/report.py": "4422643f26d78738f3af7be7d70d7926a4745c75aaf9f0ab70353d82fa7f9bae",
+    "mc_report/doc.py": "1d4a686a8d01200ddd4359bdfb92733d339677abbd1ae16388be603c3c474f43",
+    "mc_report/trace_check.py": "075f5c39e255c66c388948fd690add164f9db76db5367a314c6813e735cc946c",
+    "mc_report/deliver.py": "edb3a1db09ab82b8c53d68f188ca4e0dec8d61badb511f107a645fc1d2d9c173",
+    "mc_report/TRACE.md": "97e4a916155a985b8063499809c83f5e01af666fcb909f99df107131c9727953"
+  },
+  "notes": {
+    "first_delivery": "evidence/w6/first_delivery.json описывает первую поставку (коммит f01e9ea); хеши и числа в нём относятся к файлам того коммита и не обновлялись.",
+    "change_request": "protocol/change_requests/2026-11-20_w6.md не менялся: во второй итерации каталог protocol/ не входит в разрешённые. Замечание о NaN закрыто W0 в 0.2.3; замечания о цикле пересмотров и о вердикте раньше retrieved_at по тестам W6 остаются в силе."
+  },
+  "not_verified": [
+    "Передачи взяты как есть из evidence/w6/real_inputs/; что они совпадают с файлами в ветках потоков W3, W4, W5, не проверялось: сверяйте sha256 из поля inputs.",
+    "Файлы, на которые ссылаются предпосылки вердикта BLINDSPOT (evidence_ref), сборщик не открывает и их хеш не сверяет; наличие файла в этом рабочем дереве — в поле compatibility.",
+    "Примечания передач (поле note) в пакет не попадают: в формате пакета для них нет места.",
+    "Содержательная согласованность потоков между собой (один ли набор исходных данных, одна ли версия сценария) проверена только совпадением общих записей по content_hash.",
+    "Независимой проверки пакета не было; мутации пакета и вторая реализация правил — задача W7.",
+    "Времена записей журнала о гипотезах и выборе измерения — соглашение сборщика (запрос на изменение CR-1).",
+    "Отрисовка report.html для этого пакета просмотрена автором один раз в headless Chrome без сети; автоматической проверки отрисовки нет.",
+    "Сквозной пакет собран для одного случая W3 (base); остальные случаи (противоречие, шум, бюджет) на реальных передачах не собирались: передач нет.",
+    "Реальной передачи W1 (наблюдения из источника) нет: все наблюдения синтетические, пришли внутри передач W3, W4, W5."
+  ],
+  "independent_pass": "нет: все проверки выполнены автором кода W6"
+}

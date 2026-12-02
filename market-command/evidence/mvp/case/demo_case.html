@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дело специалиста — MARKET COMMAND</title>
+<style>
+:root{--ink:#14110f;--paper:#fbf7ef;--accent:#c2410c;--band:#14110f;--line:#14110f;--soft:#efe6d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Georgia,'Times New Roman',serif}
+header{background:var(--band);color:#fbf7ef;padding:28px 40px 22px;border-bottom:8px solid var(--accent)}
+header h1{margin:0 0 6px;font:700 34px/1.1 'Arial Black',Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+header p{margin:2px 0;font:13px Arial,sans-serif;opacity:.85}
+main{padding:24px 40px 40px;max-width:1000px}
+h2{font:700 20px Arial,sans-serif;text-transform:uppercase;border-bottom:3px solid var(--line);padding-bottom:4px;margin:30px 0 12px}
+.notice{border:3px solid var(--accent);background:var(--soft);padding:12px 16px;font-weight:700;margin:18px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font:13px Arial,sans-serif}
+th,td{border:1.5px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.step{border:3px solid var(--line);margin:22px 0;padding:0 16px 14px;break-inside:avoid-page}
+.step h3{margin:0 -16px 10px;padding:8px 16px;background:var(--soft);border-bottom:3px solid var(--line);font:700 17px Arial,sans-serif}
+.chip{display:inline-block;padding:1px 9px;border:2px solid var(--line);font:700 12px Arial,sans-serif;text-transform:uppercase}
+.s-ok{background:#d9f2d0}.s-warn{background:#ffe7a8}.s-bad{background:#f6c3b8}.s-neutral{background:#fff}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1.5px solid var(--line);padding:8px;font:12px/1.4 Consolas,'Courier New',monospace;margin:6px 0}
+code{font:12px Consolas,'Courier New',monospace;word-break:break-all}
+ul{margin:6px 0;padding-left:22px}
+.small{font:12px Arial,sans-serif;color:#4a4036}
+@media print{header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.step{page-break-inside:avoid}body{font-size:12px}main{padding:0 12px}}
+</style></head><body>
+<header><h1>Дело специалиста</h1>
+<p>MARKET COMMAND · шагов: 6 · версия mc_mvp mvp-0.1.0 · ядро freeze-core-1.0</p>
+<p>bundle sha256: cc47c65b370b6e156ea93b6f23a383110e341cbcd7d9d439114a68038e363b3f</p></header><main>
+<div class="notice">Не правовая квалификация; сигнал — не доказательство нарушения.</div>
+<p>Дело собрано из результатов функций MVP по шагам сессии. Вердикт и статистика относятся к числовым данным снимка; причины изменения цен и поведение отдельных продавцов не оцениваются.</p>
+<h2>Шаги сессии</h2><table><tr><th>№</th><th>Функция</th><th>Статус</th><th>Хеш результата</th></tr>
+<tr><td>1</td><td><a href="#step1">Скрининг пары (F3)</a></td><td><span class="chip s-warn">signal</span></td><td><code>8b563e7ba321f910578cad7ef758f824bd6616e359096c862476a48005e127b3</code></td></tr>
+<tr><td>2</td><td><a href="#step2">Расследование (F4)</a></td><td><span class="chip s-ok">ok</span></td><td><code>sha256:2e452a10f8ddb751b7a54d81af19a32ae41e65b6f380e0291ecb30ec49ddb719</code></td></tr>
+<tr><td>3</td><td><a href="#step3">Разбор текста утверждения (F5)</a></td><td><span class="chip s-ok">parsed</span></td><td><code>80d4a795ae3b16b1f338e4c958f8472f4391d3dc22340d922eabfc91908d8c85</code></td></tr>
+<tr><td>4</td><td><a href="#step4">Проверка утверждения (F5)</a></td><td><span class="chip s-ok">checked</span></td><td><code>sha256:ffe6d4b17d4f7640be4498075066c73982144e421f5c7625d9201f1f9f8637a5</code></td></tr>
+<tr><td>5</td><td><a href="#step5">План выборки для заявления о детекторе (F6)</a></td><td><span class="chip s-ok">plan</span></td><td><code>0488db40d4c1108d19205818b6ab22384a0f7ac1ba60d053a40253e5fef39cf0</code></td></tr>
+<tr><td>6</td><td><a href="#step6">Справка экономиста (F8)</a></td><td><span class="chip s-ok">ok</span></td><td><code>a04c1a2c7bb4cb567d2979e2d6c760147fd9e4515c72f02c576b393d8a951aba</code></td></tr>
+</table>
+<section class="step" id="step1"><h3>1. Скрининг пары (F3) · <span class="chip s-warn">signal</span></h3>
+<p class="small">функция <code>screening_live.run</code></p><p><b>Запрос</b></p><pre>{
+ &quot;end&quot;: &quot;2026-10&quot;,
+ &quot;input_id&quot;: &quot;flour_first&quot;,
+ &quot;output_id&quot;: &quot;bread_first&quot;,
+ &quot;start&quot;: &quot;2021-01&quot;
+}</pre>
+<p><b>Ключевые числа и поля результата</b></p><table><tr><th>что</th><th>значение</th><th>где в результате</th></tr>
+<tr><td>пара</td><td>bread_flour1</td><td><code>result.pair.pair_id</code></td></tr>
+<tr><td>окно, начало</td><td>2021-01</td><td><code>result.window.start</code></td></tr>
+<tr><td>окно, конец</td><td>2026-10</td><td><code>result.window.end</code></td></tr>
+<tr><td>месяцев в расчёте</td><td>66</td><td><code>result.statistics.n_months_used</code></td></tr>
+<tr><td>рост входа, месяцев</td><td>24</td><td><code>result.statistics.n_input_up</code></td></tr>
+<tr><td>снижение входа, месяцев</td><td>13</td><td><code>result.statistics.n_input_down</code></td></tr>
+<tr><td>CPT+ (рост входа)</td><td>1.274247485</td><td><code>result.statistics.cpt_up</code></td></tr>
+<tr><td>CPT− (снижение входа)</td><td>-0.1674982079</td><td><code>result.statistics.cpt_down</code></td></tr>
+<tr><td>асимметрия</td><td>1.441745693</td><td><code>result.statistics.asymmetry</code></td></tr>
+<tr><td>p</td><td>0.003</td><td><code>result.p_value</code></td></tr>
+<tr><td>p с поправкой Холма</td><td>0.021</td><td><code>result.p_adjusted</code></td></tr>
+<tr><td>размер семьи для Холма</td><td>7</td><td><code>result.holm.family_size</code></td></tr>
+</table>
+<p><b>Хеш</b> (sha256 канонического JSON результата): <code>8b563e7ba321f910578cad7ef758f824bd6616e359096c862476a48005e127b3</code></p>
+<p><b>Происхождение</b></p><table><tr><th>поле</th><th>значение</th></tr><tr><td>версия mc_mvp</td><td>mvp-0.1.0</td></tr><tr><td>тег ядра</td><td>freeze-core-1.0</td></tr></table><table><tr><th>вход</th><th>путь</th><th>sha256</th></tr><tr><td>benchmark</td><td>docs/benchmark.md</td><td><code>29f45df2b24101797b45c641ded8cd385acbb3dce9792554bb6c89c2fada4852</code></td></tr><tr><td>build_manifest</td><td>evidence/w1/build_siat_1329.json</td><td><code>68150572d4af3ac057c1c0817a2001b05a3f113c58e39331988dda29e507e69a</code></td></tr><tr><td>calibration_w2</td><td>evidence/w2/screening_open.json</td><td><code>2b56e9cf496d44d543b16b0b75eb678bf7061295654254801abb237d86ea215d</code></td></tr><tr><td>config</td><td>mc_screen/declared.json</td><td><code>03d7fe2da3b77ba7bfe43fb330e3c947408fa9d273982da3b123e5840f0156ad</code></td></tr><tr><td>declared_pairs</td><td>mc_model/real_pairs.json</td><td><code>790f0b9a9cfe0b19ae4fada09f8b1643ce97a9121d83edfc2ff18300b6711cdb</code></td></tr><tr><td>snapshot_manifest</td><td>data/raw/siat_1329_20261125/manifest.json</td><td><code>ca6d8f6a14d91fd84ee1f38160f7a3e2af6d9db305670ed29b0392aba163418d</code></td></tr><tr><td>tidy</td><td>data/tidy/siat_1329_20261125.csv</td><td><code>04a27d453f6c69c20d5fd963e5bb7b6eb235081018f1255d474e7e13686be810</code></td></tr></table><p class="small">прочее происхождение:</p><pre>{
+ &quot;params&quot;: {
+  &quot;core_config_sha256&quot;: &quot;sha256:3a157a6b2ddff579205e8e5a34e6d577b6d79b0e96d6f6616fb898b7e2749422&quot;,
+  &quot;core_input_sha256&quot;: &quot;sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f&quot;,
+  &quot;core_output_content_hash&quot;: &quot;sha256:b51748b8429c905e7e131218e05980e09e60754741c43f0761a4dfacb1138682&quot;,
+  &quot;family&quot;: [
+   &quot;bread_flour1&quot;,
+   &quot;flour1_wheat&quot;,
+   &quot;flour_high_wheat&quot;,
+   &quot;beef_feed&quot;,
+   &quot;poultry_feed&quot;,
+   &quot;eggs_feed&quot;,
+   &quot;milk_feed&quot;
+  ],
+  &quot;request&quot;: {
+   &quot;end&quot;: &quot;2026-10&quot;,
+   &quot;input_id&quot;: &quot;flour_first&quot;,
+   &quot;output_id&quot;: &quot;bread_first&quot;,
+   &quot;start&quot;: &quot;2021-01&quot;,
+   &quot;tidy_path&quot;: null
+  },
+  &quot;series_ids_from&quot;: &quot;mc_mvp.catalog.list_series() (значения — из снимка data/tidy/siat_1329_20261125.csv)&quot;,
+  &quot;tidy_matches_build_manifest&quot;: true,
+  &quot;window&quot;: [
+   &quot;2021-01&quot;,
+   &quot;2026-10&quot;
+  ]
+ },
+ &quot;procedure&quot;: {
+  &quot;name&quot;: &quot;pts_adl_asymmetry&quot;,
+  &quot;version&quot;: &quot;0.1.1&quot;
+ }
+}</pre>
+<p><b>Ограничения шага</b></p><ul><li>Окно и пару выбирает специалист. Каждый запуск с другим окном или другой парой — ещё одна проверка: поправка Холма учитывает только семью одного запуска, а не все запуски сессии (SPEC 13.1), поэтому при переборе окон и пар вероятность хотя бы одного ложного сигнала растёт.</li><li>Ряды набора 1329 просмотрены до объявления процедуры: результат на любом окне — применение метода, а не его проверка.</li><li>Доли ложных сигналов и мощность (поле calibration) измерены независимым оценщиком на синтетических открытых мирах — семьях из 7 пар длиной 58–70 месяцев (один тип симметричных миров — 155–165); на реальных рядах и при другой длине окна они не измерены.</li><li>Цена входа — показатель-заместитель издержек: по ней нет категорического вывода о поведении продавцов. Сигнал — повод для исследования, не доказательство нарушения.</li><li>Сигнал для исследования, не доказательство нарушения. Это исследовательский скрининг: доля ложных сигналов, мощность и ограничения показаны отдельно (calibration, limits).</li></ul>
+</section>
+<section class="step" id="step2"><h3>2. Расследование (F4) · <span class="chip s-ok">ok</span></h3>
+<p class="small">функция <code>investigate.run</code></p><p><b>Запрос</b></p><pre>{
+ &quot;available&quot;: [],
+ &quot;end&quot;: &quot;2022-10&quot;,
+ &quot;pair_id&quot;: &quot;bread_flour1&quot;,
+ &quot;start&quot;: &quot;2021-10&quot;
+}</pre>
+<p><b>Ключевые числа и поля результата</b></p><table><tr><th>что</th><th>значение</th><th>где в результате</th></tr>
+<tr><td>пара</td><td>bread_flour1</td><td><code>result.pair.id</code></td></tr>
+<tr><td>окно, начало</td><td>2021-10</td><td><code>result.window.start</code></td></tr>
+<tr><td>окно, конец</td><td>2022-10</td><td><code>result.window.end</code></td></tr>
+<tr><td>вердикт ядра</td><td>insufficient_evidence</td><td><code>result.verdict.status</code></td></tr>
+<tr><td>условие остановки</td><td>proxy_limited</td><td><code>result.summary.stop_condition</code></td></tr>
+<tr><td>живых гипотез</td><td>19</td><td><code>result.summary.alive_hypotheses</code></td></tr>
+<tr><td>основа данных</td><td>real</td><td><code>result.summary.data_basis</code></td></tr>
+<tr><td>изменение msr_retail_price</td><td>60.4073739</td><td><code>result.summary.changes.msr_retail_price.value</code></td></tr>
+<tr><td>изменение msr_upstream_cost (заместитель)</td><td>55.3648848</td><td><code>result.summary.changes.msr_upstream_cost.value</code></td></tr>
+</table>
+<p><b>Хеш</b> (content_hash вердикта): <code>sha256:2e452a10f8ddb751b7a54d81af19a32ae41e65b6f380e0291ecb30ec49ddb719</code></p>
+<p><b>Происхождение</b></p><table><tr><th>поле</th><th>значение</th></tr><tr><td>версия mc_mvp</td><td>mvp-0.1.0</td></tr><tr><td>тег ядра</td><td>freeze-core-1.0</td></tr></table><table><tr><th>вход</th><th>путь</th><th>sha256</th></tr><tr><td>observations</td><td>handoffs/w1/siat_1329_observations.json</td><td><code>75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937</code></td></tr><tr><td>pairs</td><td>mc_model/real_pairs.json</td><td><code>790f0b9a9cfe0b19ae4fada09f8b1643ce97a9121d83edfc2ff18300b6711cdb</code></td></tr></table><p class="small">прочее происхождение:</p><pre>{
+ &quot;params&quot;: {
+  &quot;available&quot;: [],
+  &quot;created_at&quot;: &quot;2026-11-25T19:10:00Z&quot;,
+  &quot;end&quot;: &quot;2022-10&quot;,
+  &quot;observations&quot;: &quot;W1&quot;,
+  &quot;pair_id&quot;: &quot;bread_flour1&quot;,
+  &quot;start&quot;: &quot;2021-10&quot;,
+  &quot;values&quot;: null
+ }
+}</pre>
+<p><b>Ограничения шага</b></p><ul><li>условия — на данные, которых сейчас нет, а не вывод; сигнал показателя-заместителя — не свидетельство и не доказательство нарушения</li><li>на несинтетических данных ядро freeze-core-1.0 определённого ответа не выдаёт: ось подлинности источника оно не оценивает, а определённый вердикт с неоценённой осью контракт запрещает; достаточный набор делает ответ достижимым в объявленной модели, а итогом остаётся отказ с указанием, что ответ определился бы</li><li>вывод сделан в рамках объявленной модели и описанных допущений об измерениях; причин изменения цен и поведения конкретных продавцов не устанавливает</li><li>исход измерения-заместителя показан как сигнал: гипотез он не исключает и основанием вывода не служит (правило P1 контрактов)</li><li>противоречие обнаруживается только по выполненным измерениям: истина вне объявленных семейств, повторяющая следствия оставшихся гипотез, не обнаруживается</li></ul>
+</section>
+<section class="step" id="step3"><h3>3. Разбор текста утверждения (F5) · <span class="chip s-ok">parsed</span></h3>
+<p class="small">функция <code>claims_text.parse</code></p><p><b>Запрос</b></p><pre>{
+ &quot;lang&quot;: &quot;ru&quot;,
+ &quot;text&quot;: &quot;Картофель подорожал более чем на 10% в октябре 2026 года к сентябрю 2026 года.&quot;
+}</pre>
+<p><b>Ключевые числа и поля результата</b></p><table><tr><th>что</th><th>значение</th><th>где в результате</th></tr>
+<tr><td>язык</td><td>ru</td><td><code>result.lang</code></td></tr>
+<tr><td>разбор</td><td>parsed</td><td><code>result.status</code></td></tr>
+<tr><td>поле direction</td><td>up</td><td><code>result.fields.direction</code></td></tr>
+<tr><td>поле magnitude</td><td>10</td><td><code>result.fields.magnitude</code></td></tr>
+<tr><td>поле period_a</td><td>2026-10</td><td><code>result.fields.period_a</code></td></tr>
+<tr><td>поле period_b</td><td>2026-09</td><td><code>result.fields.period_b</code></td></tr>
+<tr><td>поле product</td><td>Картофель</td><td><code>result.fields.product</code></td></tr>
+<tr><td>поле qualifier</td><td>at_least</td><td><code>result.fields.qualifier</code></td></tr>
+<tr><td>поле unit</td><td>percent</td><td><code>result.fields.unit</code></td></tr>
+<tr><td>не разобрано</td><td>[]</td><td><code>result.unparsed</code></td></tr>
+</table>
+<p><b>Хеш</b> (sha256 канонического JSON результата): <code>80d4a795ae3b16b1f338e4c958f8472f4391d3dc22340d922eabfc91908d8c85</code></p>
+<p><b>Происхождение</b></p><table><tr><th>поле</th><th>значение</th></tr><tr><td>версия mc_mvp</td><td>mvp-0.1.0</td></tr><tr><td>тег ядра</td><td>freeze-core-1.0</td></tr></table><p class="small">прочее происхождение:</p><pre>{
+ &quot;note&quot;: &quot;функция не возвращает перечня входов; указаны версии&quot;
+}</pre>
+</section>
+<section class="step" id="step4"><h3>4. Проверка утверждения (F5) · <span class="chip s-ok">checked</span></h3>
+<p class="small">функция <code>claims_live.check</code></p><p><b>Запрос</b></p><pre>{
+ &quot;direction&quot;: &quot;up&quot;,
+ &quot;magnitude&quot;: 10,
+ &quot;period_a&quot;: &quot;2026-10&quot;,
+ &quot;period_b&quot;: &quot;2026-09&quot;,
+ &quot;product&quot;: &quot;Картофель&quot;,
+ &quot;qualifier&quot;: &quot;at_least&quot;,
+ &quot;unit&quot;: &quot;percent&quot;
+}</pre>
+<p><b>Ключевые числа и поля результата</b></p><table><tr><th>что</th><th>значение</th><th>где в результате</th></tr>
+<tr><td>утверждение</td><td>Цена товара «Картофель» (Республика Узбекистан) в периоде 2026-10 выросла не менее чем на 10 процент по сравнению с периодом 2026-09. Утверждение составлено по форме F5.</td><td><code>result.claim.text</code></td></tr>
+<tr><td>вердикт</td><td>refuted</td><td><code>result.verdict.status</code></td></tr>
+<tr><td>пересчёт</td><td>6.210625979</td><td><code>result.recomputed.value</code></td></tr>
+<tr><td>единица пересчёта</td><td>процент</td><td><code>result.recomputed.unit</code></td></tr>
+<tr><td>заявленное значение</td><td>10</td><td><code>result.claim.formal.value</code></td></tr>
+<tr><td>оператор</td><td>ge</td><td><code>result.claim.formal.operator</code></td></tr>
+<tr><td>допуск</td><td>0</td><td><code>result.claim.formal.tolerance</code></td></tr>
+<tr><td>данные покрывают область</td><td>да</td><td><code>result.coverage.complete</code></td></tr>
+</table>
+<p><b>Хеш</b> (content_hash вердикта): <code>sha256:ffe6d4b17d4f7640be4498075066c73982144e421f5c7625d9201f1f9f8637a5</code></p>
+<p><b>Происхождение</b></p><table><tr><th>поле</th><th>значение</th></tr><tr><td>версия mc_mvp</td><td>mvp-0.1.0</td></tr><tr><td>тег ядра</td><td>freeze-core-1.0</td></tr></table><table><tr><th>вход</th><th>путь</th><th>sha256</th></tr><tr><td>core_freeze</td><td>protocol/freeze/core_freeze_1_0.json</td><td><code>6f64892afc079f9528ddd3813c0dd80c2a3b5998835aee6371bdb874d2e03532</code></td></tr><tr><td>observations</td><td>handoffs/w1/siat_1329_observations.json</td><td><code>75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937</code></td></tr></table><p class="small">прочее происхождение:</p><pre>{
+ &quot;params&quot;: {
+  &quot;form&quot;: {
+   &quot;claim_id&quot;: &quot;clm_form_93960a55a8ac87ab&quot;,
+   &quot;direction&quot;: &quot;up&quot;,
+   &quot;magnitude&quot;: 10.0,
+   &quot;period_a&quot;: [
+    &quot;2026-10&quot;,
+    &quot;2026-10&quot;
+   ],
+   &quot;period_b&quot;: [
+    &quot;2026-09&quot;,
+    &quot;2026-09&quot;
+   ],
+   &quot;product&quot;: &quot;Картофель&quot;,
+   &quot;qualifier&quot;: &quot;at_least&quot;,
+   &quot;region&quot;: &quot;Республика Узбекистан&quot;,
+   &quot;tolerance&quot;: 0.0,
+   &quot;unit&quot;: &quot;процент&quot;,
+   &quot;verdict_content_hash&quot;: &quot;sha256:ffe6d4b17d4f7640be4498075066c73982144e421f5c7625d9201f1f9f8637a5&quot;,
+   &quot;verdict_id&quot;: &quot;vrd_form_93960a55a8ac87ab&quot;
+  },
+  &quot;proof_engine_version&quot;: &quot;0.2.0&quot;
+ }
+}</pre>
+<p><b>Ограничения шага</b></p><ul><li>реальные данные: подлинность источника проверена только как совпадение наблюдений с доверенной передачей; сырой файл источника и условия его использования движок не проверял</li><li>пересчёт относится к наблюдениям набора: retail_price_stores, Картофель, Республика Узбекистан, период 2026-10-01..2026-10-31 к периоду 2026-09-01..2026-09-30</li><li>область утверждения (formal.scope) записана человеком по тексту утверждения; движок текст не читает и не проверяет, что область записана верно</li><li>вердикт относится только к числовой величине; причины изменения и правовая квалификация не оцениваются</li><li>Вердикт относится только к числовой величине по данным снимка; это не правовая квалификация, причины изменения цен не оцениваются. Подлинность источника проверена как совпадение с передачей W1, сырой файл siat.stat.uz движок не открывал.</li></ul>
+</section>
+<section class="step" id="step5"><h3>5. План выборки для заявления о детекторе (F6) · <span class="chip s-ok">plan</span></h3>
+<p class="small">функция <code>blindspot_live.plan</code></p><p><b>Запрос</b></p><pre>{
+ &quot;alpha&quot;: 0.05,
+ &quot;claimed_share&quot;: 0.2,
+ &quot;data_kind&quot;: &quot;real&quot;,
+ &quot;family_size&quot;: 2,
+ &quot;flagged_positive&quot;: 100,
+ &quot;unflagged_records&quot;: 9500
+}</pre>
+<p><b>Ключевые числа и поля результата</b></p><table><tr><th>что</th><th>значение</th><th>где в результате</th></tr>
+<tr><td>нужный объём выборки</td><td>1255</td><td><code>result.required_n</code></td></tr>
+<tr><td>порог пропусков m*</td><td>25</td><td><code>result.m_star</code></td></tr>
+<tr><td>объём в расчёте</td><td>1255</td><td><code>result.sample_size_used</code></td></tr>
+<tr><td>опровергается от пропусков</td><td>8</td><td><code>result.refute_at_misses</code></td></tr>
+<tr><td>уровень на проверку</td><td>0.025</td><td><code>result.level_per_check</code></td></tr>
+<tr><td>размер семьи</td><td>2</td><td><code>result.family_size</code></td></tr>
+</table>
+<p><b>Хеш</b> (sha256 канонического JSON результата): <code>0488db40d4c1108d19205818b6ab22384a0f7ac1ba60d053a40253e5fef39cf0</code></p>
+<p><b>Происхождение</b></p><table><tr><th>поле</th><th>значение</th></tr><tr><td>версия mc_mvp</td><td>mvp-0.1.0</td></tr><tr><td>тег ядра</td><td>freeze-core-1.0</td></tr></table><table><tr><th>вход</th><th>путь</th><th>sha256</th></tr><tr><td>blindspot_protocol</td><td>mc_blindspot/protocol.py</td><td><code>c045a2c8352435b8d41c408f5b40c850ed54643afc6aafde5ccd0fbfb66ba160</code></td></tr><tr><td>blindspot_verdict</td><td>mc_blindspot/verdict.py</td><td><code>53e48d242c938407167997e820c9d95380ec2b752ff03bae75e170d1270a8e31</code></td></tr><tr><td>contracts_calc</td><td>mc_contracts/calc.py</td><td><code>acbf52b4a0cd103eec1b16f6588d2673238b8c9ddcfa7ac0d08f7f971c7867e1</code></td></tr><tr><td>core_freeze</td><td>protocol/freeze/core_freeze_1_0.json</td><td><code>6f64892afc079f9528ddd3813c0dd80c2a3b5998835aee6371bdb874d2e03532</code></td></tr></table><p class="small">прочее происхождение:</p><pre>{
+ &quot;params&quot;: {
+  &quot;claim&quot;: {
+   &quot;alpha&quot;: 0.05,
+   &quot;claimed_share&quot;: 0.2,
+   &quot;data_kind&quot;: &quot;real&quot;,
+   &quot;family_size&quot;: 2,
+   &quot;flagged_positive&quot;: 100,
+   &quot;unflagged_records&quot;: 9500
+  }
+ }
+}</pre>
+<p><b>Ограничения шага</b></p><ul><li>объём считается для простой случайной выборки без возвращения из зафиксированного списка</li><li>гарантия действует при выполненных предпосылках протокола и безошибочной эталонной процедуре</li><li>ядро 1.0 даёт вердикт только на синтетических данных; для реальных — план выборки (функция plan): вердикт по реальным данным не выдаётся</li><li>сигнал — не доказательство нарушения; на реальных данных с заместителем издержек категорического вывода о поведении продавцов нет</li><li>При объёме 1255 заявление опровергается, если в выборке 8 пропусков и больше (порог в сегменте: не более 25 пропусков; уровень 0.025). Это план, не вердикт.</li></ul>
+</section>
+<section class="step" id="step6"><h3>6. Справка экономиста (F8) · <span class="chip s-ok">ok</span></h3>
+<p class="small">функция <code>econ.note</code></p><p><b>Запрос</b></p><pre>{
+ &quot;lang&quot;: &quot;ru&quot;,
+ &quot;pair_id&quot;: &quot;bread_flour1&quot;
+}</pre>
+<p><b>Ключевые числа и поля результата</b></p><table><tr><th>что</th><th>значение</th><th>где в результате</th></tr>
+<tr><td>пара</td><td>bread_flour1</td><td><code>result.pair_id</code></td></tr>
+<tr><td>язык</td><td>ru</td><td><code>result.lang</code></td></tr>
+<tr><td>вид справки</td><td>full</td><td><code>result.kind</code></td></tr>
+<tr><td>источников в справке</td><td>21</td><td><code>result.sources (число)</code></td></tr>
+</table>
+<p><b>Хеш</b> (sha256 канонического JSON результата): <code>a04c1a2c7bb4cb567d2979e2d6c760147fd9e4515c72f02c576b393d8a951aba</code></p>
+<p><b>Происхождение</b></p><table><tr><th>поле</th><th>значение</th></tr><tr><td>версия mc_mvp</td><td>mvp-0.1.0</td></tr><tr><td>тег ядра</td><td>freeze-core-1.0</td></tr></table><table><tr><th>вход</th><th>путь</th><th>sha256</th></tr><tr><td>notes</td><td>mc_mvp/econ/notes.json</td><td><code>471df0e18a77ed614f984665b93644fb421057e7f185da269e68cb8eaee1d9d9</code></td></tr><tr><td>pairs</td><td>mc_mvp/econ/pairs.json</td><td><code>4821dd779b9566242bf7f172d5c83d089f3fd36f8ea8481ab8b0ed2c0baecb35</code></td></tr><tr><td>real_pairs</td><td>mc_model/real_pairs.json</td><td><code>790f0b9a9cfe0b19ae4fada09f8b1643ce97a9121d83edfc2ff18300b6711cdb</code></td></tr><tr><td>sources</td><td>mc_mvp/econ/sources.json</td><td><code>979f64b7b06ce62852df10d5d818591565af429d3a2a18f6e9be4fae9bb5d2de</code></td></tr></table><p class="small">прочее происхождение:</p><pre>{
+ &quot;params&quot;: {
+  &quot;lang&quot;: &quot;ru&quot;,
+  &quot;pair_id&quot;: &quot;bread_flour1&quot;
+ }
+}</pre>
+<p><b>Ограничения шага</b></p><ul><li>Справка описывает устройство рынка и данные. Она не содержит выводов о нарушениях, сговоре или поведении конкретных продавцов. Сигнал скрининга по паре — повод для исследования, а не доказательство.</li></ul>
+</section>
+<h2>Общий блок ограничений</h2>
+<ul><li>Окно и пару выбирает специалист. Каждый запуск с другим окном или другой парой — ещё одна проверка: поправка Холма учитывает только семью одного запуска, а не все запуски сессии (SPEC 13.1), поэтому при переборе окон и пар вероятность хотя бы одного ложного сигнала растёт.</li><li>Ряды набора 1329 просмотрены до объявления процедуры: результат на любом окне — применение метода, а не его проверка.</li><li>Доли ложных сигналов и мощность (поле calibration) измерены независимым оценщиком на синтетических открытых мирах — семьях из 7 пар длиной 58–70 месяцев (один тип симметричных миров — 155–165); на реальных рядах и при другой длине окна они не измерены.</li><li>Цена входа — показатель-заместитель издержек: по ней нет категорического вывода о поведении продавцов. Сигнал — повод для исследования, не доказательство нарушения.</li><li>Сигнал для исследования, не доказательство нарушения. Это исследовательский скрининг: доля ложных сигналов, мощность и ограничения показаны отдельно (calibration, limits).</li><li>условия — на данные, которых сейчас нет, а не вывод; сигнал показателя-заместителя — не свидетельство и не доказательство нарушения</li><li>на несинтетических данных ядро freeze-core-1.0 определённого ответа не выдаёт: ось подлинности источника оно не оценивает, а определённый вердикт с неоценённой осью контракт запрещает; достаточный набор делает ответ достижимым в объявленной модели, а итогом остаётся отказ с указанием, что ответ определился бы</li><li>вывод сделан в рамках объявленной модели и описанных допущений об измерениях; причин изменения цен и поведения конкретных продавцов не устанавливает</li><li>исход измерения-заместителя показан как сигнал: гипотез он не исключает и основанием вывода не служит (правило P1 контрактов)</li><li>противоречие обнаруживается только по выполненным измерениям: истина вне объявленных семейств, повторяющая следствия оставшихся гипотез, не обнаруживается</li><li>реальные данные: подлинность источника проверена только как совпадение наблюдений с доверенной передачей; сырой файл источника и условия его использования движок не проверял</li><li>пересчёт относится к наблюдениям набора: retail_price_stores, Картофель, Республика Узбекистан, период 2026-10-01..2026-10-31 к периоду 2026-09-01..2026-09-30</li><li>область утверждения (formal.scope) записана человеком по тексту утверждения; движок текст не читает и не проверяет, что область записана верно</li><li>вердикт относится только к числовой величине; причины изменения и правовая квалификация не оцениваются</li><li>Вердикт относится только к числовой величине по данным снимка; это не правовая квалификация, причины изменения цен не оцениваются. Подлинность источника проверена как совпадение с передачей W1, сырой файл siat.stat.uz движок не открывал.</li><li>объём считается для простой случайной выборки без возвращения из зафиксированного списка</li><li>гарантия действует при выполненных предпосылках протокола и безошибочной эталонной процедуре</li><li>ядро 1.0 даёт вердикт только на синтетических данных; для реальных — план выборки (функция plan): вердикт по реальным данным не выдаётся</li><li>сигнал — не доказательство нарушения; на реальных данных с заместителем издержек категорического вывода о поведении продавцов нет</li><li>При объёме 1255 заявление опровергается, если в выборке 8 пропусков и больше (порог в сегменте: не более 25 пропусков; уровень 0.025). Это план, не вердикт.</li><li>Справка описывает устройство рынка и данные. Она не содержит выводов о нарушениях, сговоре или поведении конкретных продавцов. Сигнал скрининга по паре — повод для исследования, а не доказательство.</li></ul>
+<div class="notice">Не правовая квалификация; сигнал — не доказательство нарушения.</div>
+<p class="small">Числа на экране округлены до 10 значащих цифр; полные значения и результаты шагов — в JSON-пакете (sha256 cc47c65b370b6e156ea93b6f23a383110e341cbcd7d9d439114a68038e363b3f).</p></main></body></html>

@@ -1,0 +1,123 @@
+{
+  "all_steps_ok": false,
+  "as_of": "2026-12-02",
+  "branch": "integration",
+  "external_dependencies": [
+    "jsonschema==4.26.0"
+  ],
+  "failed_steps": [
+    "workbench_status"
+  ],
+  "head": "6810fb579cc5b08c28f316de27ea2bc1dbccf504",
+  "isolation": "unshare -n (новое сетевое пространство)",
+  "python": "3.13.18",
+  "repository": "integration",
+  "seconds_clone_to_health": 5.423,
+  "steps": [
+    {
+      "code": 0,
+      "ok": true,
+      "seconds": 0.672,
+      "stderr": "",
+      "step": "git_clone"
+    },
+    {
+      "code": 0,
+      "ok": true,
+      "seconds": 2.121,
+      "stderr": "",
+      "step": "venv"
+    },
+    {
+      "code": 0,
+      "ok": true,
+      "requirements": [
+        "jsonschema==4.26.0"
+      ],
+      "seconds": 0.448,
+      "stderr": "",
+      "step": "pip_offline"
+    },
+    {
+      "detail": "внешний адрес недоступен (OSError: Network is unreachable)",
+      "ok": true,
+      "step": "no_network_check"
+    },
+    {
+      "code": 0,
+      "loaded_from": {
+        "jsonschema": "/tmp/mc_clean_run_9k8ejn1m/venv/lib/python3.13/site-packages/jsonschema/__init__.py",
+        "mc_data": "/tmp/mc_clean_run_9k8ejn1m/clone/mc_data/__init__.py",
+        "mc_demo": "/tmp/mc_clean_run_9k8ejn1m/clone/mc_demo/__init__.py",
+        "mc_mvp": "/tmp/mc_clean_run_9k8ejn1m/clone/mc_mvp/__init__.py"
+      },
+      "ok": true,
+      "seconds": 0.133,
+      "step": "imports"
+    },
+    {
+      "code": 0,
+      "not_verified": [
+        {
+          "file": "sdmx_data_1329.json",
+          "note": "вне git, sha256 по манифесту не проверен",
+          "snapshot": "siat_1329_20261125"
+        }
+      ],
+      "ok": true,
+      "seconds": 0.225,
+      "snapshots": {
+        "siat_1329_20261125": "NOT_VERIFIED"
+      },
+      "status": "ok",
+      "stderr": "",
+      "step": "selfcheck_data"
+    },
+    {
+      "flags": [
+        "--quiet"
+      ],
+      "http_code": 200,
+      "no_journal_flag_supported": false,
+      "ok": true,
+      "port": 39825,
+      "seconds": 2.182,
+      "server_exit": null,
+      "step": "serve_start_to_health"
+    },
+    {
+      "body_bytes": 65,
+      "curl_exit": 0,
+      "http_code": 404,
+      "note": "страница состояния рабочего места в этой версии не отдаётся (код не 200): рабочее место может быть ещё не слито в проверяемую ветку",
+      "ok": false,
+      "seconds": 0.011,
+      "selfcheck_failed_text": false,
+      "selfcheck_passed_text": false,
+      "step": "workbench_status"
+    }
+  ],
+  "total_seconds": 6.15,
+  "wheels": {
+    "dir_name": "wheels",
+    "files": [
+      "attrs-26.1.0-py3-none-any.whl",
+      "jsonschema-4.26.0-py3-none-any.whl",
+      "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "referencing-0.37.0-py3-none-any.whl",
+      "rpds_py-2026.9.1-cp312-cp312-macosx_10_12_x86_64.whl",
+      "rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl",
+      "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "rpds_py-2026.9.1-cp312-cp312-win_amd64.whl",
+      "rpds_py-2026.9.1-cp313-cp313-macosx_10_12_x86_64.whl",
+      "rpds_py-2026.9.1-cp313-cp313-macosx_11_0_arm64.whl",
+      "rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "rpds_py-2026.9.1-cp313-cp313-win_amd64.whl"
+    ]
+  },
+  "without_raw_file": [
+    "selfcheck_data: sha256 сырого файла sdmx_data_1329.json не сверяется с манифестом (статус снимка NOT_VERIFIED, не FAIL); плоский файл data/tidy/*.csv при этом сверяется с манифестом заморозки",
+    "тест настоящего файла (mc_mvp/tests/test_refresh.py, test_real_file_keeps_dates_if_present) пропускается (skip)",
+    "повторная сверка выгрузки (python -m mc_data.verify_raw --first <сырой файл> ...) и повторное извлечение mc_mvp/names_uz.json из сырого файла требуют сам сырой файл; он содержит метаданные с контактами и в git не лежит"
+  ]
+}

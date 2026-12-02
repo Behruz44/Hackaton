@@ -1,0 +1,140 @@
+{
+  "what": "Независимый пересчёт контрольных чисел BLINDSPOT (точная гипергеометрия, mc_verify.calc)",
+  "command": "python -m mc_verify.blindspot",
+  "recomputed": {
+    "inputs": {
+      "N0": 9500,
+      "T1": 100,
+      "tau": 0.2,
+      "alpha": 0.05,
+      "k": 0
+    },
+    "m_star": 25,
+    "m_star_formula": "floor(tau * T1 / (1 - tau)), tau читается как 1/5",
+    "n=300": {
+      "upper_bound_M_U": 92,
+      "fnr_upper_bound": 0.4791666666666667,
+      "P_K_le_k_at_M_U": "0.0514786655520350227434771428923",
+      "P_K_le_k_at_M_U_plus_1": "0.0498371264719318651304836115501",
+      "support_pvalue": 0.43369499347767165,
+      "support_pvalue_30_digits": "0.433694993477671674997307195437",
+      "refute_pvalue": 1.0,
+      "refute_pvalue_30_digits": "1",
+      "support_at_alpha": false,
+      "refute_at_alpha": false
+    },
+    "n=1033": {
+      "upper_bound_M_U": 25,
+      "fnr_upper_bound": 0.2,
+      "P_K_le_k_at_M_U": "0.0560367042599419342216725311026",
+      "P_K_le_k_at_M_U_plus_1": "0.0499273728086997159577160430151",
+      "support_pvalue": 0.049927372808699716,
+      "support_pvalue_30_digits": "0.0499273728086997159577160430151",
+      "refute_pvalue": 1.0,
+      "refute_pvalue_30_digits": "1",
+      "support_at_alpha": true,
+      "refute_at_alpha": false
+    },
+    "min_n_support_k0": 1033,
+    "min_n_check": {
+      "P(K<=0 | M=26, n=1032)": "0.0500811410736874194183770969263",
+      "P(K<=0 | M=26, n=1033)": "0.0499273728086997159577160430151"
+    }
+  },
+  "comparison": {
+    "bundle_valid.json": {
+      "fixture_inputs": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "n": 300,
+        "k": 0
+      },
+      "rows": [
+        {
+          "quantity": "m_star",
+          "mc_verify": 25,
+          "fixture": 25,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        },
+        {
+          "quantity": "upper_bound_M_U",
+          "mc_verify": 92,
+          "fixture": 92,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        },
+        {
+          "quantity": "support_pvalue",
+          "mc_verify": 0.43369499347767165,
+          "fixture": 0.43369499347767165,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        },
+        {
+          "quantity": "refute_pvalue",
+          "mc_verify": 1.0,
+          "fixture": 1.0,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        },
+        {
+          "quantity": "min_n_support_k0",
+          "mc_verify": 1033,
+          "fixture": 1033,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        }
+      ]
+    },
+    "bundle_blindspot_supported.json": {
+      "fixture_inputs": {
+        "N0": 9500,
+        "T1": 100,
+        "tau": 0.2,
+        "n": 1033,
+        "k": 0
+      },
+      "rows": [
+        {
+          "quantity": "m_star",
+          "mc_verify": 25,
+          "fixture": 25,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        },
+        {
+          "quantity": "upper_bound_M_U",
+          "mc_verify": 25,
+          "fixture": 25,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        },
+        {
+          "quantity": "support_pvalue",
+          "mc_verify": 0.049927372808699716,
+          "fixture": 0.049927372808699716,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        },
+        {
+          "quantity": "refute_pvalue",
+          "mc_verify": 1.0,
+          "fixture": 1.0,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        },
+        {
+          "quantity": "min_n_support_k0",
+          "mc_verify": 1033,
+          "fixture": 1033,
+          "match": true,
+          "rule": "целые — точное равенство; иначе |a-b| <= 1e-9*max(1,|a|,|b|) (CALC.md)"
+        }
+      ]
+    }
+  },
+  "caveat": "Совпадение с фикстурами показывает согласие двух реализаций одних определений CALC.md; правильность самих определений (выбор одностороннего уровня, M = m_star + 1 для поддержки) этим не доказывается.",
+  "all_match": true
+}

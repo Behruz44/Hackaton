@@ -1,0 +1,179 @@
+{
+  "stream": "w7",
+  "wave": 3,
+  "status_note": "подготовка; технический PASS не равен исследовательской корректности",
+  "what_works": [
+    "mc_verify реализует редакцию 0.3.0 по тексту README (D1–D8, R1–R7/RP, состояния гипотез с implication_index=null, C1/E_SCOPE, S2); документы 0.2.0 проверяются прежними правилами",
+    "27 ручных примеров с ожиданиями, зафиксированными до READY (запись 17:06:39 +05, READY 17:07:22 +05)"
+  ],
+  "checked": [
+    {
+      "command": "python -m mc_verify.adversarial030 run --blackbox",
+      "cases": 27,
+      "mc_verify_matches_expectation": 27,
+      "validator_matches_expectation": 25,
+      "validator_differs": [
+        "xor_public_cheap",
+        "xor_public_split_budget"
+      ],
+      "difference": "нет E_STOP при R3 в передаче (Q59)"
+    },
+    {
+      "command": "python -m mc_verify.differential",
+      "files": 103,
+      "divergences": 0,
+      "note": "фикстуры W0 0.3.0: valid 11, invalid 68 (по ним 69 файлов вместе с прочими), streams 24; первое сравнение дало 1 расхождение — ошибка W7 (F25), исправлено"
+    },
+    {
+      "command": "python -m mc_verify.mutations",
+      "mutations": 2464,
+      "verdict_disagreements": 0,
+      "code_set_differences": 2,
+      "note": "оба различия — Q7 (E_REVISION), открыт у W0"
+    },
+    {
+      "command": "python -m pytest -q mc_verify",
+      "result": "248 passed"
+    }
+  ],
+  "divergence_table": [
+    {
+      "case": "fixtures/invalid/E_HYP_STATE__joint_projection_differs_from_predicted.json",
+      "who_is_right": "валидатор (README D1: J(h) = строки allowed)",
+      "class": "Medium",
+      "status": "исправлено в mc_verify (F25)"
+    },
+    {
+      "case": "xor_public_cheap, xor_public_split_budget (передача, R3, stop_condition задан)",
+      "who_is_right": "mc_verify (R3: остановка запрещена; 0.2.1 Q1: оба кода)",
+      "class": "Medium",
+      "status": "Q59 к W0"
+    },
+    {
+      "case": "bundle_with_revision, bundle_joint_resolved: issued_at пересматривающего −30 сут",
+      "who_is_right": "текст не решает (Q7 открыт W0)",
+      "class": "Low",
+      "status": "известно"
+    },
+    {
+      "case": "attain_two_questions_one_stop (проба)",
+      "who_is_right": "текст не решает (Q33 открыт W0)",
+      "class": "Medium",
+      "status": "известно"
+    }
+  ],
+  "spec_findings_0_3_0": [
+    "Q40 High: «существует профиль» слабее «хватило бы»",
+    "Q41 Medium: K по отдельной стоимости",
+    "Q42 Medium: условие остановки по членству в M*",
+    "Q43 High: противоречие через заместитель теряется",
+    "Q44 High: попарно разные переменные запрещают прямое измерение рядом с заместителем",
+    "Q45 Medium: C1 корзина/покрытие/роли",
+    "Q46 Low: дни покрытия",
+    "Q47 Medium: S2 по id утверждения",
+    "Q48 Medium: J(h) при нарушенной проекции (README отвечает буквально, но неявно)",
+    "Q49 Low: списки при других правилах",
+    "Q50 Medium: измерение, обнаруживающее противоречие, не в K",
+    "Q59 Medium: R3 и stop_condition передачи",
+    "Q60 Low: sync.sh требует rsync"
+  ],
+  "screening_findings": [
+    "Q51 High мало месяцев снижения входа (комбикорм 7 из 57)",
+    "Q52 High автокорреляция (0.23–0.55 у приростов цены)",
+    "Q53 High общая номинальная тенденция",
+    "Q54 Medium тест суммы, а не скорости",
+    "Q55 Medium множественность сверх Холма",
+    "Q56 High просмотренные данные",
+    "Q57 Medium заместитель и ошибки в переменных",
+    "Q58 Low разрывы ряда и разрешение p"
+  ],
+  "not_proven": [
+    "правильность правил 0.3.0: обе реализации следуют одному тексту",
+    "ожидания и mc_verify одного автора — независимость только в расхождениях с W0",
+    "пересчёт сигналов W9 — каталог screening/ не передан",
+    "334 реальных окна по 0.3.0 и передачи W4 с областью — новые файлы не переданы",
+    "real_pairs.json 0.2.0 и indicator=proxy в mc_model — pkg/ не читался, не видел"
+  ],
+  "defects": {
+    "found_fixed": [
+      "F25 Medium",
+      "F26 Low",
+      "F27 Low"
+    ],
+    "open": [
+      "O25 Medium",
+      "O26 Medium",
+      "O27 Low"
+    ]
+  },
+  "worse": [
+    "тесты mc_verify: около 6,5 мин вместо ~2 (мутации по 11 бандлам 0.3.0 и прогон чёрного ящика)",
+    "мутации: 2464 вместо 1587 — дольше прогон"
+  ],
+  "code_review": "/code-review ultra недоступна; перечитаны полностью rules030.py, adversarial030.py, test_rules030.py; в checker.py — только изменённые места",
+  "outputs_sha256": {
+    "evidence/w7/expectations_0_3_0.json": "96f0ef86a848e5e2f2e5784cf88bd7b4168ce6b36ce58be1a7b2a55046d4c6c1",
+    "evidence/w7/differential.json": "855cf13b5b9b68f943c0620af918808741d6b71c36c27f63bd2eb3b5aebc98b9",
+    "evidence/w7/mutation_differential.json": "325e2cce83dcb072b58c132c878b633a81713bfc9a90192f8471db3aae7542c7",
+    "evidence/w7/screening_method_review.json": "ce3924537410b9beabab518dc2b0deec52c8a3cddb93346f07534b6858f74592",
+    "evidence/w7/questions.md": "c392962ff2ffe6c5d343872838ed146e3509f83bcf17fcb726c406b93bb59301",
+    "evidence/w7/self_review.md": "095b758c9c5c44381fadd80e135f1331d8c5d717ef8530963505198d48fd3f52"
+  },
+  "code_sha256": {
+    "mc_verify/__init__.py": "b832d02198e963667061e77a10f19fe258054641dfc01ab8e5833001971e658b",
+    "mc_verify/adversarial030.py": "bcdad747715e80e1ac948712f6b20e53e77115aaac71822312e36fcd87a4bb04",
+    "mc_verify/attainability.py": "d3cf30ced841ab529217bdc4ca2b4e86e57fdd935c88a02a2fd6f800388805ce",
+    "mc_verify/attainability_semantics.py": "9e4544a6b83c5914a39a1d189bb58f3728f486b0c269dfda65e16aefff741344",
+    "mc_verify/blackbox.py": "2af659d6c5dd5b3cbdd1543016f6cbafde4b3964564670aabcd9af42a23606cb",
+    "mc_verify/blindspot.py": "4f7df18bbf265ead6bdb1de34fe9c0accbdea4a1f07eb9f447d5b676361a4c38",
+    "mc_verify/blindspot_family.py": "0b0e2088a6e4cc7048716658047eb3526a0e34cfe2f261a46871f2629d5252f1",
+    "mc_verify/calc.py": "1ba0a1c3647d4b83483e488c77e6d3e1778641fd0adc85512bf07f9f2628c197",
+    "mc_verify/canon.py": "21660fb6714cfe3325a202cfe8739bae0fcece43688a481fa0a80fb6c302e8db",
+    "mc_verify/check.py": "65fac118075a021cbad8f094f3231847ccf6aa4441f6f85aa24813920cf9eb08",
+    "mc_verify/checker.py": "e57281cab5bdcac07bb5ee521dfea75f9976143c29c1beb8b1c6ecff7e5aa2b3",
+    "mc_verify/delivery.py": "6f2de679c8d0ee56e36c7af148af59b671a35cef9d6d6f45040b48af43cbd8bf",
+    "mc_verify/differential.py": "d5bad01cf5551bc552218cc56d7bab363b8d1fb108983aefdeade83aab8422fe",
+    "mc_verify/eval_analysis.py": "3e101ee5f2819ae9f8a8b12329626c541a6b24a3dd85b3b4d58fe9ee8de19cdb",
+    "mc_verify/eval_recalc.py": "b731c096db36071f6c8bfafc35e9b5f0018e37cf0366b8ff80527e534b224e56",
+    "mc_verify/mutation_analysis.py": "2e1a4fe65ca0296f07f5d434603a57732c7b75181873c07b042daf8fcdf7338e",
+    "mc_verify/mutations.py": "4923abc959524b59aa8a1b716ba1fd1c831fec34ff5434c6ea9850bd200c4706",
+    "mc_verify/real_check.py": "326874432d7623efd36c40d87a418477d56885ef0ae4e560ec5c5d9d1ff71669",
+    "mc_verify/real_index.py": "eaffddb475dfb48f3b071ff04ee966792402929731bbb3bdeec182ab6039ccb2",
+    "mc_verify/real_verdicts.py": "bcca18c03287c015e2f7d9251104624ac36c3da8fb3c46d766d5f35e7d608b76",
+    "mc_verify/rules030.py": "a477c78880d3cf6b5af19be54ab0a7412f34492205c11aca494406b5bd8141bc",
+    "mc_verify/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_verify/tests/conftest.py": "cc7645652878b8dae62e6c8c071d2b523fa8b3898c25b2328ea0c26f8057a162",
+    "mc_verify/tests/test_attainability.py": "a595e88c1e31ccc1f15b93c6dc7dd18e1425eb8c333de2e2187a915db00eb7c4",
+    "mc_verify/tests/test_blindspot_family.py": "09d41717395d970cb47c17ce878b06310ac1b5be640d180da2ffbb02ef84a0f1",
+    "mc_verify/tests/test_calc.py": "cd485c1bb8a4859afcf27c11a60fc0f866bc4f533afdceedb5654ad0bad70070",
+    "mc_verify/tests/test_cli_and_evidence.py": "76b994eea1b83150682b1e528805e6bd4e61b2bd4114fbe790219aed59bedd5b",
+    "mc_verify/tests/test_eval_recalc.py": "c99ef21265c5a779b25c0e59399154df93236d13e5f7c92292a2b764d5b2d4d7",
+    "mc_verify/tests/test_fixtures.py": "9427da9da3330ef48efcf08ff8e170a19cba15ff0a8fc0082509dab9ec57cf41",
+    "mc_verify/tests/test_isolation.py": "2989384f744efe3c69b724cfb5cde81a6c3d5b5db3c986bc99ac7eaa26e30e9e",
+    "mc_verify/tests/test_no_absolute_paths.py": "5fea67e804991610d65b1e4c50b8567c6bbfcfca706993eb77ef2e511df51c11",
+    "mc_verify/tests/test_real_index.py": "519011adf7a376cce5ab17bc0cec33145bec98e93e4605252911f9434c9d86a6",
+    "mc_verify/tests/test_real_verdicts.py": "e2ec1bceb4e4b8b9819a9b6f897aad51f2fa19fc05e69e7da64f51506f60371c",
+    "mc_verify/tests/test_rules.py": "63a2890c3d70bf6097138cca66e7d86a62ba2769c6f1652b00cd36f80cad6830",
+    "mc_verify/tests/test_rules030.py": "d27a4928d680f07538d4bed911067162f9211e3cab513bdf4580b69ba9eadc54"
+  },
+  "contracts_installed": {
+    "source": "stage contracts_0.3.0/blackbox (cp, не sync.sh)",
+    "README_sha256": "9532aadbfaef0abe4272bb5853ac0fdc93b2f1674e849e36085b0367fd9e82f2",
+    "schema_sha256": "1206f6370edb8fbbe10c1d0cca2188ef26e49ef8d6f8a513dfd883ad8aa35ca5"
+  },
+  "questions_to_w0": [
+    "Q40",
+    "Q41",
+    "Q42",
+    "Q43",
+    "Q44",
+    "Q45",
+    "Q46",
+    "Q47",
+    "Q48",
+    "Q49",
+    "Q50",
+    "Q59",
+    "Q60"
+  ]
+}

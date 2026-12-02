@@ -1,0 +1,134 @@
+{
+ "F3_new": {
+  "checks": [
+   {
+    "check": "F3: вход ядра (core_input_sha256) = мой sha256 входа для семьи по новому правилу",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "F3: состав и размер семьи (7 для объявленных, 10 для пар экономиста)",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "F3: пригодные месяцы, рост и падение цены входа = мой пересчёт",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "F3: нехватка данных: отказ и причины = мои",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "F3: p с поправкой Холма у всех членов семьи = моя арифметика (m включает пары без p)",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "F3: p и p с поправкой выбранной пары = её строка в семье",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "F3: статус = signal, если p с поправкой <= 0.05, иначе no_signal",
+    "n": 16,
+    "pass": true
+   },
+   {
+    "check": "run_all: ответ ok",
+    "n": 3,
+    "pass": true
+   },
+   {
+    "check": "run_all: 17 строк",
+    "n": 3,
+    "pass": true
+   },
+   {
+    "check": "run_all: семьи 7 и 10 (состав и порядок)",
+    "n": 3,
+    "pass": true
+   },
+   {
+    "check": "run_all: вход ядра по семьям = мой sha256",
+    "n": 3,
+    "pass": true
+   },
+   {
+    "check": "run_all: счётчики месяцев строки = мой пересчёт",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "run_all: семья и её размер у строки",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "run_all: refused тогда и только тогда, когда данных не хватает (по моему подсчёту)",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "run_all: p и p с Холмом строки = результат run() по этой паре (SPEC 8.2)",
+    "n": 51,
+    "pass": true
+   },
+   {
+    "check": "run_all: p_holm_table = Холм по всем 17 (m = 17, пары без p занимают место)",
+    "n": 3,
+    "pass": true
+   }
+  ],
+  "function": "F3 новое правило семьи",
+  "mismatches": [],
+  "verdict": "PASS"
+ },
+ "recheck": {
+  "D12": [
+   {
+    "case": "fn_list",
+    "ok": true,
+    "reason": "шаг 0: неизвестная функция ['econ.note']; допустимы: blindspot_live.check, blindspot_live.plan, claims_live.check, claims_text.parse, econ.note, investigate.run, screening_live.run",
+    "status": "refused",
+    "step_index": 0
+   },
+   {
+    "case": "fn_dict",
+    "ok": true,
+    "reason": "шаг 0: неизвестная функция {'a': 1}; допустимы: blindspot_live.check, blindspot_live.plan, claims_live.check, claims_text.parse, econ.note, investigate.run, screening_live.run",
+    "status": "refused",
+    "step_index": 0
+   },
+   {
+    "case": "fn_list_in_second_step",
+    "ok": true,
+    "reason": "шаг 1: неизвестная функция ['x']; допустимы: blindspot_live.check, blindspot_live.plan, claims_live.check, claims_text.parse, econ.note, investigate.run, screening_live.run",
+    "status": "refused",
+    "step_index": 1
+   }
+  ],
+  "D13": {
+   "disk_sha256": "75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937",
+   "explicit_not_read_marker_in_html": true,
+   "explicit_not_read_marker_in_provenance": true,
+   "html_row": [
+    [
+     "observations",
+     "handoffs/w1/siat_1329_observations.json",
+     "",
+     "не читался: отказ раньше, чем функция открыла наблюдения"
+    ]
+   ],
+   "literal_R7_sha_equals_disk": false,
+   "provenance_observations": {
+    "note": "не читался: отказ раньше, чем функция открыла наблюдения",
+    "path": "handoffs/w1/siat_1329_observations.json",
+    "read": false,
+    "sha256": null
+   }
+  }
+ }
+}

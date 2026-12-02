@@ -1,0 +1,487 @@
+{
+ "chain": {
+  "checks": {
+   "E1": {
+    "pass": 7,
+    "total": 8
+   },
+   "E2": {
+    "pass": 5,
+    "total": 6
+   },
+   "E3": {
+    "pass": 1,
+    "total": 1
+   },
+   "E4": {
+    "pass": 6,
+    "total": 6
+   },
+   "E5": {
+    "pass": 2,
+    "total": 2
+   },
+   "E6": {
+    "pass": 10,
+    "total": 10
+   },
+   "E7": {
+    "pass": 7,
+    "total": 7
+   },
+   "E8": {
+    "pass": 1,
+    "total": 1
+   },
+   "case": {
+    "pass": 2,
+    "total": 2
+   },
+   "chain": {
+    "pass": 4,
+    "total": 5
+   }
+  },
+  "empty_case": {
+   "head": "{\n \"function\": \"F7\",\n \"refusal_reason\": \"в деле нет шагов\",\n \"schema\": \"mc_mvp.case_file/0.1\",\n \"status\": \"refused\"\n}\n",
+   "http": 200
+  },
+  "failed": [
+   {
+    "check": "F4 bread_flour1 с введёнными volume и margin: цены и исходы = мой пересчёт",
+    "detail": [
+     {
+      "check": "p3_raw_values",
+      "expected": 6282.9,
+      "inv": "I1_bread_12m_end_2026-10",
+      "shown": null,
+      "src": "obs_retail_price_t0",
+      "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+     },
+     {
+      "check": "p3_raw_values",
+      "expected": 6403.2,
+      "inv": "I1_bread_12m_end_2026-10",
+      "shown": null,
+      "src": "obs_retail_price_t1",
+      "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+     },
+     {
+      "check": "p3_change",
+      "expected": 1.914720909134317,
+      "inv": "I1_bread_12m_end_2026-10",
+      "shown": null,
+      "src": "calc_retail_price_change",
+      "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+     }
+    ],
+    "group": "chain"
+   },
+   {
+    "check": "F4 в деле: цены t0/t1 и проценты товара и входа = мой пересчёт из сырого файла",
+    "detail": null,
+    "group": "E1"
+   },
+   {
+    "check": "F4: hash шага в деле показан на странице шага",
+    "detail": {
+     "page_hashes": 1,
+     "result_sha256_shown": false,
+     "step_hash": "8a1aba5b906a"
+    },
+    "group": "E2"
+   }
+  ],
+  "summary": "цепочка F3 bread_flour1 -> F4 той же пары с volume/margin -> F5 -> дело -> выгрузка проходит; 3 шага с теми же числами, что мой пересчёт; расхождения только по F4 (ниже)"
+ },
+ "checks_detail": [
+  {
+   "check": "дело без шагов: выгрузка не отдаёт дело (400/404 либо пустой статус)",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "каталог: проверки",
+   "group": "chain",
+   "pass": true
+  },
+  {
+   "check": "F3 bread_flour1: страница = мой пересчёт и запись W9",
+   "group": "chain",
+   "pass": true
+  },
+  {
+   "check": "F4 bread_flour1 с введёнными volume и margin: цены и исходы = мой пересчёт",
+   "detail": [
+    {
+     "check": "p3_raw_values",
+     "expected": 6282.9,
+     "inv": "I1_bread_12m_end_2026-10",
+     "shown": null,
+     "src": "obs_retail_price_t0",
+     "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+    },
+    {
+     "check": "p3_raw_values",
+     "expected": 6403.2,
+     "inv": "I1_bread_12m_end_2026-10",
+     "shown": null,
+     "src": "obs_retail_price_t1",
+     "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+    },
+    {
+     "check": "p3_change",
+     "expected": 1.914720909134317,
+     "inv": "I1_bread_12m_end_2026-10",
+     "shown": null,
+     "src": "calc_retail_price_change",
+     "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+    }
+   ],
+   "group": "chain",
+   "pass": false
+  },
+  {
+   "check": "F4: на странице видны изменения введённых данных: объём -8,33 % и маржа 0,1",
+   "group": "E8",
+   "pass": true
+  },
+  {
+   "check": "F5 пример supported: страница 200 и вердикт «подтверждено» без других формулировок",
+   "group": "chain",
+   "pass": true
+  },
+  {
+   "check": "F5: пересчёт = 0.15484960818356716 (мой, из сырого файла)",
+   "group": "chain",
+   "pass": true
+  },
+  {
+   "check": "F3: ссылка «Добавить в дело» есть",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "F4: ссылка «Добавить в дело» есть",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "F5: ссылка «Добавить в дело» есть",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "F6: страница отдана и есть ссылка «Добавить в дело»",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "каталог: есть переход в обзор (w.fn=overview)",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "F4: есть «Проверить утверждение по этой паре» с товаром и периодами окна",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "ссылка F4 -> F5 несёт товар пары и месяцы окна",
+   "group": "E7",
+   "pass": true
+  },
+  {
+   "check": "страница дела: 200",
+   "group": "case",
+   "pass": true
+  },
+  {
+   "check": "выгрузки /case.json и /case.html: 200",
+   "group": "case",
+   "pass": true
+  },
+  {
+   "check": "R10: повторный запрос выгрузок даёт те же байты",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "в деле ровно 3 шага в порядке F3, F4, F5",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3 в деле: p и p с Холмом = запись W9 (мой разбор)",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3 в деле: CPT вверх/вниз и асимметрия = запись W9",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3 в деле: число месяцев окна 70, пригодных 66, роста входа 24, падения 13",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3 в деле: размер семьи 7",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F4 в деле: введённые изменения объём -8.3333, маржа 0.1 и исходы down/up",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F4 в деле: цены t0/t1 и проценты товара и входа = мой пересчёт из сырого файла",
+   "group": "E1",
+   "pass": false
+  },
+  {
+   "check": "F5 в деле: пересчёт 0.15484960818356716 и вердикт supported_within_limits",
+   "group": "E1",
+   "pass": true
+  },
+  {
+   "check": "F3: hash шага в деле показан на странице шага",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F3: hash шага показан в /case.html",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F4: hash шага в деле показан на странице шага",
+   "detail": {
+    "page_hashes": 1,
+    "result_sha256_shown": false,
+    "step_hash": "8a1aba5b906a"
+   },
+   "group": "E2",
+   "pass": false
+  },
+  {
+   "check": "F4: hash шага показан в /case.html",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F5: hash шага в деле показан на странице шага",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "F5: hash шага показан в /case.html",
+   "group": "E2",
+   "pass": true
+  },
+  {
+   "check": "ключевые числа и значения шагов из JSON найдены в HTML (24)",
+   "group": "E3",
+   "pass": true
+  },
+  {
+   "check": "provenance: sha256 входов-файлов = sha256 файлов на диске (11 входов)",
+   "group": "E5",
+   "pass": true
+  },
+  {
+   "check": "сырой файл набора не входит в дело (нет его имени и sha256)",
+   "group": "E5",
+   "pass": true
+  },
+  {
+   "check": "R8: в /case.html нет script/iframe/object/embed/img/link/form, on*, внешних адресов, url(, @import",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "R8: ссылки в /case.html только якорные",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "R12: строка о неправовой квалификации сверху и снизу",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "case.json с параметром: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "case.html с параметром: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.add=abc: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.add вне журнала 99999: 400/404 либо страница дела с отказом шага",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.add на другой странице: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.add со скриптом: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "неизвестный параметр: отказ без эха",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "повторное добавление шага не дублирует его в деле",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "w.drop убирает шаг: в деле 2 шага",
+   "group": "E6",
+   "pass": true
+  },
+  {
+   "check": "враждебный текст в деле: нет сырого script в /case.html и /case.json",
+   "group": "E4",
+   "pass": true
+  },
+  {
+   "check": "враждебный текст в деле: R8 не нарушен",
+   "group": "E4",
+   "pass": true
+  }
+ ],
+ "command": "python3 trials/w7mvp/compare8b.py; python3 trials/w7mvp/run8.py",
+ "defects": [
+  {
+   "example": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.volume=1&w.volume0=1200&w.volume1=1100&w.margin=1&w.margin0=0.2&w.margin1=0.3; мои ожидания: цена товара 6282.9 -> 6403.2 (+1.9147 %)",
+   "id": "W7-D22",
+   "note": "числа специалиста и их изменения (объём -8,33 %, маржа 0,1; исходы down и up) показаны верно и в деле",
+   "severity": "Medium",
+   "what": "на странице F4 и в деле нет цены товара (t0, t1, изменение розничной цены): показаны цены входа и введённые числа специалиста; специалист не видит, как изменилась цена самого товара за окно",
+   "where": "F4 с введёнными числами (ядро отказывает: данные не синтетические)"
+  },
+  {
+   "id": "W7-D23",
+   "severity": "Low",
+   "what": "хеш результата F4, по которому дело называет шаг, на странице F4 не показан (на странице один хеш — хеш входа ядра); для F3 и F5 хеши шагов на страницах есть",
+   "where": "страница F4 и дело"
+  },
+  {
+   "id": "W7-D24",
+   "severity": "Info",
+   "what": "501 знак -> 400; 5000 знаков -> 414 от самого сервера (URI слишком длинный), без эха; по букве моего ожидания (400) FAIL",
+   "where": "w.c.text длиннее 500"
+  }
+ ],
+ "expectations": {
+  "addenda": [
+   "A (привязка параметров) 0e79893",
+   "B (мои ошибки разбора после первого прогона) 400b771",
+   "C (ещё две) d390941"
+  ],
+  "commit_before_code": "8a4dc84",
+  "sha256": {
+   "e8.json": "436a01ac15d3ce8fe4f7596d5b0c3fe7085945147a78fe3e551eb5cd990cb61d"
+  }
+ },
+ "first_run": {
+  "cause": "расхождения первого прогона, кроме F4 и len-5000, — ошибки моего разбора (B, C); результаты сохранены: results8_first_run.json, results8b_before_C.json",
+  "checks": {
+   "E1": {
+    "pass": 7,
+    "total": 8
+   },
+   "E2": {
+    "pass": 5,
+    "total": 6
+   },
+   "E3": {
+    "pass": 0,
+    "total": 1
+   },
+   "E4": {
+    "pass": 5,
+    "total": 6
+   },
+   "E5": {
+    "pass": 1,
+    "total": 2
+   },
+   "E6": {
+    "pass": 10,
+    "total": 10
+   },
+   "E7": {
+    "pass": 6,
+    "total": 7
+   },
+   "E8": {
+    "pass": 1,
+    "total": 1
+   },
+   "case": {
+    "pass": 2,
+    "total": 2
+   },
+   "chain": {
+    "pass": 4,
+    "total": 5
+   }
+  },
+  "special": "11/13",
+  "texts": "60/60"
+ },
+ "honest_note": "PASS = совпадение с моим пересчётом на перечисленных случаях. Первый прогон сохранён. Ожидания не менялись; 7 ошибок моего разбора страниц исправлены приложениями до повторных прогонов; три FAIL остаются (F4 цена товара, F4 хеш на странице, 414 вместо 400).",
+ "inputs_sha256": {
+  "git_head_at_run": "d3909411b45c714e2c0ea2dd2550c1a7a0e49fbb",
+  "raw_sdmx_1329": "870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e",
+  "results8b.json": "1fd001d96b5ab0ff7d0382d6525cc776fb421098ab277158b566d5f7022ae2ed"
+ },
+ "integration": "42780f8 (T-UI-2, T-UI-3), merge 792233f в mvp/w7",
+ "not_verified": [
+  "карточка «Добавить в дело» проверена как ссылка (адрес и действие); нажатие в браузере и вёрстка не проверялись",
+  "в деле только 3 шага цепочки (+ отдельная проверка повторного добавления, снятия и враждебного шага); большие дела и шаги F6 в дело не проверялись",
+  "тексты: 60 своих формулировок RU/UZ на 8 товаров, период октябрь к сентябрю 2026; другие периоды, диапазоны месяцев, склонения, опечатки не проверялись",
+  "узбекская страница интерфейса (lang=uz) не проверялась; w.c.tl=uz проверен как язык текста",
+  "журнал сервера проверен как источник шагов (шаг вне журнала отвергается), но подмена файла журнала снаружи не проверялась"
+ ],
+ "task": "T-W7-8",
+ "texts": {
+  "ru_uz_own_texts": {
+   "by_language": {
+    "ru:True": 32,
+    "uz:True": 28
+   },
+   "checked": "поля формы (товар, периоды, направление, величина, единица, точность), пересчёт на странице = мой процент, вердикт = мой",
+   "pass": 60,
+   "total": 60
+  },
+  "special": {
+   "failed": [
+    {
+     "http": 414,
+     "id": "len-5000"
+    }
+   ],
+   "pass": 12,
+   "total": 13
+  }
+ }
+}

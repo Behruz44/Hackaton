@@ -1,0 +1,252 @@
+{
+  "what": "Независимый пересчёт семейства из двух прогонов BLINDSPOT (точная арифметика mc_verify.calc)",
+  "command": "python -m mc_verify.blindspot_family",
+  "inputs": {
+    "files": {
+      "handoffs_real/w5/detector_insufficient.json": "ac59e0ab2fc4d28a34e824d717859fab5bf30b4c3b5b07d0cd1b400538d288c6",
+      "handoffs_real/w5/detector_supported.json": "7d8d8f3f6bb03c56262eedf6ea92f01234b8fdf7a10f84eddc8685fdb7370ea5"
+    },
+    "N0": 9500,
+    "T1": 100,
+    "tau": 0.2,
+    "alpha": "1/20",
+    "family_size_run1": 2,
+    "family_size_run2": 2,
+    "w5_numbers_from": "handoffs_real_context/w5_exact_error.json"
+  },
+  "model": "(по описанию W5_PROTOCOL.md и правилу S1 README): в прогоне с объёмом n и уровнем a\nрешение по k: поддержка при P(K <= k | m*+1) <= a, иначе опровержение при P(K >= k | m*) <= a, иначе отказ.\nНеверный определённый вердикт: опровержение при M <= m* или поддержка при M > m*. Выборки прогонов\nнезависимы, второй прогон идёт только после отказа первого:\nP(неверно | M) = w1(M) + r1(M) * w2(M), где r1 — вероятность отказа первого прогона.",
+  "m_star": 25,
+  "min_n_support_at_level_run2": 1255,
+  "min_n_support_at_full_alpha": 1033,
+  "pvalues": {
+    "run1": {
+      "n": 300,
+      "k": 0,
+      "support_pvalue": 0.43369499347767165,
+      "refute_pvalue": 1.0,
+      "upper_bound_M_U_at_level": 114
+    },
+    "run2": {
+      "n": 1255,
+      "k": 0,
+      "support_pvalue": 0.02499640512482892,
+      "support_pvalue_exact_30": "6150235107730390609275538320/246044784320660755542701912521",
+      "refute_pvalue": 1.0,
+      "upper_bound_M_U_at_level": 25,
+      "support_at_level": true,
+      "margin_to_level": 3.594875171080822e-06,
+      "support_pvalue_at_n_minus_1": 0.02507546917996828
+    }
+  },
+  "declared_in_records": {
+    "required_n_run1": 1255,
+    "support_pvalue_run1": 0.43369499347767165,
+    "refute_pvalue_run1": 1.0,
+    "support_pvalue_run2": 0.02499640512482892,
+    "refute_pvalue_run2": 1.0,
+    "m_upper_run1": 114,
+    "m_upper_run2": 25
+  },
+  "declared_match": {
+    "required_n": true,
+    "support_pvalue_run1": true,
+    "refute_pvalue_run1": true,
+    "support_pvalue_run2": true,
+    "refute_pvalue_run2": true,
+    "m_upper_run1": true,
+    "m_upper_run2": true
+  },
+  "family_error": {
+    "family_of_two": {
+      "runs": [
+        {
+          "n": 300,
+          "level": "1/40",
+          "support_if_k_at_most": null,
+          "refute_if_k_at_least": 4
+        },
+        {
+          "n": 1255,
+          "level": "1/40",
+          "support_if_k_at_most": 0,
+          "refute_if_k_at_least": 8
+        }
+      ],
+      "max_wrong_definite": 0.024786025794489526,
+      "argmax_M": 26,
+      "claim_true_max": 0.01950754187312733,
+      "claim_true_argmax_M": 25,
+      "claim_false_max": 0.024786025794489526,
+      "claim_false_argmax_M": 26,
+      "at_M": {
+        "25": 0.01950754187312733,
+        "26": 0.024786025794489526
+      },
+      "values_of_M_enumerated": 9501
+    },
+    "first_run_at_full_alpha": {
+      "runs": [
+        {
+          "n": 300,
+          "level": "1/20",
+          "support_if_k_at_most": null,
+          "refute_if_k_at_least": 3
+        },
+        {
+          "n": 1255,
+          "level": "1/40",
+          "support_if_k_at_most": 0,
+          "refute_if_k_at_least": 8
+        }
+      ],
+      "max_wrong_definite": 0.05469743663320557,
+      "argmax_M": 25,
+      "claim_true_max": 0.05469743663320557,
+      "claim_true_argmax_M": 25,
+      "claim_false_max": 0.023810847987453306,
+      "claim_false_argmax_M": 26,
+      "at_M": {
+        "25": 0.05469743663320557,
+        "26": 0.023810847987453306
+      },
+      "values_of_M_enumerated": 9501
+    },
+    "both_runs_at_full_alpha": {
+      "runs": [
+        {
+          "n": 300,
+          "level": "1/20",
+          "support_if_k_at_most": null,
+          "refute_if_k_at_least": 3
+        },
+        {
+          "n": 1033,
+          "level": "1/20",
+          "support_if_k_at_most": 0,
+          "refute_if_k_at_least": 6
+        }
+      ],
+      "max_wrong_definite": 0.08823630008072732,
+      "argmax_M": 25,
+      "claim_true_max": 0.08823630008072732,
+      "claim_true_argmax_M": 25,
+      "claim_false_max": 0.047559362173243504,
+      "claim_false_argmax_M": 26,
+      "at_M": {
+        "25": 0.08823630008072732,
+        "26": 0.047559362173243504
+      },
+      "values_of_M_enumerated": 9501
+    }
+  },
+  "comparison_with_w5": {
+    "family_of_two": {
+      "mc_verify_max": 0.024786025794489526,
+      "mc_verify_argmax_M": 26,
+      "w5_max": 0.024786025794489523,
+      "w5_argmax_M": 26,
+      "match": true,
+      "w5_runs_n_family_size": [
+        [
+          300,
+          2
+        ],
+        [
+          1255,
+          2
+        ]
+      ]
+    },
+    "first_run_at_full_alpha": {
+      "mc_verify_max": 0.05469743663320557,
+      "mc_verify_argmax_M": 25,
+      "w5_max": 0.05469743663320557,
+      "w5_argmax_M": 25,
+      "match": true,
+      "w5_runs_n_family_size": [
+        [
+          300,
+          1
+        ],
+        [
+          1255,
+          2
+        ]
+      ]
+    },
+    "both_runs_at_full_alpha": {
+      "mc_verify_max": 0.08823630008072732,
+      "mc_verify_argmax_M": 25,
+      "w5_max": 0.08823630008072732,
+      "w5_argmax_M": 25,
+      "match": true,
+      "w5_runs_n_family_size": [
+        [
+          300,
+          1
+        ],
+        [
+          1033,
+          1
+        ]
+      ]
+    }
+  },
+  "linkage_probes": {
+    "prior_runs_violated": {
+      "change": "prior_runs_counted_in_family второго прогона = violated",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ]
+    },
+    "prior_runs_not_checked": {
+      "change": "prior_runs_counted_in_family второго прогона = not_checked",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ]
+    },
+    "prior_runs_removed": {
+      "change": "пятая предпосылка удалена",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ]
+    },
+    "run1_family_size_1": {
+      "change": "family_size первого прогона = 1 (вариант first_run_at_full_alpha, вероятность семейства 0.0547)",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ]
+    },
+    "run2_family_size_1": {
+      "change": "family_size второго прогона = 1",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ]
+    },
+    "run1_not_presented": {
+      "change": "вердикт первого прогона удалён, supersedes = null",
+      "mc_verify": [
+        "OK"
+      ],
+      "validator": [
+        "OK"
+      ]
+    }
+  },
+  "caveat": "Пересчёт проверяет арифметику при выполненных предпосылках (простая случайная выборка, один просмотр, независимые прогоны, безошибочная эталонная процедура). Он не проверяет, что предпосылки выполнены, и не покрывает случай непредъявленного прежнего прогона. Совпадение с W5 — согласие двух реализаций одной модели процедуры."
+}

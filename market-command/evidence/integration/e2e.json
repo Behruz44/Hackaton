@@ -1,0 +1,665 @@
+{
+  "what": "сквозная сборка реальных выходов W3 + W4 + W5 сборщиком W6; проверка валидатором W0 и независимой реализацией W7",
+  "data_basis": "все наблюдения синтетические; результат не является оценкой точности на реальных рынках",
+  "validator_version": "0.3.2",
+  "schema_version": "0.3.0",
+  "cases": 22,
+  "passed": 22,
+  "result": "PASS",
+  "rows": [
+    {
+      "case": "base+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/base.json",
+          "sha256": "fb843f3afda3041b2723eddbbc44184390e680c9d0e90aa28c295ad7ea83889d"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "1c753bc676f17854b0cbdc5e237e2da67c139df37d5fc2a6b5813b82874c9cc7",
+      "records": 35,
+      "journal_entries": 14,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=non_identifiable",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "base+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/base.json",
+          "sha256": "fb843f3afda3041b2723eddbbc44184390e680c9d0e90aa28c295ad7ea83889d"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "7fc8c084ce77f3f7bc83c0db95936835bbad65d9e4c21824bb6ec72f0d3fa7c3",
+      "records": 44,
+      "journal_entries": 16,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=non_identifiable",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "budget+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/budget.json",
+          "sha256": "7b764a5925b376c81e65b3b36f29b35ce4f6ca63db3b8edf5286b198ae7b7b3e"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "c52a38b7da8c0c5125eb2cc05ed3962c1186f325184ad36cd055791096851e83",
+      "records": 35,
+      "journal_entries": 14,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "budget+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/budget.json",
+          "sha256": "7b764a5925b376c81e65b3b36f29b35ce4f6ca63db3b8edf5286b198ae7b7b3e"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "bf3a6babb5339e5424019c29c162c07eed2fde09e3945f9f5a9de105199213b5",
+      "records": 44,
+      "journal_entries": 16,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "contradiction+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/contradiction.json",
+          "sha256": "efd2ea1cc8adf69a35487e8afe6475339acd1cfee49017293825b26a401c7874"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "72f19ae9ea2e1d1c9251798f6d75e9b37e7e12730c40cb6cd42355691fb1f2c4",
+      "records": 35,
+      "journal_entries": 15,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=model_rejected",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "contradiction+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/contradiction.json",
+          "sha256": "efd2ea1cc8adf69a35487e8afe6475339acd1cfee49017293825b26a401c7874"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "add29b4f691296e43d31d0d78591b6417994590ae426128ebc288f83f11407e6",
+      "records": 44,
+      "journal_entries": 17,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=model_rejected",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "example_model+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/example_model.json",
+          "sha256": "9d85c004c14cf52b522a113f7b94edcb740fac7156acf45f2fbf7b03a1c6608d"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "87d11f847f39b863b99b89ac7bbe82288d44251ce4db624e44fc43042edb92f2",
+      "records": 67,
+      "journal_entries": 25,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_conduct=resolved_within_limits:conduct_changed",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "example_model+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/example_model.json",
+          "sha256": "9d85c004c14cf52b522a113f7b94edcb740fac7156acf45f2fbf7b03a1c6608d"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "ea206aa768097bc9a56238bf64b6750a14fd991124864b5c6a86f897ddcf8444",
+      "records": 76,
+      "journal_entries": 27,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_conduct=resolved_within_limits:conduct_changed",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "joint+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/joint.json",
+          "sha256": "f5596cc2e3ed12abcd9faf21960bfbd1a3d607db6c31c6c7a68c010be8eab7da"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "c0e069d9ce10e912e414f2001031a66a43e5be5df07ba47d425e865bbdb502b8",
+      "records": 35,
+      "journal_entries": 14,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=non_identifiable",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "joint+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/joint.json",
+          "sha256": "f5596cc2e3ed12abcd9faf21960bfbd1a3d607db6c31c6c7a68c010be8eab7da"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "e61bcfaae1337a2ba72a0c441f84a4f60942127eeeb97b5141ea09494650fc9d",
+      "records": 44,
+      "journal_entries": 16,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=non_identifiable",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "joint_pair+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/joint_pair.json",
+          "sha256": "7fd480b61d91d860627fffe8a6c1e06d64c7b9b8fb18b819d3aae28d355ad107"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "ea911eaec606991e25734c92e32c7afe43ac769f7fe5f0ccb1e3a093ab0eee43",
+      "records": 35,
+      "journal_entries": 14,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=non_identifiable",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "joint_pair+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/joint_pair.json",
+          "sha256": "7fd480b61d91d860627fffe8a6c1e06d64c7b9b8fb18b819d3aae28d355ad107"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "ef572229d4895c24b6c9338290b01e60b3e88115aa6d9f8e3ce951edb4794c0b",
+      "records": 44,
+      "journal_entries": 16,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=non_identifiable",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "noise+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/noise.json",
+          "sha256": "5448362b96b1eadb05f4c1f5feaa15f400d4b3a85f1b4c558d97f956e4093666"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "3ea75c9fed7e82c869faa524c36abf13fe36aa0529d376d2b2a0928e480cf594",
+      "records": 35,
+      "journal_entries": 13,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "noise+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/noise.json",
+          "sha256": "5448362b96b1eadb05f4c1f5feaa15f400d4b3a85f1b4c558d97f956e4093666"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "1c93ad4a89d6ddb8996a7f30492065f722f9af7a506c24f038531023e5f88704",
+      "records": 44,
+      "journal_entries": 15,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "proxy+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/proxy.json",
+          "sha256": "07a3587fb2562a342b2bbe429f68df5f26b9bb4c179affd9d32f6033219ed549"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "dd4285fcc2328dbfb299c7bbb4815fafb06a210e47ac647d22fdd91b90e25ba7",
+      "records": 35,
+      "journal_entries": 13,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "proxy+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/proxy.json",
+          "sha256": "07a3587fb2562a342b2bbe429f68df5f26b9bb4c179affd9d32f6033219ed549"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "c6fa4af201744e522e735aeffb1cbce358bbe9e73c8e4dc7ec3ba3d00407d8c8",
+      "records": 44,
+      "journal_entries": 15,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "real_bread_flour1_202110_202210+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/real_bread_flour1_202110_202210.json",
+          "sha256": "d71e7dc9838d8984bd899cccae907af9e4cd2d172dc85eb48ba3eb2338ec0995"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "a5404ac9092b8e0ca6f1ac33d60dfb89f5000e4faebd1cba7963f4cfc268304e",
+      "records": 62,
+      "journal_entries": 19,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_conduct=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "real_bread_flour1_202110_202210+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/real_bread_flour1_202110_202210.json",
+          "sha256": "d71e7dc9838d8984bd899cccae907af9e4cd2d172dc85eb48ba3eb2338ec0995"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "a3caf82d7e9bd49de4154f47bb5d8c43e00d7a829dba4960cdfbee27ac52744f",
+      "records": 71,
+      "journal_entries": 21,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_conduct=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "real_bread_flour1_202210_202310+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/real_bread_flour1_202210_202310.json",
+          "sha256": "36f13edc16f3743822afa052fd38067bb89a410cab662b39a9be25b7eff68716"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "e0ed9df278f51bec2111c4a36293f719537047953fc5232d49534f02e7f5703c",
+      "records": 62,
+      "journal_entries": 19,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_conduct=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "real_bread_flour1_202210_202310+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/real_bread_flour1_202210_202310.json",
+          "sha256": "36f13edc16f3743822afa052fd38067bb89a410cab662b39a9be25b7eff68716"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "bdb6a7a2aa98a397a6c590f55d62cbf6ea9a4b11b15baeeeef81c5ee523e463d",
+      "records": 71,
+      "journal_entries": 21,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_conduct=insufficient_evidence",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "unattainable+price_rise+detector_insufficient",
+      "inputs": [
+        {
+          "file": "handoffs/w3/unattainable.json",
+          "sha256": "1852470c8a523281771d68d04464823965475e4d09c3172afd2c244307bb2c43"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_insufficient.json",
+          "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "bd81f7209cc78cb8a72c6433d6abed6a5c14fd53ee87e64401f0509233d20a10",
+      "records": 35,
+      "journal_entries": 14,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=non_identifiable",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    },
+    {
+      "case": "unattainable+price_rise+detector_supported",
+      "inputs": [
+        {
+          "file": "handoffs/w3/unattainable.json",
+          "sha256": "1852470c8a523281771d68d04464823965475e4d09c3172afd2c244307bb2c43"
+        },
+        {
+          "file": "handoffs/w4/price_rise.json",
+          "sha256": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407"
+        },
+        {
+          "file": "handoffs/w5/detector_supported.json",
+          "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+        }
+      ],
+      "assembled": true,
+      "bundle_sha256": "56ce057d9acf60ad70b1cd82abdde6bd25f94e1d5c74b5d6cfd7debfbb3a86f4",
+      "records": 44,
+      "journal_entries": 16,
+      "stop_condition": null,
+      "verdicts": [
+        "vrd_cost_only=non_identifiable",
+        "vrd_detector_fnr=insufficient_evidence",
+        "vrd_detector_fnr_r2=supported_within_limits",
+        "vrd_price_rise=supported_within_limits"
+      ],
+      "validator_w0": "OK",
+      "independent_w7": "OK"
+    }
+  ],
+  "not_checked": [
+    "смысловая корректность текстов вердиктов (её проверяет W7 отдельно, evidence/w7/semantic_check_real.json)",
+    "реальные данные W1: реальной передачи нет",
+    "несколько вопросов в одном пакете"
+  ]
+}

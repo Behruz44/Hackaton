@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARKET COMMAND: отчёт об исследовательском цикле</title>
+<style>
+:root { color-scheme: light dark; --fg: #1b1f24; --bg: #ffffff; --muted: #5b6470; --line: #d5dae0;
+  --card: #f7f8fa; --ok: #1f7a4d; --warn: #9a6200; --alarm: #b3261e; --syn: #7a3db8; --code: #eef0f3; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e6e9ed; --bg: #14171b; --muted: #9aa4b0; --line: #333a43;
+  --card: #1c2026; --ok: #5fd39a; --warn: #f0b95a; --alarm: #ff8a80; --syn: #c9a2f5; --code: #262b33; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 24px 20px 64px; max-width: 1040px; color: var(--fg); background: var(--bg);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+h2 { font-size: 20px; margin: 36px 0 10px; padding-top: 14px; border-top: 2px solid var(--line); }
+h3 { font-size: 16px; margin: 20px 0 8px; }
+p { margin: 8px 0; }
+ul { margin: 6px 0; padding-left: 22px; }
+li { margin: 3px 0; }
+code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code);
+  padding: 1px 4px; border-radius: 4px; overflow-wrap: break-word; }
+a { color: inherit; text-decoration: none; }
+a:hover code, a.src:hover { text-decoration: underline; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
+.scroll { overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--card); font-weight: 600; }
+tr:target, li:target { outline: 2px solid var(--syn); }
+.num { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.src { font: 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 8px; padding: 1px 5px; margin-left: 4px; }
+.mask { color: var(--muted); font-style: italic; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #fff;
+  background: var(--syn); border-radius: 4px; padding: 2px 7px; margin-left: 8px; vertical-align: middle; }
+.banner { border: 2px solid var(--syn); border-radius: 8px; padding: 10px 14px; background: var(--card); }
+.note { color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; }
+.card { border: 1px solid var(--line); border-left-width: 6px; border-radius: 8px; padding: 4px 16px 12px;
+  margin: 16px 0; background: var(--card); }
+.card.result { border-left-color: var(--ok); }
+.card.refusal { border-left-color: var(--warn); }
+.card.alarm { border-left-color: var(--alarm); }
+.card.superseded { opacity: .75; }
+details { margin: 4px 0; }
+summary { cursor: pointer; }
+details > ul { margin-top: 2px; }
+time { white-space: nowrap; }
+@media print { body { max-width: none; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>MARKET COMMAND: отчёт об исследовательском цикле<span class="badge">СИНТЕТИКА</span></h1>
+<p class="banner"><span class="badge">СИНТЕТИКА</span> Пакет помечен как синтетический (поле <code>synthetic</code> записи case или наблюдений): выводы относятся к синтетическим данным, а не к реальному рынку.</p>
+<ul>
+<li><strong>Исследование:</strong> Синтетический пример: рост розничной цены товара X в регионе A (<code>case_<wbr>demo_<wbr>synthetic_<wbr>01</code>)
+</li>
+<li><strong>Объект:</strong> товар X (синтетика); регионы: <code>region_<wbr>a</code>, <code>region_<wbr>b</code>; единица: UZS/кг
+</li>
+<li><strong>Период:</strong> <time>2026-09-01</time> — <time>2026-10-31</time>; исследование создано <time>2026-11-12T08:00:00Z</time>
+</li>
+<li><strong>Версия контрактов:</strong> <code>0.3.0</code>
+</li>
+<li><strong>Журнал:</strong> последняя запись <code>jrn_<wbr>013</code>, хеш <code>sha256:08b8b9aaec8e3e2c7865223d1a2b0595719ac219d6e4fd5efa42d973ba3fca9a</code>
+</li>
+</ul>
+<p class="note">Как читать. Отчёт построен только из пакета. Каждое число подставлено из записи расчёта или наблюдения; в квадратных скобках после числа стоит идентификатор записи-источника, знак ≈ означает показанное округление. Числа из текстов записей, которым нет равного значения в основании записи, скрыты пометкой «⟨число не из реестра⟩». Отчёт не содержит правовых оценок.</p>
+<h2 id="sec-1"><span class="secnum">1.</span> Вопрос и итог цикла<span class="badge">СИНТЕТИКА</span></h2>
+<p><strong>Вопрос</strong> <code>q_<wbr>cost_<wbr>only</code>: Достаточно ли роста издержек, чтобы объяснить рост цены, или изменилось поведение продавцов?</p>
+<div class="scroll"><table><thead><tr>
+<th>Ответ</th>
+<th>Формулировка</th>
+<th>Объяснения, дающие этот ответ</th>
+</tr></thead><tbody>
+<tr>
+<td><code>cost_<wbr>sufficient</code></td>
+<td>Роста издержек достаточно</td>
+<td><code>hyp_<wbr>cost</code></td>
+</tr>
+<tr>
+<td><code>conduct_<wbr>changed</code></td>
+<td>Изменилось поведение продавцов</td>
+<td><code>hyp_<wbr>cost_<wbr>and_<wbr>conduct</code>, <code>hyp_<wbr>conduct</code></td>
+</tr>
+<tr>
+<td><code>demand_<wbr>driven</code></td>
+<td>Рост цены вызван спросом</td>
+<td><code>hyp_<wbr>demand</code></td>
+</tr>
+</tbody></table></div>
+<section class="card refusal">
+<p><strong>Итог цикла:</strong> отказ: данных недостаточно (<code>insufficient_<wbr>evidence</code>), вердикт <code>vrd_<wbr>cost_<wbr>only</code>.</p>
+<p>Отказ — это результат исследования, а не ошибка: ниже названо, чего не хватает и какой шаг следующий.</p>
+</section>
+<p><strong>Условие остановки:</strong> <code>proxy_<wbr>limited</code> — издержки измерены показателем-заместителем: его исход — сигнал, а не свидетельство (правило <span class="lbl">RP</span> контрактов).</p>
+<h2 id="sec-2"><span class="secnum">2.</span> Конкурирующие объяснения и их состояния<span class="badge">СИНТЕТИКА</span></h2>
+<div class="scroll"><table><thead><tr>
+<th>Объяснение</th>
+<th>Название</th>
+<th>Описание</th>
+<th>Ответ на вопрос</th>
+<th>Состояние</th>
+<th>Чем исключено</th>
+</tr></thead><tbody>
+<tr>
+<td><code>hyp_<wbr>cost</code></td>
+<td>Только рост издержек</td>
+<td>Цена выросла из-за роста издержек при неизменном поведении продавцов.</td>
+<td><code>cost_<wbr>sufficient</code></td>
+<td><strong>согласуется с наблюдениями</strong> (<code>consistent</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>cost_<wbr>and_<wbr>conduct</code></td>
+<td>Рост издержек и изменение поведения</td>
+<td>Рост издержек сопровождался ослаблением конкуренции.</td>
+<td><code>conduct_<wbr>changed</code></td>
+<td><strong>согласуется с наблюдениями</strong> (<code>consistent</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>conduct</code></td>
+<td>Только изменение поведения</td>
+<td>Издержки не менялись, выросла наценка.</td>
+<td><code>conduct_<wbr>changed</code></td>
+<td><strong>согласуется с наблюдениями</strong> (<code>consistent</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>demand</code></td>
+<td>Только рост спроса</td>
+<td>Издержки не менялись, вырос спрос.</td>
+<td><code>demand_<wbr>driven</code></td>
+<td><strong>согласуется с наблюдениями</strong> (<code>consistent</code>)</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p><strong>Следствия объяснений:</strong> допустимые исходы по каждой переменной; исход вне множества исключает объяснение. Без объявленного следствия допустим любой исход.</p>
+<div class="scroll"><table><thead><tr>
+<th>Объяснение</th>
+<th><code>wholesale_<wbr>cost</code></th>
+<th><code>sales_<wbr>volume</code></th>
+<th><code>firm_<wbr>unit_<wbr>margin_<wbr>share</code></th>
+</tr></thead><tbody>
+<tr>
+<td><code>hyp_<wbr>cost</code></td>
+<td><code>up</code></td>
+<td><code>down</code></td>
+<td><code>flat</code>, <code>down</code></td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>cost_<wbr>and_<wbr>conduct</code></td>
+<td><code>up</code></td>
+<td><code>down</code></td>
+<td><code>up</code>, <code>flat</code>, <code>down</code></td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>conduct</code></td>
+<td><code>flat</code></td>
+<td><code>down</code></td>
+<td><code>up</code></td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>demand</code></td>
+<td><code>flat</code></td>
+<td><code>up</code></td>
+<td><code>up</code>, <code>flat</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Объявленные семейства моделей</strong></p>
+<ul>
+<li><code>fam_<wbr>linear_<wbr>conduct</code> — Линейный спрос с параметром поведения: Линейный спрос, постоянные предельные издержки, параметр поведения theta.
+</li>
+<li><code>fam_<wbr>ces</code> — Спрос с постоянной эластичностью: CES-спрос, постоянная относительная наценка при неизменном поведении.
+</li>
+</ul>
+<h2 id="sec-3"><span class="secnum">3.</span> Измерение: выбор, причина, отвергнутые альтернативы<span class="badge">СИНТЕТИКА</span></h2>
+<h3>Измерение <code>msr_<wbr>wholesale_<wbr>cost</code>: Оптовая цена как показатель издержек, открытые данные.</h3>
+<ul>
+<li><strong>Переменная:</strong> <code>wholesale_<wbr>cost</code>; допустимые исходы: <code>up</code>, <code>flat</code>, <code>down</code>
+</li>
+<li><strong>Доступность:</strong> открытые данные (<code>available_<wbr>public</code>); состояние: выполнено (<code>executed</code>)
+</li>
+<li><strong>Правило выбора:</strong> <code>max_<wbr>worst_<wbr>case_<wbr>pairs_<wbr>per_<wbr>cost</code>
+</li>
+<li><strong>Причина выбора:</strong> единственное доступное измерение, разделяющее пары гипотез при любом исходе
+</li>
+<li><strong>Отвергнутые альтернативы:</strong>
+<ul>
+<li><code>msr_<wbr>sales_<wbr>volume</code> (доступность: недоступно, <code>unavailable</code>; состояние: недоступно, <code>unavailable</code>) — Объём продаж по региону.
+</li>
+<li><code>msr_<wbr>firm_<wbr>margin</code> (доступность: нужен запрос данных, <code>requires_<wbr>request</code>; состояние: кандидат, <code>candidate</code>) — Доля маржи в цене по данным продавцов с полной структурой издержек.
+</li>
+</ul>
+</li>
+<li><strong>Выбор в журнале:</strong> <code>jrn_<wbr>006</code>, <time>2026-11-12T11:40:00Z</time>
+</li>
+<li><strong>Выполнение в журнале:</strong> <code>jrn_<wbr>007</code>, <time>2026-11-12T12:05:00Z</time>
+</li>
+</ul>
+<p><strong>Исход измерения:</strong> <code>up</code>. Пороги объявлены в записи измерения до получения данных и переданы расчёту исхода как параметры.</p>
+<ul>
+<li><details><summary><a href="#rec-calc_cost_outcome"><code>calc_<wbr>cost_<wbr>outcome</code></a> — расчёт: множество исходов по знаку (<code>outcome_<wbr>set_<wbr>sign</code>): <span class="num" data-src="calc_cost_outcome">4</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome</a> маска исходов; параметры: <code>dead_<wbr>zone</code> = <span class="num" data-src="calc_cost_outcome:dead_zone">2</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome:dead_<wbr>zone</a>, <code>noise_<wbr>halfwidth</code> = <span class="num" data-src="calc_cost_outcome:noise_halfwidth">0</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome:noise_<wbr>halfwidth</a>; рассчитано на <time>2026-11-12T13:00:00Z</time></summary>
+<ul>
+<li><details><summary>величина: <a href="#rec-calc_cost_change_a"><code>calc_<wbr>cost_<wbr>change_<wbr>a</code></a> — расчёт: процентное изменение (<code>pct_<wbr>change</code>): <span class="num" data-src="calc_cost_change_a">≈26,6667</span><a class="src" href="#rec-calc_cost_change_a">calc_<wbr>cost_<wbr>change_<wbr>a</a> процент; рассчитано на <time>2026-11-12T13:00:00Z</time></summary>
+<ul>
+<li>новое значение: <a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a> — наблюдение <code>wholesale_<wbr>cost</code>, регион <code>region_<wbr>a</code>, период <time>2026-10-01</time> — <time>2026-10-31</time>: <span class="num" data-src="obs_cost_a_oct">19000</span><a class="src" href="#rec-obs_cost_a_oct">obs_<wbr>cost_<wbr>a_<wbr>oct</a> UZS/кг
+</li>
+<li>база: <a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a> — наблюдение <code>wholesale_<wbr>cost</code>, регион <code>region_<wbr>a</code>, период <time>2026-09-01</time> — <time>2026-09-30</time>: <span class="num" data-src="obs_cost_a_sep">15000</span><a class="src" href="#rec-obs_cost_a_sep">obs_<wbr>cost_<wbr>a_<wbr>sep</a> UZS/кг
+</li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<div class="scroll"><table><thead><tr>
+<th>Пара объяснений</th>
+<th>Разделимость измерением</th>
+</tr></thead><tbody>
+<tr>
+<td><code>hyp_<wbr>cost</code>, <code>hyp_<wbr>conduct</code></td>
+<td>разделяет при любом исходе (<code>yes</code>)</td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>cost</code>, <code>hyp_<wbr>demand</code></td>
+<td>разделяет при любом исходе (<code>yes</code>)</td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>cost_<wbr>and_<wbr>conduct</code>, <code>hyp_<wbr>conduct</code></td>
+<td>разделяет при любом исходе (<code>yes</code>)</td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>cost_<wbr>and_<wbr>conduct</code>, <code>hyp_<wbr>demand</code></td>
+<td>разделяет при любом исходе (<code>yes</code>)</td>
+</tr>
+<tr>
+<td><code>hyp_<wbr>cost</code>, <code>hyp_<wbr>cost_<wbr>and_<wbr>conduct</code></td>
+<td>не разделяет (<code>no</code>)</td>
+</tr>
+</tbody></table></div>
+<h3>Остальные объявленные измерения</h3>
+<div class="scroll"><table><thead><tr>
+<th>Измерение</th>
+<th>Описание</th>
+<th>Переменная</th>
+<th>Доступность</th>
+<th>Состояние</th>
+<th>Пометка записи</th>
+</tr></thead><tbody>
+<tr>
+<td><code>msr_<wbr>sales_<wbr>volume</code></td>
+<td>Объём продаж по региону.</td>
+<td><code>sales_<wbr>volume</code></td>
+<td>недоступно (<code>unavailable</code>)</td>
+<td>недоступно (<code>unavailable</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>msr_<wbr>firm_<wbr>margin</code></td>
+<td>Доля маржи в цене по данным продавцов с полной структурой издержек.</td>
+<td><code>firm_<wbr>unit_<wbr>margin_<wbr>share</code></td>
+<td>нужен запрос данных (<code>requires_<wbr>request</code>)</td>
+<td>кандидат (<code>candidate</code>)</td>
+<td>требуется правовое основание запроса; система его не оценивает</td>
+</tr>
+<tr>
+<td><code>msr_<wbr>audit_<wbr>extension</code></td>
+<td>Новая простая случайная выборка неотобранного сегмента по новому зафиксированному протоколу.</td>
+<td><code>audit_<wbr>reference_<wbr>positive</code></td>
+<td>нужен аудит (<code>requires_<wbr>audit</code>)</td>
+<td>кандидат (<code>candidate</code>)</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p class="note">Стоимость измерений и бюджет исследования записаны в полях <code>cost</code> записей измерений и <code>budget</code> записи case. Это не расчёты и не наблюдения, поэтому в отчёт эти числа не подставляются. Превышение бюджета проверяет валидатор контрактов (правило <span class="lbl">R4</span>, код <code>E_<wbr>BUDGET</code>).</p>
+<h2 id="sec-4"><span class="secnum">4.</span> Результат по вопросу: вердикт, отказ или тревога<span class="badge">СИНТЕТИКА</span></h2>
+<section class="card refusal">
+<h3>Вердикт по вопросу <code>vrd_<wbr>cost_<wbr>only</code> — отказ: данных недостаточно<span class="badge">СИНТЕТИКА</span></h3>
+<p><strong>Результат:</strong> отказ: данных недостаточно (<code>insufficient_<wbr>evidence</code>). Отказ — это результат исследования, а не ошибка: ниже названо, чего не хватает и какой шаг следующий.</p>
+<p class="banner"><span class="badge">СИНТЕТИКА</span> Основание вердикта: синтетические данные (<code>synthetic</code>). Вывод относится к этим данным, а не к реальному рынку.</p>
+<ul>
+<li><strong>Предмет:</strong> <code>q_<wbr>cost_<wbr>only</code>
+</li>
+<li><strong>Выдан:</strong> <time>2026-11-12T14:00:00Z</time>; механизм: ядро различения гипотез (<code>discrimination</code>, версия <code>0.0.0-fixture</code>)
+</li>
+<li><strong>Правовая оценка:</strong> отчёт и вердикт её не содержат (поле <code>not_<wbr>a_<wbr>legal_<wbr>finding</code> вердикта)
+</li>
+</ul>
+<p><strong>Шесть осей проверки</strong></p>
+<div class="scroll"><table><thead><tr>
+<th>Ось</th>
+<th>Результат</th>
+<th>Примечание записи</th>
+</tr></thead><tbody>
+<tr>
+<td>подлинность источника (<code>source_<wbr>authenticity</code>)</td>
+<td>неприменима (<code>not_<wbr>applicable</code>)</td>
+<td>синтетическая фикстура, внешнего источника нет</td>
+</tr>
+<tr>
+<td>качество данных (<code>data_<wbr>quality</code>)</td>
+<td>не пройдена (<code>fail</code>)</td>
+<td>показатель издержек — заместитель, а не прямое измерение</td>
+</tr>
+<tr>
+<td>корректность формулы (<code>formula_<wbr>correctness</code>)</td>
+<td>пройдена (<code>pass</code>)</td>
+<td>расчёт воспроизведён реестром функций</td>
+</tr>
+<tr>
+<td>статистическая достаточность (<code>statistical_<wbr>sufficiency</code>)</td>
+<td>неприменима (<code>not_<wbr>applicable</code>)</td>
+<td>выборочный вывод не используется</td>
+</tr>
+<tr>
+<td>соответствие охвата (<code>coverage_<wbr>match</code>)</td>
+<td>пройдена (<code>pass</code>)</td>
+<td>охват доказательств совпадает с предметом</td>
+</tr>
+<tr>
+<td>причинная интерпретация (<code>causal_<wbr>interpretation</code>)</td>
+<td>не оценивалась (<code>not_<wbr>assessed</code>)</td>
+<td>по заместителю гипотезы не исключаются</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Метод контроля ошибки:</strong> согласованность множеств исходов (<code>set_<wbr>consistency</code>)
+</li>
+<li><strong>Протокол задан до данных:</strong> да
+</li>
+<li><strong>Уровень alpha:</strong> не задан
+</li>
+<li><strong>Размер семейства утверждений:</strong> число записи вердикта в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>error_<wbr>control.family_<wbr>size</code>)
+</li>
+<li><strong>Правило остановки:</strong> остановка, когда ответ достижим только с прямым измерением вместо заместителя
+</li>
+</ul>
+<p><strong>Предпосылки гарантии</strong></p>
+<p class="note">Предпосылки в вердикте не перечислены: статистическая гарантия этим вердиктом не заявляется.</p>
+<p><strong>Расчёты вердикта</strong> (входы каждого расчёта раскрыты в реестре в конце отчёта)</p>
+<div class="scroll"><table><thead><tr>
+<th>Расчёт</th>
+<th>Величина</th>
+<th>Значение</th>
+<th>Параметры</th>
+<th>Входы</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#rec-calc_cost_change_a"><code>calc_<wbr>cost_<wbr>change_<wbr>a</code></a>; рассчитано на <time>2026-11-12T13:00:00Z</time></td>
+<td>процентное изменение (<code>pct_<wbr>change</code>)</td>
+<td><span class="num" data-src="calc_cost_change_a">≈26,6667</span><a class="src" href="#rec-calc_cost_change_a">calc_<wbr>cost_<wbr>change_<wbr>a</a> процент</td>
+<td>нет</td>
+<td>новое значение: <a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; база: <a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>
+</tr>
+<tr>
+<td><a href="#rec-calc_pass_through_a"><code>calc_<wbr>pass_<wbr>through_<wbr>a</code></a>; рассчитано на <time>2026-11-12T13:00:00Z</time></td>
+<td>перенос издержек в цену (<code>pass_<wbr>through</code>)</td>
+<td><span class="num" data-src="calc_pass_through_a">1,25</span><a class="src" href="#rec-calc_pass_through_a">calc_<wbr>pass_<wbr>through_<wbr>a</a> доля</td>
+<td>нет</td>
+<td>цена, новый период: <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a>; цена, базовый период: <a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a>; издержки, новый период: <a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; издержки, базовый период: <a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>
+</tr>
+<tr>
+<td><a href="#rec-calc_cost_outcome"><code>calc_<wbr>cost_<wbr>outcome</code></a>; рассчитано на <time>2026-11-12T13:00:00Z</time></td>
+<td>множество исходов по знаку (<code>outcome_<wbr>set_<wbr>sign</code>)</td>
+<td><span class="num" data-src="calc_cost_outcome">4</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome</a> маска исходов</td>
+<td><code>dead_<wbr>zone</code> = <span class="num" data-src="calc_cost_outcome:dead_zone">2</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome:dead_<wbr>zone</a>, <code>noise_<wbr>halfwidth</code> = <span class="num" data-src="calc_cost_outcome:noise_halfwidth">0</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome:noise_<wbr>halfwidth</a></td>
+<td>величина: <a href="#rec-calc_cost_change_a"><code>calc_<wbr>cost_<wbr>change_<wbr>a</code></a></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Доказательства:</strong> <code>ev_<wbr>prices_<wbr>a</code>, <code>ev_<wbr>costs_<wbr>a</code>
+</li>
+<li><strong>Допущения:</strong>
+<ul>
+<li>истинный механизм принадлежит объединению объявленных семейств
+</li>
+<li>набор гипотез ограничен четырьмя объявленными
+</li>
+</ul>
+</li>
+<li><strong>Ограничения:</strong>
+<ul>
+<li>синтетические данные: вердикт относится к фикстуре, а не к реальному рынку
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>Следующий шаг:</strong> измерение <code>msr_<wbr>wholesale_<wbr>cost</code>, <code>msr_<wbr>sales_<wbr>volume</code>, <code>msr_<wbr>firm_<wbr>margin</code>. Какое измерение, сколько записей и чья санкция — в разделе «Что нужно для продолжения».</p>
+</section>
+<h2 id="sec-5"><span class="secnum">5.</span> Что нужно для продолжения<span class="badge">СИНТЕТИКА</span></h2>
+<p><strong>Вопрос</strong> <code>q_<wbr>cost_<wbr>only</code>, вердикт <code>vrd_<wbr>cost_<wbr>only</code>: отказ: данных недостаточно.</p>
+<ul>
+<li><strong>Что может помочь получить ответ:</strong> Прямые данные об издержках вместо заместителя вместе с долей маржи продавцов либо данные об объёме продаж.
+</li>
+<li><strong>Какое измерение:</strong> <code>msr_<wbr>wholesale_<wbr>cost</code> (переменная <code>wholesale_<wbr>cost</code>) — Оптовая цена как показатель издержек, открытые данные.
+<ul>
+<li><strong>Чья санкция:</strong> данные открытые, санкция на доступ не требуется; повторное измерение расходует бюджет — решение владельца бюджета исследования
+</li>
+<li><strong>Доступность:</strong> открытые данные (<code>available_<wbr>public</code>); состояние: выполнено (<code>executed</code>)
+</li>
+<li><strong>Стоимость:</strong> число записи измерения в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>cost</code> записи <code>msr_<wbr>wholesale_<wbr>cost</code>); основание стоимости: трудозатраты на загрузку и проверку
+</li>
+</ul>
+</li>
+<li><strong>Какое измерение:</strong> <code>msr_<wbr>sales_<wbr>volume</code> (переменная <code>sales_<wbr>volume</code>) — Объём продаж по региону.
+<ul>
+<li><strong>Чья санкция:</strong> измерение объявлено недоступным: санкцией оно не открывается, нужен другой источник данных
+</li>
+<li><strong>Доступность:</strong> недоступно (<code>unavailable</code>); состояние: недоступно (<code>unavailable</code>)
+</li>
+<li><strong>Стоимость:</strong> число записи измерения в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>cost</code> записи <code>msr_<wbr>sales_<wbr>volume</code>); основание стоимости: трудозатраты
+</li>
+</ul>
+</li>
+<li><strong>Какое измерение:</strong> <code>msr_<wbr>firm_<wbr>margin</code> (переменная <code>firm_<wbr>unit_<wbr>margin_<wbr>share</code>) — Доля маржи в цене по данным продавцов с полной структурой издержек.
+<ul>
+<li><strong>Чья санкция:</strong> нужна санкция на запрос данных: решение лица, уполномоченного направить запрос, и ответ владельца данных; основание запроса система не оценивает
+</li>
+<li><strong>Доступность:</strong> нужен запрос данных (<code>requires_<wbr>request</code>); состояние: кандидат (<code>candidate</code>)
+</li>
+<li><strong>Стоимость:</strong> число записи измерения в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>cost</code> записи <code>msr_<wbr>firm_<wbr>margin</code>); основание стоимости: запрос и обработка ответов
+</li>
+<li><strong>Пометка записи:</strong> требуется правовое основание запроса; система его не оценивает
+</li>
+</ul>
+</li>
+<li><strong>Сколько записей:</strong> объём не задан: в вердикте нет расчёта требуемого числа записей
+</li>
+</ul>
+<p><strong>Утверждение</strong> <code>clm_<wbr>detector_<wbr>fnr</code>, вердикт <code>vrd_<wbr>detector_<wbr>fnr</code>: отказ: данных недостаточно.</p>
+<ul>
+<li><strong>Что может помочь получить ответ:</strong> Новая простая случайная выборка без возвращения не менее <span class="num" data-src="calc_required_n">1033</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n</a> записей по новому зафиксированному протоколу при нуле положительных; при k &gt; <span class="mask">⟨число не из реестра⟩</span> объём больше. Дополнение прежней выборки не подходит: это второй просмотр.
+</li>
+<li><strong>Какое измерение:</strong> <code>msr_<wbr>audit_<wbr>extension</code> (переменная <code>audit_<wbr>reference_<wbr>positive</code>) — Новая простая случайная выборка неотобранного сегмента по новому зафиксированному протоколу.
+<ul>
+<li><strong>Чья санкция:</strong> нужна санкция на аудит: решение стороны, назначающей аудит, и согласие владельца проверяемых записей
+</li>
+<li><strong>Доступность:</strong> нужен аудит (<code>requires_<wbr>audit</code>); состояние: кандидат (<code>candidate</code>)
+</li>
+<li><strong>Стоимость:</strong> число записи измерения в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>cost</code> записи <code>msr_<wbr>audit_<wbr>extension</code>); основание стоимости: проверки эталонной процедурой; расширение прежней выборки было бы вторым просмотром
+</li>
+</ul>
+</li>
+<li><strong>Сколько записей:</strong> <span class="num" data-src="calc_required_n">1033</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n</a> записей — минимальный объём выборки для поддержки, расчёт <a href="#rec-calc_required_n"><code>calc_<wbr>required_<wbr>n</code></a>
+<ul>
+<li><a href="#rec-calc_required_n"><code>calc_<wbr>required_<wbr>n</code></a> — расчёт: минимальный объём выборки для поддержки (<code>hypergeom_<wbr>min_<wbr>n_<wbr>support</code>): <span class="num" data-src="calc_required_n">1033</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n</a> записей; параметры: <code>alpha</code> = <span class="num" data-src="calc_required_n:alpha">0,05</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n:alpha</a>, <code>k</code> = <span class="num" data-src="calc_required_n:k">0</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n:k</a>; рассчитано на <time>2026-11-13T10:00:00Z</time>
+<ul>
+<li>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a> — наблюдение <code>unflagged_<wbr>records</code>, регион <code>region_<wbr>a</code>, период <time>2026-10-01</time> — <time>2026-10-31</time>: <span class="num" data-src="obs_audit_frame_n0">9500</span><a class="src" href="#rec-obs_audit_frame_n0">obs_<wbr>audit_<wbr>frame_<wbr>n0</a> записей
+</li>
+<li>допустимое число пропусков: <a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a> — расчёт: допустимое число пропусков при заданной доле (<code>fnr_<wbr>threshold_<wbr>count</code>): <span class="num" data-src="calc_m_star">25</span><a class="src" href="#rec-calc_m_star">calc_<wbr>m_<wbr>star</a> записей; параметры: <code>tau</code> = <span class="num" data-src="calc_m_star:tau">0,2</span><a class="src" href="#rec-calc_m_star">calc_<wbr>m_<wbr>star:tau</a>; рассчитано на <time>2026-11-13T10:00:00Z</time>
+<ul>
+<li>положительных среди отобранных: <a href="#rec-obs_flagged_positive_t1"><code>obs_<wbr>flagged_<wbr>positive_<wbr>t1</code></a> — наблюдение <code>flagged_<wbr>reference_<wbr>positive</code>, регион <code>region_<wbr>a</code>, период <time>2026-10-01</time> — <time>2026-10-31</time>: <span class="num" data-src="obs_flagged_positive_t1">100</span><a class="src" href="#rec-obs_flagged_positive_t1">obs_<wbr>flagged_<wbr>positive_<wbr>t1</a> записей
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="sec-6"><span class="secnum">6.</span> Вердикты по утверждениям: PROOF ENGINE и BLINDSPOT<span class="badge">СИНТЕТИКА</span></h2>
+<section class="card result">
+<h3>PROOF ENGINE: вердикт <code>vrd_<wbr>price_<wbr>rise</code> по утверждению <code>clm_<wbr>price_<wbr>rise</code> — поддержано в пределах ограничений<span class="badge">СИНТЕТИКА</span></h3>
+<ul>
+<li><strong>Утверждение:</strong> Розничная цена товара X в регионе A в октябре выросла на <span class="num" data-src="calc_price_change_a">25</span><a class="src" href="#rec-calc_price_change_a">calc_<wbr>price_<wbr>change_<wbr>a</a>% к сентябрю.
+</li>
+<li><strong>Автор:</strong> внешний источник «вымышленный отчёт»; заявлено <time>2026-11-12T08:00:00Z</time>
+</li>
+<li><strong>Вид:</strong> описательная величина (<code>descriptive_<wbr>quantity</code>); статус знания: рассчитано (<code>computed</code>)
+</li>
+<li><strong>Формальная запись:</strong>
+<ul>
+<li><strong>Метрика:</strong> <code>pct_<wbr>change</code>; совокупность: <code>region_<wbr>a</code>, октябрь к сентябрю <span class="mask">⟨число не из реестра⟩</span>; единица: процент
+</li>
+<li><strong>Условие:</strong> равно (<code>eq</code>)
+</li>
+<li><strong>Заявленное значение:</strong> <span class="num" data-src="calc_price_change_a">25</span><a class="src" href="#rec-calc_price_change_a">calc_<wbr>price_<wbr>change_<wbr>a</a>
+</li>
+<li><strong>Допуск:</strong> число записи утверждения в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>formal</code> записи <code>clm_<wbr>price_<wbr>rise</code>)
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>Результат:</strong> поддержано в пределах ограничений (<code>supported_<wbr>within_<wbr>limits</code>). Определённый результат в пределах перечисленных ограничений.</p>
+<p class="banner"><span class="badge">СИНТЕТИКА</span> Основание вердикта: синтетические данные (<code>synthetic</code>). Вывод относится к этим данным, а не к реальному рынку.</p>
+<ul>
+<li><strong>Предмет:</strong> <code>clm_<wbr>price_<wbr>rise</code>
+</li>
+<li><strong>Выдан:</strong> <time>2026-11-12T11:00:00Z</time>; механизм: PROOF ENGINE (<code>proof_<wbr>engine</code>, версия <code>0.0.0-fixture</code>)
+</li>
+<li><strong>Правовая оценка:</strong> отчёт и вердикт её не содержат (поле <code>not_<wbr>a_<wbr>legal_<wbr>finding</code> вердикта)
+</li>
+</ul>
+<p><strong>Шесть осей проверки</strong></p>
+<div class="scroll"><table><thead><tr>
+<th>Ось</th>
+<th>Результат</th>
+<th>Примечание записи</th>
+</tr></thead><tbody>
+<tr>
+<td>подлинность источника (<code>source_<wbr>authenticity</code>)</td>
+<td>неприменима (<code>not_<wbr>applicable</code>)</td>
+<td>синтетическая фикстура, внешнего источника нет</td>
+</tr>
+<tr>
+<td>качество данных (<code>data_<wbr>quality</code>)</td>
+<td>пройдена (<code>pass</code>)</td>
+<td>значения в допустимых диапазонах, пропусков нет</td>
+</tr>
+<tr>
+<td>корректность формулы (<code>formula_<wbr>correctness</code>)</td>
+<td>пройдена (<code>pass</code>)</td>
+<td>расчёт воспроизведён реестром функций</td>
+</tr>
+<tr>
+<td>статистическая достаточность (<code>statistical_<wbr>sufficiency</code>)</td>
+<td>неприменима (<code>not_<wbr>applicable</code>)</td>
+<td>выборочный вывод не используется</td>
+</tr>
+<tr>
+<td>соответствие охвата (<code>coverage_<wbr>match</code>)</td>
+<td>пройдена (<code>pass</code>)</td>
+<td>охват доказательств совпадает с предметом</td>
+</tr>
+<tr>
+<td>причинная интерпретация (<code>causal_<wbr>interpretation</code>)</td>
+<td>неприменима (<code>not_<wbr>applicable</code>)</td>
+<td>причинный вывод не делается</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Метод контроля ошибки:</strong> пересчёт функциями реестра (<code>recomputation</code>)
+</li>
+<li><strong>Протокол задан до данных:</strong> да
+</li>
+<li><strong>Уровень alpha:</strong> не задан
+</li>
+<li><strong>Размер семейства утверждений:</strong> число записи вердикта в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>error_<wbr>control.family_<wbr>size</code>)
+</li>
+<li><strong>Правило остановки:</strong> не задано
+</li>
+</ul>
+<p><strong>Предпосылки гарантии</strong></p>
+<p class="note">Предпосылки в вердикте не перечислены: статистическая гарантия этим вердиктом не заявляется.</p>
+<p><strong>Расчёты вердикта</strong> (входы каждого расчёта раскрыты в реестре в конце отчёта)</p>
+<div class="scroll"><table><thead><tr>
+<th>Расчёт</th>
+<th>Величина</th>
+<th>Значение</th>
+<th>Параметры</th>
+<th>Входы</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#rec-calc_price_change_a"><code>calc_<wbr>price_<wbr>change_<wbr>a</code></a>; рассчитано на <time>2026-11-12T10:00:00Z</time></td>
+<td>процентное изменение (<code>pct_<wbr>change</code>); расчёт утверждения</td>
+<td><span class="num" data-src="calc_price_change_a">25</span><a class="src" href="#rec-calc_price_change_a">calc_<wbr>price_<wbr>change_<wbr>a</a> процент</td>
+<td>нет</td>
+<td>новое значение: <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a>; база: <a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Доказательства:</strong> <code>ev_<wbr>prices_<wbr>a</code>
+</li>
+<li><strong>Допущения:</strong> не перечислены
+</li>
+<li><strong>Ограничения:</strong>
+<ul>
+<li>синтетические данные: вердикт относится к фикстуре, а не к реальному рынку
+</li>
+<li>проверено только соответствие заявленной величины наблюдениям региона A
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="card refusal">
+<h3>BLINDSPOT: вердикт <code>vrd_<wbr>detector_<wbr>fnr</code> по утверждению <code>clm_<wbr>detector_<wbr>fnr</code> — отказ: данных недостаточно<span class="badge">СИНТЕТИКА</span></h3>
+<ul>
+<li><strong>Утверждение:</strong> Доля пропусков детектора ценовых аномалий не превышает <span class="mask">⟨число не из реестра⟩</span>%.
+</li>
+<li><strong>Автор:</strong> внешний источник «вымышленный поставщик детектора»; заявлено <time>2026-11-12T08:00:00Z</time>
+</li>
+<li><strong>Вид:</strong> качество детектора (<code>detector_<wbr>performance</code>); статус знания: не проверено (<code>unverified</code>)
+</li>
+<li><strong>Формальная запись:</strong>
+<ul>
+<li><strong>Метрика:</strong> <code>fnr</code>; совокупность: записи региона A за октябрь <span class="mask">⟨число не из реестра⟩</span>; единица: доля
+</li>
+<li><strong>Условие:</strong> не больше (<code>le</code>)
+</li>
+<li><strong>Заявленное значение:</strong> <span class="num" data-src="calc_m_star:tau">0,2</span><a class="src" href="#rec-calc_m_star">calc_<wbr>m_<wbr>star:tau</a>
+</li>
+<li><strong>Допуск:</strong> число записи утверждения в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>formal</code> записи <code>clm_<wbr>detector_<wbr>fnr</code>)
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>Результат:</strong> отказ: данных недостаточно (<code>insufficient_<wbr>evidence</code>). Отказ — это результат исследования, а не ошибка: ниже названо, чего не хватает и какой шаг следующий.</p>
+<p class="banner"><span class="badge">СИНТЕТИКА</span> Основание вердикта: синтетические данные (<code>synthetic</code>). Вывод относится к этим данным, а не к реальному рынку.</p>
+<ul>
+<li><strong>Предмет:</strong> <code>clm_<wbr>detector_<wbr>fnr</code>
+</li>
+<li><strong>Выдан:</strong> <time>2026-11-13T11:00:00Z</time>; механизм: BLINDSPOT (<code>blindspot</code>, версия <code>0.0.0-fixture</code>)
+</li>
+<li><strong>Правовая оценка:</strong> отчёт и вердикт её не содержат (поле <code>not_<wbr>a_<wbr>legal_<wbr>finding</code> вердикта)
+</li>
+</ul>
+<p><strong>Шесть осей проверки</strong></p>
+<div class="scroll"><table><thead><tr>
+<th>Ось</th>
+<th>Результат</th>
+<th>Примечание записи</th>
+</tr></thead><tbody>
+<tr>
+<td>подлинность источника (<code>source_<wbr>authenticity</code>)</td>
+<td>неприменима (<code>not_<wbr>applicable</code>)</td>
+<td>синтетическая фикстура, внешнего источника нет</td>
+</tr>
+<tr>
+<td>качество данных (<code>data_<wbr>quality</code>)</td>
+<td>пройдена (<code>pass</code>)</td>
+<td>значения в допустимых диапазонах, пропусков нет</td>
+</tr>
+<tr>
+<td>корректность формулы (<code>formula_<wbr>correctness</code>)</td>
+<td>пройдена (<code>pass</code>)</td>
+<td>расчёт воспроизведён реестром функций</td>
+</tr>
+<tr>
+<td>статистическая достаточность (<code>statistical_<wbr>sufficiency</code>)</td>
+<td>не пройдена (<code>fail</code>)</td>
+<td>выборка <span class="num" data-src="obs_audit_sample_n">300</span><a class="src" href="#rec-obs_audit_sample_n">obs_<wbr>audit_<wbr>sample_<wbr>n</a> меньше требуемых <span class="num" data-src="calc_required_n">1033</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n</a> при k = <span class="mask">⟨число не из реестра⟩</span></td>
+</tr>
+<tr>
+<td>соответствие охвата (<code>coverage_<wbr>match</code>)</td>
+<td>пройдена (<code>pass</code>)</td>
+<td>охват доказательств совпадает с предметом</td>
+</tr>
+<tr>
+<td>причинная интерпретация (<code>causal_<wbr>interpretation</code>)</td>
+<td>неприменима (<code>not_<wbr>applicable</code>)</td>
+<td>причинный вывод не делается</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Метод контроля ошибки:</strong> точный гипергеометрический расчёт (<code>exact_<wbr>hypergeometric</code>)
+</li>
+<li><strong>Протокол задан до данных:</strong> да
+</li>
+<li><strong>Уровень alpha:</strong> <span class="num" data-src="calc_m_upper:alpha;calc_required_n:alpha">0,05</span><a class="src" href="#rec-calc_m_upper">calc_<wbr>m_<wbr>upper:alpha</a><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n:alpha</a>
+</li>
+<li><strong>Размер семейства утверждений:</strong> число записи вердикта в отчёт не подставляется: это не расчёт и не наблюдение (поле <code>error_<wbr>control.family_<wbr>size</code>)
+</li>
+<li><strong>Правило остановки:</strong> фиксированный объём n = <span class="num" data-src="obs_audit_sample_n">300</span><a class="src" href="#rec-obs_audit_sample_n">obs_<wbr>audit_<wbr>sample_<wbr>n</a>, промежуточных просмотров нет
+</li>
+</ul>
+<p><strong>Предпосылки гарантии</strong></p>
+<div class="scroll"><table><thead><tr>
+<th>Предпосылка</th>
+<th>Статус</th>
+<th>Свидетельство проверки</th>
+</tr></thead><tbody>
+<tr>
+<td>список записей зафиксирован хешем до получения зерна (<code>frame_<wbr>committed_<wbr>before_<wbr>seed</code>)</td>
+<td>проверена по протоколу (<code>verified</code>)</td>
+<td><code>fixtures/<wbr>raw/<wbr>sampling_<wbr>protocol_<wbr>check.json</code></td>
+</tr>
+<tr>
+<td>проверенные записи совпадают с жребием по зафиксированному списку и зерну (<code>sample_<wbr>matches_<wbr>committed_<wbr>draw</code>)</td>
+<td>проверена по протоколу (<code>verified</code>)</td>
+<td><code>fixtures/<wbr>raw/<wbr>sampling_<wbr>protocol_<wbr>check.json</code></td>
+</tr>
+<tr>
+<td>объём задан заранее, промежуточных просмотров не было (<code>fixed_<wbr>n_<wbr>no_<wbr>interim_<wbr>looks</code>)</td>
+<td>проверена по протоколу (<code>verified</code>)</td>
+<td><code>fixtures/<wbr>raw/<wbr>sampling_<wbr>protocol_<wbr>check.json</code></td>
+</tr>
+<tr>
+<td>эталонная проверка не ошибается (<code>reference_<wbr>procedure_<wbr>error_<wbr>free</code>)</td>
+<td>заявлена без проверки (<code>declared</code>)</td>
+<td>не приложено</td>
+</tr>
+</tbody></table></div>
+<p><strong>Расчёты вердикта</strong> (входы каждого расчёта раскрыты в реестре в конце отчёта)</p>
+<div class="scroll"><table><thead><tr>
+<th>Расчёт</th>
+<th>Величина</th>
+<th>Значение</th>
+<th>Параметры</th>
+<th>Входы</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>допустимое число пропусков при заданной доле (<code>fnr_<wbr>threshold_<wbr>count</code>)</td>
+<td><span class="num" data-src="calc_m_star">25</span><a class="src" href="#rec-calc_m_star">calc_<wbr>m_<wbr>star</a> записей</td>
+<td><code>tau</code> = <span class="num" data-src="calc_m_star:tau">0,2</span><a class="src" href="#rec-calc_m_star">calc_<wbr>m_<wbr>star:tau</a></td>
+<td>положительных среди отобранных: <a href="#rec-obs_flagged_positive_t1"><code>obs_<wbr>flagged_<wbr>positive_<wbr>t1</code></a></td>
+</tr>
+<tr>
+<td><a href="#rec-calc_m_upper"><code>calc_<wbr>m_<wbr>upper</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>верхняя граница числа пропусков (<code>hypergeom_<wbr>upper_<wbr>bound</code>); расчёт утверждения</td>
+<td><span class="num" data-src="calc_m_upper">92</span><a class="src" href="#rec-calc_m_upper">calc_<wbr>m_<wbr>upper</a> записей</td>
+<td><code>alpha</code> = <span class="num" data-src="calc_m_upper:alpha">0,05</span><a class="src" href="#rec-calc_m_upper">calc_<wbr>m_<wbr>upper:alpha</a></td>
+<td>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>; объём выборки: <a href="#rec-obs_audit_sample_n"><code>obs_<wbr>audit_<wbr>sample_<wbr>n</code></a>; положительных в выборке: <a href="#rec-obs_audit_positive_k"><code>obs_<wbr>audit_<wbr>positive_<wbr>k</code></a></td>
+</tr>
+<tr>
+<td><a href="#rec-calc_support_pvalue"><code>calc_<wbr>support_<wbr>pvalue</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>p-значение поддержки (<code>hypergeom_<wbr>support_<wbr>pvalue</code>)</td>
+<td><span class="num" data-src="calc_support_pvalue">≈0,433695</span><a class="src" href="#rec-calc_support_pvalue">calc_<wbr>support_<wbr>pvalue</a> вероятность</td>
+<td>нет</td>
+<td>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>; объём выборки: <a href="#rec-obs_audit_sample_n"><code>obs_<wbr>audit_<wbr>sample_<wbr>n</code></a>; положительных в выборке: <a href="#rec-obs_audit_positive_k"><code>obs_<wbr>audit_<wbr>positive_<wbr>k</code></a>; допустимое число пропусков: <a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a></td>
+</tr>
+<tr>
+<td><a href="#rec-calc_refute_pvalue"><code>calc_<wbr>refute_<wbr>pvalue</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>p-значение опровержения (<code>hypergeom_<wbr>refute_<wbr>pvalue</code>)</td>
+<td><span class="num" data-src="calc_refute_pvalue">1</span><a class="src" href="#rec-calc_refute_pvalue">calc_<wbr>refute_<wbr>pvalue</a> вероятность</td>
+<td>нет</td>
+<td>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>; объём выборки: <a href="#rec-obs_audit_sample_n"><code>obs_<wbr>audit_<wbr>sample_<wbr>n</code></a>; положительных в выборке: <a href="#rec-obs_audit_positive_k"><code>obs_<wbr>audit_<wbr>positive_<wbr>k</code></a>; допустимое число пропусков: <a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a></td>
+</tr>
+<tr>
+<td><a href="#rec-calc_required_n"><code>calc_<wbr>required_<wbr>n</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>минимальный объём выборки для поддержки (<code>hypergeom_<wbr>min_<wbr>n_<wbr>support</code>)</td>
+<td><span class="num" data-src="calc_required_n">1033</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n</a> записей</td>
+<td><code>alpha</code> = <span class="num" data-src="calc_required_n:alpha">0,05</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n:alpha</a>, <code>k</code> = <span class="num" data-src="calc_required_n:k">0</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n:k</a></td>
+<td>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>; допустимое число пропусков: <a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Доказательства:</strong> <code>ev_<wbr>audit</code>
+</li>
+<li><strong>Допущения:</strong>
+<ul>
+<li>простая случайная выборка без возвращения из зафиксированной совокупности
+</li>
+<li>эталонная процедура проверки безошибочна (заявлено, протоколом не проверяется)
+</li>
+</ul>
+</li>
+<li><strong>Ограничения:</strong>
+<ul>
+<li>синтетические данные: вердикт относится к фикстуре, а не к реальному рынку
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>Следующий шаг:</strong> измерение <code>msr_<wbr>audit_<wbr>extension</code>; требуемое число записей: <span class="num" data-src="calc_required_n">1033</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n</a> записей. Какое измерение, сколько записей и чья санкция — в разделе «Что нужно для продолжения».</p>
+</section>
+<h3>Утверждения без вердикта</h3>
+<ul>
+<li><details><summary><code>clm_<wbr>index</code> — Индекс Джевонса по регионам A и B за октябрь равен <span class="num" data-src="calc_index_jevons">≈114,56</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons</a> (сентябрь = <span class="num" data-src="calc_index_jevons:base">100</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons:base</a>).</summary>
+<ul>
+<li><strong>Автор:</strong> система «market_command»; заявлено <time>2026-11-12T10:30:00Z</time>; статус знания: рассчитано (<code>computed</code>)
+</li>
+<li><strong>Доказательства:</strong> <code>ev_<wbr>prices_<wbr>ab</code>
+</li>
+<li><details><summary>расчёт утверждения: <a href="#rec-calc_index_jevons"><code>calc_<wbr>index_<wbr>jevons</code></a> — расчёт: индекс Джевонса (<code>jevons_<wbr>index</code>): <span class="num" data-src="calc_index_jevons">≈114,564</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons</a> индекс, сентябрь=<span class="num" data-src="calc_index_jevons:base">100</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons:base</a>; параметры: <code>base</code> = <span class="num" data-src="calc_index_jevons:base">100</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons:base</a>; рассчитано на <time>2026-11-12T10:00:00Z</time></summary>
+<ul>
+<li>цена текущего периода: <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a> — наблюдение <code>retail_<wbr>price</code>, регион <code>region_<wbr>a</code>, период <time>2026-10-01</time> — <time>2026-10-31</time>: <span class="num" data-src="obs_price_a_oct">25000</span><a class="src" href="#rec-obs_price_a_oct">obs_<wbr>price_<wbr>a_<wbr>oct</a> UZS/кг
+</li>
+<li>цена базового периода: <a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a> — наблюдение <code>retail_<wbr>price</code>, регион <code>region_<wbr>a</code>, период <time>2026-09-01</time> — <time>2026-09-30</time>: <span class="num" data-src="obs_price_a_sep">20000</span><a class="src" href="#rec-obs_price_a_sep">obs_<wbr>price_<wbr>a_<wbr>sep</a> UZS/кг
+</li>
+<li>цена текущего периода: <a href="#rec-obs_price_b_oct"><code>obs_<wbr>price_<wbr>b_<wbr>oct</code></a> — наблюдение <code>retail_<wbr>price</code>, регион <code>region_<wbr>b</code>, период <time>2026-10-01</time> — <time>2026-10-31</time>: <span class="num" data-src="obs_price_b_oct">21000</span><a class="src" href="#rec-obs_price_b_oct">obs_<wbr>price_<wbr>b_<wbr>oct</a> UZS/кг
+</li>
+<li>цена базового периода: <a href="#rec-obs_price_b_sep"><code>obs_<wbr>price_<wbr>b_<wbr>sep</code></a> — наблюдение <code>retail_<wbr>price</code>, регион <code>region_<wbr>b</code>, период <time>2026-09-01</time> — <time>2026-09-30</time>: <span class="num" data-src="obs_price_b_sep">20000</span><a class="src" href="#rec-obs_price_b_sep">obs_<wbr>price_<wbr>b_<wbr>sep</a> UZS/кг
+</li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<h2 id="sec-7"><span class="secnum">7.</span> Мониторинг цен и индекс (<span class="lbl">AI-14</span>)<span class="badge">СИНТЕТИКА</span></h2>
+<p>Значение индекса раскрывается до расчёта и исходных наблюдений: функция и параметры, затем пары цен, затем источник и время доступности каждого наблюдения.</p>
+<p><strong>Индекс цен</strong> <a href="#rec-calc_index_jevons"><code>calc_<wbr>index_<wbr>jevons</code></a>: <span class="num" data-src="calc_index_jevons">≈114,564</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons</a> индекс, сентябрь=<span class="num" data-src="calc_index_jevons:base">100</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons:base</a></p>
+<ul>
+<li><details><summary><a href="#rec-calc_index_jevons"><code>calc_<wbr>index_<wbr>jevons</code></a> — расчёт: индекс Джевонса (<code>jevons_<wbr>index</code>, версия реестра <code>0.2.0</code>): <span class="num" data-src="calc_index_jevons">≈114,564</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons</a> индекс, сентябрь=<span class="num" data-src="calc_index_jevons:base">100</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons:base</a>; параметры: <code>base</code> = <span class="num" data-src="calc_index_jevons:base">100</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons:base</a>; рассчитано на <time>2026-11-12T10:00:00Z</time></summary>
+<ul>
+<li><details><summary>цена текущего периода: <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a> — наблюдение <code>retail_<wbr>price</code>, регион <code>region_<wbr>a</code>, период <time>2026-10-01</time> — <time>2026-10-31</time>: <span class="num" data-src="obs_price_a_oct">25000</span><a class="src" href="#rec-obs_price_a_oct">obs_<wbr>price_<wbr>a_<wbr>oct</a> UZS/кг</summary>
+<ul>
+<li>источник: <code>synthetic_<wbr>fixture</code>; ссылка: <code>fixtures/<wbr>raw/<wbr>obs_<wbr>price_<wbr>a_<wbr>oct.json</code>; способ получения: <code>synthetic_<wbr>generator</code>
+</li>
+<li>доступно с <time>2026-11-10T00:00:00Z</time> (основание: объявленный лаг публикации, <code>declared_<wbr>lag</code>); получено <time>2026-11-12T09:00:00Z</time>
+</li>
+<li>исходный файл: <code>fixtures/<wbr>raw/<wbr>obs_<wbr>price_<wbr>a_<wbr>oct.json</code>, хеш <code>sha256:ee1f52edb1077e95760b8cab5a437787ef35652ef4cf5fc3f24307d58158afb4</code>
+</li>
+<li>статус: наблюдено (<code>observed</code>); синтетические данные: да
+</li>
+</ul>
+</details></li>
+<li><details><summary>цена базового периода: <a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a> — наблюдение <code>retail_<wbr>price</code>, регион <code>region_<wbr>a</code>, период <time>2026-09-01</time> — <time>2026-09-30</time>: <span class="num" data-src="obs_price_a_sep">20000</span><a class="src" href="#rec-obs_price_a_sep">obs_<wbr>price_<wbr>a_<wbr>sep</a> UZS/кг</summary>
+<ul>
+<li>источник: <code>synthetic_<wbr>fixture</code>; ссылка: <code>fixtures/<wbr>raw/<wbr>obs_<wbr>price_<wbr>a_<wbr>sep.json</code>; способ получения: <code>synthetic_<wbr>generator</code>
+</li>
+<li>доступно с <time>2026-10-10T00:00:00Z</time> (основание: объявленный лаг публикации, <code>declared_<wbr>lag</code>); получено <time>2026-11-12T09:00:00Z</time>
+</li>
+<li>исходный файл: <code>fixtures/<wbr>raw/<wbr>obs_<wbr>price_<wbr>a_<wbr>sep.json</code>, хеш <code>sha256:543394cfa6f06183a2f8079ce4323633e1455bf618c033d0cdd63390fb45e3ec</code>
+</li>
+<li>статус: наблюдено (<code>observed</code>); синтетические данные: да
+</li>
+</ul>
+</details></li>
+<li><details><summary>цена текущего периода: <a href="#rec-obs_price_b_oct"><code>obs_<wbr>price_<wbr>b_<wbr>oct</code></a> — наблюдение <code>retail_<wbr>price</code>, регион <code>region_<wbr>b</code>, период <time>2026-10-01</time> — <time>2026-10-31</time>: <span class="num" data-src="obs_price_b_oct">21000</span><a class="src" href="#rec-obs_price_b_oct">obs_<wbr>price_<wbr>b_<wbr>oct</a> UZS/кг</summary>
+<ul>
+<li>источник: <code>synthetic_<wbr>fixture</code>; ссылка: <code>fixtures/<wbr>raw/<wbr>obs_<wbr>price_<wbr>b_<wbr>oct.json</code>; способ получения: <code>synthetic_<wbr>generator</code>
+</li>
+<li>доступно с <time>2026-11-09T06:00:00Z</time> (основание: дата публикации, <code>published_<wbr>at</code>); получено <time>2026-11-12T09:00:00Z</time>; опубликовано <time>2026-11-09T06:00:00Z</time>
+</li>
+<li>исходный файл: <code>fixtures/<wbr>raw/<wbr>obs_<wbr>price_<wbr>b_<wbr>oct.json</code>, хеш <code>sha256:effb766a06ff46f6553bbeb4c036ed52042e1cc6c8ce7d139dac2e1abbcdd885</code>
+</li>
+<li>статус: наблюдено (<code>observed</code>); синтетические данные: да
+</li>
+</ul>
+</details></li>
+<li><details><summary>цена базового периода: <a href="#rec-obs_price_b_sep"><code>obs_<wbr>price_<wbr>b_<wbr>sep</code></a> — наблюдение <code>retail_<wbr>price</code>, регион <code>region_<wbr>b</code>, период <time>2026-09-01</time> — <time>2026-09-30</time>: <span class="num" data-src="obs_price_b_sep">20000</span><a class="src" href="#rec-obs_price_b_sep">obs_<wbr>price_<wbr>b_<wbr>sep</a> UZS/кг</summary>
+<ul>
+<li>источник: <code>synthetic_<wbr>fixture</code>; ссылка: <code>fixtures/<wbr>raw/<wbr>obs_<wbr>price_<wbr>b_<wbr>sep.json</code>; способ получения: <code>synthetic_<wbr>generator</code>
+</li>
+<li>доступно с <time>2026-10-08T06:00:00Z</time> (основание: дата публикации, <code>published_<wbr>at</code>); получено <time>2026-11-12T09:00:00Z</time>; опубликовано <time>2026-10-08T06:00:00Z</time>
+</li>
+<li>исходный файл: <code>fixtures/<wbr>raw/<wbr>obs_<wbr>price_<wbr>b_<wbr>sep.json</code>, хеш <code>sha256:74722d1727bd5181724789182eeba0ef047e84d01f61c5dc224fd140ebbfe8e7</code>
+</li>
+<li>статус: наблюдено (<code>observed</code>); синтетические данные: да
+</li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p><strong>Мониторинг цен:</strong> наблюдения в единице объекта рынка (UZS/кг).</p>
+<div class="scroll"><table><thead><tr>
+<th>Наблюдение</th>
+<th>Переменная</th>
+<th>Регион</th>
+<th>Период</th>
+<th>Значение</th>
+<th>Доступно с</th>
+<th>Входит в индекс</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a></td>
+<td><code>retail_<wbr>price</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-09-01</time> — <time>2026-09-30</time></td>
+<td><span class="num" data-src="obs_price_a_sep">20000</span><a class="src" href="#rec-obs_price_a_sep">obs_<wbr>price_<wbr>a_<wbr>sep</a> UZS/кг</td>
+<td><time>2026-10-10T00:00:00Z</time></td>
+<td>да</td>
+</tr>
+<tr>
+<td><a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a></td>
+<td><code>retail_<wbr>price</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_price_a_oct">25000</span><a class="src" href="#rec-obs_price_a_oct">obs_<wbr>price_<wbr>a_<wbr>oct</a> UZS/кг</td>
+<td><time>2026-11-10T00:00:00Z</time></td>
+<td>да</td>
+</tr>
+<tr>
+<td><a href="#rec-obs_price_b_sep"><code>obs_<wbr>price_<wbr>b_<wbr>sep</code></a></td>
+<td><code>retail_<wbr>price</code></td>
+<td><code>region_<wbr>b</code></td>
+<td><time>2026-09-01</time> — <time>2026-09-30</time></td>
+<td><span class="num" data-src="obs_price_b_sep">20000</span><a class="src" href="#rec-obs_price_b_sep">obs_<wbr>price_<wbr>b_<wbr>sep</a> UZS/кг</td>
+<td><time>2026-10-08T06:00:00Z</time></td>
+<td>да</td>
+</tr>
+<tr>
+<td><a href="#rec-obs_price_b_oct"><code>obs_<wbr>price_<wbr>b_<wbr>oct</code></a></td>
+<td><code>retail_<wbr>price</code></td>
+<td><code>region_<wbr>b</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_price_b_oct">21000</span><a class="src" href="#rec-obs_price_b_oct">obs_<wbr>price_<wbr>b_<wbr>oct</a> UZS/кг</td>
+<td><time>2026-11-09T06:00:00Z</time></td>
+<td>да</td>
+</tr>
+<tr>
+<td><a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>
+<td><code>wholesale_<wbr>cost</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-09-01</time> — <time>2026-09-30</time></td>
+<td><span class="num" data-src="obs_cost_a_sep">15000</span><a class="src" href="#rec-obs_cost_a_sep">obs_<wbr>cost_<wbr>a_<wbr>sep</a> UZS/кг</td>
+<td><time>2026-11-12T12:00:00Z</time></td>
+<td>нет</td>
+</tr>
+<tr>
+<td><a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a></td>
+<td><code>wholesale_<wbr>cost</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_cost_a_oct">19000</span><a class="src" href="#rec-obs_cost_a_oct">obs_<wbr>cost_<wbr>a_<wbr>oct</a> UZS/кг</td>
+<td><time>2026-11-12T12:00:00Z</time></td>
+<td>нет</td>
+</tr>
+</tbody></table></div>
+<p><strong>Изменения цен по расчётам реестра</strong></p>
+<div class="scroll"><table><thead><tr>
+<th>Расчёт</th>
+<th>Величина</th>
+<th>Значение</th>
+<th>Параметры</th>
+<th>Входы</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="#rec-calc_price_change_a"><code>calc_<wbr>price_<wbr>change_<wbr>a</code></a>; рассчитано на <time>2026-11-12T10:00:00Z</time></td>
+<td>процентное изменение (<code>pct_<wbr>change</code>)</td>
+<td><span class="num" data-src="calc_price_change_a">25</span><a class="src" href="#rec-calc_price_change_a">calc_<wbr>price_<wbr>change_<wbr>a</a> процент</td>
+<td>нет</td>
+<td>новое значение: <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a>; база: <a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a></td>
+</tr>
+<tr>
+<td><a href="#rec-calc_cost_change_a"><code>calc_<wbr>cost_<wbr>change_<wbr>a</code></a>; рассчитано на <time>2026-11-12T13:00:00Z</time></td>
+<td>процентное изменение (<code>pct_<wbr>change</code>)</td>
+<td><span class="num" data-src="calc_cost_change_a">≈26,6667</span><a class="src" href="#rec-calc_cost_change_a">calc_<wbr>cost_<wbr>change_<wbr>a</a> процент</td>
+<td>нет</td>
+<td>новое значение: <a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; база: <a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-8"><span class="secnum">8.</span> Журнал исследования<span class="badge">СИНТЕТИКА</span></h2>
+<div class="scroll"><table><thead><tr>
+<th>Запись</th>
+<th>Время</th>
+<th>Действие</th>
+<th>Ссылки</th>
+<th>Причина</th>
+<th>Условие остановки</th>
+</tr></thead><tbody>
+<tr>
+<td><code>jrn_<wbr>001</code></td>
+<td><time>2026-11-12T08:05:00Z</time></td>
+<td>открыт вопрос (<code>question_<wbr>opened</code>)</td>
+<td><code>q_<wbr>cost_<wbr>only</code></td>
+<td>открыт исследовательский вопрос</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>002</code></td>
+<td><time>2026-11-12T09:05:00Z</time></td>
+<td>добавлены наблюдения (<code>observation_<wbr>added</code>)</td>
+<td><a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a>, <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a>, <a href="#rec-obs_price_b_sep"><code>obs_<wbr>price_<wbr>b_<wbr>sep</code></a>, <a href="#rec-obs_price_b_oct"><code>obs_<wbr>price_<wbr>b_<wbr>oct</code></a></td>
+<td>загружены розничные цены</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>003</code></td>
+<td><time>2026-11-12T10:30:00Z</time></td>
+<td>зарегистрировано утверждение (<code>claim_<wbr>stated</code>)</td>
+<td><code>clm_<wbr>price_<wbr>rise</code>, <code>clm_<wbr>index</code></td>
+<td>зарегистрированы внешнее утверждение о росте цены и собственный расчёт индекса</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>004</code></td>
+<td><time>2026-11-12T11:00:00Z</time></td>
+<td>выдан вердикт (<code>verdict_<wbr>issued</code>)</td>
+<td><code>vrd_<wbr>price_<wbr>rise</code></td>
+<td>пересчёт подтвердил заявленную величину</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>005</code></td>
+<td><time>2026-11-12T11:30:00Z</time></td>
+<td>объявлены объяснения (<code>hypothesis_<wbr>added</code>)</td>
+<td><code>hyp_<wbr>cost</code>, <code>hyp_<wbr>cost_<wbr>and_<wbr>conduct</code>, <code>hyp_<wbr>conduct</code>, <code>hyp_<wbr>demand</code></td>
+<td>объявлены конкурирующие объяснения до получения данных об издержках</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>006</code></td>
+<td><time>2026-11-12T11:40:00Z</time></td>
+<td>выбрано измерение (<code>measurement_<wbr>selected</code>)</td>
+<td><code>msr_<wbr>wholesale_<wbr>cost</code></td>
+<td>правило <code>max_<wbr>worst_<wbr>case_<wbr>pairs_<wbr>per_<wbr>cost</code>: разделяет четыре пары из пяти при любом исходе</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>007</code></td>
+<td><time>2026-11-12T12:05:00Z</time></td>
+<td>выполнено измерение (<code>measurement_<wbr>executed</code>)</td>
+<td><code>msr_<wbr>wholesale_<wbr>cost</code></td>
+<td>получены оптовые цены за два месяца</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>008</code></td>
+<td><time>2026-11-12T12:05:00Z</time></td>
+<td>добавлены наблюдения (<code>observation_<wbr>added</code>)</td>
+<td><a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a>, <a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a></td>
+<td>результаты выбранного измерения</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>009</code></td>
+<td><time>2026-11-12T14:00:00Z</time></td>
+<td>выдан вердикт (<code>verdict_<wbr>issued</code>)</td>
+<td><code>vrd_<wbr>cost_<wbr>only</code></td>
+<td>по записям выводится статус <code>insufficient_<wbr>evidence</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>010</code></td>
+<td><time>2026-11-13T09:05:00Z</time></td>
+<td>добавлены наблюдения (<code>observation_<wbr>added</code>)</td>
+<td><a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>, <a href="#rec-obs_flagged_positive_t1"><code>obs_<wbr>flagged_<wbr>positive_<wbr>t1</code></a>, <a href="#rec-obs_audit_sample_n"><code>obs_<wbr>audit_<wbr>sample_<wbr>n</code></a>, <a href="#rec-obs_audit_positive_k"><code>obs_<wbr>audit_<wbr>positive_<wbr>k</code></a></td>
+<td>результаты аудита неотобранного сегмента</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>011</code></td>
+<td><time>2026-11-13T10:30:00Z</time></td>
+<td>зарегистрировано утверждение (<code>claim_<wbr>stated</code>)</td>
+<td><code>clm_<wbr>detector_<wbr>fnr</code></td>
+<td>зарегистрировано заявление о качестве детектора</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>012</code></td>
+<td><time>2026-11-13T11:00:00Z</time></td>
+<td>выдан вердикт (<code>verdict_<wbr>issued</code>)</td>
+<td><code>vrd_<wbr>detector_<wbr>fnr</code></td>
+<td>статус выведен из точных p-значений и предпосылок</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>jrn_<wbr>013</code></td>
+<td><time>2026-11-13T11:05:00Z</time></td>
+<td>остановка (<code>stopped</code>)</td>
+<td><code>q_<wbr>cost_<wbr>only</code></td>
+<td>условие остановки выведено из гипотез, измерений и бюджета</td>
+<td><code>proxy_<wbr>limited</code></td>
+</tr>
+</tbody></table></div>
+<p class="note">Журнал пишет только сборщик пакета; записи связаны цепочкой хешей. Пакет прошёл валидатор контрактов перед построением отчёта: нумерация, порядок времени и цепочка хешей им проверены. Цепочка обнаруживает правку записи, но не защищает от полной пересборки журнала его автором.</p>
+<h2 id="sec-9"><span class="secnum">9.</span> Реестр расчётов и наблюдений пакета<span class="badge">СИНТЕТИКА</span></h2>
+<p>Каждое число отчёта ссылается на строку одной из двух таблиц.</p>
+<div class="scroll"><table><thead><tr>
+<th>Наблюдение</th>
+<th>Переменная</th>
+<th>Регион</th>
+<th>Период</th>
+<th>Значение</th>
+<th>Доступно с</th>
+<th>Получено</th>
+<th>Источник</th>
+<th>Синтетика</th>
+</tr></thead><tbody>
+<tr id="rec-obs_audit_frame_n0">
+<td><a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a></td>
+<td><code>unflagged_<wbr>records</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_audit_frame_n0">9500</span><a class="src" href="#rec-obs_audit_frame_n0">obs_<wbr>audit_<wbr>frame_<wbr>n0</a> записей</td>
+<td><time>2026-11-13T09:00:00Z</time> (<code>retrieved_<wbr>at</code>)</td>
+<td><time>2026-11-13T09:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_audit_positive_k">
+<td><a href="#rec-obs_audit_positive_k"><code>obs_<wbr>audit_<wbr>positive_<wbr>k</code></a></td>
+<td><code>audit_<wbr>reference_<wbr>positive</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_audit_positive_k">0</span><a class="src" href="#rec-obs_audit_positive_k">obs_<wbr>audit_<wbr>positive_<wbr>k</a> записей</td>
+<td><time>2026-11-13T09:00:00Z</time> (<code>retrieved_<wbr>at</code>)</td>
+<td><time>2026-11-13T09:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_audit_sample_n">
+<td><a href="#rec-obs_audit_sample_n"><code>obs_<wbr>audit_<wbr>sample_<wbr>n</code></a></td>
+<td><code>audit_<wbr>sample_<wbr>size</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_audit_sample_n">300</span><a class="src" href="#rec-obs_audit_sample_n">obs_<wbr>audit_<wbr>sample_<wbr>n</a> записей</td>
+<td><time>2026-11-13T09:00:00Z</time> (<code>retrieved_<wbr>at</code>)</td>
+<td><time>2026-11-13T09:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_cost_a_oct">
+<td><a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a></td>
+<td><code>wholesale_<wbr>cost</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_cost_a_oct">19000</span><a class="src" href="#rec-obs_cost_a_oct">obs_<wbr>cost_<wbr>a_<wbr>oct</a> UZS/кг</td>
+<td><time>2026-11-12T12:00:00Z</time> (<code>retrieved_<wbr>at</code>)</td>
+<td><time>2026-11-12T12:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_cost_a_sep">
+<td><a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>
+<td><code>wholesale_<wbr>cost</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-09-01</time> — <time>2026-09-30</time></td>
+<td><span class="num" data-src="obs_cost_a_sep">15000</span><a class="src" href="#rec-obs_cost_a_sep">obs_<wbr>cost_<wbr>a_<wbr>sep</a> UZS/кг</td>
+<td><time>2026-11-12T12:00:00Z</time> (<code>retrieved_<wbr>at</code>)</td>
+<td><time>2026-11-12T12:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_flagged_positive_t1">
+<td><a href="#rec-obs_flagged_positive_t1"><code>obs_<wbr>flagged_<wbr>positive_<wbr>t1</code></a></td>
+<td><code>flagged_<wbr>reference_<wbr>positive</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_flagged_positive_t1">100</span><a class="src" href="#rec-obs_flagged_positive_t1">obs_<wbr>flagged_<wbr>positive_<wbr>t1</a> записей</td>
+<td><time>2026-11-13T09:00:00Z</time> (<code>retrieved_<wbr>at</code>)</td>
+<td><time>2026-11-13T09:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_price_a_oct">
+<td><a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a></td>
+<td><code>retail_<wbr>price</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_price_a_oct">25000</span><a class="src" href="#rec-obs_price_a_oct">obs_<wbr>price_<wbr>a_<wbr>oct</a> UZS/кг</td>
+<td><time>2026-11-10T00:00:00Z</time> (<code>declared_<wbr>lag</code>)</td>
+<td><time>2026-11-12T09:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_price_a_sep">
+<td><a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a></td>
+<td><code>retail_<wbr>price</code></td>
+<td><code>region_<wbr>a</code></td>
+<td><time>2026-09-01</time> — <time>2026-09-30</time></td>
+<td><span class="num" data-src="obs_price_a_sep">20000</span><a class="src" href="#rec-obs_price_a_sep">obs_<wbr>price_<wbr>a_<wbr>sep</a> UZS/кг</td>
+<td><time>2026-10-10T00:00:00Z</time> (<code>declared_<wbr>lag</code>)</td>
+<td><time>2026-11-12T09:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_price_b_oct">
+<td><a href="#rec-obs_price_b_oct"><code>obs_<wbr>price_<wbr>b_<wbr>oct</code></a></td>
+<td><code>retail_<wbr>price</code></td>
+<td><code>region_<wbr>b</code></td>
+<td><time>2026-10-01</time> — <time>2026-10-31</time></td>
+<td><span class="num" data-src="obs_price_b_oct">21000</span><a class="src" href="#rec-obs_price_b_oct">obs_<wbr>price_<wbr>b_<wbr>oct</a> UZS/кг</td>
+<td><time>2026-11-09T06:00:00Z</time> (<code>published_<wbr>at</code>)</td>
+<td><time>2026-11-12T09:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+<tr id="rec-obs_price_b_sep">
+<td><a href="#rec-obs_price_b_sep"><code>obs_<wbr>price_<wbr>b_<wbr>sep</code></a></td>
+<td><code>retail_<wbr>price</code></td>
+<td><code>region_<wbr>b</code></td>
+<td><time>2026-09-01</time> — <time>2026-09-30</time></td>
+<td><span class="num" data-src="obs_price_b_sep">20000</span><a class="src" href="#rec-obs_price_b_sep">obs_<wbr>price_<wbr>b_<wbr>sep</a> UZS/кг</td>
+<td><time>2026-10-08T06:00:00Z</time> (<code>published_<wbr>at</code>)</td>
+<td><time>2026-11-12T09:00:00Z</time></td>
+<td><code>synthetic_<wbr>fixture</code></td>
+<td>да</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr>
+<th>Расчёт</th>
+<th>Величина</th>
+<th>Значение</th>
+<th>Параметры</th>
+<th>Входы</th>
+</tr></thead><tbody>
+<tr id="rec-calc_cost_change_a">
+<td><a href="#rec-calc_cost_change_a"><code>calc_<wbr>cost_<wbr>change_<wbr>a</code></a>; рассчитано на <time>2026-11-12T13:00:00Z</time></td>
+<td>процентное изменение (<code>pct_<wbr>change</code>)</td>
+<td><span class="num" data-src="calc_cost_change_a">≈26,6667</span><a class="src" href="#rec-calc_cost_change_a">calc_<wbr>cost_<wbr>change_<wbr>a</a> процент</td>
+<td>нет</td>
+<td>новое значение: <a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; база: <a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>
+</tr>
+<tr id="rec-calc_cost_outcome">
+<td><a href="#rec-calc_cost_outcome"><code>calc_<wbr>cost_<wbr>outcome</code></a>; рассчитано на <time>2026-11-12T13:00:00Z</time></td>
+<td>множество исходов по знаку (<code>outcome_<wbr>set_<wbr>sign</code>)</td>
+<td><span class="num" data-src="calc_cost_outcome">4</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome</a> маска исходов</td>
+<td><code>dead_<wbr>zone</code> = <span class="num" data-src="calc_cost_outcome:dead_zone">2</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome:dead_<wbr>zone</a>, <code>noise_<wbr>halfwidth</code> = <span class="num" data-src="calc_cost_outcome:noise_halfwidth">0</span><a class="src" href="#rec-calc_cost_outcome">calc_<wbr>cost_<wbr>outcome:noise_<wbr>halfwidth</a></td>
+<td>величина: <a href="#rec-calc_cost_change_a"><code>calc_<wbr>cost_<wbr>change_<wbr>a</code></a></td>
+</tr>
+<tr id="rec-calc_index_jevons">
+<td><a href="#rec-calc_index_jevons"><code>calc_<wbr>index_<wbr>jevons</code></a>; рассчитано на <time>2026-11-12T10:00:00Z</time></td>
+<td>индекс Джевонса (<code>jevons_<wbr>index</code>)</td>
+<td><span class="num" data-src="calc_index_jevons">≈114,564</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons</a> индекс, сентябрь=<span class="num" data-src="calc_index_jevons:base">100</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons:base</a></td>
+<td><code>base</code> = <span class="num" data-src="calc_index_jevons:base">100</span><a class="src" href="#rec-calc_index_jevons">calc_<wbr>index_<wbr>jevons:base</a></td>
+<td>цена текущего периода: <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a>; цена базового периода: <a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a>; цена текущего периода: <a href="#rec-obs_price_b_oct"><code>obs_<wbr>price_<wbr>b_<wbr>oct</code></a>; цена базового периода: <a href="#rec-obs_price_b_sep"><code>obs_<wbr>price_<wbr>b_<wbr>sep</code></a></td>
+</tr>
+<tr id="rec-calc_m_star">
+<td><a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>допустимое число пропусков при заданной доле (<code>fnr_<wbr>threshold_<wbr>count</code>)</td>
+<td><span class="num" data-src="calc_m_star">25</span><a class="src" href="#rec-calc_m_star">calc_<wbr>m_<wbr>star</a> записей</td>
+<td><code>tau</code> = <span class="num" data-src="calc_m_star:tau">0,2</span><a class="src" href="#rec-calc_m_star">calc_<wbr>m_<wbr>star:tau</a></td>
+<td>положительных среди отобранных: <a href="#rec-obs_flagged_positive_t1"><code>obs_<wbr>flagged_<wbr>positive_<wbr>t1</code></a></td>
+</tr>
+<tr id="rec-calc_m_upper">
+<td><a href="#rec-calc_m_upper"><code>calc_<wbr>m_<wbr>upper</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>верхняя граница числа пропусков (<code>hypergeom_<wbr>upper_<wbr>bound</code>)</td>
+<td><span class="num" data-src="calc_m_upper">92</span><a class="src" href="#rec-calc_m_upper">calc_<wbr>m_<wbr>upper</a> записей</td>
+<td><code>alpha</code> = <span class="num" data-src="calc_m_upper:alpha">0,05</span><a class="src" href="#rec-calc_m_upper">calc_<wbr>m_<wbr>upper:alpha</a></td>
+<td>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>; объём выборки: <a href="#rec-obs_audit_sample_n"><code>obs_<wbr>audit_<wbr>sample_<wbr>n</code></a>; положительных в выборке: <a href="#rec-obs_audit_positive_k"><code>obs_<wbr>audit_<wbr>positive_<wbr>k</code></a></td>
+</tr>
+<tr id="rec-calc_pass_through_a">
+<td><a href="#rec-calc_pass_through_a"><code>calc_<wbr>pass_<wbr>through_<wbr>a</code></a>; рассчитано на <time>2026-11-12T13:00:00Z</time></td>
+<td>перенос издержек в цену (<code>pass_<wbr>through</code>)</td>
+<td><span class="num" data-src="calc_pass_through_a">1,25</span><a class="src" href="#rec-calc_pass_through_a">calc_<wbr>pass_<wbr>through_<wbr>a</a> доля</td>
+<td>нет</td>
+<td>цена, новый период: <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a>; цена, базовый период: <a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a>; издержки, новый период: <a href="#rec-obs_cost_a_oct"><code>obs_<wbr>cost_<wbr>a_<wbr>oct</code></a>; издержки, базовый период: <a href="#rec-obs_cost_a_sep"><code>obs_<wbr>cost_<wbr>a_<wbr>sep</code></a></td>
+</tr>
+<tr id="rec-calc_price_change_a">
+<td><a href="#rec-calc_price_change_a"><code>calc_<wbr>price_<wbr>change_<wbr>a</code></a>; рассчитано на <time>2026-11-12T10:00:00Z</time></td>
+<td>процентное изменение (<code>pct_<wbr>change</code>)</td>
+<td><span class="num" data-src="calc_price_change_a">25</span><a class="src" href="#rec-calc_price_change_a">calc_<wbr>price_<wbr>change_<wbr>a</a> процент</td>
+<td>нет</td>
+<td>новое значение: <a href="#rec-obs_price_a_oct"><code>obs_<wbr>price_<wbr>a_<wbr>oct</code></a>; база: <a href="#rec-obs_price_a_sep"><code>obs_<wbr>price_<wbr>a_<wbr>sep</code></a></td>
+</tr>
+<tr id="rec-calc_refute_pvalue">
+<td><a href="#rec-calc_refute_pvalue"><code>calc_<wbr>refute_<wbr>pvalue</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>p-значение опровержения (<code>hypergeom_<wbr>refute_<wbr>pvalue</code>)</td>
+<td><span class="num" data-src="calc_refute_pvalue">1</span><a class="src" href="#rec-calc_refute_pvalue">calc_<wbr>refute_<wbr>pvalue</a> вероятность</td>
+<td>нет</td>
+<td>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>; объём выборки: <a href="#rec-obs_audit_sample_n"><code>obs_<wbr>audit_<wbr>sample_<wbr>n</code></a>; положительных в выборке: <a href="#rec-obs_audit_positive_k"><code>obs_<wbr>audit_<wbr>positive_<wbr>k</code></a>; допустимое число пропусков: <a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a></td>
+</tr>
+<tr id="rec-calc_required_n">
+<td><a href="#rec-calc_required_n"><code>calc_<wbr>required_<wbr>n</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>минимальный объём выборки для поддержки (<code>hypergeom_<wbr>min_<wbr>n_<wbr>support</code>)</td>
+<td><span class="num" data-src="calc_required_n">1033</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n</a> записей</td>
+<td><code>alpha</code> = <span class="num" data-src="calc_required_n:alpha">0,05</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n:alpha</a>, <code>k</code> = <span class="num" data-src="calc_required_n:k">0</span><a class="src" href="#rec-calc_required_n">calc_<wbr>required_<wbr>n:k</a></td>
+<td>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>; допустимое число пропусков: <a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a></td>
+</tr>
+<tr id="rec-calc_support_pvalue">
+<td><a href="#rec-calc_support_pvalue"><code>calc_<wbr>support_<wbr>pvalue</code></a>; рассчитано на <time>2026-11-13T10:00:00Z</time></td>
+<td>p-значение поддержки (<code>hypergeom_<wbr>support_<wbr>pvalue</code>)</td>
+<td><span class="num" data-src="calc_support_pvalue">≈0,433695</span><a class="src" href="#rec-calc_support_pvalue">calc_<wbr>support_<wbr>pvalue</a> вероятность</td>
+<td>нет</td>
+<td>размер неотобранной совокупности: <a href="#rec-obs_audit_frame_n0"><code>obs_<wbr>audit_<wbr>frame_<wbr>n0</code></a>; объём выборки: <a href="#rec-obs_audit_sample_n"><code>obs_<wbr>audit_<wbr>sample_<wbr>n</code></a>; положительных в выборке: <a href="#rec-obs_audit_positive_k"><code>obs_<wbr>audit_<wbr>positive_<wbr>k</code></a>; допустимое число пропусков: <a href="#rec-calc_m_star"><code>calc_<wbr>m_<wbr>star</code></a></td>
+</tr>
+</tbody></table></div>
+</body>
+</html>

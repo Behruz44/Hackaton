@@ -1,0 +1,24 @@
+name: ci
+# Запуск только для main и integration и вручную: ветки потоков проверяются локально (python scripts/ci.py),
+# чтобы расход минут GitHub Actions не рос с числом веток и исполнителей.
+on:
+  push:
+    branches: [main, integration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python scripts/ci.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-evidence
+          path: evidence/ci/

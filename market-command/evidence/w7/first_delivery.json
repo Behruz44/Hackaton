@@ -1,0 +1,177 @@
+{
+  "stream": "w7",
+  "task": "first_delivery: независимая семантическая проверка mc_verify",
+  "status_note": "подготовка (COMMON.md: «Статус кода»); не готовое конкурсное решение",
+  "checked": [
+    {
+      "what": "собственные тесты mc_verify",
+      "command": "python -m pytest -q mc_verify",
+      "result": "122 passed in 23.65s"
+    },
+    {
+      "what": "дифференциальное испытание на фикстурах",
+      "command": "python -m mc_verify.differential",
+      "inputs": "fixtures/valid/*.json, fixtures/invalid/*.json (+expected.json), fixtures/streams/*.json (+expected.json)",
+      "files_compared": 69,
+      "divergences": 1,
+      "divergent_files": [
+        "fixtures/invalid/E_STOP__premature_stop_with_affordable_measurement.json"
+      ],
+      "unexplained": 0,
+      "invalid_files_where_expected_code_found_by_mc_verify": "47 из 47",
+      "probes": {
+        "probe_r3_verdict_without_stop": {
+          "mc_verify": [
+            "E_VERDICT_RULE vrd_cost_only: вердикт запрещён (R3): доступно информативное измерение в пределах бюджета ['msr_firm_margin']"
+          ],
+          "validator": [
+            "E_VERDICT_RULE vrd_cost_only: вердикт выдан, хотя в пределах бюджета доступно информативное измерение ['msr_firm_margin']"
+          ]
+        },
+        "probe_handoff_missing_ref": {
+          "mc_verify": [
+            "E_REF calc_pass_through_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)",
+            "E_REF calc_price_change_a/inputs[0]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)",
+            "E_REF ev_prices_a/items[1]: ссылка на отсутствующую запись obs_price_a_oct (ожидался тип observation/calculation)"
+          ],
+          "validator": [
+            "OK"
+          ]
+        },
+        "probe_external_quantitative_claim_without_calc": {
+          "mc_verify": [
+            "OK"
+          ],
+          "validator": [
+            "OK"
+          ]
+        },
+        "probe_claim_tolerance_absolute": {
+          "mc_verify": [
+            "E_CALC_MISMATCH clm_index: расчёт calc_index_jevons = 114.56439237389606 не соответствует утверждению"
+          ],
+          "validator": [
+            "E_CALC_MISMATCH clm_index: расчёт calc_index_jevons = 114.564392373896 не соответствует заявленной величине"
+          ]
+        },
+        "probe_available_at_equal_period_end": {
+          "mc_verify": [
+            "OK"
+          ],
+          "validator": [
+            "OK"
+          ]
+        },
+        "probe_budget_other_unit": {
+          "mc_verify": [
+            "OK"
+          ],
+          "validator": [
+            "OK"
+          ]
+        },
+        "probe_consistent_without_tests": {
+          "mc_verify": [
+            "OK"
+          ],
+          "validator": [
+            "OK"
+          ]
+        },
+        "probe_retrieved_before_available": {
+          "mc_verify": [
+            "OK"
+          ],
+          "validator": [
+            "E_AVAIL obs_price_a_oct: retrieved_at раньше available_at: данные получены до того, как стали доступны"
+          ]
+        },
+        "probe_status_vs_availability": {
+          "mc_verify": [
+            "OK"
+          ],
+          "validator": [
+            "E_MSR_STATE msr_firm_margin: status=unavailable и availability=unavailable должны совпадать"
+          ]
+        }
+      }
+    },
+    {
+      "what": "мутации корректных пакетов",
+      "command": "python -m mc_verify.mutations",
+      "inputs": "fixtures/valid/*.json (6 пакетов)",
+      "mutations": 1028,
+      "verdict_disagreements": 42,
+      "code_set_differences_with_same_verdict": 19,
+      "both_found_violation": 714,
+      "both_found_no_violation": 272,
+      "unexplained": 0
+    },
+    {
+      "what": "пересчёт чисел BLINDSPOT",
+      "command": "python -m mc_verify.blindspot",
+      "result": {
+        "m_star": 25,
+        "M_U_n300": 92,
+        "p_support_n300": 0.43369499347767165,
+        "p_refute_n300": 1.0,
+        "M_U_n1033": 25,
+        "p_support_n1033": 0.049927372808699716,
+        "p_refute_n1033": 1.0,
+        "min_n_support_k0": 1033,
+        "all_match_fixtures": true
+      }
+    },
+    {
+      "what": "изоляция: mc_verify не импортирует mc_contracts",
+      "command": "python -m pytest -q mc_verify/tests/test_isolation.py",
+      "method": "обход дерева разбора всех исходников mc_verify (Import, ImportFrom, import_module/__import__ со строкой mc_contracts)"
+    }
+  ],
+  "not_checked": [
+    "python scripts/ci.py и handoffs/w7/: в чистой комнате их нет",
+    "пакет W6, отчёт W2, protocol/power_analysis.json, passfail — отсутствуют в чистой комнате",
+    "кейсы с несколькими вопросами; confidence_sequence; большие N0 (см. deferred.md)",
+    "правильность самих правил README: совпадение двух реализаций по одной спецификации её не доказывает",
+    "мутации не являются случайной выборкой: доля совпадений и доверительная граница не приводятся"
+  ],
+  "rules_not_implemented": [
+    "Подлинность источника, честность выборки аудита, верность экономических следствий (README: «Чего валидатор не проверяет»).",
+    "Совпадение raw_ref.sha256 с сырыми файлами: сырых файлов в чистой комнате нет.",
+    "Соответствие осей вердикта (data_quality, coverage_match и т. п.) фактическому содержимому данных: проверяется только запрет fail/not_assessed для определённых статусов.",
+    "Вывод статуса для метода confidence_sequence: функции реестра для него нет; проверяются только предпосылки.",
+    "Соответствие формального утверждения о детекторе (fnr) значению calc_m_upper напрямую: проверяется через S1 (p-значения) и через tau = formal.value.",
+    "Различение open и consistent для неисключённой гипотезы: допускаются оба состояния.",
+    "Время записи журнала относительно issued_at/stated_at/retrieved_at соответствующей записи.",
+    "Устаревание действующего вердикта по вопросу, выпущенного до более позднего выполненного измерения, если остановки нет.",
+    "Корректность supersedes/revision у наблюдений сверх ссылочной целостности."
+  ],
+  "spec_ambiguities": "evidence/w7/questions.md (Q1–Q17)",
+  "code_files_sha256": {
+    "mc_verify/__init__.py": "b832d02198e963667061e77a10f19fe258054641dfc01ab8e5833001971e658b",
+    "mc_verify/blackbox.py": "2af659d6c5dd5b3cbdd1543016f6cbafde4b3964564670aabcd9af42a23606cb",
+    "mc_verify/blindspot.py": "4f7df18bbf265ead6bdb1de34fe9c0accbdea4a1f07eb9f447d5b676361a4c38",
+    "mc_verify/calc.py": "1ba0a1c3647d4b83483e488c77e6d3e1778641fd0adc85512bf07f9f2628c197",
+    "mc_verify/canon.py": "21660fb6714cfe3325a202cfe8739bae0fcece43688a481fa0a80fb6c302e8db",
+    "mc_verify/check.py": "65fac118075a021cbad8f094f3231847ccf6aa4441f6f85aa24813920cf9eb08",
+    "mc_verify/checker.py": "fe9f08ce47d89e3a25c70ca0f108d0a25d45f4cab2c77ec3c624f1b067ec5f5a",
+    "mc_verify/differential.py": "87aa66ed375b6d6a7fd1cbea0c3d3a49846cdffb4c12a5f0f0e20e3b73253a66",
+    "mc_verify/mutation_analysis.py": "4aa20c533f7dbbc545c6444028ae3b32f2b03b7a3501dd08dce66668cd60c8dc",
+    "mc_verify/mutations.py": "e11654be1138f37cc5788456cc3b7baba26a3ae4d58c78c71668ea50442cd091",
+    "mc_verify/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_verify/tests/conftest.py": "cc7645652878b8dae62e6c8c071d2b523fa8b3898c25b2328ea0c26f8057a162",
+    "mc_verify/tests/test_calc.py": "ccd970d81fdcf823a8db0ab704a7cf474369af70f733e9184ed59930f59a7493",
+    "mc_verify/tests/test_cli_and_evidence.py": "445155b4be3dc5f850e0ea654fd49ec3a919c3b817cfa9e6afc3a58c11e1b564",
+    "mc_verify/tests/test_fixtures.py": "9427da9da3330ef48efcf08ff8e170a19cba15ff0a8fc0082509dab9ec57cf41",
+    "mc_verify/tests/test_isolation.py": "b3584f7412ce28e548a1adb9e0c7bd9826005a7d3c9f369a2af2ba251fbf65c6",
+    "mc_verify/tests/test_rules.py": "1fc281a0e21f531de375be66495bef4667bfd5819e7a6cbcdd848184468012ff"
+  },
+  "output_files_sha256": {
+    "evidence/w7/differential.json": "46a7642f75de1e7ad7bc88c45a654a07c919cfe786ee71f91f833ca42fa9732d",
+    "evidence/w7/mutation_differential.json": "5519075364539384880bca2bf7f1c7dc230c8f2cb559dfa61660751c710e4269",
+    "evidence/w7/blindspot_recalc.json": "a93da2068e912fc615e09b5041b81b9f1cc6852e7c57eb4ca9c5dee509a0f351",
+    "evidence/w7/questions.md": "300ed7b25b1bddfecd32e48981dbb6ba50d6fa1a09466c52197f5b042a5a45e8",
+    "evidence/w7/self_review.md": "f0c6ffd0ec580764eb176d1fb938a902d2100ad7f25d261e5b94effcfb46df1e",
+    "evidence/w7/deferred.md": "1f7080b42845754c547ecb113e0af12dcaf25c913931b6c58ac67253a45d8077"
+  }
+}

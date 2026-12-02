@@ -1,0 +1,622 @@
+{
+  "stream": "w2",
+  "task": "second_delivery: первое измерение ядра на учебных данных, закрытый комплект, пробная оценка вне семейств",
+  "status": "подготовка; результаты относятся к учебному генератору и к ядру интеграционного каталога, не к замороженному ядру; не конкурсное решение",
+  "where": "интеграционный каталог, HEAD 043b9f4aeb6d09fcc2329844615e3c339674a845, mc_core git tree 1545e4d16ad26bce647ae042283f06f357ee8c96",
+  "code_changes": "mc_devsim не менялся во второй части",
+  "checks": [
+    {
+      "what": "A. учебный набор 600: прогон ядра и оценка",
+      "commands": [
+        "python -m mc_core.batch data/devset/inputs /tmp/w2A/out",
+        "python -m mc_devsim.evaluate --inputs data/devset/inputs --truth data/devset/truth --outputs /tmp/w2A/out --report /tmp/w2A/rep.json"
+      ],
+      "inputs_sha256": "ca727b9aa230abe2cd0bb9dfe24e77e70e8d2a7df5609c288e980dc781cdcca4",
+      "core_outputs_sha256": "4c7f3ceccee477fac5dadcae51757a6765113502f7a266c0fecd878501759fc7",
+      "result_file": "evidence/w2/dev_evaluation.json",
+      "core_failures": 0,
+      "invalid_outputs": 0
+    },
+    {
+      "what": "A. производительность",
+      "command": "python -m mc_devsim.benchmark --inputs data/devset/inputs --core-cmd \"python -m mc_core.batch\" --report evidence/w2/benchmark.json",
+      "scenarios_per_second": 62.19328480443965,
+      "estimated_seconds": {
+        "10000": 160.78906318333185,
+        "2000": 32.15781263666637
+      },
+      "note": "линейная экстраполяция измеренной скорости; не измерение"
+    },
+    {
+      "what": "B. большой открытый прогон 3000, зерно 20261121",
+      "commands": [
+        "python -m mc_devsim.generate --seed 20261121 --n 3000 --out /tmp/w2B/set",
+        "python -m mc_core.batch /tmp/w2B/set/inputs /tmp/w2B/out",
+        "python -m mc_devsim.evaluate --inputs /tmp/w2B/set/inputs --truth /tmp/w2B/set/truth --outputs /tmp/w2B/out --report /tmp/w2B/rep.json"
+      ],
+      "inputs_sha256": "dbc1660907da4995e8139ab57abc951367cff477bcfd42f4229301d951d21e9d",
+      "core_outputs_sha256": "b9e998e53f5af2a795ad7377ae4f0f8eb846310e80c7aeafcebffb9383fae4bc",
+      "result_file": "evidence/w2/dev_large_evaluation.json",
+      "core_failures": 0,
+      "invalid_outputs": 0
+    },
+    {
+      "what": "C. закрытый комплект eval_kit (2 скрытых семейства разной природы, описания, соль из secrets)",
+      "command": "python scripts/seal.py commit-sealed eval_kit --private-out <закрытый каталог>/eval_kit.private.json --base <закрытый каталог> generator families salt.txt",
+      "commitment": "191beb66137d88fa2781991f36f24f24a2f7107aed089fda1dd73c6a22ffe09f",
+      "local_reveal_check": "python scripts/seal.py reveal eval_kit ... → раскрытие подтверждено (проверка у W2, содержимое не публиковалось)"
+    },
+    {
+      "what": "D. ПРОБНАЯ оценка вне семейств, 400 сценариев, отдельное зерно",
+      "result_file": "evidence/w2/pilot_out_of_family.json",
+      "note": "пробная, не финальная; PASS/FAIL не выносится; в репозитории только агрегаты под метками A/B"
+    },
+    {
+      "what": "тесты mc_devsim в интеграционном каталоге",
+      "command": "python -m pytest -q -p no:cacheprovider mc_devsim",
+      "result": "35 passed"
+    },
+    {
+      "what": "сборка интеграционного каталога",
+      "command": "python scripts/ci.py --out /tmp/ci_int_w2",
+      "result": "FAIL на шаге tests: 13 failed, 1021 passed, 3 xfailed; ни одного падения в mc_devsim (mc_blindspot, mc_core, mc_data, mc_proof, mc_report, mc_verify); остальные шаги PASS"
+    }
+  ],
+  "summary_devset": {
+    "overall": {
+      "scenarios": 600,
+      "counts": {
+        "correct_determinate": 63,
+        "wrong_determinate": 0,
+        "correct_refusal": 411,
+        "unnecessary_refusal": 19,
+        "correct_alarm": 103,
+        "false_alarm": 0,
+        "missed_alarm": 4,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 67,
+        "denominator": 600,
+        "value": 0.11166666666666666,
+        "upper_95": 0.13509035665718244
+      },
+      "wrong_among_determinate": {
+        "numerator": 4,
+        "denominator": 67,
+        "value": 0.05970149253731343,
+        "upper_95": 0.13143045947702633
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 19,
+        "denominator": 72,
+        "value": 0.2638888888888889,
+        "upper_95": 0.36273065865556997
+      }
+    },
+    "stratum=contradiction": {
+      "scenarios": 90,
+      "counts": {
+        "correct_determinate": 0,
+        "wrong_determinate": 0,
+        "correct_refusal": 1,
+        "unnecessary_refusal": 0,
+        "correct_alarm": 89,
+        "false_alarm": 0,
+        "missed_alarm": 0,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 90,
+        "value": 0.0,
+        "upper_95": 0.03273803383353459
+      },
+      "wrong_among_determinate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "upper_95": null,
+        "note": "знаменатель 0"
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "upper_95": null,
+        "note": "знаменатель 0"
+      }
+    },
+    "stratum=in_family": {
+      "scenarios": 420,
+      "counts": {
+        "correct_determinate": 35,
+        "wrong_determinate": 0,
+        "correct_refusal": 372,
+        "unnecessary_refusal": 13,
+        "correct_alarm": 0,
+        "false_alarm": 0,
+        "missed_alarm": 0,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 35,
+        "denominator": 420,
+        "value": 0.08333333333333333,
+        "upper_95": 0.10896934505057983
+      },
+      "wrong_among_determinate": {
+        "numerator": 0,
+        "denominator": 35,
+        "value": 0.0,
+        "upper_95": 0.08203163585667048
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 13,
+        "denominator": 48,
+        "value": 0.2708333333333333,
+        "upper_95": 0.39572910605594813
+      }
+    },
+    "stratum=no_shock": {
+      "scenarios": 90,
+      "counts": {
+        "correct_determinate": 28,
+        "wrong_determinate": 0,
+        "correct_refusal": 38,
+        "unnecessary_refusal": 6,
+        "correct_alarm": 14,
+        "false_alarm": 0,
+        "missed_alarm": 4,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 32,
+        "denominator": 90,
+        "value": 0.35555555555555557,
+        "upper_95": 0.4468348257282581
+      },
+      "wrong_among_determinate": {
+        "numerator": 4,
+        "denominator": 32,
+        "value": 0.125,
+        "upper_95": 0.26359659760974424
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 6,
+        "denominator": 24,
+        "value": 0.25,
+        "upper_95": 0.434691378901011
+      }
+    },
+    "noise=0": {
+      "scenarios": 240,
+      "counts": {
+        "correct_determinate": 30,
+        "wrong_determinate": 0,
+        "correct_refusal": 162,
+        "unnecessary_refusal": 0,
+        "correct_alarm": 45,
+        "false_alarm": 0,
+        "missed_alarm": 3,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 33,
+        "denominator": 240,
+        "value": 0.1375,
+        "upper_95": 0.17951470591304233
+      },
+      "wrong_among_determinate": {
+        "numerator": 3,
+        "denominator": 33,
+        "value": 0.09090909090909091,
+        "upper_95": 0.21850320270216708
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 0,
+        "denominator": 28,
+        "value": 0.0,
+        "upper_95": 0.10146573557272472
+      }
+    },
+    "noise=1": {
+      "scenarios": 180,
+      "counts": {
+        "correct_determinate": 17,
+        "wrong_determinate": 0,
+        "correct_refusal": 125,
+        "unnecessary_refusal": 8,
+        "correct_alarm": 30,
+        "false_alarm": 0,
+        "missed_alarm": 0,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 17,
+        "denominator": 180,
+        "value": 0.09444444444444444,
+        "upper_95": 0.13829577044802754
+      },
+      "wrong_among_determinate": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0,
+        "upper_95": 0.16156611126074014
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 8,
+        "denominator": 21,
+        "value": 0.38095238095238093,
+        "upper_95": 0.5828013298654369
+      }
+    },
+    "noise=2": {
+      "scenarios": 180,
+      "counts": {
+        "correct_determinate": 16,
+        "wrong_determinate": 0,
+        "correct_refusal": 124,
+        "unnecessary_refusal": 11,
+        "correct_alarm": 28,
+        "false_alarm": 0,
+        "missed_alarm": 1,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 17,
+        "denominator": 180,
+        "value": 0.09444444444444444,
+        "upper_95": 0.13829577044802754
+      },
+      "wrong_among_determinate": {
+        "numerator": 1,
+        "denominator": 17,
+        "value": 0.058823529411764705,
+        "upper_95": 0.2501244518664764
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 11,
+        "denominator": 23,
+        "value": 0.4782608695652174,
+        "upper_95": 0.6648523525284572
+      }
+    },
+    "stratum=in_family|noise=0": {
+      "scenarios": 168,
+      "counts": {
+        "correct_determinate": 18,
+        "wrong_determinate": 0,
+        "correct_refusal": 150,
+        "unnecessary_refusal": 0,
+        "correct_alarm": 0,
+        "false_alarm": 0,
+        "missed_alarm": 0,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 18,
+        "denominator": 168,
+        "value": 0.10714285714285714,
+        "upper_95": 0.15473564485744754
+      },
+      "wrong_among_determinate": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0,
+        "upper_95": 0.15331755395727825
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0,
+        "upper_95": 0.15331755395727825
+      }
+    }
+  },
+  "summary_large": {
+    "overall": {
+      "scenarios": 3000,
+      "counts": {
+        "correct_determinate": 265,
+        "wrong_determinate": 0,
+        "correct_refusal": 2112,
+        "unnecessary_refusal": 86,
+        "correct_alarm": 517,
+        "false_alarm": 0,
+        "missed_alarm": 20,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 285,
+        "denominator": 3000,
+        "value": 0.095,
+        "upper_95": 0.10426749132666815
+      },
+      "wrong_among_determinate": {
+        "numerator": 20,
+        "denominator": 285,
+        "value": 0.07017543859649122,
+        "upper_95": 0.10034110086170844
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 86,
+        "denominator": 334,
+        "value": 0.25748502994011974,
+        "upper_95": 0.29985569522114014
+      }
+    },
+    "stratum=contradiction": {
+      "scenarios": 450,
+      "counts": {
+        "correct_determinate": 1,
+        "wrong_determinate": 0,
+        "correct_refusal": 2,
+        "unnecessary_refusal": 0,
+        "correct_alarm": 447,
+        "false_alarm": 0,
+        "missed_alarm": 0,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 1,
+        "denominator": 450,
+        "value": 0.0022222222222222222,
+        "upper_95": 0.010498169760615109
+      },
+      "wrong_among_determinate": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "upper_95": 0.9500000000000001
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "upper_95": null,
+        "note": "знаменатель 0"
+      }
+    },
+    "stratum=in_family": {
+      "scenarios": 2100,
+      "counts": {
+        "correct_determinate": 136,
+        "wrong_determinate": 0,
+        "correct_refusal": 1918,
+        "unnecessary_refusal": 46,
+        "correct_alarm": 0,
+        "false_alarm": 0,
+        "missed_alarm": 0,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 136,
+        "denominator": 2100,
+        "value": 0.06476190476190476,
+        "upper_95": 0.07429400244687093
+      },
+      "wrong_among_determinate": {
+        "numerator": 0,
+        "denominator": 136,
+        "value": 0.0,
+        "upper_95": 0.021786610611001903
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 46,
+        "denominator": 182,
+        "value": 0.25274725274725274,
+        "upper_95": 0.3112999660719031
+      }
+    },
+    "stratum=no_shock": {
+      "scenarios": 450,
+      "counts": {
+        "correct_determinate": 128,
+        "wrong_determinate": 0,
+        "correct_refusal": 192,
+        "unnecessary_refusal": 40,
+        "correct_alarm": 70,
+        "false_alarm": 0,
+        "missed_alarm": 20,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 148,
+        "denominator": 450,
+        "value": 0.3288888888888889,
+        "upper_95": 0.36719558294414845
+      },
+      "wrong_among_determinate": {
+        "numerator": 20,
+        "denominator": 148,
+        "value": 0.13513513513513514,
+        "upper_95": 0.19027993881101582
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 40,
+        "denominator": 152,
+        "value": 0.2631578947368421,
+        "upper_95": 0.32838560184235915
+      }
+    },
+    "noise=0": {
+      "scenarios": 1200,
+      "counts": {
+        "correct_determinate": 129,
+        "wrong_determinate": 0,
+        "correct_refusal": 834,
+        "unnecessary_refusal": 1,
+        "correct_alarm": 223,
+        "false_alarm": 0,
+        "missed_alarm": 13,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 142,
+        "denominator": 1200,
+        "value": 0.11833333333333333,
+        "upper_95": 0.13478601792113318
+      },
+      "wrong_among_determinate": {
+        "numerator": 13,
+        "denominator": 142,
+        "value": 0.09154929577464789,
+        "upper_95": 0.14160967867290192
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 1,
+        "denominator": 127,
+        "value": 0.007874015748031496,
+        "upper_95": 0.03680718257257509
+      }
+    },
+    "noise=1": {
+      "scenarios": 900,
+      "counts": {
+        "correct_determinate": 73,
+        "wrong_determinate": 0,
+        "correct_refusal": 639,
+        "unnecessary_refusal": 40,
+        "correct_alarm": 145,
+        "false_alarm": 0,
+        "missed_alarm": 3,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 76,
+        "denominator": 900,
+        "value": 0.08444444444444445,
+        "upper_95": 0.10127836083261157
+      },
+      "wrong_among_determinate": {
+        "numerator": 3,
+        "denominator": 76,
+        "value": 0.039473684210526314,
+        "upper_95": 0.0988700768398526
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 40,
+        "denominator": 108,
+        "value": 0.37037037037037035,
+        "upper_95": 0.45344296039152787
+      }
+    },
+    "noise=2": {
+      "scenarios": 900,
+      "counts": {
+        "correct_determinate": 63,
+        "wrong_determinate": 0,
+        "correct_refusal": 639,
+        "unnecessary_refusal": 45,
+        "correct_alarm": 149,
+        "false_alarm": 0,
+        "missed_alarm": 4,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 67,
+        "denominator": 900,
+        "value": 0.07444444444444444,
+        "upper_95": 0.09045575114965196
+      },
+      "wrong_among_determinate": {
+        "numerator": 4,
+        "denominator": 67,
+        "value": 0.05970149253731343,
+        "upper_95": 0.13143045947702633
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 45,
+        "denominator": 99,
+        "value": 0.45454545454545453,
+        "upper_95": 0.5420830473250958
+      }
+    },
+    "stratum=in_family|noise=0": {
+      "scenarios": 840,
+      "counts": {
+        "correct_determinate": 69,
+        "wrong_determinate": 0,
+        "correct_refusal": 770,
+        "unnecessary_refusal": 1,
+        "correct_alarm": 0,
+        "false_alarm": 0,
+        "missed_alarm": 0,
+        "core_failure": 0,
+        "no_verdict": 0,
+        "case_mismatch": 0
+      },
+      "coverage": {
+        "numerator": 69,
+        "denominator": 840,
+        "value": 0.08214285714285714,
+        "upper_95": 0.09943744344903238
+      },
+      "wrong_among_determinate": {
+        "numerator": 0,
+        "denominator": 69,
+        "value": 0.0,
+        "upper_95": 0.04248741054859371
+      },
+      "unnecessary_refusal_among_resolvable": {
+        "numerator": 1,
+        "denominator": 70,
+        "value": 0.014285714285714285,
+        "upper_95": 0.06598390004275244
+      }
+    }
+  },
+  "findings": [
+    "При шуме 0 классы ядра совпали с оракулом: внутри семейств 0 неверных определённых и 0 лишних отказов на 168 (учебный набор) и 1 лишний отказ на 840 (большой прогон); этот случай — расхождение по определению разрешимости (оракул: подмножество {издержки, маржа} стоимостью 10; ядро последовательно выбрало объём продаж и не уложилось в бюджет; базовая стратегия делает то же), не ошибка ни одной стороны",
+    "Следствия гипотез в выходах ядра совпали с таблицей оракула во всех 3600 выходах (implications_vs_oracle = equal)",
+    "Пропущенные тревоги на открытых данных — только слой no_shock: случаи, где объявленная модель даёт единственный неверный ответ (oracle misleading) или неоднозначна; ядро следует правилам",
+    "Стоимость: в парном сравнении с «самое дешёвое первым» ядро дороже в 50 из 600 и 231 из 3000 сценариев и ни разу не дешевле — ядро выполняет этап проверки перед определённым ответом. По критерию core_cost («не выше базовой») на учебных данных условие не выполняется; это измерение, не вывод о финале",
+    "Скрытые семейства пилота почти не дают тревог: model_rejected 0 из 400; при шуме 0 классы ядра совпали с оракулом объявленной модели. Множества допустимых исходов объявленной модели широкие, поэтому выбранные семейства чаще ведут к отказу, чем к противоречию. Комплект запечатан; если владелец захочет более сильные скрытые семейства, нужен новый комплект с новой солью и новым обязательством до заморозки ядра"
+  ],
+  "outputs_sha256": {
+    "evidence/w2/dev_evaluation.json": "f187021d16bc42da11003532f4a515b34536554180bc176bae9bec7ef68c1a75",
+    "evidence/w2/dev_large_evaluation.json": "9357768faaffd77cbc8fa13ca5e0a1614f7afdea4fa3c56f428292a3fe38883d",
+    "evidence/w2/benchmark.json": "201548259c18be52118ba442a49a57eaf44fa690558f44f6b94c0b15e919e665",
+    "evidence/w2/pilot_out_of_family.json": "2e9f481e3ef9d93040d45818d53937fff941ee1477525cd9cebed30715a361a2",
+    "protocol/freeze/eval_kit.json": "d61152bcd2526c5512431cca809558163263aceae599d1a77197235dfebb61b9"
+  },
+  "not_verified": [
+    "финальный набор не генерировался (пороги не зафиксированы, core_freeze нет); зерно финала не вычислялось",
+    "пробная оценка вне семейств: 400 сценариев, зерно выбрано W2, ядро не заморожено — PASS/FAIL не выносится",
+    "независимый пересчёт классов и долей по сырым результатам (W7)",
+    "исходники mc_core не читались; поведение ядра известно только по выходам",
+    "время замерено одним прогоном на одной машине; оценки на 10 000 и 2 000 — линейная экстраполяция",
+    "сырые выходы ядра большого прогона и пилота в репозиторий не кладутся (открытые — в /tmp, закрытые — в закрытом каталоге); в репозитории их sha256 (открытые) или только агрегаты (пилот)"
+  ]
+}

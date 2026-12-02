@@ -1,0 +1,26 @@
+{
+ "id": "addendum_A_T-W7-12",
+ "written_before_rerun": true,
+ "reason": "Первый прогон compare12.py (results12_first.json): 6 FAIL, все из-за моей привязки, не ожиданий по числам: (1) хеш шага на страницах разный по виду: F3 и F4 с данными это sha256 канонического JSON результата, F4 без данных и F5 это content_hash вердикта (как подписано на странице); я ждал core_output_sha256, data_sha256; (2) статус шага 3 страница пишет по-русски «ОТКАЗ: данных недостаточно», а не insufficient_evidence; (3) вердикт F5 на странице «ПОДДЕРЖАНО в пределах ограничений», не фраза из PHRASE; (4) проверка «нет внешних адресов» ловила видимый URL источника в <code class=lit> (Info, тот же W7-D25), без ссылок и скриптов.",
+ "expected_hashes_from_direct_calls": {
+  "f3": "sha256 канонического JSON результата screening_live.run",
+  "f4_no_data": "investigate.run(...)['verdict']['content_hash']",
+  "f4_with_data": "sha256 канонического JSON результата investigate.run с данными",
+  "f5": "claims_live.check(...)['verdict']['content_hash']"
+ },
+ "changes": [
+  "хеши по таблице выше, считаются прямыми вызовами в момент проверки",
+  "статус шага 3: слова «ОТКАЗ» и «данных недостаточно» на странице",
+  "вердикт F5: слова «ПОДДЕРЖАНО в пределах ограничений», и нет «ОПРОВЕРГНУТО»/«опровергнуто» и «не идентифицируется»",
+  "внешние адреса: нет script, img, form, link/stylesheet и внешних href/src; видимый URL источника в code.lit считается Info W7-D25, не FAIL"
+ ],
+ "unchanged": {
+  "e12.json_sha256": "c27085653ffba1452b3ef72013af4beeff22b2fd7ffeb3788cc61f2d99729829",
+  "expectations_edited": false
+ },
+ "first_result_kept": {
+  "file": "results12_first.json",
+  "sha256": "5447aabccba97d5b20d57d65db9d74dff699d0d53d5753c0a16ccf1f5b99dadf"
+ },
+ "rerun_tag": "second"
+}

@@ -1,0 +1,68 @@
+{
+  "claim": "Контракты 0.2.0 пригодны как формат обмена между потоками; сборка запускается и ловит подложенные нарушения",
+  "ci_run": "evidence/ci/20261119T175423Z/",
+  "verified": [
+    {
+      "what": "тесты контрактов и инструментов",
+      "command": "python -m pytest -q",
+      "result": "189 passed in 7.65s"
+    },
+    {
+      "what": "корректные пакеты и передачи потоков проходят валидатор",
+      "command": "python scripts/ci.py",
+      "result": "пакетов 6, передач 16, нарушений 0"
+    },
+    {
+      "what": "каждый некорректный пакет даёт ровно ожидаемый код",
+      "command": "python scripts/ci.py",
+      "result": "пакетов 47, расхождений 0"
+    },
+    {
+      "what": "у каждого из 19 кодов ошибок есть фикстура",
+      "command": "pytest -k every_error_code",
+      "result": "да"
+    },
+    {
+      "what": "фикстуры побайтно воспроизводятся генератором",
+      "command": "python scripts/ci.py",
+      "result": "совпадают"
+    },
+    {
+      "what": "любое другое условие остановки и любой другой статус по вопросу отклоняются на всех шести корректных пакетах",
+      "command": "pytest -k 'any_other'",
+      "result": "да"
+    },
+    {
+      "what": "гипергеометрические функции и граница Клоппера–Пирсона сверены с независимой реализацией через логарифмы гамма-функции",
+      "command": "pytest -k independent_implementation",
+      "result": "да"
+    },
+    {
+      "what": "сборка падает на нужном шаге при пяти видах подложенных нарушений",
+      "command": "python scripts/ci_selftest.py",
+      "result": "evidence/w0/ci_selftest.json"
+    },
+    {
+      "what": "проверка изоляции",
+      "command": "python scripts/check_isolation.py",
+      "result": "файлов 122, находок 0"
+    }
+  ],
+  "artifacts_sha256": {
+    "mc_contracts/contracts.schema.json": "980744cfc29dc5923f61e0dc23a4bc3d068dc5b60e43782750678d5c7cdfbe55",
+    "mc_contracts/validate.py": "a6de533790ef93ff5680fa96b578dd3d88abadde4a6c2573b3f1721cde3eca75",
+    "mc_contracts/calc.py": "4dda514562b050af326a99aa23f24c161860beb6fac0eba1736899c1a2c6647b",
+    "mc_contracts/hashing.py": "ff16b4b90255fcdd09ff331d2eb209627bcc77ccd755774d005b65cee3895f33",
+    "protocol/freeze/contracts.json": "35f3a98cbe71f032cb96716644d2b3ffeaf7e8ec3063ea432826c04e7b39f58e",
+    "fixtures/invalid/expected.json": "573013e63c1f036e312ac690f71b388e5644154b873985893310b3f1cf9f624d",
+    "fixtures/streams/expected.json": "7beea41c0b49e9fd2b8f0a0d52ea49042485f9015ac8e6b639d8842fc4b11449"
+  },
+  "fixtures_tree_sha256": "bb6290a2626612bf19e460aa55e67afc0ffac275065c93cc177dd7ed90695437",
+  "not_verified": [
+    "Независимой реализации правил R1–R7 и S1 пока нет: валидатор проверен только тестами его автора (задача W7).",
+    "Экономическая верность следствий гипотез в фикстурах не проверялась: они иллюстративны.",
+    "Ни один поток W1–W8 ещё не передал ни одного файла; на реальных данных валидатор не запускался.",
+    "Каноническая форма JSON проверена только для Python."
+  ],
+  "independent_pass": "нет: все проверки выполнены автором контрактов"
+}

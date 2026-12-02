@@ -1,0 +1,124 @@
+{
+  "tool": "mc_data.build_siat",
+  "dataset": "1329",
+  "parameters": {
+    "dataset": "1329",
+    "source_name": "siat.stat.uz, набор 1329",
+    "snapshot_dir": "data/raw/siat_1329_20261125",
+    "raw_file": "sdmx_data_1329.json",
+    "url": "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_1329.json",
+    "license_file": "data/raw/siat_1329_20261125.LICENSE.txt",
+    "retrieved_at": "2026-11-25T18:20:00Z",
+    "declared": "mc_data/declared/siat_1329.json",
+    "variable": "retail_price_stores",
+    "region": "Республика Узбекистан",
+    "pairs": "mc_model/real_pairs.json",
+    "viewed_before_declaration": null,
+    "price_analysis": true,
+    "synthetic": false,
+    "handoff_dir": "handoffs/w1"
+  },
+  "raw": {
+    "file": "sdmx_data_1329.json",
+    "bytes": 68803,
+    "sha256": "sha256:870ecff6c7efc86d8687b37c651cbb4a41fb6b3d11fb2ad40eececf7111e251e",
+    "in_repository": false,
+    "matches_known_snapshot": true
+  },
+  "steps": [
+    {
+      "step": "снимок",
+      "status": "done",
+      "summary": "манифест снимка: файлов 1; получено 2026-11-25T18:20:00Z"
+    },
+    {
+      "step": "адаптер",
+      "status": "done",
+      "summary": "строк: 2797; пропусков: 143; товаров: 42; находок: 21; плоский файл: siat_1329_20261125.csv; журнал: adapter_journal_1329.json"
+    },
+    {
+      "step": "проверка адаптера",
+      "status": "done",
+      "summary": "OK: ячеек 2940 = строк 2797 + пропусков 143; товаров 42; находок 21"
+    },
+    {
+      "step": "конвертер",
+      "status": "done",
+      "summary": "записано наблюдений: 2797; файл: siat_1329_observations.json"
+    },
+    {
+      "step": "аудит",
+      "status": "done",
+      "summary": "рядов: 42; точек: 2797; отсутствует: 143; скачков: 274; отчёт: data_audit_1329.json"
+    },
+    {
+      "step": "индекс",
+      "status": "done",
+      "summary": "расчётов: 290; наблюдений в передаче: 2262; nonseasonal: 25 из 26; grain_flour_bread: 7 из 8; meat_milk_eggs: 5 из 5; oils_sugar: 4 из 4; vegetables_fruits: 14 из 16; файл: siat_1329_index.json"
+    },
+    {
+      "step": "вход скрининга",
+      "status": "done",
+      "summary": "пар: 7; месяцев: 70 (2021-01…2026-10); просмотрено до объявления: да; пар с товаром вне набора: 0; файл: screen_input_1329.json"
+    }
+  ],
+  "index_label": "Экспериментальный невзвешенный индекс Джевонса по открытым средним ценам. Не является официальным индексом потребительских цен (ИПЦ) и не заменяет его: нет весов потребления, 25 товаров в базовой корзине, средние по стране, номинальные цены.",
+  "viewed_before_declaration": true,
+  "outputs": {
+    "manifest": {
+      "path": "data/raw/siat_1329_20261125/manifest.json",
+      "bytes": 2597,
+      "sha256": "sha256:ca6d8f6a14d91fd84ee1f38160f7a3e2af6d9db305670ed29b0392aba163418d"
+    },
+    "tidy": {
+      "path": "data/tidy/siat_1329_20261125.csv",
+      "bytes": 462927,
+      "sha256": "sha256:04a27d453f6c69c20d5fd963e5bb7b6eb235081018f1255d474e7e13686be810"
+    },
+    "journal": {
+      "path": "evidence/w1/adapter_journal_1329.json",
+      "bytes": 62637,
+      "sha256": "sha256:e912546c78fd5506c532d2f0285a9a6eeff3dcd7e5344bb719adcee6c511f3b3"
+    },
+    "observations": {
+      "path": "handoffs/w1/siat_1329_observations.json",
+      "bytes": 3869372,
+      "sha256": "sha256:75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937"
+    },
+    "audit_json": {
+      "path": "evidence/w1/data_audit_1329.json",
+      "bytes": 173745,
+      "sha256": "sha256:b605d8ca3d8c40e5e699c854f76760b688a1c72f5ff1eb3cd04f3c2f1f4396ed"
+    },
+    "audit_md": {
+      "path": "evidence/w1/data_audit_1329.md",
+      "bytes": 4202,
+      "sha256": "sha256:5ea7aa3e22160e104a40c5629708260fb66863bba1a13018cb022f6bb927f101"
+    },
+    "index": {
+      "path": "handoffs/w1/siat_1329_index.json",
+      "bytes": 3676179,
+      "sha256": "sha256:82641142594395fabacce4e151324629a283758341991afcf10248031e235a7a"
+    },
+    "index_csv": {
+      "path": "evidence/w1/index_1329.csv",
+      "bytes": 158526,
+      "sha256": "sha256:65ae55f6455a0462eaedcfa0cdaaf20bfbb9087dfbe53c6aca5cbdb3905b1a74"
+    },
+    "index_report": {
+      "path": "evidence/w1/index_1329_report.json",
+      "bytes": 13291,
+      "sha256": "sha256:644e6ef374897c355e262347ddc084b5a13d94b033d6b91e7e16cadc02d292c3"
+    },
+    "screen_input": {
+      "path": "handoffs/w1/screen_input_1329.json",
+      "bytes": 26919,
+      "sha256": "sha256:f43364232570b6aedb129a671ee2cd264d0661f672e4fd0df2be820272481106"
+    },
+    "screen_input_report": {
+      "path": "evidence/w1/screen_input_1329_report.json",
+      "bytes": 3549,
+      "sha256": "sha256:c06c9e871782b32a9728df89aa3eacd807979411510f1309da437d39f0596c41"
+    }
+  }
+}

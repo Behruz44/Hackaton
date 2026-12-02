@@ -1,0 +1,149 @@
+{
+  "choice_rule": "F3: первое окно из SCREEN_WINDOWS со статусом signal. F4: последнее полное 12-месячное окно пары, на нём ядро отвечает insufficient_evidence с планом (не отказ входа). F5: текст строится из пересчитанного изменения цены за то же окно: «более чем на <целая часть>%», поэтому вердикт определённый. F4 с числами специалиста: те же окно и пара, добавлены SPECIALIST_VALUES.",
+  "core_tag": "freeze-core-1.0",
+  "git_head": "f66b9313b48d1e9f62926a274369265258310bbb",
+  "limits": {
+    "closed_evaluation_1_0": {
+      "cost_difference_mean": 0.8262376237623762,
+      "cost_threshold": 0,
+      "failed": [
+        "core_out_of_family_missed_alarm",
+        "core_cost"
+      ],
+      "file": "evidence/w2/final_decision_1_0.json",
+      "missed_alarm_count": 40,
+      "missed_alarm_determinate": 397,
+      "missed_alarm_threshold": 0.1,
+      "missed_alarm_upper_95": 0.12913445696468187,
+      "overall": "FAIL",
+      "scenario_count": 50500
+    },
+    "f3_power": {
+      "file": "evidence/mvp/screening/power_by_length.json",
+      "points_total": 19,
+      "points_without_lowered_noise_below_target": 18,
+      "reason": "Точек без пониженного шума — 18; у всех верхняя 95% граница доли обнаружения ниже 0,8, то есть мощность 0,8 в них не достигнута. Самая длинная измеренная серия с асимметрией при базовом шуме — 120 месяцев при A = 0,43 (самооценка автора, одна пара без поправки Холма): 315 из 500. В семье из 7 пар при 58–70 месяцах (независимый оценщик, открытые миры) лучшая точка — 131 из 280 при средней асимметрии 0,58. Мощность 0,8 не исключена только в мирах: alt_magnitude_quiet (шум ниже базового). Окно набора 1329 — не длиннее 70 месяцев. Длина окна, при которой мощность 0,8 достигается без пониженного шума, этими файлами не измерена; для ответа нужен отдельный прогон с известной истиной по длинам окна (предложение для W2).",
+      "target_power": 0.8,
+      "worlds_not_excluded": [
+        "alt_magnitude_quiet"
+      ]
+    }
+  },
+  "mvp_version": "mvp-0.2.2",
+  "schema": "mc_mvp.demo_script_numbers/0.1",
+  "snapshot": {
+    "observations_file": "handoffs/w1/siat_1329_observations.json",
+    "observations_sha256": "75c4561eeee9d11392eb63fb91ebc7b2a094f79c50eeece9dcc9fdd6d1ba7937",
+    "tidy_file": "data/tidy/siat_1329_20261125.csv",
+    "tidy_sha256": "04a27d453f6c69c20d5fd963e5bb7b6eb235081018f1255d474e7e13686be810"
+  },
+  "step1_signal": {
+    "asymmetry": 1.441745693,
+    "family_size": 7,
+    "lag_k": 3,
+    "n_months_used": 66,
+    "not_evidence_note": "Сигнал для исследования, не доказательство нарушения. Это исследовательский скрининг: доля ложных сигналов, мощность и ограничения показаны отдельно (calibration, limits).",
+    "p_adjusted": 0.021,
+    "p_value": 0.003,
+    "request": {
+      "end": "2026-10",
+      "input_id": "flour_first",
+      "output_id": "bread_first",
+      "start": "2021-01"
+    },
+    "status": "signal",
+    "viewed_before_declaration": true
+  },
+  "step2_investigation": {
+    "alive_hypotheses": 21,
+    "core_output_sha256": "e175c7becd4ab1bc2d98584f437509f740b032b7ab0bd15ac1c1cff91d551f43",
+    "determinate_possible_on_this_data": false,
+    "input_is_proxy": true,
+    "input_price_change_pct": 3.2099164804140687,
+    "input_price_labels": [
+      "up"
+    ],
+    "request": {
+      "end": "2026-10",
+      "pair_id": "bread_flour1",
+      "start": "2025-10"
+    },
+    "retail_price_change_pct": 1.914720909134317,
+    "retail_price_labels": [
+      "flat",
+      "up"
+    ],
+    "status": "insufficient_evidence",
+    "stop_condition": "noise_limited"
+  },
+  "step3_specialist_data": {
+    "core_input_sha256": "fb5c5df799db0fa70d5ff1f966636b17ce11dedd530829f06f12ae692251c3ec",
+    "entered": {
+      "margin": [
+        0.2,
+        0.3
+      ],
+      "volume": [
+        1200.0,
+        1100.0
+      ]
+    },
+    "entered_changes": [
+      {
+        "change": 0.1,
+        "data": "margin",
+        "unit": "доля"
+      },
+      {
+        "change": -8.333333333333334,
+        "data": "volume",
+        "unit": "процент"
+      }
+    ],
+    "observed_input_price": {
+      "change_pct": 3.2099164804140687,
+      "end_value": 7019.1,
+      "outcome": [
+        "up"
+      ],
+      "start_value": 6800.8,
+      "unit": "сум/кг"
+    },
+    "observed_price": {
+      "change_pct": 1.914720909134317,
+      "end_value": 6403.2,
+      "outcome": [
+        "flat",
+        "up"
+      ],
+      "start_value": 6282.9,
+      "unit": "сум/кг"
+    },
+    "refusal_kind": "not_expressible",
+    "status": "refused",
+    "verdict": null
+  },
+  "step4_claim": {
+    "claimed_threshold_pct": 1,
+    "fields": {
+      "direction": "up",
+      "magnitude": 1,
+      "period_a": "2026-10",
+      "period_b": "2025-10",
+      "product": "Хлеб пшеничный из муки 1-го сорта",
+      "qualifier": "at_least",
+      "unit": "percent"
+    },
+    "recomputed_pct": 1.914720909134317,
+    "status": "checked",
+    "text": "Хлеб пшеничный подорожал более чем на 1% в октябре 2026 года к октябрю 2025 года.",
+    "verdict": "supported_within_limits"
+  },
+  "step5_case": {
+    "bundle_sha256": "34425377440e037255cd3e248eb4fd8b7ebe350d2d39e5128334e5a9f5cebc9e",
+    "html_bytes": 34723,
+    "html_sha256": "12849d29116d6baffb06d10701e2aebaacf1658ab0094dab4c6c1645201b1291",
+    "session_sha256": "e561cf84928951c1cbd4472d426d857b3972ac5fa1c24401dd5e4cc596e71360",
+    "steps": 5
+  }
+}

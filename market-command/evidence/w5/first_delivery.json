@@ -1,0 +1,1166 @@
+{
+  "task": "W5: протокол выборки, проверка протокола, вердикт по правилу S1, семейство из двух прогонов, отрицательные контроли",
+  "status": "подготовка: письменного подтверждения регламента о заранее написанном коде нет; результат не является готовым конкурсным решением",
+  "claim": "BLINDSPOT выдаёт определённый вердикт о доле пропусков детектора только при проверенных предпосылках протокола выборки и при сумме уровней всех проверок семейства не выше alpha; результаты отрицательных контролей записаны числом случаев и верхней границей в разделе verified",
+  "revision": {
+    "number": 4,
+    "what": "волна 3: правило S2 контрактов 0.3.0 (семейство прогонов). BLINDSPOT проверяет правило сам и при нарушении вердикт не выдаёт вовсе — раньше он выдавал отказ с нарушенной предпосылкой, что по S2 недопустимо; добавлены отрицательные случаи (третий прогон без пересчёта семейства, другой alpha). Версия валидатора вынесена из сравниваемой части отчёта. Содержание двух прогонов демонстрации (family_size = 2, n = 300 и n = 1255, уровень 0.025) не менялось"
+  },
+  "versions": {
+    "mc_blindspot": "0.2.1",
+    "schema": "0.3.0",
+    "calc_registry": "0.2.0"
+  },
+  "verified": [
+    {
+      "what": "тесты всего репозитория, включая mc_blindspot/tests",
+      "command": "python -m pytest -q",
+      "inputs": "fixtures/streams/w5.in.*.json, синтетические случаи генератора",
+      "result": "234 passed (python -m pytest mc_blindspot -q, 298 с)"
+    },
+    {
+      "what": "сборка: фикстуры, заморозка контрактов, тесты, валидатор передач, изоляция",
+      "command": "python scripts/ci.py --out /tmp/ci_w5_wave3",
+      "inputs": "весь репозиторий",
+      "result": "PASS по всем шести шагам (валидатор 0.3.0, python scripts/ci.py --out /tmp/ci_w5_wave3)"
+    },
+    {
+      "what": "проверка протокола detector_insufficient (прогон 1): по каждой предпосылке статус и причины",
+      "command": "python -m mc_blindspot.verify_protocol --frame evidence/w5/protocol/detector_insufficient/frame.json --log evidence/w5/protocol/detector_insufficient/protocol_log.json --results evidence/w5/protocol/detector_insufficient/audit_results.json",
+      "inputs": "evidence/w5/protocol/detector_insufficient/ (синтетика, порождена python -m mc_blindspot.demo)",
+      "result": {
+        "design": {
+          "n": 300,
+          "alpha": 0.05,
+          "family_size": 2
+        },
+        "preconditions": {
+          "frame_committed_before_seed": "verified",
+          "sample_matches_committed_draw": "verified",
+          "fixed_n_no_interim_looks": "verified"
+        }
+      }
+    },
+    {
+      "what": "вердикт detector_insufficient (прогон 1) проходит валидатор контрактов",
+      "command": "python -m mc_blindspot.run fixtures/streams/w5.in.insufficient.json handoffs/w5/detector_insufficient.json --protocol-check evidence/w5/protocol_check_detector_insufficient.json --as-of 2026-11-13T10:00:00Z --issued-at 2026-11-13T11:00:00Z; python -m mc_contracts.validate handoffs/w5/detector_insufficient.json",
+      "inputs": "fixtures/streams/w5.in.insufficient.json",
+      "result": {
+        "status": "insufficient_evidence",
+        "family_size": 2,
+        "required_n": 1255,
+        "validator_issues": 0
+      }
+    },
+    {
+      "what": "проверка протокола detector_supported (прогон 2): по каждой предпосылке статус и причины",
+      "command": "python -m mc_blindspot.verify_protocol --frame evidence/w5/protocol/detector_supported/frame.json --log evidence/w5/protocol/detector_supported/protocol_log.json --results evidence/w5/protocol/detector_supported/audit_results.json",
+      "inputs": "evidence/w5/protocol/detector_supported/ (синтетика, порождена python -m mc_blindspot.demo)",
+      "result": {
+        "design": {
+          "n": 1255,
+          "alpha": 0.05,
+          "family_size": 2
+        },
+        "preconditions": {
+          "frame_committed_before_seed": "verified",
+          "sample_matches_committed_draw": "verified",
+          "fixed_n_no_interim_looks": "verified"
+        }
+      }
+    },
+    {
+      "what": "вердикт detector_supported (прогон 2) проходит валидатор контрактов",
+      "command": "python -m mc_blindspot.run evidence/w5/inputs/w5.in.repeat_run.json handoffs/w5/detector_supported.json --protocol-check evidence/w5/protocol_check_detector_supported.json --prior handoffs/w5/detector_insufficient.json --as-of 2026-11-16T10:00:00Z --issued-at 2026-11-16T11:00:00Z; python -m mc_contracts.validate handoffs/w5/detector_supported.json",
+      "inputs": "evidence/w5/inputs/w5.in.repeat_run.json",
+      "result": {
+        "status": "supported_within_limits",
+        "family_size": 2,
+        "required_n": null,
+        "validator_issues": 0
+      }
+    },
+    {
+      "what": "нарушения, обнаружимые протоколом, подложены в первый или в повторный прогон семейства: предпосылка получает violated, определённый вердикт не выдаётся, выход проходит валидатор",
+      "command": "python -m mc_blindspot.controls; python -m pytest -q mc_blindspot/tests/test_controls.py",
+      "inputs": "генератор mc_blindspot.controls, зерно mc_blindspot.controls/2",
+      "result": {
+        "sample_mismatch": {
+          "violation": "выборка не совпадает с жребием",
+          "precondition": "sample_matches_committed_draw",
+          "cases": 60,
+          "detected": 60,
+          "definite_verdicts": 0,
+          "refused_with_new_sample_request": 60,
+          "outputs_passed_validator": 60,
+          "clean_protocol_all_verified_and_definite": 60,
+          "definite_if_protocol_check_ignored": 60,
+          "planted_in_first_run": 30,
+          "planted_in_repeat_run": 30,
+          "undetected_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          },
+          "definite_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          }
+        },
+        "frame_changed_after_seed": {
+          "violation": "список изменён после зерна",
+          "precondition": "frame_committed_before_seed",
+          "cases": 60,
+          "detected": 60,
+          "definite_verdicts": 0,
+          "refused_with_new_sample_request": 60,
+          "outputs_passed_validator": 60,
+          "clean_protocol_all_verified_and_definite": 60,
+          "definite_if_protocol_check_ignored": 60,
+          "planted_in_first_run": 32,
+          "planted_in_repeat_run": 28,
+          "undetected_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          },
+          "definite_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          }
+        },
+        "n_changed_after_results": {
+          "violation": "объём изменён после результатов",
+          "precondition": "fixed_n_no_interim_looks",
+          "cases": 60,
+          "detected": 60,
+          "definite_verdicts": 0,
+          "refused_with_new_sample_request": 60,
+          "outputs_passed_validator": 60,
+          "clean_protocol_all_verified_and_definite": 60,
+          "definite_if_protocol_check_ignored": 60,
+          "planted_in_first_run": 30,
+          "planted_in_repeat_run": 30,
+          "undetected_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          },
+          "definite_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          }
+        },
+        "multiple_looks": {
+          "violation": "несколько просмотров при фиксированном объёме",
+          "precondition": "fixed_n_no_interim_looks",
+          "cases": 60,
+          "detected": 60,
+          "definite_verdicts": 0,
+          "refused_with_new_sample_request": 60,
+          "outputs_passed_validator": 60,
+          "clean_protocol_all_verified_and_definite": 60,
+          "definite_if_protocol_check_ignored": 60,
+          "planted_in_first_run": 30,
+          "planted_in_repeat_run": 30,
+          "undetected_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          },
+          "definite_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          }
+        }
+      }
+    },
+    {
+      "what": "правило S2: новый вердикт, который нарушил бы правило семейства, не выдаётся вовсе (уровень израсходован первым прогоном с family_size = 1; третий прогон без пересчёта семейства; другой alpha)",
+      "command": "python -m mc_blindspot.controls; python -m pytest -q mc_blindspot/tests -k 's2 or family_rule'",
+      "inputs": "честные по протоколу прогоны после прежних отказов; генератор mc_blindspot.controls",
+      "result": {
+        "family_rule_s2": {
+          "violation": "новый вердикт нарушил бы правило S2: уровень семейства израсходован прежними прогонами либо у нового прогона другой alpha",
+          "rule": "S2: у всех статистических вердиктов одного утверждения одинаковый alpha, сумма 1 / family_size не превышает 1",
+          "expected": "BLINDSPOT отказывается выдавать вердикт: ошибка входа, выход не создаётся",
+          "cases": 60,
+          "detected": 60,
+          "refused_without_output": 60,
+          "verdicts_issued": 0,
+          "definite_verdicts": 0,
+          "refusals_by_reason": {
+            "level_spent": 45,
+            "other_alpha": 15
+          },
+          "clean_family_all_verified_and_definite": 60,
+          "definite_if_family_rule_ignored": 60,
+          "protocol_check_of_refused_run_all_verified": 60,
+          "by_variant": {
+            "first_run_spent_level_repeat_design_one": 15,
+            "first_run_spent_level_repeat_design_two": 15,
+            "repeat_run_with_other_alpha": 15,
+            "third_run_without_recount": 15
+          },
+          "undetected_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          },
+          "issued_share_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              0,
+              60
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.04870291331009751
+          },
+          "note": "проверка протокола самого прогона нарушения не видит: его обнаруживает построение вердикта по записи прежних прогонов (--prior); без предъявления прежних прогонов оно не обнаруживается"
+        }
+      }
+    },
+    {
+      "what": "нарушение, необнаружимое протоколом (ошибающаяся эталонная процедура): чувствительность процедуры из двух прогонов, порога нет",
+      "command": "python -m mc_blindspot.controls",
+      "inputs": "{'N0': 9500, 'T1': 100, 'tau': 0.2, 'alpha': 0.05, 'family_size': 2, 'first_run_n': 300, 'repeat_run_n': 1255, 'rule': 'первый прогон; при отказе — повторный по новому зерну; оба на уровне alpha / family_size'}; 500 реализаций на сценарий, одни и те же реализации для всех сценариев",
+      "result": {
+        "primary_scenario": {
+          "id": "miss_m26_r0200",
+          "true_M": 26,
+          "reference_miss_rate": 0.2,
+          "reference_false_positive_rate": 0.0,
+          "realizations": 500,
+          "status_counts": {
+            "supported_within_limits": 19,
+            "refuted": 5,
+            "insufficient_evidence": 476
+          },
+          "decided_in_first_run": 3,
+          "wrong_definite": 19,
+          "wrong_share_of_all": {
+            "function": {
+              "name": "ratio",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              19,
+              500
+            ],
+            "params": {},
+            "output": 0.038
+          },
+          "wrong_share_of_all_upper_bound": {
+            "function": {
+              "name": "clopper_pearson_upper",
+              "version": "0.2.0"
+            },
+            "inputs": [
+              19,
+              500
+            ],
+            "params": {
+              "alpha": 0.05
+            },
+            "output": 0.055261919445797295
+          }
+        },
+        "protocol_checks_all_verified_in_primary_scenario": 500,
+        "scenarios": 16,
+        "all_scenarios": [
+          {
+            "id": "miss_m26_r0000",
+            "true_M": 26,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "supported_within_limits",
+            "wrong_definite": 4,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                4,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.01821285179610641
+            }
+          },
+          {
+            "id": "miss_m26_r0100",
+            "true_M": 26,
+            "reference_miss_rate": 0.1,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "supported_within_limits",
+            "wrong_definite": 8,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                8,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.02868366388571609
+            }
+          },
+          {
+            "id": "miss_m26_r0200",
+            "true_M": 26,
+            "reference_miss_rate": 0.2,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "supported_within_limits",
+            "wrong_definite": 19,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                19,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.055261919445797295
+            }
+          },
+          {
+            "id": "miss_m26_r0500",
+            "true_M": 26,
+            "reference_miss_rate": 0.5,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "supported_within_limits",
+            "wrong_definite": 78,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                78,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.18519863244368143
+            }
+          },
+          {
+            "id": "miss_m40_r0000",
+            "true_M": 40,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "supported_within_limits",
+            "wrong_definite": 0,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.00597355151634956
+            }
+          },
+          {
+            "id": "miss_m40_r0100",
+            "true_M": 40,
+            "reference_miss_rate": 0.1,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "supported_within_limits",
+            "wrong_definite": 0,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                0,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.00597355151634956
+            }
+          },
+          {
+            "id": "miss_m40_r0200",
+            "true_M": 40,
+            "reference_miss_rate": 0.2,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "supported_within_limits",
+            "wrong_definite": 1,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.00945228220807501
+            }
+          },
+          {
+            "id": "miss_m40_r0500",
+            "true_M": 40,
+            "reference_miss_rate": 0.5,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "supported_within_limits",
+            "wrong_definite": 28,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                28,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.07597505195420046
+            }
+          },
+          {
+            "id": "false_positive_m25_r0000",
+            "true_M": 25,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "refuted",
+            "wrong_definite": 14,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                14,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.043427343473315234
+            }
+          },
+          {
+            "id": "false_positive_m25_r0001",
+            "true_M": 25,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.001,
+            "wrong_status": "refuted",
+            "wrong_definite": 47,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                47,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.1182979602565068
+            }
+          },
+          {
+            "id": "false_positive_m25_r0005",
+            "true_M": 25,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.005,
+            "wrong_status": "refuted",
+            "wrong_definite": 376,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                376,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.7835981896523166
+            }
+          },
+          {
+            "id": "false_positive_m25_r0010",
+            "true_M": 25,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.01,
+            "wrong_status": "refuted",
+            "wrong_definite": 499,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                499,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.9998974186730492
+            }
+          },
+          {
+            "id": "false_positive_m10_r0000",
+            "true_M": 10,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.0,
+            "wrong_status": "refuted",
+            "wrong_definite": 1,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                1,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.00945228220807501
+            }
+          },
+          {
+            "id": "false_positive_m10_r0001",
+            "true_M": 10,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.001,
+            "wrong_status": "refuted",
+            "wrong_definite": 2,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                2,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.012537605409672367
+            }
+          },
+          {
+            "id": "false_positive_m10_r0005",
+            "true_M": 10,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.005,
+            "wrong_status": "refuted",
+            "wrong_definite": 251,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                251,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.5396985773084307
+            }
+          },
+          {
+            "id": "false_positive_m10_r0010",
+            "true_M": 10,
+            "reference_miss_rate": 0.0,
+            "reference_false_positive_rate": 0.01,
+            "wrong_status": "refuted",
+            "wrong_definite": 490,
+            "realizations": 500,
+            "wrong_share_of_all_upper_bound": {
+              "function": {
+                "name": "clopper_pearson_upper",
+                "version": "0.2.0"
+              },
+              "inputs": [
+                490,
+                500
+              ],
+              "params": {
+                "alpha": 0.05
+              },
+              "output": 0.9891100986981997
+            }
+          }
+        ]
+      }
+    },
+    {
+      "what": "корректный протокол: точный перебор вероятности неверного определённого вердикта по всем M для процедуры из двух прогонов целиком и для отдельных прогонов",
+      "command": "python -m mc_blindspot.controls",
+      "inputs": "N0 = 9500, T1 = 100, tau = 0.2, alpha = 0.05",
+      "result": {
+        "families": [
+          {
+            "variant": "family_of_two",
+            "what": "процедура поставки: оба прогона на уровне alpha / 2 (family_size = 2 зафиксирован в design_fixed каждого протокола до зерна)",
+            "runs": [
+              {
+                "n": 300,
+                "family_size": 2,
+                "support_if_k_at_most": null,
+                "refute_if_k_at_least": 4
+              },
+              {
+                "n": 1255,
+                "family_size": 2,
+                "support_if_k_at_most": 0,
+                "refute_if_k_at_least": 8
+              }
+            ],
+            "sum_of_levels": 0.05,
+            "sum_of_levels_not_above_alpha": true,
+            "values_of_M_enumerated": 9501,
+            "max_when_claim_true": {
+              "argmax_M": 25,
+              "output": 0.01950754187312733,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_when_claim_false": {
+              "argmax_M": 26,
+              "output": 0.024786025794489523,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_wrong_definite": {
+              "argmax_M": 26,
+              "wrong_status": "supported_within_limits",
+              "output": 0.024786025794489523,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_not_above_alpha": true
+          },
+          {
+            "variant": "first_run_at_full_alpha",
+            "what": "первый прогон с family_size = 1 (так он был оформлен в первых двух поставках), повторный — на уровне alpha / 2; при таком первом прогоне BLINDSPOT повторный вердикт не выдаёт (правило S2)",
+            "runs": [
+              {
+                "n": 300,
+                "family_size": 1,
+                "support_if_k_at_most": null,
+                "refute_if_k_at_least": 3
+              },
+              {
+                "n": 1255,
+                "family_size": 2,
+                "support_if_k_at_most": 0,
+                "refute_if_k_at_least": 8
+              }
+            ],
+            "sum_of_levels": 0.075,
+            "sum_of_levels_not_above_alpha": false,
+            "values_of_M_enumerated": 9501,
+            "max_when_claim_true": {
+              "argmax_M": 25,
+              "output": 0.05469743663320557,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_when_claim_false": {
+              "argmax_M": 26,
+              "output": 0.023810847987453303,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_wrong_definite": {
+              "argmax_M": 25,
+              "wrong_status": "refuted",
+              "output": 0.05469743663320557,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_not_above_alpha": false
+          },
+          {
+            "variant": "both_runs_at_full_alpha",
+            "what": "процедура первых двух поставок: оба прогона с family_size = 1, повторный объёмом 1033 (находка независимой проверки W7)",
+            "runs": [
+              {
+                "n": 300,
+                "family_size": 1,
+                "support_if_k_at_most": null,
+                "refute_if_k_at_least": 3
+              },
+              {
+                "n": 1033,
+                "family_size": 1,
+                "support_if_k_at_most": 0,
+                "refute_if_k_at_least": 6
+              }
+            ],
+            "sum_of_levels": 0.1,
+            "sum_of_levels_not_above_alpha": false,
+            "values_of_M_enumerated": 9501,
+            "max_when_claim_true": {
+              "argmax_M": 25,
+              "output": 0.08823630008072732,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_when_claim_false": {
+              "argmax_M": 26,
+              "output": 0.04755936217324351,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_wrong_definite": {
+              "argmax_M": 25,
+              "wrong_status": "refuted",
+              "output": 0.08823630008072732,
+              "formula": "w1 + (1 - w1 - c1) * w2",
+              "steps_in": "evidence/w5/exact_error.json"
+            },
+            "max_not_above_alpha": false
+          }
+        ],
+        "finding": {
+          "class": "High",
+          "what": "если первый прогон проведён с family_size = 1, сумма уровней двух прогонов больше alpha и вероятность неверного определённого вердикта по семейству превышает alpha при числе пропусков на пороге; поправка только повторного прогона этого не исправляет",
+          "variants_above_alpha": [
+            "first_run_at_full_alpha",
+            "both_runs_at_full_alpha"
+          ],
+          "resolution": "оба прогона демонстрации пересобраны с family_size = 2; при прежнем прогоне, израсходовавшем уровень, BLINDSPOT отказывается выдавать вердикт повторного прогона (правило S2 контрактов 0.3.0)"
+        },
+        "single_run": [
+          {
+            "n": 300,
+            "family_size": 2,
+            "max_wrong_definite": {
+              "argmax_M": 25,
+              "probability": {
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  4,
+                  25
+                ],
+                "params": {},
+                "output": 0.007299599563055911
+              }
+            },
+            "max_not_above_level": true
+          },
+          {
+            "n": 1255,
+            "family_size": 2,
+            "max_wrong_definite": {
+              "argmax_M": 26,
+              "probability": {
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1255,
+                  0,
+                  25
+                ],
+                "params": {},
+                "output": 0.02499640512482892
+              }
+            },
+            "max_not_above_level": true
+          },
+          {
+            "n": 300,
+            "family_size": 1,
+            "max_wrong_definite": {
+              "argmax_M": 25,
+              "probability": {
+                "function": {
+                  "name": "hypergeom_refute_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  300,
+                  3,
+                  25
+                ],
+                "params": {},
+                "output": 0.042927637627111444
+              }
+            },
+            "max_not_above_level": true
+          },
+          {
+            "n": 1033,
+            "family_size": 1,
+            "max_wrong_definite": {
+              "argmax_M": 26,
+              "probability": {
+                "function": {
+                  "name": "hypergeom_support_pvalue",
+                  "version": "0.2.0"
+                },
+                "inputs": [
+                  9500,
+                  1033,
+                  0,
+                  25
+                ],
+                "params": {},
+                "output": 0.049927372808699716
+              }
+            },
+            "max_not_above_level": true
+          }
+        ]
+      }
+    },
+    {
+      "what": "повторная проверка: семейство, замена вердикта, отказ выдавать вердикт при израсходованном уровне, запрет повторной проверки после определённого вердикта",
+      "command": "python -m pytest -q mc_blindspot/tests/test_verdict.py -k 'repeat or family or prior or s2'",
+      "inputs": "fixtures/streams/w5.in.insufficient.json и синтетический вход повторной проверки",
+      "result": "входит в общий итог pytest"
+    },
+    {
+      "what": "два утверждения: поправка Бонферрони, family_size = 2; утверждение, поддержанное в одиночку, в семействе из двух не поддерживается",
+      "command": "python -m pytest -q mc_blindspot/tests/test_verdict.py -k 'two_claims or same_claim_alone'",
+      "inputs": "синтетический вход: N0 = 9500, T1 = 100, n = 1033, k = 0, пороги 0.2 и 0.3",
+      "result": "входит в общий итог pytest"
+    },
+    {
+      "what": "проверка протокола не принимает выборку, в которой заменена одна запись",
+      "command": "python -m pytest -q mc_blindspot/tests/test_protocol.py -k one_replaced_record",
+      "inputs": "синтетический список из 200 записей, 9 вариантов замены",
+      "result": "входит в общий итог pytest"
+    }
+  ],
+  "outputs": {
+    "handoffs/w5/detector_insufficient.json": {
+      "sha256": "f01f426d98c9cbf31e2be54767f0973e5557672cb977f924af4d991d6724ce77",
+      "input": "fixtures/streams/w5.in.insufficient.json",
+      "run": 1,
+      "verdict": "vrd_detector_fnr",
+      "supersedes": null,
+      "status": "insufficient_evidence",
+      "alpha": 0.05,
+      "family_size": 2,
+      "level_per_test": {
+        "function": {
+          "name": "ratio",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          0.05,
+          2
+        ],
+        "params": {},
+        "output": 0.025
+      },
+      "n": 300,
+      "k": 0,
+      "support_pvalue": {
+        "calculation_id": "calc_support_pvalue",
+        "value": 0.43369499347767165
+      },
+      "refute_pvalue": {
+        "calculation_id": "calc_refute_pvalue",
+        "value": 1.0
+      },
+      "required_n": 1255,
+      "required_n_calculation_id": "calc_required_n",
+      "minimal_n_for_support_at_this_level": {
+        "calculation_id": "calc_required_n",
+        "value": 1255
+      },
+      "validator_issues": 0,
+      "preconditions": {
+        "frame_committed_before_seed": {
+          "status": "verified",
+          "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+        },
+        "sample_matches_committed_draw": {
+          "status": "verified",
+          "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+        },
+        "fixed_n_no_interim_looks": {
+          "status": "verified",
+          "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+        },
+        "reference_procedure_error_free": {
+          "status": "declared",
+          "evidence_ref": null
+        },
+        "prior_runs_counted_in_family": {
+          "status": "declared",
+          "evidence_ref": null
+        }
+      },
+      "claim_epistemic_status": "unverified",
+      "protocol_check": "evidence/w5/protocol_check_detector_insufficient.json"
+    },
+    "handoffs/w5/detector_supported.json": {
+      "sha256": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f",
+      "input": "evidence/w5/inputs/w5.in.repeat_run.json",
+      "run": 2,
+      "verdict": "vrd_detector_fnr_r2",
+      "supersedes": "vrd_detector_fnr",
+      "status": "supported_within_limits",
+      "alpha": 0.05,
+      "family_size": 2,
+      "level_per_test": {
+        "function": {
+          "name": "ratio",
+          "version": "0.2.0"
+        },
+        "inputs": [
+          0.05,
+          2
+        ],
+        "params": {},
+        "output": 0.025
+      },
+      "n": 1255,
+      "k": 0,
+      "support_pvalue": {
+        "calculation_id": "calc_support_pvalue_r2",
+        "value": 0.02499640512482892
+      },
+      "refute_pvalue": {
+        "calculation_id": "calc_refute_pvalue_r2",
+        "value": 1.0
+      },
+      "required_n": null,
+      "required_n_calculation_id": null,
+      "minimal_n_for_support_at_this_level": {
+        "calculation_id": "calc_required_n_r2",
+        "value": 1255
+      },
+      "validator_issues": 0,
+      "preconditions": {
+        "frame_committed_before_seed": {
+          "status": "verified",
+          "evidence_ref": "evidence/w5/protocol_check_detector_supported.json"
+        },
+        "sample_matches_committed_draw": {
+          "status": "verified",
+          "evidence_ref": "evidence/w5/protocol_check_detector_supported.json"
+        },
+        "fixed_n_no_interim_looks": {
+          "status": "verified",
+          "evidence_ref": "evidence/w5/protocol_check_detector_supported.json"
+        },
+        "reference_procedure_error_free": {
+          "status": "declared",
+          "evidence_ref": null
+        },
+        "prior_runs_counted_in_family": {
+          "status": "verified",
+          "evidence_ref": "evidence/w5/protocol_check_detector_insufficient.json"
+        }
+      },
+      "claim_epistemic_status": "computed",
+      "protocol_check": "evidence/w5/protocol_check_detector_supported.json"
+    }
+  },
+  "artifacts_sha256": {
+    "evidence/w5/inputs/w5.in.repeat_run.json": "18315c67ca702f256b9c534c8a3317d066443f126572dbb22a8f77bb29b25075",
+    "evidence/w5/protocol/detector_insufficient/frame.json": "1df93079115688e1fae4fb1f08d010d7ac2cf1c8862be82659b256d9e776e069",
+    "evidence/w5/protocol/detector_insufficient/protocol_log.json": "84aced89f9cb3b0e433a42e0d1ddd59a9772aba6f22e70c0519ab233669041c4",
+    "evidence/w5/protocol/detector_insufficient/audit_results.json": "28f32d1d4a9054b7efc4efbc4b2a29e7e25eeb20b6fe4257c28204ee341b5c71",
+    "evidence/w5/protocol/detector_supported/frame.json": "ba4a6123ff9554e25076dceaee611c4ee73f5600a7218d639de236605cdf92b9",
+    "evidence/w5/protocol/detector_supported/protocol_log.json": "0e917944ab5b3f1f56b875d51ede896a4f19a52d0baaa77e350e1010de79eaa4",
+    "evidence/w5/protocol/detector_supported/audit_results.json": "16fd9fa1a97bfc7dec78355ff7615c18eab561cc27764befe3d0d515b711bba1",
+    "evidence/w5/protocol_check_detector_insufficient.json": "fb609965fdfadce9decb54683208fc214f425fc02552b55e129651c60faf1a9b",
+    "evidence/w5/protocol_check_detector_supported.json": "d8c173b2b6411927238db97fbfebcf842069ac61701e47bfaac4d23281c318ea",
+    "evidence/w5/negative_controls.json": "724da98093af3509ceacd056d1db7f4c8b9bb93f69523bbdf4323cf244bf4a90",
+    "evidence/w5/exact_error.json": "521c33cc7c575b10b7a2cbe95df64777e77fd6b1d4077f0dc5e43692a1339c2b"
+  },
+  "code_sha256": {
+    "mc_blindspot/PROTOCOL.md": "e0c60dff5d06637bd3966a601d71def68ea5cfda06db16950e70a60e5e7b36c2",
+    "mc_blindspot/__init__.py": "532a87f332201c2d5f5a897c0e63c85334a59990e75c732b9e44a43fe30bcdd8",
+    "mc_blindspot/controls.py": "5bf58c34fefeb6ee2fb6b2ed6684b7eba28febff5cd62d19c6a165c9a1ec2661",
+    "mc_blindspot/delivery.py": "845a904ea831f5baf866e721e04f6c3fc18e8b4284cd585309573323c79d9e0f",
+    "mc_blindspot/demo.py": "591303d7e76264f5c41600a88af72eb2bbf99515a964ddcb7a25bcf71efda0b0",
+    "mc_blindspot/protocol.py": "c045a2c8352435b8d41c408f5b40c850ed54643afc6aafde5ccd0fbfb66ba160",
+    "mc_blindspot/run.py": "b02126df193f3288207ed22012f2c957384f598f776f67a3d4e723728b1f40f0",
+    "mc_blindspot/synthetic.py": "0e0eb469d8918d86211bc817e1ea5723d8f300dadbe754ffdd54eabeb596c7b4",
+    "mc_blindspot/verdict.py": "53e48d242c938407167997e820c9d95380ec2b752ff03bae75e170d1270a8e31",
+    "mc_blindspot/verify_protocol.py": "fa99557024f0142f5db644c1bbd8f826708d5ffd3eb40c0ee52dc76338855d4c"
+  },
+  "not_verified": [
+    "Независимой перепроверки этой итерации нет: все проверки выполнены исполнителем W5. Пересчёт чисел BLINDSPOT отдельной реализацией и перепроверка предпосылок — задача W7.",
+    "Зерно демонстрационных протоколов порождено тем же генератором, что список и результаты проверки. Выдача зерна стороной, не готовившей список (W7), не проводилась; статус verified у демонстрационных протоколов показывает механику проверки, а не честность выборки.",
+    "Прежний прогон, не предъявленный при повторной проверке, не обнаруживается ни BLINDSPOT, ни правилом S2 (оно видит только вердикты в пакете): предпосылка prior_runs_counted_in_family у первого прогона только заявлена. Что из этого следует, посчитано точно (вариант both_runs_at_full_alpha в exact_error.json).",
+    "Предпосылка prior_runs_counted_in_family — пятая, сверх четырёх обязательных по S1; в спецификации 0.3.0 её имени нет. Как к незнакомому имени отнесётся независимая реализация W7, не проверялось.",
+    "Собственный учёт семейства строже S2: в сумму уровней входят проверки всех утверждений входа. Случай, когда S2 выполнено, а собственный учёт отказывает (два утверждения, повторный прогон), считается лишним отказом; на размерах демонстрации он не встречается и отдельно не измерялся.",
+    "Точный перебор процедуры из двух прогонов предполагает независимые выборки (разные зёрна) и одну и ту же совокупность; семейства из трёх и более прогонов и семейства с несколькими утверждениями перебором не проверялись.",
+    "Решение считать повторную проверку вторым взглядом семейства из двух принято W0 как консервативное; владелец может его отменить.",
+    "Команда python scripts/seal.py commit audit_frame не выполнялась: она пишет в protocol/freeze/, вне каталогов потока. Хеш списка зафиксирован событием frame_committed журнала протокола.",
+    "Команда /code-review ultra в среде недоступна; вместо неё — повторное чтение собственного изменения, находки в evidence/w5/self_review.md.",
+    "Реальные данные не проверялись: несинтетические наблюдения отклоняются, ось source_authenticity для них не определена.",
+    "Режим доверительной последовательности для промежуточных просмотров не реализован: любой промежуточный просмотр даёт violated.",
+    "Поправка Холма не реализована, только Бонферрони.",
+    "Чувствительность к ошибающейся эталонной процедуре измерена для одной модели: независимые ошибки на записях, одна и та же ошибка на записи в обоих прогонах; ошибка в T1 не моделировалась.",
+    "Верхняя граница доли пропусков детектора числом не выдаётся: в реестре нет функции M / (M + T1) (protocol/change_requests/2026-11-19_w5.md).",
+    "Просмотр результатов, не записанный в журнал, и полная пересборка журнала его автором протоколом не обнаруживаются.",
+    "Файл проверки протокола, для которого под корнем нет исходных файлов, принимается без воспроизведения; в вердикт при этом записывается ограничение (evidence/w5/deferred.md, M1).",
+    "Один запуск проверяет утверждения об одном аудите; несколько аудитов в одном входе не поддерживаются.",
+    "Проверено на одной версии Python (указана в итоге сборки); на других версиях не запускалось."
+  ],
+  "open_items": {
+    "questions": "evidence/w5/questions.md",
+    "self_review": "evidence/w5/self_review.md",
+    "deferred": "evidence/w5/deferred.md",
+    "change_request": "protocol/change_requests/2026-11-19_w5.md"
+  },
+  "independent_pass": "нет: все проверки этой итерации выполнены исполнителем W5",
+  "recorded_with": {
+    "validator": "0.3.0",
+    "note": "версия валидатора на момент создания отчёта; в сравнение с пересчётом не входит"
+  }
+}

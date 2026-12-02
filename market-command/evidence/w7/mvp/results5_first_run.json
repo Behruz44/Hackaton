@@ -1,0 +1,639 @@
+{
+ "blocks": {
+  "E2E": {
+   "checks": [
+    {
+     "check": "каталог: страница отдана (200)",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "каталог: число рядов = 42",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "каталог: каждый ряд сырого файла есть на странице",
+     "n": 42,
+     "pass": true
+    },
+    {
+     "check": "каталог: наблюдений = мой пересчёт из сырого файла",
+     "n": 42,
+     "pass": true
+    },
+    {
+     "check": "каталог: пропусков внутри ряда = мой пересчёт",
+     "n": 42,
+     "pass": true
+    },
+    {
+     "check": "каталог: единица",
+     "n": 42,
+     "pass": true
+    },
+    {
+     "check": "каталог: первый и последний месяц",
+     "n": 42,
+     "pass": true
+    },
+    {
+     "check": "скрининг: страница отдана (200)",
+     "n": 4,
+     "pass": false
+    },
+    {
+     "check": "скрининг: число месяцев окна = моё",
+     "n": 3,
+     "pass": true
+    },
+    {
+     "check": "скрининг: пригодные месяцы, рост и падение цены входа = мой пересчёт из сырого файла",
+     "n": 9,
+     "pass": true
+    },
+    {
+     "check": "скрининг: lag_k, минимумы данных, бутстреп = объявленная конфигурация",
+     "n": 18,
+     "pass": false
+    },
+    {
+     "check": "скрининг: p показан тогда и только тогда, когда данных достаточно (по моему подсчёту)",
+     "n": 3,
+     "pass": true
+    },
+    {
+     "check": "скрининг: размер семьи 7 (8 у пары экономиста)",
+     "n": 3,
+     "pass": true
+    },
+    {
+     "check": "скрининг: p с поправкой Холма = моя арифметика по показанным p (m включает пары без p)",
+     "n": 2,
+     "pass": true
+    },
+    {
+     "check": "скрининг: p выбранной пары = её строка в семье",
+     "n": 2,
+     "pass": true
+    },
+    {
+     "check": "скрининг: p, p с Холмом, CPT, асимметрия на полном окне = запись W9",
+     "n": 5,
+     "pass": true
+    },
+    {
+     "check": "расследование: страница отдана (200)",
+     "n": 4,
+     "pass": true
+    },
+    {
+     "check": "расследование: длина окна",
+     "n": 4,
+     "pass": true
+    },
+    {
+     "check": "расследование: цены t0/t1 товара и входа = сырой файл",
+     "n": 16,
+     "pass": true
+    },
+    {
+     "check": "расследование: изменение цены товара и входа = мой процент из сырого файла",
+     "n": 8,
+     "pass": true
+    },
+    {
+     "check": "расследование: мёртвая зона 1 п.п. и шум 1 п.п. показаны",
+     "n": 16,
+     "pass": true
+    },
+    {
+     "check": "расследование: исход (подписи) = множество по объявленному правилу",
+     "n": 8,
+     "pass": true
+    },
+    {
+     "check": "расследование: бюджет 7, потрачено 2, остаток 5",
+     "n": 12,
+     "pass": true
+    },
+    {
+     "check": "расследование: стоимость наборов в плане = сумма объявленных стоимостей (2, 5, 8)",
+     "n": 4,
+     "pass": false
+    },
+    {
+     "check": "расследование I4: окно совпадает с окном скрининга S4",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "утверждение: страница отдана (200)",
+     "n": 6,
+     "pass": true
+    },
+    {
+     "check": "утверждение: пересчитанное число = мой процент из сырого файла (нет данных -> числа нет)",
+     "n": 6,
+     "pass": false
+    },
+    {
+     "check": "утверждение: заявленное число показано как введено",
+     "n": 6,
+     "pass": false
+    },
+    {
+     "check": "утверждение: вердикт страницы = мой вердикт по правилу (остальные формулировки не показаны)",
+     "n": 6,
+     "pass": false
+    },
+    {
+     "check": "«Качество и границы»: страница отдана (200)",
+     "n": 1,
+     "pass": true
+    },
+    {
+     "check": "«Качество и границы»: путь каждого числа страницы есть в файле evidence",
+     "n": 161,
+     "pass": false
+    },
+    {
+     "check": "«Качество и границы»: число страницы = значение в файле evidence (мой разбор файла, до показанных знаков)",
+     "n": 312,
+     "pass": true
+    },
+    {
+     "check": "файлы evidence: value = numerator / denominator",
+     "n": 1002,
+     "pass": false
+    },
+    {
+     "check": "враждебные адреса: ответ 400, 404 или 414",
+     "n": 10,
+     "pass": true
+    },
+    {
+     "check": "враждебные адреса: в ответе нет сырых тегов и эха значения",
+     "n": 10,
+     "pass": true
+    },
+    {
+     "check": "P7: сервер остановлен скриптом",
+     "n": 1,
+     "pass": true
+    }
+   ],
+   "function": "E2E через интерфейс",
+   "mismatches": [
+    {
+     "check": "p2_config",
+     "expected": 999.0,
+     "path": "statistics.bootstrap.replicates",
+     "screen": "S2_poultry_48m",
+     "shown": null,
+     "url": "w.fn=screen&w.in=compound_feed&w.out=poultry&w.from=2022-01&w.to=2025-12"
+    },
+    {
+     "check": "p2_config",
+     "expected": 4.0,
+     "path": "statistics.bootstrap.block_length",
+     "screen": "S2_poultry_48m",
+     "shown": null,
+     "url": "w.fn=screen&w.in=compound_feed&w.out=poultry&w.from=2022-01&w.to=2025-12"
+    },
+    {
+     "check": "p2_http",
+     "http": 400,
+     "screen": "S3_econ_feed_corn_full",
+     "url": "w.fn=screen&w.in=maize&w.out=compound_feed&w.from=2021-01&w.to=2026-10"
+    },
+    {
+     "check": "p2_config",
+     "expected": 999.0,
+     "path": "statistics.bootstrap.replicates",
+     "screen": "S4_bread_short_24m",
+     "shown": null,
+     "url": "w.fn=screen&w.in=flour_first&w.out=bread_first&w.from=2024-10&w.to=2026-10"
+    },
+    {
+     "check": "p2_config",
+     "expected": 4.0,
+     "path": "statistics.bootstrap.block_length",
+     "screen": "S4_bread_short_24m",
+     "shown": null,
+     "url": "w.fn=screen&w.in=flour_first&w.out=bread_first&w.from=2024-10&w.to=2026-10"
+    },
+    {
+     "check": "p3_plan_costs",
+     "inv": "I1_bread_12m_end_2026-10",
+     "sets": {
+      "0": [
+       5.0,
+       2.0
+      ],
+      "1": [
+       8.0,
+       0.0,
+       2.0
+      ],
+      "2": [
+       8.0,
+       5.0
+      ]
+     },
+     "url": "w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10"
+    },
+    {
+     "check": "p3_plan_costs",
+     "inv": "I3_corn_6m_end_2026-10",
+     "sets": {
+      "0": [
+       5.0,
+       2.0
+      ],
+      "1": [
+       8.0,
+       0.0,
+       2.0
+      ],
+      "2": [
+       8.0,
+       5.0
+      ]
+     },
+     "url": "w.fn=inv&w.pair=feed_corn&w.len=6&w.end=2026-10"
+    },
+    {
+     "check": "p4_claimed_echo",
+     "claim": "K3_watermelon_gap_example",
+     "form": 4,
+     "shown": [
+      "−4",
+      "−4"
+     ],
+     "url": "w.fn=claim&w.c.ex=non_identifiable"
+    },
+    {
+     "check": "p4_recomputed",
+     "claim": "K4_flour_year_about",
+     "expected": -0.2917589103757679,
+     "shown": null,
+     "url": "w.fn=claim&w.c.direction=up&w.c.magnitude=-0.3&w.c.period_a=2025-10&w.c.period_b=2024-10&w.c.product=%D0%9C%D1%83%D0%BA%D0%B0+%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F+%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B3%D0%BE+%D1%81%D0%BE%D1%80%D1%82%D0%B0&w.c.qualifier=about&w.c.tolerance=0.5&w.c.unit=percent"
+    },
+    {
+     "check": "p4_claimed_echo",
+     "claim": "K4_flour_year_about",
+     "form": -0.3,
+     "shown": null,
+     "url": "w.fn=claim&w.c.direction=up&w.c.magnitude=-0.3&w.c.period_a=2025-10&w.c.period_b=2024-10&w.c.product=%D0%9C%D1%83%D0%BA%D0%B0+%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F+%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B3%D0%BE+%D1%81%D0%BE%D1%80%D1%82%D0%B0&w.c.qualifier=about&w.c.tolerance=0.5&w.c.unit=percent"
+    },
+    {
+     "check": "p4_verdict",
+     "claim": "K4_flour_year_about",
+     "my_verdict": "supported",
+     "phrases_on_page": {
+      "non_identifiable": false,
+      "refuted": false,
+      "supported": false
+     },
+     "url": "w.fn=claim&w.c.direction=up&w.c.magnitude=-0.3&w.c.period_a=2025-10&w.c.period_b=2024-10&w.c.product=%D0%9C%D1%83%D0%BA%D0%B0+%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D0%B0%D1%8F+%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B3%D0%BE+%D1%81%D0%BE%D1%80%D1%82%D0%B0&w.c.qualifier=about&w.c.tolerance=0.5&w.c.unit=percent"
+    },
+    {
+     "check": "p4_claimed_echo",
+     "claim": "K6_beef_at_most",
+     "form": 15.9,
+     "shown": null,
+     "url": "w.fn=claim&w.c.direction=up&w.c.magnitude=15.9&w.c.period_a=2026-10&w.c.period_b=2026-09&w.c.product=%D0%93%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D0%B0&w.c.qualifier=at_most&w.c.tolerance=0&w.c.unit=percent"
+    },
+    {
+     "check": "p5_path_in_file",
+     "file": "q",
+     "src": "json:w3:model.hypotheses"
+    },
+    {
+     "check": "p5_path_in_file",
+     "file": "q",
+     "src": "json:w3:structure.summary.combinations"
+    },
+    {
+     "check": "p5_path_in_file",
+     "file": "q",
+     "src": "json:w3:structure.summary.determinate"
+    },
+    {
+     "check": "p5_path_in_file",
+     "file": "q",
+     "src": "json:w3:structure.summary.by_answer.conduct_changed"
+    },
+    {
+     "check": "p5_path_in_file",
+     "file": "q",
+     "src": "json:w3:structure.summary.by_answer.conduct_unchanged"
+    },
+    {
+     "check": "p5_path_in_file",
+     "file": "q",
+     "src": "json:w3:structure.summary.refusal"
+    },
+    {
+     "check": "p5_path_in_file",
+     "file": "q",
+     "src": "json:w3:structure.summary.contradiction"
+    },
+    {
+     "check": "p5_fraction_arithmetic",
+     "denominator": 1228,
+     "file": "d",
+     "numerator": 0,
+     "path": "criteria.2.values.0",
+     "value": 0.0024365481813141848
+    },
+    {
+     "check": "p5_fraction_arithmetic",
+     "denominator": 33600,
+     "file": "d",
+     "numerator": 0,
+     "path": "criteria.3.values.0",
+     "value": 8.915472409903057e-05
+    },
+    {
+     "check": "p5_fraction_arithmetic",
+     "denominator": 397,
+     "file": "d",
+     "numerator": 40,
+     "path": "criteria.4.values.0",
+     "value": 0.12913445696468187
+    },
+    {
+     "check": "p5_fraction_arithmetic",
+     "denominator": 717,
+     "file": "d",
+     "numerator": 0,
+     "path": "criteria.5.values.0",
+     "value": 0.004169431902048753
+    }
+   ],
+   "recorded": {
+    "claims": [
+     {
+      "http": 200,
+      "label": "K1_bread_example",
+      "my_verdict": "supported",
+      "phrases": {
+       "non_identifiable": false,
+       "refuted": false,
+       "supported": true
+      },
+      "recomputed_shown": [
+       "≈0,15485",
+       "≈0,15485"
+      ]
+     },
+     {
+      "http": 200,
+      "label": "K2_potato_example",
+      "my_verdict": "refuted",
+      "phrases": {
+       "non_identifiable": false,
+       "refuted": true,
+       "supported": false
+      },
+      "recomputed_shown": [
+       "≈6,21063",
+       "≈6,21063"
+      ]
+     },
+     {
+      "http": 200,
+      "label": "K3_watermelon_gap_example",
+      "my_verdict": "non_identifiable",
+      "phrases": {
+       "non_identifiable": true,
+       "refuted": false,
+       "supported": false
+      },
+      "recomputed_shown": null
+     },
+     {
+      "http": 200,
+      "label": "K4_flour_year_about",
+      "my_verdict": "supported",
+      "phrases": {
+       "non_identifiable": false,
+       "refuted": false,
+       "supported": false
+      },
+      "recomputed_shown": null
+     },
+     {
+      "http": 200,
+      "label": "K5_eggs_wrong_threshold",
+      "my_verdict": "refuted",
+      "phrases": {
+       "non_identifiable": false,
+       "refuted": true,
+       "supported": false
+      },
+      "recomputed_shown": [
+       "≈0,314138",
+       "≈0,314138"
+      ]
+     },
+     {
+      "http": 200,
+      "label": "K6_beef_at_most",
+      "my_verdict": "supported",
+      "phrases": {
+       "non_identifiable": false,
+       "refuted": false,
+       "supported": true
+      },
+      "recomputed_shown": [
+       "≈0,900966",
+       "≈0,900966"
+      ]
+     }
+    ],
+    "hostile": [
+     {
+      "http": 400,
+      "url": "/view/workbench?w.fn=<script>alert(1)</script>"
+     },
+     {
+      "http": 400,
+      "url": "/view/workbench?w.pair=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E"
+     },
+     {
+      "http": 400,
+      "url": "/view/workbench?w.fn=inv&w.end=%22%3E%3Csvg%2Fonload%3Dalert(1)%3E"
+     },
+     {
+      "http": 400,
+      "url": "/view/workbench?w.fn=claim&w.c.product=%3Cscript%3Ealert(1)%3C%2Fscrip"
+     },
+     {
+      "http": 400,
+      "url": "/view/workbench?w.fn=claim&w.c.magnitude=%3Cb%3E5"
+     },
+     {
+      "http": 400,
+      "url": "/view/workbench?w.fn=screen&w.in=%27%3E%3Cscript%3E&w.out=bread_first"
+     },
+     {
+      "http": 400,
+      "url": "/view/workbench?w.fn=inv&w.volume=1&w.volume0=%3Cscript%3E&w.volume1=1"
+     },
+     {
+      "http": 404,
+      "url": "/view/nonexistent"
+     },
+     {
+      "http": 400,
+      "url": "/origin?set=%3Cscript%3E&id=x"
+     },
+     {
+      "http": 414,
+      "url": "/view/workbench?aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ],
+    "invs": [
+     {
+      "bytes": 53808,
+      "http": 200,
+      "label": "I1_bread_12m_end_2026-10",
+      "numbers": 64,
+      "plan_sets": 3
+     },
+     {
+      "bytes": 51776,
+      "http": 200,
+      "label": "I2_poultry_24m_end_2025-12",
+      "numbers": 62,
+      "plan_sets": 3
+     },
+     {
+      "bytes": 53497,
+      "http": 200,
+      "label": "I3_corn_6m_end_2026-10",
+      "numbers": 64,
+      "plan_sets": 3
+     },
+     {
+      "bytes": 52620,
+      "http": 200,
+      "label": "I4_bread_24m_same_window_as_S4",
+      "numbers": 62,
+      "plan_sets": 3
+     }
+    ],
+    "limits": [
+     {
+      "bytes": 194702,
+      "fractions_checked_in_files": 1002,
+      "http": 200,
+      "keys": {
+       "w2": 210,
+       "w2d": 50,
+       "w2r": 52,
+       "w3": 14
+      },
+      "numbers": 346,
+      "unresolved": [
+       {
+        "file": "q",
+        "src": "json:w3:model.hypotheses"
+       },
+       {
+        "file": "q",
+        "src": "json:w3:structure.summary.combinations"
+       },
+       {
+        "file": "q",
+        "src": "json:w3:structure.summary.determinate"
+       },
+       {
+        "file": "q",
+        "src": "json:w3:structure.summary.by_answer.conduct_changed"
+       },
+       {
+        "file": "q",
+        "src": "json:w3:structure.summary.by_answer.conduct_unchanged"
+       }
+      ]
+     }
+    ],
+    "screens": [
+     {
+      "bytes": 233413,
+      "http": 200,
+      "label": "S1_bread_full",
+      "my_reasons": [],
+      "numbers": 430,
+      "page_counts": [
+       "66",
+       "24",
+       "13"
+      ],
+      "page_family_size": [
+       "7",
+       "7"
+      ],
+      "page_has_p": true
+     },
+     {
+      "bytes": 132718,
+      "http": 200,
+      "label": "S2_poultry_48m",
+      "my_reasons": [
+       "too_few_input_down"
+      ],
+      "numbers": 208,
+      "page_counts": [
+       "44",
+       "23",
+       "11"
+      ],
+      "page_family_size": [
+       "7",
+       "7"
+      ],
+      "page_has_p": false
+     },
+     {
+      "bytes": 129081,
+      "http": 200,
+      "label": "S4_bread_short_24m",
+      "my_reasons": [
+       "too_few_rows",
+       "too_few_input_up",
+       "too_few_input_down"
+      ],
+      "numbers": 194,
+      "page_counts": [
+       "21",
+       "6",
+       "1"
+      ],
+      "page_family_size": [
+       "7",
+       "7"
+      ],
+      "page_has_p": false
+     }
+    ],
+    "series_ids_used": {
+     "Комбикорм": "compound_feed",
+     "Кукуруза": "maize",
+     "Мука пшеничная первого сорта": "flour_first",
+     "Мясо птицы": "poultry",
+     "Хлеб пшеничный из муки 1-го сорта": "bread_first"
+    }
+   },
+   "verdict": "FAIL"
+  }
+ },
+ "server": {
+  "cmd": "python -m mc_demo.serve --port <свободный> --no-journal --quiet",
+  "stopped": true
+ }
+}

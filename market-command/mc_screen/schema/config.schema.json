@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mc_screen.config/0.1",
+  "title": "Объявленная конфигурация скрининга",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "config_version", "lag_k", "bootstrap", "family", "min_data", "dead_zone", "baselines", "explanation"],
+  "properties": {
+    "schema": {"const": "mc_screen.config/0.1"},
+    "config_version": {"type": "string", "minLength": 1},
+    "lag_k": {"type": "integer", "minimum": 0, "maximum": 12},
+    "bootstrap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replicates", "block_length", "seed"],
+      "properties": {
+        "replicates": {"type": "integer", "minimum": 99, "maximum": 1000000},
+        "block_length": {"type": "integer", "minimum": 1},
+        "seed": {"type": "integer", "minimum": 0}
+      }
+    },
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alpha", "method"],
+      "properties": {
+        "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+        "method": {"const": "holm"}
+      }
+    },
+    "min_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rows", "input_up", "input_down"],
+      "properties": {
+        "rows": {"type": "integer", "minimum": 1},
+        "input_up": {"type": "integer", "minimum": 1},
+        "input_down": {"type": "integer", "minimum": 1}
+      }
+    },
+    "dead_zone": {"type": "number", "minimum": 0},
+    "baselines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["b1"],
+      "properties": {
+        "b1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["window_months", "dead_zone", "min_down_windows", "share_threshold"],
+          "properties": {
+            "window_months": {"type": "integer", "minimum": 1},
+            "dead_zone": {"type": "number", "minimum": 0},
+            "min_down_windows": {"type": "integer", "minimum": 1},
+            "share_threshold": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+          }
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_episodes", "episode_min_gap"],
+      "properties": {
+        "max_episodes": {"type": "integer", "minimum": 0},
+        "episode_min_gap": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

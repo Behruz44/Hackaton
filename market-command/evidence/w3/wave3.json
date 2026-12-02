@@ -1,0 +1,327 @@
+{
+ "stream": "w3",
+ "wave": 3,
+ "date": "2026-11-26",
+ "core_version": "0.4.0",
+ "schema_version": "0.3.0",
+ "validator_version": "0.3.0",
+ "status_of_work": "подготовка (не конкурсное решение); git не менялся, коммитов нет",
+ "what_works": [
+  "совместная таблица следствий 27 гипотез × 2 семейства (mc_core/joint_table.json), надмножество достижимых сочетаний по сетке 5–33 и покрытию брусками; проекции совпали с прежней таблицей знаков во всех 216 клетках",
+  "движок по D1–D8: согласованность по совместным исходам, исключение с implication_index = null, M* (объединение минимальных достаточных наборов), K, приоритет R7 → R4 → R5 → RP → R6; правило выбора mc_core.select_v2",
+  "P1/RP: заместитель записывается как сигнал, гипотез не исключает; proxy_limited; текст вердикта на реальных данных — сигнал, гипотезы, препятствия, нужные данные, без определённого вывода",
+  "334 реальных окна в режимах (а) и (б); 185 прежних «ответ недостижим» объяснены заново",
+  "11 передач handoffs/w3 пересозданы со schema_version 0.3.0 и ядром 0.4.0"
+ ],
+ "commands": {
+  "pytest": {
+   "command": "python -m pytest mc_core -q",
+   "result": "198 passed"
+  },
+  "ci": {
+   "command": "python scripts/ci.py",
+   "run": "evidence/ci/20261126T140057Z",
+   "result": "PASS, тесты 525 passed, handoffs 11/11, изоляция 0 находок",
+   "earlier_failed_run": "evidence/ci/20261126T134438Z — FAIL isolation: абсолютный путь в mc_core/tests/reference.py, исправлено"
+  },
+  "validator": {
+   "command": "python -m mc_contracts.validate handoffs/w3/<файл>",
+   "result": "OK на 11 из 11"
+  },
+  "joint_check": {
+   "command": "python -m mc_core.joint --check",
+   "result": "сверка пройдена; 2 свидетеля верны только с запасом 1e-9 на округление"
+  },
+  "real_windows": {
+   "command": "python -m mc_core.real_windows --observations <siat_1329_observations.json> --before-tree <git archive ed5ac06> --out evidence/w3/real_windows_0_3_0.json",
+   "file": "evidence/w3/real_windows_0_3_0.json"
+  },
+  "reference": {
+   "command": "python -m mc_core.tests.wave3 reference",
+   "cases": 2000,
+   "mismatches": 0,
+   "by_rule": {
+    "R1": 49,
+    "R2": 305,
+    "R4": 565,
+    "R5": 371,
+    "R6": 420,
+    "R7": 146,
+    "RP": 144
+   },
+   "upper_bound_95": {
+    "function": "clopper_pearson_upper@0.2.0",
+    "inputs": [
+     0,
+     2000
+    ],
+    "params": {
+     "alpha": 0.05
+    },
+    "confidence": 0.95,
+    "value": 0.0014967448951882843
+   }
+  },
+  "validator_probe": {
+   "command": "python -m mc_core.tests.wave3 probe --out evidence/w3/validator_probe.json",
+   "corruptions": 3124,
+   "rejected": 3124
+  },
+  "speed": {
+   "command": "python -m mc_core.tests.wave3 speed --before-tree <git archive ed5ac06> --out evidence/w3/speed_0_4_0.json"
+  }
+ },
+ "real_windows": {
+  "windows": 334,
+  "validator_failures": 0,
+  "reference_mismatches": 0,
+  "resolved_in_mode_a": 0,
+  "distribution": {
+   "was": [
+    {
+     "outcome": "non_identifiable / non_identifiable / []",
+     "windows": 185
+    },
+    {
+     "outcome": "non_identifiable / data_unavailable / [msr_margin_share, msr_sales_volume]",
+     "windows": 82
+    },
+    {
+     "outcome": "insufficient_evidence / noise_limited / [msr_upstream_cost]",
+     "windows": 35
+    },
+    {
+     "outcome": "insufficient_evidence / noise_limited / [msr_retail_price, msr_upstream_cost]",
+     "windows": 18
+    },
+    {
+     "outcome": "insufficient_evidence / noise_limited / [msr_retail_price]",
+     "windows": 14
+    }
+   ],
+   "rules": [
+    {
+     "outcome": "insufficient_evidence / proxy_limited / [msr_margin_share, msr_sales_volume, msr_upstream_cost]",
+     "windows": 279
+    },
+    {
+     "outcome": "insufficient_evidence / noise_limited / [msr_margin_share, msr_retail_price, msr_sales_volume, msr_upstream_cost]",
+     "windows": 55
+    }
+   ],
+   "counterfactual": [
+    {
+     "outcome": "non_identifiable / data_unavailable / [msr_margin_share, msr_sales_volume]",
+     "windows": 202
+    },
+    {
+     "outcome": "non_identifiable / data_unavailable / [msr_sales_volume]",
+     "windows": 82
+    },
+    {
+     "outcome": "insufficient_evidence / noise_limited / [msr_margin_share, msr_retail_price, msr_sales_volume, msr_upstream_cost]",
+     "windows": 18
+    },
+    {
+     "outcome": "insufficient_evidence / noise_limited / [msr_margin_share, msr_sales_volume, msr_upstream_cost]",
+     "windows": 18
+    },
+    {
+     "outcome": "insufficient_evidence / noise_limited / [msr_margin_share, msr_retail_price, msr_sales_volume]",
+     "windows": 14
+    }
+   ]
+  },
+  "previously_unattainable": {
+   "windows": 185,
+   "transitions": [
+    {
+     "was": "non_identifiable / non_identifiable",
+     "rules": "insufficient_evidence / proxy_limited / [msr_margin_share, msr_sales_volume, msr_upstream_cost]",
+     "counterfactual": "non_identifiable / data_unavailable / [msr_margin_share, msr_sales_volume]",
+     "windows": 185
+    }
+   ],
+   "truly_unattainable_rules": 0,
+   "truly_unattainable_counterfactual": 0
+  },
+  "truly_unattainable_all_windows": {
+   "rules": 0,
+   "counterfactual": 0
+  },
+  "mode_b_note": "контрфактический режим, в продукте не используется"
+ },
+ "joint_table": {
+  "file": "mc_core/joint_table.json",
+  "sha256": "sha256:e779c624a8eb922dfcbe06c15f3a6f559934d57f3e08dba9b11d838bbced154e",
+  "method": "mc_core/JOINT.md",
+  "grid_nodes": 681021272,
+  "grid_nodes_outside_model": 203987171,
+  "new_in_last_doubling_17_to_33": 0,
+  "new_by_grid": {
+   "5": 191,
+   "9": 4,
+   "17": 3,
+   "33": 0
+  },
+  "cover_boxes": 268942082,
+  "new_from_cover": 0,
+  "by_caution": 0,
+  "guard_only": 3,
+  "rows_pairs": 198,
+  "rows_union": 135,
+  "rows_product_of_projections": 205,
+  "random_worlds_missing": "0 из 20000; вершины областей — 0 пропусков"
+ },
+ "speed": {
+  "previous_scenarios_per_second": 31.4854419366617,
+  "current_scenarios_per_second": 23.03617873189164,
+  "slowdown_factor": 1.372526348556944,
+  "method": "как в fifth_iteration.py: mc_core.batch одним процессом на регрессионном наборе входов (300 сценариев модели, 300 случайных таблиц, 100 несинтетических копий, векторы, пример, реальные входы), время по часам вместе с запуском интерпретатора, по одному прогону каждой сборки подряд на общей машине; прежняя сборка — в своём дереве со своим валидатором и своими входами (тот же генератор и зерно). Попутный замер, не измерение с повторами",
+  "outcome_changes": {
+   "inputs_in_both": 701,
+   "changed": 115,
+   "model_scenarios_by_grade": {
+    "previous": {
+     "refusal": 380,
+     "correct": 15
+    },
+    "current": {
+     "refusal": 369,
+     "correct": 24
+    }
+   },
+   "previously_correct_now_not": []
+  }
+ },
+ "less_useful_than_before": [
+  "8 из 81 сочетания (все измерения открыты): противоречие в неинформативном измерении вне M* не проверяется, R7 без тревоги; 4 из них прежнее ядро решало как conduct_changed (deferred.md M26, Q-W3-1)",
+  "скорость: 31,5 → 23,0 сценария/с (×1,37 медленнее)"
+ ],
+ "not_proven": [
+  "монотонность в оболочке совместной таблицы — разбор формул и выборочная проверка, не формальное доказательство (M27)",
+  "независимая проверка W7 на новых выходах не запускалась (mc_verify в каталоге потока нет)",
+  "сверка с эталоном относится к генератору случайных малых дел, а не к закрытому набору W2; закрытый набор не использовался",
+  "прогон на 334 окнах — применение метода, не его проверка (соответствие пар и пороги записаны после просмотра рядов)",
+  "замер скорости — один прогон на общей машине"
+ ],
+ "defects": {
+  "critical": [],
+  "high": [
+   {
+    "id": "Q34/Q38 (W0/W7)",
+    "state": "исправлено",
+    "what": "185 отказов с неверно названной причиной «ответ недостижим»"
+   }
+  ],
+  "medium": [
+   {
+    "id": "W3-wave3-1",
+    "state": "исправлено",
+    "what": "joint --check не сверял свидетелей, хотя документация это обещала; теперь пересчёт через declared и реестр"
+   },
+   {
+    "id": "W3-wave3-2",
+    "state": "исправлено",
+    "what": "вердикт по реальным данным перечислял условия «→ conduct_changed» без явной оговорки, что это не вывод; добавлена фраза"
+   },
+   {
+    "id": "M26",
+    "state": "отложено",
+    "reason": "решение владельца о проверках перед отказом; вопрос Q-W3-1"
+   },
+   {
+    "id": "M27",
+    "state": "отложено",
+    "reason": "формальное доказательство оболочки — отдельная работа"
+   }
+  ],
+  "low": [
+   {
+    "id": "W3-wave3-3",
+    "state": "исправлено",
+    "what": "абсолютный путь в docstring reference.py (ловил CI isolation)"
+   },
+   {
+    "id": "W3-wave3-4",
+    "state": "исправлено",
+    "what": "неиспользуемые импорты в joint.py; неверное утверждение в docstring engine о нулевых g, t"
+   },
+   {
+    "id": "W3-wave3-5",
+    "state": "исправлено",
+    "what": "тест разрыва ничьей опирался на два измерения одной переменной — запрещено контрактом 0.3.0; переписан"
+   },
+   {
+    "id": "L8",
+    "state": "отложено",
+    "reason": "долгий пересчёт таблицы, на работу ядра не влияет"
+   },
+   {
+    "id": "L9",
+    "state": "отложено",
+    "reason": "attainability.py не используется; удаление — решение W0"
+   },
+   {
+    "id": "L10",
+    "state": "отложено",
+    "reason": "скорость ×1,37 медленнее"
+   }
+  ]
+ },
+ "inherited": {
+  "from_previous_executor": [
+   "mc_core/joint.py",
+   "mc_core/rules.py",
+   "изменения mc_core/engine.py",
+   "mc_core/__init__.py (0.4.0)",
+   "процесс --freeze, запущенный в 17:09 (дописал joint_table.json и evidence/w3/joint/table.json)"
+  ],
+  "re_read_and_checked": [
+   "joint.py и rules.py прочитаны полностью; engine.py — весь diff",
+   "joint: тесты приведения, оболочки, надмножества, свидетелей (test_joint.py); --check расширен",
+   "rules и engine: переборный эталон 2000 дел + 668 реальных выходов, 0 расхождений",
+   "процесс --freeze: проверено, что код joint.py не менялся после его запуска (17:06 < 17:09); свой дублирующий запуск остановлен"
+  ],
+  "accepted_as_is": [
+   "отчёты прежних итераций (first/third/fourth/fifth_iteration.py и их json) не перечитывались",
+   "mc_core/signatures.py и signature_table.json — используются только для проекций и fingerprint"
+  ]
+ },
+ "code_review": {
+  "ultra": "команда /code-review ultra в среде исполнителя недоступна (нет такого навыка и слэш-команд)",
+  "manual": "перечитан весь мой diff: mc_core/engine.py (diff), rules.py, joint.py, real_windows.py, JOINT.md, tests/reference.py, test_rules_030.py, test_joint.py, wave3.py, правки test_engine.py, test_properties.py, test_real_inputs.py, test_vectors.py, test_cli.py, helpers.py, exhaustive.py; не перечитаны: отчёты прежних итераций, signatures.py, files.py, run.py, batch.py",
+  "note_after_review": "после ручного прочтения: путь /tmp в evidence/w3/speed_0_4_0.json заменён меткой дерева (поле tree), числа не менялись"
+ },
+ "questions_to_w0": [
+  "Q-W3-1: проверочные измерения перед отказом (M26)",
+  "Q-W3-2: open или consistent после одного заместителя",
+  "Q-W3-3: канонический порядок списка M*"
+ ],
+ "outputs_sha256": {
+  "handoffs/w3/base.json": "sha256:fb843f3afda3041b2723eddbbc44184390e680c9d0e90aa28c295ad7ea83889d",
+  "handoffs/w3/budget.json": "sha256:7b764a5925b376c81e65b3b36f29b35ce4f6ca63db3b8edf5286b198ae7b7b3e",
+  "handoffs/w3/contradiction.json": "sha256:efd2ea1cc8adf69a35487e8afe6475339acd1cfee49017293825b26a401c7874",
+  "handoffs/w3/example_model.json": "sha256:9d85c004c14cf52b522a113f7b94edcb740fac7156acf45f2fbf7b03a1c6608d",
+  "handoffs/w3/joint.json": "sha256:f5596cc2e3ed12abcd9faf21960bfbd1a3d607db6c31c6c7a68c010be8eab7da",
+  "handoffs/w3/joint_pair.json": "sha256:7fd480b61d91d860627fffe8a6c1e06d64c7b9b8fb18b819d3aae28d355ad107",
+  "handoffs/w3/noise.json": "sha256:5448362b96b1eadb05f4c1f5feaa15f400d4b3a85f1b4c558d97f956e4093666",
+  "handoffs/w3/proxy.json": "sha256:07a3587fb2562a342b2bbe429f68df5f26b9bb4c179affd9d32f6033219ed549",
+  "handoffs/w3/real_bread_flour1_202110_202210.json": "sha256:d71e7dc9838d8984bd899cccae907af9e4cd2d172dc85eb48ba3eb2338ec0995",
+  "handoffs/w3/real_bread_flour1_202210_202310.json": "sha256:36f13edc16f3743822afa052fd38067bb89a410cab662b39a9be25b7eff68716",
+  "handoffs/w3/unattainable.json": "sha256:1852470c8a523281771d68d04464823965475e4d09c3172afd2c244307bb2c43",
+  "mc_core/joint_table.json": "sha256:e779c624a8eb922dfcbe06c15f3a6f559934d57f3e08dba9b11d838bbced154e",
+  "evidence/w3/joint/table.json": "sha256:7cdf134d5a2986f50b133e980c6cf9b2b98819ce8cf3d2facdd3c199eff992e3",
+  "evidence/w3/joint/projections.json": "sha256:3f0ce1f9400725d997da2cadffb370b37af84a8be2f9532b94bf7e144eaabb90",
+  "evidence/w3/real_windows_0_3_0.json": "sha256:5ac88e8f356a0063c63c519b6cf9baf4387657b1af9179e807c7703c95e09583",
+  "evidence/w3/reference_check.json": "sha256:776119fcdcfdf54732503b153d09a579636c575819fd2fe663e9ef319f8d68e0",
+  "evidence/w3/speed_0_4_0.json": "sha256:2277219cec30a9db1fb9f913cc4ee7ea5325efa0c5a7103c079cd6e6f48cdf26",
+  "evidence/w3/validator_probe.json": "sha256:8b059efca750b322f28da6b15fb93f07e2dda914221b9a9ae02fba22d7eced2e",
+  "evidence/w3/inputs/real_bread_flour1_202110_202210.json": "sha256:b55ea28d1211dc3d20a921721a036fbb7f49a0e7293302130f8cbcdda68ced8b",
+  "evidence/w3/inputs/real_bread_flour1_202210_202310.json": "sha256:068e1e35c59d005a4a1964bdce60b60266da4c50a7d50bae2ec94985f9d15f41"
+ },
+ "inputs": {
+  "w1_observations": "siat_1329_observations.json (передача W1), sha256:f94aa0520f288493745d7298fdcefc66441450a3d175407a0619e2f202a1ae31",
+  "before_tree": "git archive ed5ac06"
+ }
+}

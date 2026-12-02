@@ -1,0 +1,718 @@
+{
+  "task": "W3, третья итерация: объявленная модель 0.2.0, нулевая гипотеза hyp_none",
+  "status": "подготовка: прототип и его проверки; готовым конкурсным решением не является",
+  "date": "2026-11-20",
+  "core_version": "0.1.0",
+  "validator_version": "0.2.3",
+  "calc_registry": "0.2.0",
+  "selection_rule": "mc_core.select_v1 (этап различения: наибольшее гарантированное число разделяемых разноответных пар на единицу стоимости; этап проверки перед определённым ответом: наибольшее число исходов, противоречащих всем оставшимся гипотезам, на единицу стоимости; бесплатные измерения раньше платных)",
+  "selection_rule_and_rules_r1_r7_changed": false,
+  "model": {
+    "declared_version": "0.2.0",
+    "mc_model_MODEL_VERSION_constant": "0.1.0",
+    "hypotheses": [
+      "hyp_none",
+      "hyp_cost",
+      "hyp_conduct",
+      "hyp_demand",
+      "hyp_cost_conduct",
+      "hyp_cost_demand",
+      "hyp_conduct_demand",
+      "hyp_cost_conduct_demand"
+    ],
+    "note": "константа MODEL_VERSION в mc_model/__init__.py не обновлена вместе с declared.VERSION; ядро берёт версию из declared.VERSION"
+  },
+  "supersedes": "разделы evidence/w3/first_delivery.json, зависящие от таблицы следствий: checked[2], outputs (example_model), trials, performance, core_files_sha256",
+  "table": {
+    "file": "mc_core/signature_table.json",
+    "sha256": "sha256:2b24370e5eb48b149199cbcb7f4b510a03bab5a56c444ce6b9aa6fe52c3dfaff",
+    "command": "python -m mc_core.signatures --freeze --evidence evidence/w3/signatures/table.json",
+    "trace": "evidence/w3/signatures/table.json",
+    "trace_sha256": "sha256:adf2ad62167c3cc01cceb12f85e070535f68c584d529374c16c8d805e9acdefa",
+    "model_fingerprint": "sha256:076ddde3ec477b570fdcae8dc86897e8bc47000f90827630e2d81a631c49c738",
+    "grid_points_per_axis": 9,
+    "grid_nodes_evaluated": 13122000,
+    "guard_fraction": 0.05,
+    "union_of_declared_families": {
+      "hyp_none": {
+        "retail_price": [
+          "flat"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "flat"
+        ],
+        "margin_share": [
+          "flat"
+        ]
+      },
+      "hyp_cost": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat"
+        ],
+        "margin_share": [
+          "down",
+          "flat"
+        ]
+      },
+      "hyp_conduct": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "down"
+        ],
+        "margin_share": [
+          "up"
+        ]
+      },
+      "hyp_demand": {
+        "retail_price": [
+          "flat",
+          "up"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "up"
+        ],
+        "margin_share": [
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_conduct": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_cost_demand": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      },
+      "hyp_conduct_demand": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "up"
+        ]
+      },
+      "hyp_cost_conduct_demand": {
+        "retail_price": [
+          "up"
+        ],
+        "upstream_cost": [
+          "up"
+        ],
+        "sales_volume": [
+          "down",
+          "flat",
+          "up"
+        ],
+        "margin_share": [
+          "down",
+          "flat",
+          "up"
+        ]
+      }
+    },
+    "hyp_none_by_family": {
+      "fam_linear_conduct": {
+        "retail_price": [
+          "flat"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "flat"
+        ],
+        "margin_share": [
+          "flat"
+        ]
+      },
+      "fam_ces": {
+        "retail_price": [
+          "flat"
+        ],
+        "upstream_cost": [
+          "flat"
+        ],
+        "sales_volume": [
+          "flat"
+        ],
+        "margin_share": [
+          "flat"
+        ]
+      }
+    },
+    "hyp_none_extremes": [
+      {
+        "family": "fam_linear_conduct",
+        "variable": "retail_price",
+        "min": 0.0,
+        "max": 0.0
+      },
+      {
+        "family": "fam_linear_conduct",
+        "variable": "upstream_cost",
+        "min": 0.0,
+        "max": 0.0
+      },
+      {
+        "family": "fam_linear_conduct",
+        "variable": "sales_volume",
+        "min": 0.0,
+        "max": 0.0
+      },
+      {
+        "family": "fam_linear_conduct",
+        "variable": "margin_share",
+        "min": 0.0,
+        "max": 0.0
+      },
+      {
+        "family": "fam_ces",
+        "variable": "retail_price",
+        "min": 0.0,
+        "max": 0.0
+      },
+      {
+        "family": "fam_ces",
+        "variable": "upstream_cost",
+        "min": 0.0,
+        "max": 0.0
+      },
+      {
+        "family": "fam_ces",
+        "variable": "sales_volume",
+        "min": 0.0,
+        "max": 0.0
+      },
+      {
+        "family": "fam_ces",
+        "variable": "margin_share",
+        "min": 0.0,
+        "max": 0.0
+      }
+    ],
+    "cells_of_previous_table_unchanged": true,
+    "hypotheses_added": [
+      "hyp_none"
+    ],
+    "added_by_caution": [],
+    "linear_family_equals_union": true
+  },
+  "checked": [
+    {
+      "what": "все тесты репозитория",
+      "command": "python -m pytest -q",
+      "result": "335 passed in 75.90s (0:01:15)"
+    },
+    {
+      "what": "сборка",
+      "command": "python scripts/ci.py --out /tmp/ci_w3_3",
+      "run": "20261119T200800Z",
+      "ok": true,
+      "validator_version": "0.2.3",
+      "steps": {
+        "fixtures_reproducible": true,
+        "contracts_frozen": true,
+        "tests": true,
+        "fixtures_validate": true,
+        "handoffs_validate": true,
+        "isolation": true
+      },
+      "tests": "335 passed in 81.34s (0:01:21)",
+      "note": "прогон сделан до записи этого файла; после записи сборка запускалась повторно, итог в отчёте исполнителя"
+    },
+    {
+      "what": "четыре эталонных выхода пересчитаны текущим ядром и побайтно сравнены с handoffs/w3",
+      "command": "python -m mc_core.run fixtures/streams/w3.in.<имя>.json <временный файл>; cmp <временный файл> handoffs/w3/<имя>.json",
+      "result": {
+        "base.json": true,
+        "contradiction.json": true,
+        "noise.json": true,
+        "budget.json": true
+      }
+    },
+    {
+      "what": "мир без шоков: ожидаемые значения выведены вручную из таблицы (записаны в комментарии к тестам)",
+      "command": "python -m pytest -q mc_core/tests/test_engine.py -k without_shocks",
+      "cases": [
+        "все измерения открыты, бюджета хватает: resolved_within_limits, conduct_unchanged",
+        "все измерения открыты, бюджет 7: resolved_within_limits, conduct_unchanged (цена flat оставляет только hyp_none и hyp_demand, по R2 это ответ; отказ здесь правилам противоречил бы)",
+        "цена закрыта, бюджет 7: insufficient_evidence, budget_exhausted, названа msr_margin_share",
+        "цена с шумом (исход flat и up), бюджет 7: insufficient_evidence, budget_exhausted, названа msr_margin_share"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "file": "handoffs/w3/base.json",
+      "sha256": "sha256:73471a98d5c150d59ea993d37ff69630ec4598f2022774d5424b1fcb04ac36bf",
+      "input": "fixtures/streams/w3.in.base.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/base.json",
+      "validator_issues": [],
+      "status": "non_identifiable",
+      "stop_condition": "data_unavailable",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "non_identifiable",
+        "stop_condition": "data_unavailable"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "changed_since_second_iteration": false
+    },
+    {
+      "file": "handoffs/w3/contradiction.json",
+      "sha256": "sha256:a5167b60bc506676a45d9b7c81100f038a87a7b5f9298545e8ee027ccbd1b70d",
+      "input": "fixtures/streams/w3.in.contradiction.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/contradiction.json",
+      "validator_issues": [],
+      "status": "model_rejected",
+      "stop_condition": "model_rejected",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "model_rejected",
+        "stop_condition": "model_rejected"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "changed_since_second_iteration": false
+    },
+    {
+      "file": "handoffs/w3/noise.json",
+      "sha256": "sha256:cc99f2902a526bbaab4f9727c9fd9ea70445c1f43b594be5f771298794051034",
+      "input": "fixtures/streams/w3.in.noise.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/noise.json",
+      "validator_issues": [],
+      "status": "insufficient_evidence",
+      "stop_condition": "noise_limited",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "insufficient_evidence",
+        "stop_condition": "noise_limited"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "changed_since_second_iteration": false
+    },
+    {
+      "file": "handoffs/w3/budget.json",
+      "sha256": "sha256:bddcf2be9855444534cf5c9b7a438012ba42e5e7dc3dda40641d8c0ccdf3b01f",
+      "input": "fixtures/streams/w3.in.budget.json",
+      "command": "python -m mc_core.run <вход> handoffs/w3/budget.json",
+      "validator_issues": [],
+      "status": "insufficient_evidence",
+      "stop_condition": "budget_exhausted",
+      "answer": null,
+      "executed_measurements": [
+        "msr_wholesale_cost"
+      ],
+      "expected": {
+        "status": "insufficient_evidence",
+        "stop_condition": "budget_exhausted"
+      },
+      "matches_expected": true,
+      "matches_current_engine": true,
+      "changed_since_second_iteration": false
+    },
+    {
+      "file": "handoffs/w3/example_model.json",
+      "sha256": "sha256:fc0a19ab4b25951ae48c3ef9569dff100556084db4f068e38e5724d712dbbeb2",
+      "input": "python -m mc_model.scenario --example <файл>",
+      "command": "python -m mc_core.run <вход> handoffs/w3/example_model.json",
+      "validator_issues": [],
+      "status": "resolved_within_limits",
+      "stop_condition": "protocol_complete",
+      "answer": "conduct_changed",
+      "executed_measurements": [
+        "msr_retail_price",
+        "msr_sales_volume",
+        "msr_upstream_cost"
+      ],
+      "expected": null,
+      "matches_expected": null,
+      "matches_current_engine": true,
+      "changed_since_second_iteration": true
+    }
+  ],
+  "trials": {
+    "signature_table_random_points": {
+      "cases": 20000,
+      "events": 0,
+      "upper_bound": {
+        "function": "clopper_pearson_upper@0.2.0",
+        "inputs": [
+          0,
+          20000
+        ],
+        "params": {
+          "alpha": 0.05
+        },
+        "confidence": 0.95,
+        "value": 0.00014977539622296288
+      },
+      "what": "точки объявленной области, где истинный исход хотя бы одной из четырёх переменных вне множества истинной гипотезы",
+      "sampling": "равномерно по семействам, гипотезам, параметрам и шокам; зерно 20261119",
+      "command": "python -m pytest -q mc_core/tests/test_signatures.py"
+    },
+    "generated_inputs": {
+      "what": "входы, построенные через mc_model.scenario.build_input: истина внутри объявленных семейств, шум в пределах объявленной полуширины",
+      "sampling": "mc_core.tests.inputs.make_inputs(300, зерно 20261119); это собственные входы W3, не учебный набор W2",
+      "command": "python -m pytest -q mc_core/tests/test_model_inputs.py",
+      "statuses": {
+        "insufficient_evidence / budget_exhausted": 117,
+        "insufficient_evidence / noise_limited": 15,
+        "non_identifiable / data_unavailable": 77,
+        "non_identifiable / non_identifiable": 37,
+        "resolved_within_limits / protocol_complete": 54
+      },
+      "output_fails_validator": {
+        "cases": 300,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            300
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.009936081944457713
+        }
+      },
+      "model_rejected_in_family": {
+        "cases": 300,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            300
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.009936081944457713
+        }
+      },
+      "wrong_among_determinate": {
+        "cases": 54,
+        "events": 0,
+        "upper_bound": {
+          "function": "clopper_pearson_upper@0.2.0",
+          "inputs": [
+            0,
+            54
+          ],
+          "params": {
+            "alpha": 0.05
+          },
+          "confidence": 0.95,
+          "value": 0.053965767097376285
+        }
+      }
+    },
+    "family_addition_enumeration": {
+      "what": "добавление семейства превращает отказ в определённый ответ: число таких случаев",
+      "command": "python -m mc_core.tests.exhaustive",
+      "enumerated": "6 множеств исходов на каждое из 4 измерений x доступность открыто/по запросу x бюджет (нет, 7); fam_ces против двух объявленных семейств; стоимости по умолчанию",
+      "cases": 41472,
+      "violations": 0,
+      "transitions": {
+        "insufficient_evidence -> insufficient_evidence": 15904,
+        "insufficient_evidence -> non_identifiable": 72,
+        "model_rejected -> insufficient_evidence": 243,
+        "model_rejected -> model_rejected": 8200,
+        "model_rejected -> non_identifiable": 729,
+        "model_rejected -> resolved_within_limits": 216,
+        "non_identifiable -> insufficient_evidence": 180,
+        "non_identifiable -> non_identifiable": 6804,
+        "resolved_within_limits -> insufficient_evidence": 2180,
+        "resolved_within_limits -> non_identifiable": 1258,
+        "resolved_within_limits -> resolved_within_limits": 5686
+      }
+    }
+  },
+  "performance": {
+    "generated_inputs": {
+      "inputs": 300,
+      "repeats": 3,
+      "command": "python -m mc_core.tests.inputs <каталог входов> --n 300 && python -m mc_core.batch <каталог входов> <каталог выходов>",
+      "machine": {
+        "cpu_count": 2,
+        "load_average_at_start": [
+          2.4580078125,
+          2.6943359375,
+          3.09619140625
+        ],
+        "note": "машина общая; время по часам зависит от её загрузки в момент замера, поэтому приведены все три повтора"
+      },
+      "variants": {
+        "default": {
+          "flags": [],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            5.704,
+            5.355,
+            5.59
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 5.549666666666667
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              5.549666666666667
+            ],
+            "value": 54.057300738783105
+          }
+        },
+        "no_input_check": {
+          "flags": [
+            "--no-input-check"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            4.184,
+            4.138,
+            3.83
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 4.050666666666666
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              4.050666666666666
+            ],
+            "value": 74.0618828176432
+          }
+        },
+        "no_checks": {
+          "flags": [
+            "--no-input-check",
+            "--no-self-check"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            0.666,
+            0.687,
+            0.666
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 0.673
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              0.673
+            ],
+            "value": 445.76523031203567
+          }
+        }
+      }
+    },
+    "example_copies": {
+      "inputs": 300,
+      "repeats": 3,
+      "command": "300 копий входа python -m mc_model.scenario --example под разными именами; python -m mc_core.batch <каталог входов> <каталог выходов>",
+      "machine": {
+        "cpu_count": 2,
+        "load_average_at_start": [
+          2.19580078125,
+          2.60986328125,
+          3.05517578125
+        ],
+        "note": "машина общая; время по часам зависит от её загрузки в момент замера, поэтому приведены все три повтора"
+      },
+      "variants": {
+        "default": {
+          "flags": [],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            6.154,
+            5.964,
+            6.202
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 6.1066666666666665
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              6.1066666666666665
+            ],
+            "value": 49.12663755458515
+          }
+        },
+        "no_input_check": {
+          "flags": [
+            "--no-input-check"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            4.713,
+            4.283,
+            4.487
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 4.4943333333333335
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              4.4943333333333335
+            ],
+            "value": 66.75072313283394
+          }
+        },
+        "no_checks": {
+          "flags": [
+            "--no-input-check",
+            "--no-self-check"
+          ],
+          "batch_summary": "сценариев 300, выходов 300, сбоев 0",
+          "wall_seconds": [
+            0.655,
+            0.615,
+            0.7
+          ],
+          "mean_wall_seconds": {
+            "function": "mean@0.2.0",
+            "value": 0.6566666666666666
+          },
+          "scenarios_per_second": {
+            "function": "ratio@0.2.0",
+            "inputs": [
+              300,
+              0.6566666666666666
+            ],
+            "value": 456.85279187817264
+          }
+        }
+      }
+    },
+    "first_delivery_reference": {
+      "source": "evidence/w3/first_delivery.json: валидатор 0.2.0, семь гипотез, другой набор из 300 входов (тот же генератор и зерно, но выбор гипотезы шёл из семи)",
+      "scenarios_per_second": {
+        "default": 58.21851348728896,
+        "no_input_check": 81.55867693701857,
+        "no_checks": 518.1347150259068
+      }
+    },
+    "default_mode_relative_to_first_delivery": {
+      "function": "ratio@0.2.0",
+      "inputs": [
+        54.057300738783105,
+        58.21851348728896
+      ],
+      "value": 0.9285242356898311,
+      "note": "сравнение неточное: изменились валидатор, число гипотез, состав входов и загрузка машины"
+    }
+  },
+  "core_files_sha256": {
+    "mc_core/__init__.py": "sha256:ffa3903367da0225937194889b0c26c3368d9f3a5e69a844dab68b4faf283914",
+    "mc_core/batch.py": "sha256:d8f89f861d96e29d58df801a785c669b53c81d1e7aa028cbe3a50805252a85ce",
+    "mc_core/engine.py": "sha256:20e554bd511513803c8bb763bd9ce728c32d835bfc2e4733db96ff0eedff8ac8",
+    "mc_core/files.py": "sha256:66131acaca2e81689460190e8dcc8352fcf7c75b0e76ed717f28b0e12055422e",
+    "mc_core/run.py": "sha256:16607df08f6534a9acf99cde51ea4f625b297c4f0026d0adea5d9be51672b557",
+    "mc_core/signature_table.json": "sha256:2b24370e5eb48b149199cbcb7f4b510a03bab5a56c444ce6b9aa6fe52c3dfaff",
+    "mc_core/signatures.py": "sha256:f28d0fdb40db0ff5516e30d4f5be857cbd4d790de2197dc834f075fb448b1713",
+    "mc_core/tests/__init__.py": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mc_core/tests/exhaustive.py": "sha256:b9851e8a8a4bc517c534e196b47137f3f211683268629974212d34b7d0b39fa2",
+    "mc_core/tests/first_delivery.py": "sha256:2b4d61210cb028bbdaded4620164374727ae254fbe37a8765db65adc51e13b25",
+    "mc_core/tests/helpers.py": "sha256:72c1af663fc4c80acd8114b131a0511fd8fc9563effadbf2b047ca7c50d153e1",
+    "mc_core/tests/inputs.py": "sha256:3d35be8680538ba90d7120f42407eac543360786429334dacd445b3bbcbbec31",
+    "mc_core/tests/test_cli.py": "sha256:a2be43ab6c3b4d9d03f7cde97ffa35f81eb91531ccfcd1f4ef76ade748c36a1f",
+    "mc_core/tests/test_engine.py": "sha256:9af4061c824c4510c85866c646e0cab5cdde574a609c53988b27f4b6228ba08f",
+    "mc_core/tests/test_model_inputs.py": "sha256:eb38e16c3c4240bc5a132627cac0a8bcf56df7d70dabafed6469f556080ebb54",
+    "mc_core/tests/test_properties.py": "sha256:248a7bd97c48ea836f8c9cee01f4c64a07e3ae96c12897d085418b576afbeea7",
+    "mc_core/tests/test_signatures.py": "sha256:d50543152d4683efcb250773e5ccb5fe6a2c723b5185b2030ab05e0f189f6121",
+    "mc_core/tests/test_vectors.py": "sha256:65363b27555427cec0b4373f1f18827ccc7437a11e4b04a3ae91c766f92a13d7",
+    "mc_core/tests/third_iteration.py": "sha256:88ba50ff678c5ec65b1cdab1ab0e4d0b658f7231e8a49a638b0d4b4543acfaf9"
+  },
+  "not_verified": [
+    "учебный набор и материалы оценщика не читались и для настройки не использовались; отчёт на учебном наборе не собран",
+    "доля ответов conduct_changed в мирах без шока на наборе оценщика после исправления модели не измерялась: это измерение оценщика; здесь проверены только собственные сценарии без шока",
+    "мир без шоков проверен при нулевом шуме и при шуме цены в пределах объявленной полуширины; шум больше объявленного и шум в других измерениях для этого мира отдельно не проверялись",
+    "истина вне объявленных семейств: доля пропущенных тревог не измерялась",
+    "глобальность крайних значений в таблице следствий не доказана (как в первой поставке)",
+    "свойство о добавлении семейства проверено перебором и выборкой для модели 0.2.0 и стоимостей по умолчанию; теоремой не является",
+    "сравнение скорости с первой поставкой неточное: другой валидатор, другое число гипотез, общая машина",
+    "команда /code-review ultra в среде недоступна: вместо неё собственный разбор дифа в evidence/w3/self_review.md",
+    "независимая проверка другим исполнителем не проводилась"
+  ]
+}

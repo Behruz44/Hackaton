@@ -1,0 +1,6907 @@
+{
+ "config": {
+  "alpha": 0.05,
+  "dead_zone": 0.005,
+  "lag_k": 3,
+  "min_data": {
+   "input_down": 12,
+   "input_up": 12,
+   "rows": 36
+  }
+ },
+ "declared_ids": [
+  "bread_flour1",
+  "flour1_wheat",
+  "flour_high_wheat",
+  "beef_feed",
+  "poultry_feed",
+  "eggs_feed",
+  "milk_feed"
+ ],
+ "econ_ids": [
+  "feed_corn",
+  "feed_meal",
+  "feed_barley",
+  "feed_bran",
+  "poultry_corn",
+  "eggs_corn",
+  "beef_meal",
+  "milk_meal",
+  "milk_husk",
+  "butter_milk"
+ ],
+ "n_runs": 51,
+ "rule_text": "W7, T-W7-5, добавка: новая проверка F3 под объявленным правилом семьи (FAMILY_DEFINITION в mc_mvp/screening_live.py, T-SCREEN-3).\nЗаписывается ДО вызова. Не импортирует mc_mvp и mc_*. Файл: expectations5/f3_new.json (+ запись в манифест).\n\nПравило, как я его прочитал в FAMILY_DEFINITION (текст кода, не результат функции):\n (1) пара из 7 объявленных (mc_model/real_pairs.json) — семья из этих 7 в объявленном порядке;\n (2) пара экономиста (mc_mvp/econ/pairs.json) — отдельная семья из пар экономиста в порядке файла (минус совпадающие по составу с объявленными);\n (3) пара другого происхождения — восьмая к семье (1) (здесь не проверяется: нет такой пары без tidy_path);\n пары с недостатком данных занимают место в семье; p пары от состава семьи не зависит (SPEC 8.2); p с поправкой — Холм внутри семьи;\n run_all: 17 строк; p строки = p run() по одной; p_holm = Холм внутри семьи; p_holm_table = Холм по всем 17 (m = 17, пары без p занимают место);\n статус строки refused, если по моему подсчёту данных не хватает, иначе signal/no_signal по p_holm <= 0.05.",
+ "runs": [
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "bread_flour1",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2021-05",
+    "last_used": "2026-10",
+    "n_input_down": 13,
+    "n_input_up": 24,
+    "n_months": 70,
+    "n_used": 66,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "flour1_wheat",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 17,
+    "n_input_up": 27,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "flour_high_wheat",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 17,
+    "n_input_up": 27,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "beef_feed",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 26,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "poultry_feed",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 26,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "eggs_feed",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 26,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:9ba780b749bbddb26c2d41da4b1609a24e1ea66c5c19f2a75bc2f09be36f483f",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "milk_feed",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 26,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "feed_corn",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 23,
+    "n_input_up": 27,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "feed_meal",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 10,
+    "n_input_up": 31,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "feed_barley",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 14,
+    "n_input_up": 24,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "feed_bran",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 15,
+    "n_input_up": 23,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "poultry_corn",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 23,
+    "n_input_up": 27,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "eggs_corn",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 23,
+    "n_input_up": 27,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "beef_meal",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 10,
+    "n_input_up": 31,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "milk_meal",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 10,
+    "n_input_up": 31,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "milk_husk",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 30,
+    "n_months": 70,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:c513915341de6435e16ddce752c22c7a7d756643b28411123752841b49463674",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2021-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 32,
+     "n_months": 70,
+     "n_used": 66,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 70,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "butter_milk",
+   "start": "2021-01",
+   "stats": {
+    "first_used": "2021-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 32,
+    "n_months": 70,
+    "n_used": 66,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:7b4ee858323d419a0585e9eb49daa4418e80071e3f2b174cb33d99ad00b254e7",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 19,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "bread_flour1",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 13,
+    "n_input_up": 19,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:7b4ee858323d419a0585e9eb49daa4418e80071e3f2b174cb33d99ad00b254e7",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 19,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "flour1_wheat",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 17,
+    "n_input_up": 27,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:7b4ee858323d419a0585e9eb49daa4418e80071e3f2b174cb33d99ad00b254e7",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 19,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "flour_high_wheat",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 17,
+    "n_input_up": 27,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:7b4ee858323d419a0585e9eb49daa4418e80071e3f2b174cb33d99ad00b254e7",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 19,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "beef_feed",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 26,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:7b4ee858323d419a0585e9eb49daa4418e80071e3f2b174cb33d99ad00b254e7",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 19,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "poultry_feed",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 26,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:7b4ee858323d419a0585e9eb49daa4418e80071e3f2b174cb33d99ad00b254e7",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 19,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "eggs_feed",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 26,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:7b4ee858323d419a0585e9eb49daa4418e80071e3f2b174cb33d99ad00b254e7",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 13,
+     "n_input_up": 19,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "eggs_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "flour_high_wheat": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 17,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "milk_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 26,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "milk_feed",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 26,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "feed_corn",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 23,
+    "n_input_up": 27,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "feed_meal",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 10,
+    "n_input_up": 31,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "feed_barley",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 14,
+    "n_input_up": 24,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "feed_bran",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 15,
+    "n_input_up": 23,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "poultry_corn",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 23,
+    "n_input_up": 27,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "eggs_corn",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 23,
+    "n_input_up": 27,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": []
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "beef_meal",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 10,
+    "n_input_up": 31,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "milk_meal",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 10,
+    "n_input_up": 31,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "milk_husk",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 11,
+    "n_input_up": 30,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2026-10",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:53fbd5f673ce1ece0ee40c636cc97e19c6428ca6a402471e9f7206910ca0679b",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 9,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_barley": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 14,
+     "n_input_up": 24,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_bran": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 15,
+     "n_input_up": 23,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    },
+    "feed_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 11,
+     "n_input_up": 30,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 10,
+     "n_input_up": 31,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2022-05",
+     "last_used": "2026-10",
+     "n_input_down": 23,
+     "n_input_up": 27,
+     "n_months": 58,
+     "n_used": 54,
+     "near_dead_zone": 0,
+     "reasons": []
+    }
+   },
+   "pair_id": "butter_milk",
+   "start": "2022-01",
+   "stats": {
+    "first_used": "2022-05",
+    "last_used": "2026-10",
+    "n_input_down": 9,
+    "n_input_up": 27,
+    "n_months": 58,
+    "n_used": 54,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:6cf78575fee543384b8767b834e420b8b0feb7eefb5130f105825af63f252097",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 4,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "flour_high_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "milk_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "bread_flour1",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 9,
+    "n_input_up": 4,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_up",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:6cf78575fee543384b8767b834e420b8b0feb7eefb5130f105825af63f252097",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 4,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "flour_high_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "milk_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "flour1_wheat",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 12,
+    "n_input_up": 14,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:6cf78575fee543384b8767b834e420b8b0feb7eefb5130f105825af63f252097",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 4,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "flour_high_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "milk_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "flour_high_wheat",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 12,
+    "n_input_up": 14,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:6cf78575fee543384b8767b834e420b8b0feb7eefb5130f105825af63f252097",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 4,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "flour_high_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "milk_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "beef_feed",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 10,
+    "n_input_up": 13,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:6cf78575fee543384b8767b834e420b8b0feb7eefb5130f105825af63f252097",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 4,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "flour_high_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "milk_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "poultry_feed",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 10,
+    "n_input_up": 13,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:6cf78575fee543384b8767b834e420b8b0feb7eefb5130f105825af63f252097",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 4,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "flour_high_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "milk_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "eggs_feed",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 10,
+    "n_input_up": 13,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "w9_declared",
+   "family_ids": [
+    "bread_flour1",
+    "flour1_wheat",
+    "flour_high_wheat",
+    "beef_feed",
+    "poultry_feed",
+    "eggs_feed",
+    "milk_feed"
+   ],
+   "family_size": 7,
+   "input_sha256": "sha256:6cf78575fee543384b8767b834e420b8b0feb7eefb5130f105825af63f252097",
+   "member_stats": {
+    "beef_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "bread_flour1": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 4,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "flour1_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "flour_high_wheat": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 12,
+     "n_input_up": 14,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "milk_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_feed": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 13,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    }
+   },
+   "pair_id": "milk_feed",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 10,
+    "n_input_up": 13,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "feed_corn",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 16,
+    "n_input_up": 15,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "feed_meal",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 9,
+    "n_input_up": 16,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "feed_barley",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 11,
+    "n_input_up": 10,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_up",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "feed_bran",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 14,
+    "n_input_up": 9,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_up"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "poultry_corn",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 16,
+    "n_input_up": 15,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "eggs_corn",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 16,
+    "n_input_up": 15,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "beef_meal",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 9,
+    "n_input_up": 16,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "milk_meal",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 9,
+    "n_input_up": 16,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "milk_husk",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 10,
+    "n_input_up": 15,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  },
+  {
+   "end": "2025-12",
+   "family": "econ_declared",
+   "family_ids": [
+    "feed_corn",
+    "feed_meal",
+    "feed_barley",
+    "feed_bran",
+    "poultry_corn",
+    "eggs_corn",
+    "beef_meal",
+    "milk_meal",
+    "milk_husk",
+    "butter_milk"
+   ],
+   "family_size": 10,
+   "input_sha256": "sha256:1768afcdc92e241501d33e3372b33be9725798027a397d56fee6d694ed474913",
+   "member_stats": {
+    "beef_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "butter_milk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 6,
+     "n_input_up": 18,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "eggs_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_barley": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 11,
+     "n_input_up": 10,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up",
+      "too_few_input_down"
+     ]
+    },
+    "feed_bran": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 14,
+     "n_input_up": 9,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_up"
+     ]
+    },
+    "feed_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    },
+    "feed_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_husk": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 10,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "milk_meal": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 9,
+     "n_input_up": 16,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows",
+      "too_few_input_down"
+     ]
+    },
+    "poultry_corn": {
+     "first_used": "2023-05",
+     "last_used": "2025-12",
+     "n_input_down": 16,
+     "n_input_up": 15,
+     "n_months": 36,
+     "n_used": 32,
+     "near_dead_zone": 0,
+     "reasons": [
+      "too_few_rows"
+     ]
+    }
+   },
+   "pair_id": "butter_milk",
+   "start": "2023-01",
+   "stats": {
+    "first_used": "2023-05",
+    "last_used": "2025-12",
+    "n_input_down": 6,
+    "n_input_up": 18,
+    "n_months": 36,
+    "n_used": 32,
+    "near_dead_zone": 0,
+    "reasons": [
+     "too_few_rows",
+     "too_few_input_down"
+    ]
+   }
+  }
+ ],
+ "table_size": 17,
+ "windows": [
+  [
+   "2021-01",
+   "2026-10"
+  ],
+  [
+   "2022-01",
+   "2026-10"
+  ],
+  [
+   "2023-01",
+   "2025-12"
+  ]
+ ]
+}

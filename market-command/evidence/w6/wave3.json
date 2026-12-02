@@ -1,0 +1,150 @@
+{
+  "task": "W6, волна 3: интерфейс mc_demo, сценарий показа, сборка и отчёт",
+  "date": "2026-11-26",
+  "inherited": {
+    "from_previous_executor": "незакоммиченные изменения mc_demo (check, i18n, monitor, page, pipeline, render, serve, verdicts, views, signals, тесты) и mc_report (doc, report, trace_check, TRACE.md), пример сигналов demo/sample/signals_example.json",
+    "reread_and_verified": [
+      "mc_demo/signals.py (весь)",
+      "mc_demo/views.py (весь diff)",
+      "mc_demo/verdicts.py (весь diff)",
+      "mc_demo/render.py (весь diff)",
+      "mc_demo/pipeline.py, check.py, serve.py, monitor.py, page.py (diff)",
+      "mc_report/doc.py, report.py, trace_check.py (diff)",
+      "tests/test_wave3.py (весь)"
+    ],
+    "taken_as_is": [
+      "mc_demo/tests/test_demo.py вне исправленных мною тестов",
+      "mc_demo/cases.py, real.py, monitor.py вне diff",
+      "тексты i18n.py вне списка новых ключей (проверены только на цифры и запрещённые формулировки)",
+      "evidence/w6/self_review.md и прежние evidence волн 1-2"
+    ],
+    "note": "git не менялся; один раз выполнены `git rm --cached` и `git reset -q` на каталоге снимков, индекс вернулся к HEAD (в индексе ничего не лежало до этого)"
+  },
+  "what_works": [
+    "экран «Сигналы переноса издержек»: таблица пар, раскрытие пары, постоянная подпись, подпись для набора 1329, проверка content_hash; читает handoffs/w9/signals_1329.json (реальный файл W9 появился в ходе работы), без файла — пример формата",
+    "разбор на реальных данных: сигнал, оставшиеся гипотезы, ограничения, какие данные нужны; условие proxy_limited на русском и узбекском; список нужных данных берётся из записи вердикта; доступность заместителя не выдаётся за открытые данные",
+    "подпись индекса у графика, у таблицы значений и в блоке «откуда» каждого значения индекса",
+    "PROOF ENGINE: область «что заявлено — что покрывают данные»; реальные утверждения W4 читаются из handoffs/w4/real_claims*.json, к ним прикладывается реальный case из handoffs/w3/real_*.json",
+    "плашка «РЕАЛЬНЫЕ ДАННЫЕ» / «СИНТЕТИЧЕСКИЕ ДАННЫЕ» / «ПРИМЕР ФОРМАТА» на каждом экране; страница качества берёт числа из evidence/w2/dev_large_evaluation.json и подписывает «открытые наборы, не финальная оценка»",
+    "возвращены три значения синтетического случая: издержки по запросу, нулевой бюджет, «ничего не менялось»",
+    "замечания W7 на экране разбора; подпись оси графика не обрезается (тест)",
+    "demo/SCRIPT.md на четыре минуты; скриншоты пересозданы",
+    "исправлен сборщик mc_report: исключение с implication_index = null (контракты 0.3.0) раньше роняло сборку; добавлено условие остановки proxy_limited"
+  ],
+  "commands": {
+    "tests_in_snapshot_tree": "python -m pytest mc_demo mc_report -q  ->  302 passed, 5 skipped (в каталоге с ядром W3 и проверкой W7, 289 с)",
+    "tests_in_own_tree": "python -m pytest mc_report -q -> 231 passed, 3 skipped; python -m pytest mc_demo -q -> не проходит: 25 отказов из 73 (ядро, проверка и передачи других потоков в этом каталоге версии 0.2.x), см. defects D30",
+    "check": "python -m mc_demo.check (в каталоге со снимками): PASS, вариантов 1294 (синтетических 960, реальных окон 334), состояний экранов 85, чисел сверено 7168, нарушений 0",
+    "offline": "unshare -n python -m mc_demo.offline: PASS, интерфейсы только lo, запросов 28, чисел в дереве страницы 1651",
+    "deliver": "python -m mc_report.deliver --check: PASS, файлов 39; чисел в отчётах 1135, без источника 0, несовпадений 0",
+    "ci_own_tree": "python scripts/ci.py -> FAIL: tests (122 отказов, 49 ошибок в пакетах mc_blindspot, mc_data, mc_core, mc_demo, mc_verify, mc_proof: версии 0.2.x), handoffs_validate, isolation (абсолютный путь в real_assembly.json исправлен после прогона); fixtures_reproducible, contracts_frozen, fixtures_validate — PASS. Повторный прогон после исправления не делался",
+    "bundle_validators": "python -m mc_contracts.validate handoffs/w6/bundle.json -> OK; mc_verify.checker.check_document -> 0 замечаний; повторная сборка даёт тот же sha256"
+  },
+  "real_vs_format_example": {
+    "on_real_results_of_streams": [
+      "сигналы: handoffs/w9/signals_1329.json (W9)",
+      "реальные утверждения: handoffs/w4/real_claims_1329.json (W4)",
+      "индекс и аудит: передача W1",
+      "качество: файл оценки W2 (devsim-0.2.0, прогон ядра до 0.3.0)"
+    ],
+    "on_format_example": [
+      "демонстрационный пример signals_example.json показывается только если файла W9 нет (в этом прогоне не показывался)"
+    ],
+    "not_delivered_yet": [
+      "передачи W3 версии 0.3.0 (handoffs/w3/*): для проверки они созданы ядром W3 из входов репозитория; ядро и таблица совместных исходов взяты из рабочего каталога W3 как есть",
+      "проверка W7 взята из рабочего каталога W7 как есть"
+    ]
+  },
+  "snapshots_sha256": {
+    "mc_core/engine.py": "8efdc6865a7284ef476a1d3626254e94e92ea131e1cbd25cafce6041441e748b",
+    "mc_core/joint_table.json": "e779c624a8eb922dfcbe06c15f3a6f559934d57f3e08dba9b11d838bbced154e",
+    "mc_verify/checker.py": "e57281cab5bdcac07bb5ee521dfea75f9976143c29c1beb8b1c6ecff7e5aa2b3",
+    "mc_verify/rules030.py": "a477c78880d3cf6b5af19be54ab0a7412f34492205c11aca494406b5bd8141bc",
+    "handoffs/w9/signals_1329.json": "4fcb31c6d29551a3e67a1c2314e6f71864bfa77929ffbbcf516a34d79f8770d9",
+    "handoffs/w4/real_claims_1329.json": "ffa27e2e4be6a6f3f86971c1925c95a91960b5073eeafec472fc0dfe25b8ed9d",
+    "handoffs/w4/price_rise.json": "8f04bd2bdf374a3e269ef10abfb56166315a180e1672d455d9a8e137edfa4407",
+    "handoffs/w5/detector_supported.json": "26cf52ac73eb4fef3c22fdd6bf0e7943bb0509933f783708258f97d036cf3a8f"
+  },
+  "not_proven": [
+    "поведение на сданных версиях ядра W3 и проверки W7: проверено только на снимках из рабочих каталогов (D29)",
+    "совпадение пары «товар ← вход» в файле W9 с парами real_pairs.json проверено только по идентификаторам",
+    "узбекские строки не вычитаны носителем",
+    "числа качества не пересчитаны мною, показаны из файла W2 как есть",
+    "скриншоты сняты на Chrome без графической оболочки, ширина 1280 и 1920; на других браузерах не смотрел",
+    "реальный сквозной пакет handoffs/w6/bundle_real.json не пересобран (В37)"
+  ],
+  "defects": {
+    "Critical": [],
+    "High": [
+      "D24 закрыт (расхождение проверяющих при R4/R6): 960 сочетаний и 334 окна, 0 расхождений на снимках",
+      "D29 открыт: проверка на несданных версиях ядра и проверки"
+    ],
+    "Medium": [
+      "найден и исправлен: сборщик mc_report падал на implication_index = null и не знал proxy_limited",
+      "найден и исправлен: тест реального действия в браузере искал блок .hero, которого на реальном разборе больше нет",
+      "найден и исправлен: абсолютные пути в real_assembly.json",
+      "отложены: D30, D31, D34"
+    ],
+    "Low": [
+      "исправлена обрезка подписи оси и ширина таблицы сигналов",
+      "отложены: D32, D33"
+    ]
+  },
+  "worse": [
+    "живой пересчёт на реальном окне зависит от таблицы совместных исходов: без mc_core/joint_table.json экраны разбора пишут «пакет не получен»",
+    "полный прогон проверки стал дольше: 1294 вариантов, около 5 минут на двух занятых ядрах",
+    "на реальных окнах определённых ответов нет вовсе (279 proxy_limited, 55 noise_limited): это следствие решения владельца, показ стал менее «эффектным»"
+  ],
+  "code_review": "/code-review ultra в этой среде недоступен (в списке команд и навыков его нет); diff перечитан вручную, список файлов — в разделе inherited.reread_and_verified и в сообщении",
+  "questions_to_w0": "evidence/w6/questions.md, раздел «Волна 3», В34-В38",
+  "new_uzbek_strings": "evidence/w6/uz_new_strings.md",
+  "sha256": {
+    "handoffs/w6/bundle.json": "5f103f01d73f3b2b54eb32ea83a35e01784ffcf8d2fe8f303b83691bcb7f2773",
+    "demo/SCRIPT.md": "ee6537857447ea33879a4db4fe2e557d55a8f610a4217ae471524af3ec25adfd",
+    "demo/README.md": "b5cbb28a0241ae3a640fc69d2cf4beb457a734e61ac1498856fa7def560b0839",
+    "demo/sample/signals_example.json": "e96819ed7a9c7b68d2236ad6a3886ce690dfb8adb79696ee1c9c8e4db8c6f1a9",
+    "demo/cases/conduct/case.json": "7f0bcf6358d8fe696f25333779dfeaed138a1e025a63e28552ab5f91d3ec096e",
+    "demo/cases/conduct/input.json": "4b40a4dd5ab61c44806a84b796b946ddf28bd80e7f09a4d96bf003fe2fe32a20",
+    "evidence/w6/uz_new_strings.md": "5bee2651d1b52521c567d15b8d7ec2f5df62ad7bbcc1e773060e9e794bab97a2",
+    "evidence/w6/demo_check.json": "a648793b8bdfd52d9dc2c6900fb180c21258b68b551ebcfeee8f10a252cd2630",
+    "evidence/w6/demo_offline.json": "8e7b7c211435938ed87129e038b8db86504ed540b982aabbcad5ec39c7a0ad14",
+    "evidence/w6/trace_report.json": "c854899c4dd098621054e2c1f8d2e6a3b6c328b06373c7aece0c3db0763c517d",
+    "mc_demo/signals.py": "f0dcbb6b9a5888cdfd8f04b5e920ac0499b4985ed2f976e376ccf6772f53e12c",
+    "mc_demo/views.py": "559b7a15d9e1b7c481d3f9375b84e16b2b985dfcf3911171ab59248eeeaf5c67",
+    "mc_demo/verdicts.py": "dcc1e371e3da47e9cc6b2541138e3bd3f735ccfdb7992b098d0494e4c8aa3227",
+    "mc_demo/i18n.py": "a08f7ceeee0edc64e17b3ae8ee740242e84d500214484149e27260c09bc4b2e4",
+    "mc_demo/pipeline.py": "48c9ca5d9fc0e12a02c9711cb150d3bbb5fbc098870bfa9f32267c8bf4ba65d4",
+    "mc_demo/page.py": "f4e2d7e9f356a6a633f07258384e7b4b6de0e21449f35eeed068088d6a6fd7f9",
+    "mc_demo/render.py": "851aeef5d1acdd78edc1d53f5c6cbf9b96e2a107931c20cf93891ba270193a8a",
+    "mc_demo/check.py": "de4e88690c100b8ccdf8d7ab6e7af3bc975b0952393fcc000f2708a57ffab302",
+    "mc_demo/offline.py": "5f6cba26225fbfb8b1fe3709c620af46c0b41c57282ec37e5e2b3b37f2b7f318",
+    "mc_demo/browsercheck.py": "66fed617c581d83ea36ccc414e92f390ce1e3b811768307a17d9734361b5627d",
+    "mc_report/assemble.py": "c7bc5221846e2e584097c5e94d18dc896d80d2feefaa250123ab26dd97848690",
+    "mc_report/report.py": "9982a74ede4a9c2a06c25fd41c906c0f9c37d9b8d8fdcbbf1c7966ce06df11b5",
+    "mc_report/deliver.py": "9588e630f57ed6f418644c58cd43b6fe00707d91a3c63cc3308bea537a98db35",
+    "evidence/w6/screens/blindspot_1280_light.png": "25a8a73de92d16677800a33cc5a19d61d793960b5dcda2b69881c45d29bf13c0",
+    "evidence/w6/screens/blindspot_1920_dark.png": "abcc2e0902ccaf13543b361c567d03a15c529954b3df4c22b135b24748dc419e",
+    "evidence/w6/screens/investigation_conduct_alarm_1280_light.png": "70936b22858c6a08a6437f3c174bd62cc18b5dfbbefa99c99bb37f845c2c9b2d",
+    "evidence/w6/screens/investigation_conduct_alarm_1920_dark.png": "66bb3b6e730c88c7b0b2c2e2eb689d30cf9dc08ccb9549d0b067b0435e145220",
+    "evidence/w6/screens/investigation_conduct_base_1280_light.png": "07f5c0a646ffcd5d43bfa301fd7554d314f26e736f31d463cc9b29a4f162cb5e",
+    "evidence/w6/screens/investigation_conduct_base_1920_dark.png": "8f0030c81f9a1e5fc752996ebdd5ead071a709b3d2aa476732958d723cef5a75",
+    "evidence/w6/screens/investigation_origin_1280_light.png": "c039b62d2906112071a250aa7793e4415f7c0b62529f06a544b0a0dc287e68fa",
+    "evidence/w6/screens/investigation_real_default_1280_light.png": "d01f73cf199338b2c78ebe07f2f245c91afbe287733ee617b7cd25d84df214be",
+    "evidence/w6/screens/investigation_real_default_1920_dark.png": "179eac4322691e589b0488c5d19aec4bb6ebee67803499df04277cc4fe9719e0",
+    "evidence/w6/screens/investigation_real_noise_limited_1280_light.png": "d01f73cf199338b2c78ebe07f2f245c91afbe287733ee617b7cd25d84df214be",
+    "evidence/w6/screens/investigation_real_noise_limited_1920_dark.png": "179eac4322691e589b0488c5d19aec4bb6ebee67803499df04277cc4fe9719e0",
+    "evidence/w6/screens/investigation_real_proxy_limited_1280_light.png": "69e6badd770b288a7abdc80018a5afaacefadc5e70dbd35f7b979cc3a9b22251",
+    "evidence/w6/screens/investigation_real_proxy_limited_1920_dark.png": "c3305e60349ccabbe2546fee090de8a0fc52f48239a32f59c6813ed25ad3348e",
+    "evidence/w6/screens/journal_1280_light.png": "c953b6f86846a2452d8f32bbb916fe2f4c5ca5b50d8914720d64bbe7d90b9397",
+    "evidence/w6/screens/journal_1920_dark.png": "a8948759d82aecf933effde96ee2d66a9e00b2bb8c09fa74fed7ac7f53603b99",
+    "evidence/w6/screens/limits_1280_light.png": "12250e1c935a285a9dffb3d08c09fda0b260effc274bbcbea6936e47e1c695ca",
+    "evidence/w6/screens/limits_1920_dark.png": "3629717024669c8470eb889e1859bcab96fba7ade0280353c42b54a38a1d2e3e",
+    "evidence/w6/screens/monitor_1280_light.png": "4e75ca6f3501f5024529e00092cdae8121859a87e957f4ef72356150be93ed35",
+    "evidence/w6/screens/monitor_1920_dark.png": "b4d05c78b81d381961caa5f2f9947b8edf1c959428690b805611987a04618a5c",
+    "evidence/w6/screens/monitor_origin_1280_light.png": "25f0782ef31bd178b82b5e762a6392159a35176d1c7a90f9b26819fb301402ee",
+    "evidence/w6/screens/proof_1280_light.png": "92d2c6abae39bfd1c9a67ba12e748542033cfebc7b78ed7d6254bbdcc56a3114",
+    "evidence/w6/screens/proof_1920_dark.png": "21319151c30dc12cc62dd83bed23fa7d22025c17e54875cb6cd02488452e7a39",
+    "evidence/w6/screens/signals_1280_light.png": "5d4a607ee8cb564f48f2c7506e42b66ef7112bcea3649bc1b175511b6f67a915",
+    "evidence/w6/screens/signals_1920_dark.png": "119e34f5055d33389e09bbc0f7e241c7d1e597dde46be2759dfdec3fe0da46be"
+  }
+}

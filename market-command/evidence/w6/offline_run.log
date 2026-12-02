@@ -1,0 +1,52 @@
+# Прогон сборки, отчёта и проверки прослеживаемости в пространстве имён без сети (unshare -n).
+# Запуск из корня репозитория; выходы пишутся в /tmp/w6_offline и сравниваются с файлами репозитория.
+# Вторая итерация: фикстуры валидатора 0.2.3 и сквозной пакет из реальных передач W3, W4, W5.
+
+$ unshare -n cat /proc/net/dev    # интерфейсы внутри пространства имён: только выключенный lo
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+
+$ unshare -n python -m mc_report.assemble fixtures/streams/w6.in.json -o /tmp/w6_offline/bundle.json --stop-condition data_unavailable
+OK /tmp/w6_offline/bundle.json: записей 39, записей журнала 16, условие остановки data_unavailable, sha256 f537fdc06497faa3511bdc763842831d0f334d761bd0a653bc5b95ae39d3278f
+код возврата: 0
+
+$ unshare -n python -m mc_contracts.validate /tmp/w6_offline/bundle.json
+OK
+код возврата: 0
+
+$ unshare -n python -m mc_report.report /tmp/w6_offline/bundle.json -o /tmp/w6_offline/report
+OK /tmp/w6_offline/report: чисел в отчёте 92, скрыто чисел из текстов записей 5
+код возврата: 0
+
+$ unshare -n python -m mc_report.trace_check /tmp/w6_offline/report /tmp/w6_offline/bundle.json
+PASS  чисел в отчёте: 92, с источником: 92, без источника: 0, несовпадений значения: 0
+код возврата: 0
+
+$ unshare -n python -m mc_report.assemble evidence/w6/real_inputs/w3_base.json evidence/w6/real_inputs/w4_price_rise.json evidence/w6/real_inputs/w5_detector_insufficient.json -o /tmp/w6_offline/bundle_real.json
+OK /tmp/w6_offline/bundle_real.json: записей 35, записей журнала 14, условие остановки data_unavailable, sha256 998908bf66d8b1c6c30ceebc2fe998b795000ff2f8314c3ed446e7828174150c
+код возврата: 0
+
+$ unshare -n python -m mc_contracts.validate /tmp/w6_offline/bundle_real.json
+OK
+код возврата: 0
+
+$ unshare -n python -m mc_report.report /tmp/w6_offline/bundle_real.json -o /tmp/w6_offline/report_real
+OK /tmp/w6_offline/report_real: чисел в отчёте 71, скрыто чисел из текстов записей 30
+код возврата: 0
+
+$ unshare -n python -m mc_report.trace_check /tmp/w6_offline/report_real /tmp/w6_offline/bundle_real.json
+PASS  чисел в отчёте: 71, с источником: 71, без источника: 0, несовпадений значения: 0
+код возврата: 0
+
+$ cmp ... # пакеты и отчёты, полученные без сети, против файлов репозитория
+код возврата: 0 (0 — восемь файлов побайтно совпадают с файлами репозитория)
+
+$ unshare -n python -m mc_report.deliver --check
+PASS  файлов 28, расхождений 0
+код возврата: 0
+
+$ unshare -n google-chrome --headless=new --no-sandbox --disable-gpu --window-size=1200,2600 --screenshot=/tmp/w6_offline/report_real.png file:///tmp/w6_offline/report_real/report.html
+код возврата: 0
+снимок страницы записан: 552451 байт, 1200x2600 пикселей, сигнатура PNG: True
+снимок в репозиторий не кладётся: это двоичный файл, содержимое зависит от версии браузера

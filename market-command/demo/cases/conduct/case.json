@@ -1,0 +1,178 @@
+{
+  "scenario_id": "demo_conduct",
+  "title": {
+    "ru": "Розничная цена выросла, оптовая цена не изменилась",
+    "uz": "Chakana narx oshdi, ulgurji narx o'zgarmadi"
+  },
+  "summary": {
+    "ru": "Синтетический учебный случай по объявленной модели. Розничная цена товара выросла между двумя месяцами. Нужно выяснить, изменилось ли поведение продавцов, или рост объясняется издержками и спросом.",
+    "uz": "E'lon qilingan model bo'yicha sintetik o'quv holati. Tovarning chakana narxi ikki oy orasida oshdi. Sotuvchilar xatti-harakati o'zgarganmi yoki o'sish xarajatlar va talab bilan izohlanadimi — shuni aniqlash kerak."
+  },
+  "observed": {
+    "retail_price": [
+      41.66666666666667,
+      53.333333333333336
+    ],
+    "upstream_cost": [
+      30.0,
+      30.0
+    ],
+    "sales_volume": [
+      58.333333333333336,
+      46.666666666666664
+    ],
+    "margin_share": [
+      0.28,
+      0.4375
+    ]
+  },
+  "controls": {
+    "availability": {
+      "msr_retail_price": [
+        "available_public"
+      ],
+      "msr_upstream_cost": [
+        "available_public",
+        "requires_request"
+      ],
+      "msr_sales_volume": [
+        "available_public",
+        "requires_request",
+        "unavailable"
+      ],
+      "msr_margin_share": [
+        "available_public",
+        "requires_request",
+        "requires_audit",
+        "unavailable"
+      ]
+    },
+    "budget": [
+      {
+        "key": "full",
+        "amount": 15.0,
+        "title": {
+          "ru": "на все четыре измерения",
+          "uz": "barcha to'rt o'lchovga"
+        }
+      },
+      {
+        "key": "medium",
+        "amount": 7.0,
+        "title": {
+          "ru": "средний",
+          "uz": "o'rtacha"
+        }
+      },
+      {
+        "key": "small",
+        "amount": 2.0,
+        "title": {
+          "ru": "малый",
+          "uz": "kichik"
+        }
+      },
+      {
+        "key": "zero",
+        "amount": 0.0,
+        "title": {
+          "ru": "нулевой",
+          "uz": "nol"
+        }
+      },
+      {
+        "key": "unlimited",
+        "amount": null,
+        "title": {
+          "ru": "без ограничения",
+          "uz": "cheklovsiz"
+        }
+      }
+    ],
+    "observations": [
+      {
+        "key": "base",
+        "title": {
+          "ru": "как в базовом случае",
+          "uz": "asosiy holatdagidek"
+        },
+        "observed": {}
+      },
+      {
+        "key": "cost_up",
+        "title": {
+          "ru": "оптовая цена тоже выросла",
+          "uz": "ulgurji narx ham oshdi"
+        },
+        "observed": {
+          "upstream_cost": [
+            30.0,
+            36.0
+          ]
+        }
+      },
+      {
+        "key": "volume_margin_flat",
+        "title": {
+          "ru": "объём продаж и доля маржи не изменились (противоречие объявленной модели)",
+          "uz": "sotuv hajmi va marja ulushi o'zgarmadi (e'lon qilingan modelga zid)"
+        },
+        "observed": {
+          "sales_volume": [
+            58.333333333333336,
+            58.333333333333336
+          ],
+          "margin_share": [
+            0.28,
+            0.28
+          ]
+        }
+      },
+      {
+        "key": "all_flat",
+        "title": {
+          "ru": "ничего не менялось: ни цена, ни издержки, ни объём продаж, ни доля маржи",
+          "uz": "hech narsa o'zgarmadi: narx, xarajat, sotuv hajmi va marja ulushi o'zgarishsiz"
+        },
+        "observed": {
+          "retail_price": [
+            41.66666666666667,
+            41.66666666666667
+          ],
+          "upstream_cost": [
+            30.0,
+            30.0
+          ],
+          "sales_volume": [
+            58.333333333333336,
+            58.333333333333336
+          ],
+          "margin_share": [
+            0.28,
+            0.28
+          ]
+        }
+      }
+    ],
+    "noise": [
+      {
+        "key": "none",
+        "title": {
+          "ru": "шума нет",
+          "uz": "shovqin yo'q"
+        },
+        "noise_halfwidth": {}
+      },
+      {
+        "key": "volume_noisy",
+        "title": {
+          "ru": "объём продаж измерен с большим шумом",
+          "uz": "sotuv hajmi katta shovqin bilan o'lchangan"
+        },
+        "noise_halfwidth": {
+          "msr_sales_volume": 30.0
+        }
+      }
+    ]
+  }
+}
