@@ -25,6 +25,12 @@
     "date_or_month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"},
     "text": {"type": "string", "minLength": 1},
     "unit": {"type": "string", "minLength": 1, "maxLength": 32},
+    "origin_source": {
+      "description": "Расширение v0.2.1 (решение Директора 02.12): откуда взято значение. manual — внесено специалистом; ai_recorded — извлечено ИИ заранее (записанный ответ mc_ai); ai_live — извлечено ИИ при подготовке. На статус не влияет, переносится в результат без изменений.",
+      "enum": ["manual", "ai_recorded", "ai_live"]
+    },
+    "origin_span": {"description": "Дословная цитата из исходного текста или документа, откуда взято значение.", "type": "string"},
+    "origin_doc_ref": {"description": "Ссылка на место в исходном документе (идентификатор, страница, строка).", "type": "string", "minLength": 1},
     "period": {
       "type": "object", "additionalProperties": false, "required": ["from", "to"],
       "properties": {"from": {"$ref": "#/$defs/month"}, "to": {"$ref": "#/$defs/month"}}
@@ -41,7 +47,7 @@
     },
     "valued": {
       "type": "object", "additionalProperties": false, "required": ["value", "unit"],
-      "properties": {"value": {"type": ["number", "null"]}, "unit": {"$ref": "#/$defs/unit"}}
+      "properties": {"value": {"type": ["number", "null"]}, "unit": {"$ref": "#/$defs/unit"}, "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}}
     },
     "market_context": {
       "type": "object", "additionalProperties": false, "required": ["pair_id", "window", "source", "role", "geography"],
@@ -89,7 +95,8 @@
                 "label_ru": {"$ref": "#/$defs/text"},
                 "value": {"type": ["number", "null"]},
                 "unit": {"$ref": "#/$defs/unit"},
-                "date": {"$ref": "#/$defs/date_or_month"}
+                "date": {"$ref": "#/$defs/date_or_month"},
+                "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
               }
             }}
           ]
@@ -108,7 +115,8 @@
             "qty": {"type": ["number", "null"]},
             "price": {"type": ["number", "null"]},
             "supplier": {"type": "string"},
-            "row_id": {"type": "string"}
+            "row_id": {"type": "string"},
+            "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
           }
         }}
       }
@@ -159,7 +167,8 @@
         "value": {"type": "number"},
         "tolerance": {"type": "number", "minimum": 0},
         "product": {"$ref": "#/$defs/text"},
-        "region": {"type": "string"}
+        "region": {"type": "string"},
+        "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
       }
     },
     "requirement": {
