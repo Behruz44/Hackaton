@@ -1,5 +1,5 @@
 @echo off
-rem MARKET COMMAND - rabochee mesto specialista, zapusk bez seti (Windows).
+rem SABAB - rabochee mesto specialista, zapusk bez seti (Windows).
 rem Nuzhen Python 3.12 ili 3.13 (python.org, galochka "Add python.exe to PATH"). Internet ne nuzhen.
 rem Port: set PORT=8765 (po umolchaniyu). Proverka chisel pered zapuskom: set CHECK=1
 chcp 65001 >nul

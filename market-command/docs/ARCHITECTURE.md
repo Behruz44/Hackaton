@@ -1,4 +1,4 @@
-# MARKET COMMAND architecture
+# SABAB architecture
 
 Principle: **AI extracts, rules decide, a human confirms.** The model only reads documents and proposes fields with
 quotes. Statuses are set by the deterministic EV rules, using only the fields the user has confirmed.

@@ -1,9 +1,9 @@
-# MARKET COMMAND: project directory
+# SABAB: project directory
 
 The overview of the project (purpose, data, architecture, launch, tests, status) is in the
 [repository README](../README.md). This file covers what is specific to the `market-command/` directory.
 
-MARKET COMMAND is one reproducible research cycle on prices with two narrow verification mechanisms: PROOF ENGINE
+SABAB is one reproducible research cycle on prices with two narrow verification mechanisms: PROOF ENGINE
 (checking one quantitative claim) and BLINDSPOT (checking a detector's claimed quality by auditing an unselected
 segment), plus the analyst workstation built on them (`mc_mvp/`, `mc_demo/`).
 

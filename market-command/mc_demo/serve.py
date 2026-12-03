@@ -160,7 +160,7 @@ def make_server(state: State, port: int, quiet: bool = False) -> ThreadingHTTPSe
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m mc_demo.serve", description="Рабочее место аналитика MARKET COMMAND")
+    ap = argparse.ArgumentParser(prog="python -m mc_demo.serve", description="Рабочее место аналитика SABAB")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--data", type=Path, default=None, help="каталог данных мониторинга (по умолчанию demo/sample)")
     ap.add_argument("--cases", type=Path, default=None, help="каталог случаев (по умолчанию demo/cases)")
