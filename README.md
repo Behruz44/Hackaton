@@ -116,7 +116,7 @@ may only propose fields with verbatim quotes, which the user confirms.
 ```
 Interface        mc_demo        local server on 127.0.0.1, pages in RU/UZ, demo mode
                    |
-Product          mc_mvp         functions F1-F9, journal, case file; EV (in development)
+Product          mc_mvp         functions F1-F9, document check (EV), journal, case file
                    |
 Data, analysis   mc_data  mc_screen  mc_proof  mc_blindspot  mc_report  mc_verify
                    |
@@ -212,18 +212,18 @@ market-command/
   mc_blindspot/             audit of a detector's claimed quality on an unselected segment
   mc_report/                case bundle with journal, static report, traceability of numbers
   mc_verify/                independent second implementation of the bundle checks
-  mc_mvp/                   product functions F1-F9, journal, case file; EV (in development)
+  mc_mvp/                   product functions F1-F9, document check (EV), journal, case file
   mc_demo/                  local server and pages (RU/UZ)
   mc_devsim/                synthetic scenario generator and evaluator
   data/                     snapshot manifests, flat files, synthetic development sets
   demo/                     demo materials, demo cases, demo walkthrough
-  docs/                     architecture, EV contract, case design
+  docs/                     architecture, EV contract, case design, screenshots (docs/images/)
   protocol/                 PASS/FAIL thresholds, power analysis, frozen hashes
   fixtures/, handoffs/      contract fixtures, files exchanged between components
   evidence/                 recorded runs and evaluation reports
   scripts/                  CI, checks, sealing, packaging
   tasks/                    original task statements of the components (referenced by code, tests, evidence)
-  tests/, trials/           tests and evaluation trials
+  tests/, trials/           tests and evaluation trials (trials/ev/: EV acceptance)
 ```
 
 ## Status
