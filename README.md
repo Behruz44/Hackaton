@@ -12,24 +12,34 @@ explanations companies give for price increases.**
 
 MARKET COMMAND is a local, offline workstation for an analyst at a competition authority. When several companies
 raise prices at about the same time, the analyst has to decide where to look and then check the explanations the
-companies send in. MARKET COMMAND helps with both steps and keeps a record of every number it shows:
+companies send in. MARKET COMMAND helps with both steps and keeps a record of every number it shows. Every number on
+screen opens its provenance: the source file and cell, the calculation, its inputs and hashes.
 
-- it watches open market price data and flags pairs "product - input" where prices behave unusually;
-- it breaks down why a price changed into the explanations that the data can or cannot rule out;
-- it checks a quantitative claim ("bread rose by more than X% over the year") against the data;
-- it checks the numbers in a company's explanation against the documents the company attached (EV, in
-  development, see below);
-- it collects every step into a case file that a colleague can recompute.
-
-Every number on screen opens its provenance: the source file and cell, the calculation, its inputs and hashes.
-
-## The chain
+## What it does
 
 ```
-market data  ->  signal  ->  explanations  ->  claim and document checks (EV)  ->  case file
-(open prices)    (screening)  (why the price    (does the number in the claim       (all steps, sources,
-                              changed)           match the data / documents?)        hashes, caveats)
+signal  ->  explanations  ->  claim check  ->  document check (EV)  ->  case file
 ```
+
+1. **Signal.** The workstation watches open market prices and flags "product <- input" pairs where the product price
+   does not follow a falling input price. A signal is a reason to look, not evidence.
+2. **Explanations.** "Why the price changed" breaks a price change into the explanations that the open data can or
+   cannot rule out, and lists the data that would be needed where it cannot answer. Below it, the
+   "Company explanations" block shows the document-check status of each company's explanation.
+3. **Claim check.** A quantitative claim ("bread rose by more than X% over the year") is recomputed
+   from the data for the same product, period and territory. A typed sentence is parsed into the claim form by
+   fixed rules (no language model); every field shows the fragment it came from, and the analyst confirms or
+   corrects it.
+4. **Document check (EV).** The numbers in a company's explanation are compared with the documents the company
+   attached. Every value carries its source document, a verbatim quote and its place in the text; deterministic
+   rules set one of four statuses ("supported", "partially supported", "the number disagrees with the documents",
+   "insufficient data") with machine reason codes. Rules: [`docs/ev/EV_CONTRACT_v0.2.2.md`](market-command/docs/ev/EV_CONTRACT_v0.2.2.md).
+5. **Case file.** The steps of the current work are taken from the server journal (time, function, parameters,
+   result hash) and exported as a printable HTML report and a JSON bundle that a colleague can recompute.
+
+Not yet in the product: AI extraction of document fields (module `mc_ai`: a model proposes fields with verbatim
+quotes, the analyst confirms them, the rules decide). The EV rules already take confirmed fields with quotes as
+input; until `mc_ai` lands, the fields of the demo case are prepared by hand.
 
 | Step | Screen (menu name in the interface) | Module |
 |---|---|---|
@@ -37,20 +47,41 @@ market data  ->  signal  ->  explanations  ->  claim and document checks (EV)  -
 | Signal | "Where to look", "Price pass-through by pair" | `mc_mvp.screening_live`, `mc_screen` |
 | Explanations | "Why the price changed" | `mc_mvp.investigate`, `mc_core` |
 | Claim check | "Check a claim" | `mc_mvp.claims_live`, `mc_mvp.claims_text`, `mc_proof` |
-| Document check (EV) | "Check documents" | **in development**; contract draft `market-command/docs/ev/EV_CONTRACT_v0.2.1.md` |
+| Document check (EV) | "Check documents" | `mc_mvp.evidence`, `mc_mvp.evidence_view` |
 | Case file | "Case" | `mc_mvp.case_file`, `mc_mvp.journal` |
 
 Screen names are English renderings of the Russian menu items.
 
-## What the system does not do
+### Screens
 
-- It does **not** establish violations, collusion, guilt or the cause of a price change. A signal is a reason to
-  look, not evidence. The decision is always the analyst's.
+Screenshots of the running local server, 1280×800, Russian interface.
+
+![Home screen: the main signal for the pair "wheat bread <- first-grade wheat flour" with the price chart](market-command/docs/images/home_signal.png)
+*Home: the main signal of the pair "wheat bread <- first-grade flour" on real open data.*
+
+![Why the price changed: parameters on the left, the answer "no answer yet" for the 12-month window on the right](market-command/docs/images/why_price_changed.png)
+*Why the price changed: for this window the open data cannot name a cause, and the page says why.*
+
+![Check documents: company B of the fictional case, claim B-C1 marked as disagreeing with the attached documents](market-command/docs/images/check_documents.png)
+*Check documents: for fictional company B, the claimed number disagrees with its own documents.*
+
+![Case file: three steps from the server journal with times, results and hashes, and the export buttons](market-command/docs/images/case_file.png)
+*Case file: three steps from the server journal (explanations, claim, documents), hashes, HTML and JSON export.*
+
+## Limits
+
+- **Open, aggregated data.** The real data are open price statistics of the Statistics Committee: monthly national
+  averages in stores. They show the market, not an individual company or city.
+- **Fictional companies.** The three companies of the demo case, their documents, counterparties, city "N" and all
+  their numbers are invented and marked as synthetic on every screen.
+- **No findings of violations.** The system does **not** establish violations, collusion, guilt or the cause of a
+  price change. The decision is always the analyst's.
+- **AI does not set statuses.** Statuses come only from deterministic rules. A language model may at most propose
+  fields with verbatim quotes for a person to confirm; it never sets or suggests a status.
 - "Supported" means that a number agrees with the documents for the stated period. It does not mean that the price
   is justified.
 - It does not detect forged documents: a carefully invented document passes the arithmetic checks.
-- Open national averages do not show individual companies or cities. Where the data cannot answer, the system says
-  so and lists the data that would be needed.
+- Where the data cannot answer, the system says so and lists the data that would be needed.
 
 ## Data
 
@@ -129,30 +160,42 @@ python -m mc_demo.serve --port 8765
 Offline check on Linux (network namespace with loopback only):
 `unshare -n python -m mc_demo.offline --out evidence/w6/demo_offline.json`.
 
-## Tests and CI
+## Verification
 
-GitHub Actions runs on every pull request (pull requests are stacked, each checked against its own base) and on
-pushes to `main` (`.github/workflows/ci.yml`; every step runs from `market-command/`):
+GitHub Actions runs on every pull request (pull requests are stacked, each checked against its own base), on
+pushes to `main`, and on manual start (`workflow_dispatch`). The workflow is
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml); every step runs from `market-command/`.
 
 | Job | What it checks |
 |---|---|
-| `lint` | `ruff` on the whole codebase (baseline profile), a strict profile on new code, the full rule set on changed lines |
+| `lint` | `ruff` on the whole codebase (baseline profile, `ruff.toml`), the strict profile (`ruff-strict.toml`) on new code, the full rule set on changed lines of existing files |
 | `types` | `mypy --strict` on new code |
-| `tests` | the full `pytest` suite |
+| `tests` | the full `pytest` suite, including the document-check rules (`mc_mvp/tests/test_evidence_*.py`) and the end-to-end chain for companies A, B and C, from signal to case file (`mc_demo/tests/test_workbench_ev_chain.py`) |
 | `project` | `scripts/ci.py` (frozen core hashes, fixtures, handoff files, isolation, layer boundaries: `mc_core` and `mc_mvp` must not import `mc_ai`); `mc_demo.check` (every number on every screen matches the computation, 0 violations required); `scripts/demo_script_numbers.py --check` |
 | `security` | secret scan; publication guard (hashed term lists, raw data, forbidden directories, contacts, machine traces) |
 | `english` | no Cyrillic in commit messages, PR text, Python comments and docstrings, and Markdown on changed lines (interface strings in RU/UZ are allowed) |
 | `windows` | on pushes to `main` only: `run_demo.bat` serves `/health`, and the `mc_demo` tests pass with known platform exceptions listed in `tests/windows_known_failures.txt` |
 
+**Independent EV acceptance.** A separate acceptance suite for the document check was written from the contract
+and the case before the EV code was read: `trials/ev/v021/ev_v021_acceptance.py` with its input cases. The file is
+not named `test_*`, so the CI jobs above do not collect it; it is run by path (see below).
+
 Locally, from `market-command/`:
 
 ```bash
 pip install -r requirements-ci.txt
-ruff check .
-python -m pytest -q
-python scripts/ci.py
-python -m mc_demo.check --sample 12        # quick; drop --sample for all variants and windows
+ruff check .                                   # lint, baseline profile
+ruff check --config ruff-strict.toml $(python scripts/new_code.py)
+python scripts/ruff_changed_lines.py --base origin/main
+MYPYPATH=scripts mypy --strict --follow-imports=silent --ignore-missing-imports $(python scripts/new_code.py --no-tests)
+python -m pytest -q                            # tests
+python scripts/ci.py                           # project
+python -m mc_demo.check --sample 12            # quick; drop --sample for all variants and windows
 python scripts/demo_script_numbers.py --check
+python scripts/secrets_scan.py                 # security
+python scripts/guard.py --base origin/main
+python scripts/check_english.py --base origin/main
+python -m pytest -q -p no:cacheprovider trials/ev/v021/ev_v021_acceptance.py   # EV acceptance
 ```
 
 ## Repository layout
@@ -169,7 +212,7 @@ market-command/
   mc_blindspot/             audit of a detector's claimed quality on an unselected segment
   mc_report/                case bundle with journal, static report, traceability of numbers
   mc_verify/                independent second implementation of the bundle checks
-  mc_mvp/                   product functions F1-F9, journal, case file
+  mc_mvp/                   product functions F1-F9, journal, case file; EV (in development)
   mc_demo/                  local server and pages (RU/UZ)
   mc_devsim/                synthetic scenario generator and evaluator
   data/                     snapshot manifests, flat files, synthetic development sets
@@ -193,9 +236,10 @@ Work in progress. What the recorded checks show:
 - **Signal screening (F3) trial: FAIL on power.** 31 detections out of 300 against a 50% threshold; false signals
   10 out of 1,200, within the threshold. A missing signal therefore proves nothing. Source:
   `market-command/evidence/w2/mvp/trial_F3_v2.json`.
-- **Document check (EV)** is in development. Its contract is a draft (`market-command/docs/ev/EV_CONTRACT_v0.2.1.md`);
-  the expected results of the three-company case were computed by hand before any EV code
-  (`market-command/docs/case_design/`).
+- **Document check (EV)** follows contract v0.2.2 ([`docs/ev/EV_CONTRACT_v0.2.2.md`](market-command/docs/ev/EV_CONTRACT_v0.2.2.md)).
+  The expected results of the three-company case were computed by hand before any EV code
+  ([`docs/case_design/`](market-command/docs/case_design/)).
+- **AI extraction (`mc_ai`)** is not in the product yet.
 - The Uzbek interface text was written by the code author and still needs review by a native speaker.
 
 No claim of accuracy or readiness is made beyond what these reports show.
