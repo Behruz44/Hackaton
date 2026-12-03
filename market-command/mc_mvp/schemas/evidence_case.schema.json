@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mc_mvp.evidence_case/0.2",
+  "title": "EV case (Evidence Verification), contract v0.2.1",
+  "description": "Company claims, documents, series. Numbers are parsed as Decimal only (json.loads(parse_float=Decimal)). Shares and changes are fractions (share, ratio); percentages appear only in text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "case_id", "synthetic", "check_date", "companies", "statements", "documents", "claims"],
+  "properties": {
+    "schema": {"const": "mc_mvp.evidence_case/0.2"},
+    "case_id": {"$ref": "#/$defs/id"},
+    "synthetic": {"type": "boolean"},
+    "synthetic_note_ru": {"type": "string"},
+    "check_date": {"$ref": "#/$defs/date"},
+    "market_context": {"$ref": "#/$defs/market_context"},
+    "companies": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/company"}},
+    "statements": {"type": "array", "items": {"$ref": "#/$defs/statement"}},
+    "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
+    "claims": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/claim"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},
+    "month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"},
+    "date_or_month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"},
+    "text": {"type": "string", "minLength": 1},
+    "unit": {
+      "description": "Canonical unit (contract v0.2.2, Director 2026-12-02): share, ratio, an ISO 4217 currency code (UZS), a currency per quantity unit (UZS/kg, UZS/t, UZS/l, UZS/pcs, UZS/10pcs) or a quantity unit (kg, t, l, pcs, 10pcs). Other spellings are refused.",
+      "type": "string", "pattern": "^(share|ratio|[A-Z]{3}(/(kg|t|l|pcs|10pcs))?|kg|t|l|pcs|10pcs)$"
+    },
+    "origin_source": {
+      "description": "Extension of v0.2.1 (Director's decision 2026-12-02): where the value comes from. manual: entered by a specialist; ai_recorded: extracted by AI beforehand (recorded mc_ai answer); ai_live: extracted by AI during preparation. Does not affect any status; copied to the result unchanged.",
+      "enum": ["manual", "ai_recorded", "ai_live"]
+    },
+    "origin_span": {"description": "Verbatim quote from the source text or document the value was taken from.", "type": "string"},
+    "origin_at": {
+      "description": "Quote markup (ag02 rule, board for_ag01/AI_quote_markup_from_ag02.md): where source_span sits in the document text whose sha256 is documents[].doc_sha256. [start, length] in Unicode code points, 0-based; a series row with several quotes joined by \" / \" in source_span gives a list of pairs in the same order. Does not affect any status; copied to the result unchanged.",
+      "oneOf": [{"$ref": "#/$defs/origin_at_pair"}, {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/origin_at_pair"}}]
+    },
+    "origin_at_pair": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}], "minItems": 2, "maxItems": 2},
+    "origin_doc_ref": {"description": "Reference to the place in the source document (identifier, page, line).", "type": "string", "minLength": 1},
+    "period": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": {"from": {"$ref": "#/$defs/month"}, "to": {"$ref": "#/$defs/month"}}
+    },
+    "geography": {
+      "description": "RD-5 (C.11.2): required for every claim, market series and document; compared by level and name.",
+      "type": "object", "additionalProperties": false, "required": ["level", "name"],
+      "properties": {"level": {"enum": ["country", "region", "city", "company"]}, "name": {"$ref": "#/$defs/text"}}
+    },
+    "issuer": {
+      "description": "RD-3: self = the company itself; counterparty = supplier or buyer; independent = third party; official = government body.",
+      "type": "object", "additionalProperties": false, "required": ["type", "name"],
+      "properties": {"type": {"enum": ["self", "counterparty", "independent", "official"]}, "name": {"$ref": "#/$defs/text"}}
+    },
+    "valued": {
+      "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+      "properties": {"value": {"type": ["number", "null"]}, "unit": {"$ref": "#/$defs/unit"}, "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "source_at": {"$ref": "#/$defs/origin_at"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}}
+    },
+    "market_context": {
+      "type": "object", "additionalProperties": false, "required": ["pair_id", "window", "source", "role", "geography"],
+      "properties": {
+        "pair_id": {"$ref": "#/$defs/id"},
+        "window": {
+          "type": "object", "additionalProperties": false, "required": ["start", "end"],
+          "properties": {"start": {"$ref": "#/$defs/month"}, "end": {"$ref": "#/$defs/month"}}
+        },
+        "source": {"$ref": "#/$defs/text"},
+        "role": {"const": "context_only"},
+        "geography": {"$ref": "#/$defs/geography"}
+      }
+    },
+    "company": {
+      "type": "object", "additionalProperties": false, "required": ["company_id", "name_ru", "synthetic"],
+      "properties": {
+        "company_id": {"$ref": "#/$defs/id"},
+        "name_ru": {"$ref": "#/$defs/text"},
+        "synthetic": {"type": "boolean"},
+        "explanation_type": {"type": "string"}
+      }
+    },
+    "statement": {
+      "type": "object", "additionalProperties": false, "required": ["statement_id", "company_id", "date"],
+      "properties": {
+        "statement_id": {"$ref": "#/$defs/id"},
+        "company_id": {"$ref": "#/$defs/id"},
+        "date": {"$ref": "#/$defs/date"},
+        "text_ru": {"type": "string"}
+      }
+    },
+    "integrity_block": {
+      "type": "object", "additionalProperties": false, "required": ["block_id", "declared_total", "lines"],
+      "properties": {
+        "block_id": {"$ref": "#/$defs/id"},
+        "label_ru": {"type": "string"},
+        "declared_total": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/valued"}]},
+        "lines": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "array", "items": {
+              "type": "object", "additionalProperties": false, "required": ["label_ru", "value", "unit"],
+              "properties": {
+                "label_ru": {"$ref": "#/$defs/text"},
+                "value": {"type": ["number", "null"]},
+                "unit": {"$ref": "#/$defs/unit"},
+                "date": {"$ref": "#/$defs/date_or_month"},
+                "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "source_at": {"$ref": "#/$defs/origin_at"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
+              }
+            }}
+          ]
+        }
+      }
+    },
+    "series": {
+      "type": "object", "additionalProperties": false, "required": ["qty_unit", "price_unit", "rows"],
+      "properties": {
+        "qty_unit": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/unit"}]},
+        "price_unit": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/unit"}]},
+        "rows": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["month", "qty"],
+          "properties": {
+            "month": {"$ref": "#/$defs/month"},
+            "qty": {"type": ["number", "null"]},
+            "price": {"type": ["number", "null"]},
+            "supplier": {"type": "string"},
+            "row_id": {"type": "string"},
+            "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "source_at": {"$ref": "#/$defs/origin_at"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
+          }
+        }}
+      }
+    },
+    "document": {
+      "type": "object", "additionalProperties": false,
+      "required": ["doc_id", "company_id", "kind", "date", "synthetic", "issuer", "geography", "integrity"],
+      "properties": {
+        "doc_id": {"$ref": "#/$defs/id"},
+        "company_id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["cost_breakdown", "invoice_series", "supply_contract", "delivery_log", "sales_report", "price_notice"]},
+        "title_ru": {"type": "string"},
+        "doc_sha256": {"description": "sha256 (lower-case hex) of the UTF-8 document text that mc_ai.screen.read_document returns (LF line endings; for a PDF its text layer). Quote positions source_at refer to this text. Does not affect any status.", "type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "date": {"$ref": "#/$defs/date"},
+        "synthetic": {"type": "boolean"},
+        "issuer": {"$ref": "#/$defs/issuer"},
+        "geography": {"$ref": "#/$defs/geography"},
+        "period": {"$ref": "#/$defs/period"},
+        "valid_from": {"description": "C.12.2: start of a contract's validity period; may be later than the signing date.", "$ref": "#/$defs/date_or_month"},
+        "valid_to": {"description": "C.12.2: end of a contract's validity period.", "$ref": "#/$defs/date_or_month"},
+        "share_basis": {"enum": ["unit_cost_at_period_start", "unit_cost_at_period_end", "price_at_period_start", "other"]},
+        "fields": {
+          "description": "Scalars {value, unit}: cost_share.<item> (share); cost_change.<item>, supply_change.<what>, sales_change.<what> (ratio); for RD-4, unit_cost_at_period_start and unit_price_at_period_start in one currency unit.",
+          "type": "object",
+          "propertyNames": {"pattern": "^((cost_share|cost_change|supply_change|sales_change)\\.[a-z0-9_]{1,40}|unit_cost_at_period_start|unit_price_at_period_start)$"},
+          "additionalProperties": {"$ref": "#/$defs/valued"}
+        },
+        "series": {"$ref": "#/$defs/series"},
+        "integrity": {"type": "array", "items": {"$ref": "#/$defs/integrity_block"}},
+        "price_before": {"type": "number"},
+        "price_after": {"type": "number"},
+        "price_unit": {"$ref": "#/$defs/unit"},
+        "effective_date": {"$ref": "#/$defs/date"}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "price_notice"}}},
+         "then": {"required": ["price_before", "price_after", "price_unit", "effective_date"]},
+         "else": {"required": ["period"]}},
+        {"if": {"properties": {"kind": {"enum": ["invoice_series", "delivery_log", "sales_report"]}}},
+         "then": {"required": ["series"]}}
+      ]
+    },
+    "metric": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "unit", "period", "operator", "value", "tolerance"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "unit": {"const": "ratio"},
+        "period": {"$ref": "#/$defs/period"},
+        "operator": {"enum": [">=", "<=", "="]},
+        "value": {"type": "number"},
+        "tolerance": {"type": "number", "minimum": 0},
+        "product": {"$ref": "#/$defs/text"},
+        "region": {"type": "string"},
+        "source": {"$ref": "#/$defs/origin_source"}, "source_span": {"$ref": "#/$defs/origin_span"}, "source_at": {"$ref": "#/$defs/origin_at"}, "doc_ref": {"$ref": "#/$defs/origin_doc_ref"}
+      }
+    },
+    "requirement": {
+      "type": "object", "additionalProperties": false, "required": ["rule", "doc_kinds"],
+      "properties": {
+        "rule": {"enum": ["value_match", "pass_through_bound", "series_change", "market_context"]},
+        "inputs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "doc_kinds": {"type": "array", "items": {"enum": ["cost_breakdown", "invoice_series", "supply_contract", "delivery_log", "sales_report", "price_notice"]}},
+        "doc_id": {"description": "A single explicit link to a document (same as doc_refs with one element).", "$ref": "#/$defs/id"},
+        "doc_refs": {
+          "description": "Contract v0.2.2 (Director 2026-12-02): explicit links from this requirement to documents. A document rule without doc_refs or doc_id gives insufficient_data with reason_code no_linked_document; links are never guessed from document kinds.",
+          "type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}
+        },
+        "aggregation": {"enum": ["qty_weighted_price", "sum_qty"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"rule": {"const": "value_match"}}},
+         "then": {"required": ["inputs"], "properties": {"inputs": {"minItems": 1, "maxItems": 1}, "doc_kinds": {"minItems": 1}}}},
+        {"if": {"properties": {"rule": {"const": "pass_through_bound"}}},
+         "then": {"required": ["inputs"], "properties": {"inputs": {"minItems": 2}, "doc_kinds": {"minItems": 1}}}},
+        {"if": {"properties": {"rule": {"const": "series_change"}}},
+         "then": {"required": ["aggregation"], "properties": {"doc_kinds": {"minItems": 1}}}}
+      ]
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["claim_id", "company_id", "statement_id", "type", "text_ru", "metric", "required_evidence", "geography"],
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/id"},
+        "company_id": {"$ref": "#/$defs/id"},
+        "statement_id": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["cost_pass_through", "cost_level", "supply_volume", "demand_change", "market_price_change"]},
+        "scope": {"enum": ["full", "partial"]},
+        "text_ru": {"type": "string"},
+        "geography": {"$ref": "#/$defs/geography"},
+        "metric": {"$ref": "#/$defs/metric"},
+        "required_evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/requirement"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "cost_pass_through"}}},
+         "then": {"required": ["scope"], "properties": {"metric": {"properties": {"operator": {"const": ">="}}}}}},
+        {"if": {"properties": {"type": {"const": "market_price_change"}}},
+         "then": {"properties": {"metric": {"required": ["product"]}}}}
+      ]
+    }
+  }
+}

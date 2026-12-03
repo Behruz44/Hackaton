@@ -26,7 +26,7 @@ from pathlib import Path
 from . import CORE_TAG, VERSION
 from .provenance import ROOT, sha256_file, sha256_obj
 
-SCHEMA = "mc_mvp.case_file/0.1"
+SCHEMA = "mc_mvp.case_file/0.2"   # 0.2: EV steps (evidence.check_claim), EV contract C.9
 MAX_STEPS = 100
 MAX_BYTES = 20_000_000
 SHOWN_JSON_CHARS = 4000
@@ -64,6 +64,10 @@ FUNCTIONS: dict[str, tuple[str, list[tuple[str, str]]]] = {
         ("размер семьи", "family_size"), ("причина отказа", "refusal_reason")]),
     "econ.note": ("Справка экономиста (F8)", [
         ("пара", "pair_id"), ("язык", "lang"), ("вид справки", "kind"), ("причина отказа", "refusal_reason")]),
+    # EV: a company's explanation checked against documents (EV contract C.9); status and reasons are codes
+    "evidence.check_claim": ("Проверка документов (EV)", [
+        ("утверждение", "claim_id"), ("компания", "company_id"), ("тип утверждения", "type"), ("статус", "status"),
+        ("заявленное число", "metric.value"), ("допуск", "metric.tolerance"), ("причина отказа", "refusal_reason")]),
 }
 
 
@@ -117,7 +121,7 @@ def _limits_of(fn: str, result: dict) -> list[str]:
                 result.get("confidence_notes") if fn == "claims_text.parse" else None):
         if isinstance(src, list):
             out += [x for x in src if isinstance(x, str)]
-    for key in ("notice", "disclaimer", "refute_note_ru", "boundary_ru"):
+    for key in ("notice", "disclaimer", "refute_note_ru", "boundary_ru", "scope_note_ru"):
         if isinstance(result.get(key), str):
             out.append(result[key])
     return out
@@ -130,6 +134,35 @@ def _step_hash(result: dict) -> tuple[str, str]:
     if isinstance(verdict, dict) and isinstance(verdict.get("content_hash"), str):
         return verdict["content_hash"], "content_hash вердикта"
     return sha256_obj(result), "sha256 канонического JSON результата"
+
+
+def _evidence_numbers(result: dict) -> list[dict]:
+    """Return EV key numbers: status reasons; per check rule, reason code and computed value; gaps."""
+    out = []
+    reasons = result.get("status_reasons")
+    if isinstance(reasons, list) and reasons:
+        out.append({"label": "причины статуса", "value": reasons, "path": "result.status_reasons"})
+    checks = result.get("checks")
+    for i, ch in enumerate(checks if isinstance(checks, list) else []):
+        if not isinstance(ch, dict):
+            continue
+        doc = ch.get("doc") if isinstance(ch.get("doc"), dict) else {}
+        title = f"проверка {i + 1}: {ch.get('rule')}" + (f", документ {doc['doc_id']}" if doc.get("doc_id") else "")
+        out.append({"label": f"{title}, код причины", "value": ch.get("reason_code"),
+                    "path": f"result.checks.{i}.reason_code"})
+        computed = ch.get("computed")
+        if isinstance(computed, dict) and isinstance(computed.get("value"), (int, float)):
+            out.append({"label": f"{title}, расчёт", "value": computed["value"],
+                        "path": f"result.checks.{i}.computed.value"})
+    for i, c in enumerate(result.get("contradictions") or []):
+        if isinstance(c, dict):
+            out.append({"label": f"расхождение {i + 1}: заявлено / по расчёту",
+                        "value": [c.get("stated"), c.get("computed")], "path": f"result.contradictions.{i}"})
+    for i, m in enumerate(result.get("missing") or []):
+        if isinstance(m, dict):
+            out.append({"label": f"не хватает ({m.get('reason_code')})", "value": m.get("what_ru"),
+                        "path": f"result.missing.{i}.what_ru"})
+    return out
 
 
 def _key_numbers(fn: str, result: dict) -> list[dict]:
@@ -163,6 +196,8 @@ def _key_numbers(fn: str, result: dict) -> list[dict]:
             out.append({"label": f"поле {name}", "value": fields[name], "path": f"result.fields.{name}"})
         if isinstance(result.get("unparsed"), list):
             out.append({"label": "не разобрано", "value": result["unparsed"], "path": "result.unparsed"})
+    if fn == "evidence.check_claim":
+        out += _evidence_numbers(result)
     if fn == "econ.note":
         sources = result.get("sources")
         if isinstance(sources, list):
@@ -259,7 +294,9 @@ ul{margin:6px 0;padding-left:22px}
 """
 _CHIP = {"signal": "s-warn", "no_signal": "s-ok", "refused": "s-bad", "ok": "s-ok", "checked": "s-ok", "plan": "s-ok",
          "parsed": "s-ok", "partial": "s-warn", "unparsed": "s-bad", "insufficient_evidence": "s-warn",
-         "supported_within_limits": "s-ok", "refuted": "s-warn", "non_identifiable": "s-warn", "error": "s-bad"}
+         "supported_within_limits": "s-ok", "refuted": "s-warn", "non_identifiable": "s-warn", "error": "s-bad",
+         # EV statuses
+         "supported": "s-ok", "partially_supported": "s-warn", "contradicted": "s-warn", "insufficient_data": "s-warn"}
 
 
 def _e(x) -> str:

@@ -19,7 +19,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import CORE_TAG, VERSION
+from . import CORE_TAG, VERSION, evidence_view
 from .provenance import ROOT, sha256_obj
 
 ENTRY_VERSION = 1
@@ -64,6 +64,17 @@ def _refresh(request):
     return {"clean": clean, "report": report}
 
 
+def _evidence(request):
+    return evidence_view.run_claim(request["case_path"], request["claim_id"])
+
+
+def _need_evidence_request(request):
+    """EV contract B.9: the request holds a repository-relative case path and a claim id."""
+    if not isinstance(request.get("case_path"), str) or not isinstance(request.get("claim_id"), str):
+        return "для evidence.check_claim в запросе нужны case_path (путь относительно корня) и claim_id"
+    return None
+
+
 def _need_blindspot_time(request):
     """Время проверки по умолчанию — текущее, и оно попало бы в происхождение результата: без checked_at
     воспроизведение дало бы другой хеш. Такой запрос в журнал не принимается."""
@@ -79,6 +90,7 @@ REGISTRY = {
     "blindspot_live.check": (_blindspot, _need_blindspot_time),
     "screening_live.run": (_screening, None),
     "refresh.sanitize": (_refresh, None),
+    "evidence.check_claim": (_evidence, _need_evidence_request),
 }
 
 

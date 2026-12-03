@@ -30,6 +30,7 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
 from mc_contracts.hashing import content_hash
+from mc_mvp import evidence_view
 from mc_mvp.provenance import sha256_obj
 from mc_model.declared import VERSION as MODEL_VERSION
 from mc_report.report import View
@@ -365,6 +366,10 @@ REJECTED = (
     "/view/workbench?w.d.x=%2Fetc%2Fpasswd", "/view/workbench?w.in=nope", "/view/workbench?w.from=1999-01",
     "/view/workbench?w.pair=milk_feed&w.end=2021-01", "/view/workbench?w.fn=inv&w.fn=status",
     "/view/investigation?w.fn=admin", "/?screen=workbench&w.volume0=5",
+    # EV screen: case file, company and claim come from the whitelist only
+    "/view/workbench?w.fn=ev&w.e.case=nope", "/view/workbench?w.fn=ev&w.e.case=..%2F..%2Fetc",
+    "/view/workbench?w.fn=ev&w.e.co=Z", "/view/workbench?w.fn=ev&w.e.claim=Z-C9",
+    "/view/workbench?w.fn=ev&w.e.co=A&w.e.claim=B-C1", "/view/workbench?w.fn=ev&w.e.co=%3Cscript%3E",
 )
 NOT_FOUND = ("/view/unknown", "/../etc/passwd", "/view/../../etc/passwd", "/demo/cases/conduct/case.json",
              "/view/investigation/extra", "/favicon.ico")
@@ -414,6 +419,17 @@ def workbench_queries(state: State) -> list[tuple[str, dict[str, str]]]:
             ("workbench", {"w.volume": "1", "w.margin": "1", "w.volume0": "1200", "w.volume1": "1100",
                            "w.margin0": "0.2", "w.margin1": "0.3"}),
             ("workbench", {"w.margin": "1", "w.margin0": "0.2", "w.margin1": "1.5"})]
+    out += ev_queries()
+    return out
+
+
+def ev_queries() -> list[tuple[str, dict[str, str]]]:
+    """EV screen states: every claim of every company of every whitelisted case, in both languages."""
+    out = []
+    for case in evidence_view.case_files():
+        for comp in evidence_view.companies(evidence_view.load(case)):
+            out += [("workbench", {"w.fn": "ev", "w.e.case": case.name, "w.e.co": comp["company_id"],
+                                   "w.e.claim": claim, "lang": lang}) for claim in comp["claims"] for lang in LANGS]
     return out
 
 

@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import html
+import importlib
 import json
 import re
 import subprocess
@@ -27,7 +28,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
-from mc_mvp import claims_text
+from mc_mvp import case_file, claims_text, evidence_view
 from mc_mvp import investigate as inv
 from mc_mvp import workbench as wb
 from mc_mvp.provenance import sha256_obj
@@ -38,16 +39,16 @@ from mc_report.report import STATUS_KIND
 
 from .cases import Rejected
 from .pipeline import _LOCK, Checked, _check
-from .render import (Code, Ctx, Date, Lit, Text, h, inline, kv, name, number, p, section, spans, strong, table,
-                     ul)
+from .render import (Code, Ctx, Date, Lit, Text, h, inline, kv, name, number, p, plaque, section, spans, strong,
+                     table, ul)
 from .views import DemoView, State, code, record_origin, value
 
-FNS = ("inv", "catalog", "overview", "screen", "claim", "det", "econ", "case", "demo", "status")
-FUNCTION = {"inv": "F4", "catalog": "F1", "overview": "F3", "screen": "F3", "claim": "F5", "det": "F6", "econ": "F8",
-            "case": "F7", "demo": "DEMO", "status": "F9"}
+FNS = ("inv", "catalog", "overview", "screen", "claim", "ev", "det", "econ", "case", "demo", "status")
+FUNCTION = {"inv": "F4", "catalog": "F1", "overview": "F3", "screen": "F3", "claim": "F5", "ev": "EV", "det": "F6",
+            "econ": "F8", "case": "F7", "demo": "DEMO", "status": "F9"}
 # функции, шаги которых можно добавить в дело: экран -> имя функции в mc_mvp.case_file
 CASE_FNS = {"screen": "screening_live.run", "inv": "investigate.run", "claim": "claims_live.check",
-            "det": "blindspot_live.check", "econ": "econ.note"}
+            "ev": "evidence.check_claim", "det": "blindspot_live.check", "econ": "econ.note"}
 STEP_RE = re.compile(r"[1-9]\d{0,5}")
 DEMO_STEPS = tuple(str(k) for k in range(1, 7))
 INV_LEN = "12"                                        # длина окна F4 по ссылке из обзора (годовое окно)
@@ -379,6 +380,13 @@ def parse_form(query: dict[str, str]) -> dict:
         if v is not None and (fn != "case" or not STEP_RE.fullmatch(v)):
             raise Rejected(f"w.{k}: номер шага дела только на странице дела")
         form[k] = int(v) if v is not None else None
+    ev_q = {k: q.pop(k, None) for k in ("w.e.case", "w.e.co", "w.e.claim")}   # EV: case file, company, claim
+    form["ev"] = None
+    if fn == "ev" or any(v is not None for v in ev_q.values()):
+        try:
+            form["ev"] = evidence_view.select(ev_q["w.e.case"], ev_q["w.e.co"], ev_q["w.e.claim"])
+        except evidence_view.SelectionError as exc:
+            raise Rejected(str(exc)) from exc
     if q:
         raise Rejected(f"неизвестные параметры: {sorted(q)}")
     return form
@@ -403,6 +411,8 @@ def form_params(form: dict) -> dict:
         return out
     if fn == "econ":
         return {"pair": form["pair"]}
+    if fn == "ev":   # EV contract B.9: repository-relative case path and claim id
+        return evidence_view.request_of(form["ev"])
     return {}
 
 
@@ -425,6 +435,18 @@ def step_hash_line(ctx: Ctx, doc: dict | None) -> str:
             + "</p>")
 
 
+def document_texts(state: State) -> dict:
+    """Document texts of the operator's inbox by sha256 of the text.
+
+    The reader is ag02's ``mc_demo.check.document_texts`` (mc_ai inbox on ``State.ai_inbox``), the same function the
+    number check uses, so the screen and the check see the same texts. Without it (no AI input on this build) there
+    are no texts and quotes stay plain data strings.
+    """
+    check = importlib.import_module("mc_demo.check")   # at call time: check imports this module
+    reader = getattr(check, "document_texts", None)
+    return reader(state) if reader is not None else {}
+
+
 def compute(state: State, form: dict) -> dict:
     """Результат функции формы: {"result": словарь, "bundle": пакет ядра или None, "checked": Checked или None,
     "docs": {ключ: документ}} — документы, на пути в которых ссылаются числа экрана."""
@@ -445,6 +467,7 @@ def compute(state: State, form: dict) -> dict:
                     out["checked"] = Checked(None, error="; ".join(exc.problems), stage="assemble")
         doc = {k: v for k, v in r.items() if k != "output"}
         out["result"], out["docs"]["wbinv"] = r, doc
+        out["docs"]["wbexp"] = evidence_view.explanations(form["pair"], start, form["end"])   # EV contract C.9
     elif fn == "catalog":
         series = wb.call("F1", "list_series")
         pairs = wb.call("F1", "pairs_checked") if wb.module("F1") is not None and \
@@ -484,6 +507,11 @@ def compute(state: State, form: dict) -> dict:
     elif fn == "econ":
         out["result"] = wb.call("F8", "note", form["pair"])
         out["docs"]["wbeco"] = out["result"]
+    elif fn == "ev":   # JSON-safe EV result (no Decimal): the same object goes to the journal, case file and checks
+        vm = evidence_view.view(form["ev"])
+        if vm["status"] == "checked":   # quotes marked by the ag02 rule when the document text is in the inbox
+            vm["quotes"] = evidence_view.quotes(vm["result"], document_texts(state))
+        out["result"], out["docs"]["wbev"] = vm["result"], vm
     elif fn == "demo":
         from . import demo_mode
         out = demo_mode.compute(state, form)
@@ -959,13 +987,14 @@ def inv_result(state: State, ctx: Ctx, form: dict, res: dict) -> str:
     ], "inlinekv")
     parts.append(f'<section class="panel wbhead"><p class="big"><span class="badge real">{html.escape(t("real_badge"))}'
                  f'</span> {html.escape(t("wb_inv_lead"))}</p>{head}{claim_link(ctx, pair, w)}</section>')
+    explained = explanations_block(ctx, res["docs"].get("wbexp"))
     if r["status"] != "ok":
         parts.insert(0, refusal_hero(ctx, r))
         if r.get("entered_changes"):
             parts.append(entered_block(ctx, r, key, doc))
         if r.get("observed_changes"):
             parts.append(observed_block(ctx, r, key, doc))
-        return "".join(parts)
+        return "".join(parts) + explained
     v = ctx.v
     vd = r["verdict"]
     from .verdicts import hero, verdict_details
@@ -989,10 +1018,55 @@ def inv_result(state: State, ctx: Ctx, form: dict, res: dict) -> str:
     parts.append(section(ctx, t("wb_alive_title"), p(ctx, t("wb_alive"), ": ", alive, ". ", t("wb_alive_note")),
                          numbered=True))
     parts.append(plan_block(ctx, r, key, doc))
+    parts.append(explained)
     record = verdict_details(ctx, vd)
     parts.append(f'<details class="record"><summary>{html.escape(t("real_record_title"))}</summary>{record}</details>')
     parts.append(section(ctx, t("wb_limits"), ul(ctx, [name(x) for x in r["limits"]]), cls="reallimits"))
     return "".join(parts)
+
+
+def _explanation_row(ctx: Ctx, doc: dict, case: dict, ci: int, k: int) -> list:
+    """One company of the F4 block: its statements, claims with EV statuses and the company status."""
+    comp, base = case["companies"][k], f"cases.{ci}.companies.{k}"
+    said: list = []
+    for s in comp["statements"]:
+        said += [*([" "] if said else []), Code(s["statement_id"]), " ", Date(s["date"]), ": ", *text_of(s["text_ru"])]
+    claims: list = []
+    for c in comp["claims"]:
+        claims += [*(["; "] if claims else []), Code(c["claim_id"]), " — ", *_ev_text(ctx, c, "status_label")]
+    return [spans(Code(comp["company_id"]), " ", *name(comp["name_ru"])),
+            [Code(comp["explanation_type"])] if comp["explanation_type"] else spans("—"), said or spans("—"),
+            _num(ctx, "wbexp", doc, f"{base}.claims_count", ctx.t("wb_exp_claims")), claims or spans("—"),
+            _ev_text(ctx, comp, "status_label")]
+
+
+def _explanation_links(ctx: Ctx, case: dict) -> str:
+    """Links to the EV screen with this case and company chosen (plain GET links, whitelisted parameters)."""
+    links = []
+    for comp in case["companies"]:
+        href = wb_href(ctx, **{"w.fn": "ev", "w.e.case": case["name"], "w.e.co": comp["company_id"]})
+        links.append(f'<a class="go" data-go="ev" href="{href}">{html.escape(ctx.t("wb_exp_to_ev"))} '
+                     f'{inline(ctx, [Code(comp["company_id"])])}</a>')
+    return f'<p>{" ".join(links)}</p>'
+
+
+def explanations_block(ctx: Ctx, doc: dict | None) -> str:
+    """F4 block "company explanations" (EV contract C.9): shown only when a whitelisted EV case has this page's
+    pair and window in its market_context; per company: statements, EV statuses, link to the EV screen."""
+    if not doc or not doc["cases"]:
+        return ""
+    t, out = ctx.t, []
+    for ci, case in enumerate(doc["cases"]):
+        head = spans(t("wb_ev_case"), " ", *name(case["name"]), ": ",
+                     _num(ctx, "wbexp", doc, f"cases.{ci}.claims_count", t("wb_exp_claims")), " ", t("wb_exp_claims"))
+        rows = [_explanation_row(ctx, doc, case, ci, k) for k in range(len(case["companies"]))]
+        header = [t("wb_ev_company"), t("wb_exp_type"), t("wb_exp_said"), t("wb_exp_claims"), t("wb_exp_statuses"),
+                  t("wb_ev_company_status")]
+        syn = plaque(ctx, "synthetic", *text_of(case["synthetic_note_ru"])) if case["synthetic"] else ""
+        out.append(syn + p(ctx, *head) + table(ctx, header, rows, numeric=(3,), cls="data")
+                   + _explanation_links(ctx, case))
+    return section(ctx, t("wb_exp_title"), p(ctx, t("wb_exp_note"), cls="note") + "".join(out)
+                   + p(ctx, *text_of(doc["company_rule_ru"]), cls="note"))
 
 
 def claim_link(ctx: Ctx, pair: dict, w: dict) -> str:
@@ -1166,6 +1240,186 @@ def module_result(ctx: Ctx, res: dict, key: str, title: str) -> str:
     hero = (f'<div class="hero {kind} small"><div class="status">{inline(ctx, text_of(words or status))}</div>'
             f'<p class="kind">{inline(ctx, spans(t("wb_module_status"), " ", *text_of(status)))}</p></div>')
     return hero + plan + section(ctx, title, tree(ctx, key, res["docs"][key], r), numbered=True)
+
+
+# ---------- EV screen (check documents): logic in mc_mvp.evidence_view, markup only here ----------
+
+EV_HERO = {"supported": "result", "partially_supported": "result", "contradicted": "alarm",
+           "insufficient_data": "refusal"}
+
+
+def _ev_text(ctx: Ctx, obj: dict, key: str) -> list:
+    """Return EV text in the page language: <key>_uz for Uzbek when present, otherwise <key>_ru."""
+    v = obj.get(f"{key}_uz") if ctx.lang == "uz" else None
+    return text_of(v or obj.get(f"{key}_ru"))
+
+
+def _codes(items) -> list:
+    out: list = []
+    for i, c in enumerate(items):
+        out += [*([", "] if i else []), Code(c)]
+    return out or spans("—")
+
+
+def _ev_num(ctx: Ctx, vm: dict, path: str, what_key: str) -> list:
+    return _num(ctx, "wbev", vm, path, ctx.t(what_key))
+
+
+def _ev_hero(ctx: Ctx, status: str, label: list, lead: list) -> str:
+    return (f'<div class="hero {EV_HERO[status]} small"><div class="status">{inline(ctx, label)}</div>'
+            f'<p class="kind">{inline(ctx, lead)}</p></div>')
+
+
+def ev_form(ctx: Ctx, form: dict, res: dict) -> str:
+    t, vm, sel = ctx.t, res["docs"]["wbev"], form["ev"]
+    cases = []
+    for c in vm["case_files"]:
+        mark = " " + badge(t("wb_ev_uploaded"), "syn") if c["kind"] == "uploaded" else ""
+        cases.append(pick("w.e.case", c["name"], inline(ctx, name(c["name"])) + mark, c["name"] == sel.case.name,
+                          drop="w.e.co w.e.claim", cls="sm"))
+    out = [f'<p class="ctl-name">{html.escape(t("wb_ev_case"))}</p><div class="picks col">{"".join(cases)}</div>',
+           p(ctx, t("wb_ev_upload_note"), cls="note")]
+    if vm["companies"]:
+        comps = [pick("w.e.co", c["company_id"], inline(ctx, spans(Code(c["company_id"]), " ", *name(c["name_ru"]))),
+                      c["company_id"] == vm["company"], drop="w.e.claim", cls="sm") for c in vm["companies"]]
+        claims = [pick("w.e.claim", c["claim_id"], inline(ctx, [Code(c["claim_id"])]), c["claim_id"] == vm["claim"],
+                       cls="sm") for c in vm["claims"]]
+        out += [(f'<p class="ctl-name">{html.escape(t("wb_ev_company"))}</p>'
+                 f'<div class="picks col">{"".join(comps)}</div>'),
+                f'<p class="ctl-name">{html.escape(t("wb_ev_claim"))}</p><div class="picks">{"".join(claims)}</div>']
+    return "".join(out)
+
+
+def _ev_expected(ctx: Ctx, vm: dict, base: str, exp: dict) -> list:
+    if isinstance(exp["value"], list):
+        return spans(Code(exp["operator"]), " ", _ev_num(ctx, vm, f"{base}.expected.value.0", "wb_ev_expected"),
+                     " … ", _ev_num(ctx, vm, f"{base}.expected.value.1", "wb_ev_expected"))
+    return spans(Code(exp["operator"]), " ", _ev_num(ctx, vm, f"{base}.expected.value", "wb_ev_expected"))
+
+
+def _ev_checks(ctx: Ctx, vm: dict) -> str:
+    t, rows = ctx.t, []
+    for i, ch in enumerate(vm["result"]["checks"]):
+        base, computed = f"result.checks.{i}", ch["computed"]
+        rows.append([[Code(ch["rule"])], [Code(ch["doc"]["doc_id"])] if ch["doc"] else spans("—"),
+                     [Code(ch["reason_code"])],
+                     _ev_num(ctx, vm, f"{base}.computed.value", "wb_ev_value") if computed else spans("—"),
+                     _ev_expected(ctx, vm, base, ch["expected"]),
+                     text_of(computed["formula"]) if computed else spans("—"), _ev_text(ctx, ch, "reason")])
+    header = [t("wb_ev_rule"), t("wb_ev_doc"), t("wb_ev_reasons"), t("wb_ev_value"), t("wb_ev_expected"),
+              t("wb_ev_formula"), t("wb_ev_reason")]
+    return table(ctx, header, rows, numeric=(3,), cls="data")
+
+
+def _ev_documents(ctx: Ctx, vm: dict) -> str:
+    t = ctx.t
+    rows = [[[Code(d["doc_id"])], [Code(d["kind"])],
+             spans(Code(d["issuer"]["type"]), " ", *name(d["issuer"]["name"])),
+             spans(Code(d["integrity"]), *([" ", *_codes(d["defects"])] if d["defects"] else [])),
+             spans(yes_no(ctx, d["used"])),
+             [Code(d["not_used_reason"])] if d["not_used_reason"] else spans("—"),
+             spans(yes_no(ctx, d["issued_after_statement"]))] for d in vm["result"]["documents"]]
+    if not rows:
+        return p(ctx, t("wb_ev_no_docs"), cls="note")
+    header = [t("wb_ev_doc"), t("wb_ev_kind"), t("wb_ev_issuer"), t("wb_ev_integrity"), t("wb_ev_used"),
+              t("wb_ev_not_used"), t("wb_ev_after")]
+    return table(ctx, header, rows, cls="data")
+
+
+def ev_quote(q: dict) -> str:
+    """A verbatim fragment of a document by the ag02 rule: sha256 of the document text, start and length.
+    mc_demo.check compares it with the document text at that place (board for_ag01/AI_quote_markup_from_ag02.md)."""
+    return (f'<span class="quote" data-doc="{html.escape(q["doc"])}" data-at="{int(q["at"])}" '
+            f'data-len="{int(q["len"])}">{html.escape(q["text"])}</span>')
+
+
+EV_VALUE_COLUMN = 2   # origin table: document, field, value, ...
+
+
+def _ev_span(ctx: Ctx, vm: dict, x: dict, k: int | None) -> str:
+    """Quote cell: marked fragments (ag02 rule) with document hash and place, or the quote as a data string."""
+    if k is None:
+        return inline(ctx, text_of(x["source_span"]) if x.get("source_span") else spans("—"))
+    out = []
+    for m, q in enumerate(vm["quotes"][k]["parts"]):
+        base = f"quotes.{k}.parts.{m}"
+        place = spans(ctx.t("wb_ev_quote_doc"), " ", Code(q["doc"]), " ", ctx.t("wb_ev_quote_at"), " ",
+                      *_ev_num(ctx, vm, f"{base}.at", "wb_ev_quote_at"), ", ", ctx.t("wb_ev_quote_len"), " ",
+                      *_ev_num(ctx, vm, f"{base}.len", "wb_ev_quote_len"))
+        out.append(ev_quote(q) + f'<small class="kd">{inline(ctx, place)}</small>')
+    return "<br>".join(out)
+
+
+def _ev_origin_row(ctx: Ctx, vm: dict, path: str, x: dict, k: int | None) -> list[str]:
+    if "field" in x:
+        where, key = [Code(x["field"])], "value"
+    else:
+        where, key = spans(Date(x["month"]), *([" ", *name(x["supplier"])] if x.get("supplier") else [])), "qty"
+    cells = [[Code(x["doc_id"])], where, _ev_num(ctx, vm, f"{path}.{key}", "wb_ev_value"),
+             [Code(x["source"])] if x.get("source") else spans(ctx.t("wb_ev_no_origin"))]
+    return [*(inline(ctx, c) for c in cells), _ev_span(ctx, vm, x, k),
+            inline(ctx, text_of(x["doc_ref"]) if x.get("doc_ref") else spans("—"))]
+
+
+def _ev_origin(ctx: Ctx, vm: dict) -> str:
+    """Show the origin of every number of every check: document, field or series month, value, source fields.
+
+    Quote cells are HTML (marked fragments), so this table is assembled here with the same classes as render.table.
+    """
+    t = ctx.t
+    marked = {(q["check"], q["input"]): k for k, q in enumerate(vm.get("quotes") or [])}
+    rows = [_ev_origin_row(ctx, vm, f"result.checks.{i}.inputs.{j}", x, marked.get((i, j)))
+            for i, ch in enumerate(vm["result"]["checks"]) for j, x in enumerate(ch["inputs"])]
+    if not rows:
+        return p(ctx, t("wb_ev_no_inputs"), cls="note")
+    header = [t("wb_ev_doc"), t("wb_ev_field"), t("value"), t("wb_ev_source"), t("wb_ev_span"), t("wb_ev_ref")]
+    num = (' class="r"', "")   # value column right-aligned, as render.table numeric=(EV_VALUE_COLUMN,)
+    head = "".join(f"<th{num[i != EV_VALUE_COLUMN]}>{html.escape(x)}</th>" for i, x in enumerate(header))
+    body = "".join("<tr>" + "".join(f"<td{num[i != EV_VALUE_COLUMN]}>{c}</td>" for i, c in enumerate(r)) + "</tr>"
+                   for r in rows)
+    return f'<div class="tw"><table class="data"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def _ev_claim(ctx: Ctx, vm: dict) -> str:
+    t, r = ctx.t, vm["result"]
+    m = r["metric"]
+    head = _ev_hero(ctx, r["status"], _ev_text(ctx, r, "status_label"),
+                    spans(t("wb_ev_claim"), " ", Code(r["claim_id"])))
+    facts = kv(ctx, [(t("wb_ev_type"), [Code(r["type"])]), (t("wb_ev_statement"), [Code(r["statement_id"])]),
+                     (t("wb_ev_metric"), spans(Code(m["operator"]), " ",
+                                               *_ev_num(ctx, vm, "result.metric.value", "wb_ev_metric"))),
+                     (t("wb_ev_tolerance"), _ev_num(ctx, vm, "result.metric.tolerance", "wb_ev_tolerance")),
+                     (t("wb_ev_period"), spans(Date(m["period"]["from"]), " — ", Date(m["period"]["to"]))),
+                     (t("wb_ev_status_reasons"), _codes(r["status_reasons"]))], "inlinekv")
+    return head + facts
+
+
+def ev_result(ctx: Ctx, res: dict) -> str:
+    t, vm, r = ctx.t, res["docs"]["wbev"], res["result"]
+    raw = (f'<details class="record"><summary>{html.escape(t("wb_raw"))}</summary>'
+           + tree(ctx, "wbev", vm, r, "result") + "</details>")
+    if vm["status"] != "checked":
+        return refusal_hero(ctx, r) + raw
+    case, cs = vm["case"], vm["company_status"]
+    out = [plaque(ctx, "synthetic", *text_of(case["synthetic_note_ru"]))] if case["synthetic"] else []
+    out.append(_ev_hero(ctx, cs["status"], _ev_text(ctx, cs, "status_label"),
+                        spans(t("wb_ev_company_status"), " ", Code(cs["company_id"]), " ", *name(cs["name_ru"]))))
+    claim_rows = [[[Code(c["claim_id"])], [Code(c["type"])], _ev_text(ctx, c, "status_label"),
+                   _codes(c["reason_codes"])] for c in vm["claims"]]
+    header = [t("wb_ev_claim"), t("wb_ev_type"), t("wb_ev_status"), t("wb_ev_reasons")]
+    out += [section(ctx, t("wb_ev_claims"), table(ctx, header, claim_rows, cls="data"), numbered=True),
+            section(ctx, t("wb_ev_claim"), _ev_claim(ctx, vm), numbered=True),
+            section(ctx, t("wb_ev_checks"), _ev_checks(ctx, vm), numbered=True),
+            section(ctx, t("wb_ev_docs"), _ev_documents(ctx, vm), numbered=True),
+            section(ctx, t("wb_ev_origin"), _ev_origin(ctx, vm), numbered=True)]
+    if r["missing"]:
+        items = [spans(Code(x["reason_code"]), " ", *text_of(x["what_ru"]), " — ", *text_of(x["why_ru"]))
+                 for x in r["missing"]]
+        out.append(section(ctx, t("wb_ev_missing"), ul(ctx, items), numbered=True))
+    notes = [_ev_text(ctx, n, "text") for n in r["notes"]]
+    out.append(section(ctx, t("wb_ev_scope"), (ul(ctx, notes) if notes else "")
+                       + p(ctx, *_ev_text(ctx, r, "scope_note"), cls="note"), numbered=True))
+    return "".join(out) + raw
 
 
 # ---------- обзор F3 и сводка результата F3 (T-UI-1) ----------
@@ -1654,7 +1908,7 @@ def case_export(state: State, kind: str) -> tuple[int, str, str]:
     c = case_build(state)
     journal_case_build(state, c, f"export_{kind}", {})
     if kind == "json":
-        doc = c["bundle"] or {"schema": "mc_mvp.case_file/0.1", "function": "F7", "status": "refused",
+        doc = c["bundle"] or {"schema": case_file.SCHEMA, "function": "F7", "status": "refused",
                               "refusal_reason": "в деле нет шагов" if c["status"] != "journal_off" else
                               "журнал запусков выключен: дело собирается только из журнала сервера"}
         return 200, "application/json", json.dumps(doc, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
@@ -1747,6 +2001,8 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
         controls, main = claim_form(ctx, form, fn), module_result(ctx, res, "wbclm", t("wb_fn_" + fn))
     elif fn == "econ":
         controls, main = econ_form(ctx, form), module_result(ctx, res, "wbeco", t("wb_fn_econ"))
+    elif fn == "ev":
+        controls, main = ev_form(ctx, form, res), ev_result(ctx, res)
     elif fn == "case":
         controls, main = p(ctx, t("wb_case_lead_note"), cls="note"), case_result(ctx, res)
     else:

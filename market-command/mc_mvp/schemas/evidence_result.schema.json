@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mc_mvp.evidence_result/0.2",
+  "title": "EV result (Evidence Verification), contract v0.2.1",
+  "description": "Output of mc_mvp.evidence.check_claim (a claim result, a refusal or an internal error) and mc_mvp.evidence.check_case (a case summary, a refusal or an internal error). Part of the EV contract. Consumers branch on codes (status, reason_code, status_reasons, note and scope-note codes, defect and refusal codes); *_ru / *_uz fields are user-interface text. Numbers are JSON numbers written from Decimal; fractions, not percents. Every code below carries x-rules (contract rules that emit it), x-contract (contract section) and, for reason codes, x-appears-in (where the code can appear).",
+  "oneOf": [
+    {"$ref": "#/$defs/claim_result"},
+    {"$ref": "#/$defs/case_summary"},
+    {"$ref": "#/$defs/refusal"},
+    {"$ref": "#/$defs/internal_error"}
+  ],
+  "$defs": {
+    "reason_code": {
+      "description": "Stable machine code of a reason. In checks[].reason_code: within_claim / outside_claim for a decided check, otherwise equal to checks[].null_reason. Also used in missing[].reason_code and documents[].not_used_reason.",
+      "oneOf": [
+        {"const": "within_claim", "x-rules": ["value_match", "pass_through_bound", "series_change", "market_context"], "x-contract": "C.4.2 (comparison table); C.4.5 item 3 (F5 checked + supported_within_limits)", "x-appears-in": ["check"], "description": "Decided check: the computed value is inside the stated bound; passed = true."},
+        {"const": "outside_claim", "x-rules": ["value_match", "pass_through_bound", "series_change", "market_context"], "x-contract": "C.4.2 (comparison table); C.4.5 item 3 (F5 checked + refuted)", "x-appears-in": ["check"], "description": "Decided check: the computed value is outside the stated bound; passed = false."},
+        {"const": "no_document", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 1", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Rule level: no linked document of a kind in doc_kinds for this requirement. Either the requirement's links point only to documents of other kinds (Director 02.12 item 1), or the requirement has no link of its own while the claim links documents for other requirements (Director 03.12 item 2, T16). As a not-used reason: this linked document is of another kind. A link to a document absent from the case is refused at load (L12)."},
+        {"const": "missing_field", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 2", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "No candidate document has all input fields (or a series)."},
+        {"const": "period_mismatch", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 3", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Document period differs from the claim period (series: does not cover it)."},
+        {"const": "wrong_company", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 1", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "The referenced document belongs to another company."},
+        {"const": "document_defective", "x-rules": ["doc_integrity", "value_match", "pass_through_bound", "series_change"], "x-contract": "C.4.0 item 4; C.4.1", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "The document failed doc_integrity; rules are not applied to it."},
+        {"const": "share_basis_not_unit_cost", "x-rules": ["pass_through_bound"], "x-contract": "C.4.3 item 2", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Item shares are not of unit cost at period start."},
+        {"const": "scope_partial_not_checked", "x-rules": ["pass_through_bound"], "x-contract": "C.4.3 item 1", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "A claim of partial explanation is not checked by this rule."},
+        {"const": "series_point_missing", "x-rules": ["series_change"], "x-contract": "C.4.4 item 1", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "No series rows for the first or the last month of the claim."},
+        {"const": "quantity_missing", "x-rules": ["series_change"], "x-contract": "C.4.4 item 2 (RD-2)", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "A row of the two months has no quantity; no unweighted mean is used instead."},
+        {"const": "division_by_zero", "x-rules": ["series_change"], "x-contract": "C.4.4 items 2-3", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Total quantity of a needed month is zero."},
+        {"const": "aggregate_series_not_disclosing", "x-rules": ["market_context"], "x-contract": "C.4.5 item 1 (RD-1)", "x-appears-in": ["check", "missing"], "description": "The aggregated market series does not disclose this metric (claim type is not market_price_change, or no market context)."},
+        {"const": "f5_inexpressible", "x-rules": ["market_context"], "x-contract": "C.4.5 item 2", "x-appears-in": ["check", "missing"], "description": "The claim condition cannot be expressed as an F5 form."},
+        {"const": "f5_non_identifiable", "x-rules": ["market_context"], "x-contract": "C.4.5 item 3 (RD-1)", "x-appears-in": ["check", "missing"], "description": "F5 checked: non_identifiable (or an unknown verdict)."},
+        {"const": "f5_depends_on_reading", "x-rules": ["market_context"], "x-contract": "C.4.5 item 3 (RD-1)", "x-appears-in": ["check", "missing"], "description": "F5 checked: depends_on_reading."},
+        {"const": "f5_refused", "x-rules": ["market_context"], "x-contract": "C.4.5 item 3 (RD-1)", "x-appears-in": ["check", "missing"], "description": "F5 refused the form."},
+        {"const": "f5_error", "x-rules": ["market_context"], "x-contract": "C.4.5 item 3 (RD-1)", "x-appears-in": ["check", "missing"], "description": "F5 failed."},
+        {"const": "cost_share_in_price_missing", "x-rules": ["pass_through_bound"], "x-contract": "C.11.1 items 3-4 (RD-4)", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "No unit_cost_at_period_start / unit_price_at_period_start in the document, or cost equals price (default share 1.0 is forbidden)."},
+        {"const": "geography_mismatch", "x-rules": ["value_match", "pass_through_bound", "series_change", "market_context"], "x-contract": "C.11.2 items 2-3, 5 (RD-5)", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Geography of the document or market series differs from the claim (level and name)."},
+        {"const": "contract_terms_only", "x-rules": ["value_match"], "x-contract": "C.12.2 item 2", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "A supply contract confirms terms, not the fact of delivery."},
+        {"const": "no_linked_document", "x-rules": ["value_match", "pass_through_bound", "series_change"], "x-contract": "v0.2.2 (Director 2026-12-02): explicit links; C.4.0 item 1 no longer selects documents by kind", "x-appears-in": ["check", "missing"], "description": "Claim level: no requirement of the claim links a document (no doc_refs, no doc_id anywhere); links are never guessed from document kinds (Director 02.12; 03.12 item 2)."},
+        {"const": "unit_mismatch", "x-rules": ["doc_integrity", "value_match", "pass_through_bound", "series_change"], "x-contract": "v0.2.2 (Director 2026-12-02): canonical units; C.4.1 unit_mismatch", "x-appears-in": ["check", "missing", "not_used_reason"], "description": "Rule level only: units disagree when a rule compares values between the claim and documents or between documents. Units that differ inside one document are a doc_integrity defect (unit_mismatch among the defects) and the check gets document_defective (Director 03.12 item 1, C.4.1)."},
+        {"const": "other_cost_structure", "x-rules": ["pass_through_bound"], "x-contract": "C.4.3 item 5", "x-appears-in": ["missing"], "description": "Always listed for pass_through_bound: the structure of the other costs over the same period."},
+        {"const": "issuer_self_only", "x-rules": ["status"], "x-contract": "C.5 source filter (RD-3)", "x-appears-in": ["missing"], "description": "Only the company's own documents passed; a counterparty or independent document is needed."},
+        {"const": "only_post_statement_documents", "x-rules": ["status"], "x-contract": "C.5 date filter", "x-appears-in": ["missing"], "description": "All passing documents of a requirement were issued after the statement."},
+        {"const": "independent_confirmation_after_statement", "x-rules": ["status"], "x-contract": "C.12.1 item 3", "x-appears-in": ["missing"], "description": "All non-self passing documents were issued after the statement."},
+        {"const": "no_decisive_check", "x-rules": ["status"], "x-contract": "C.6.1 invariant (partially_supported / insufficient_data => missing is not empty)", "x-appears-in": ["missing"], "description": "Fallback item when no other missing item applies."}
+      ]
+    },
+    "null_reason": {
+      "description": "checks[].null_reason (C.6.1 list plus v0.2.1 additions): every reason_code that a check can carry, except within_claim / outside_claim.",
+      "enum": ["no_document", "missing_field", "period_mismatch", "wrong_company", "document_defective", "share_basis_not_unit_cost", "scope_partial_not_checked", "series_point_missing", "quantity_missing", "division_by_zero", "aggregate_series_not_disclosing", "f5_inexpressible", "f5_non_identifiable", "f5_depends_on_reading", "f5_refused", "f5_error", "cost_share_in_price_missing", "geography_mismatch", "contract_terms_only", "no_linked_document", "unit_mismatch"]
+    },
+    "not_used_reason": {
+      "description": "documents[].not_used_reason: why a candidate document did not decide a check.",
+      "enum": ["no_document", "missing_field", "period_mismatch", "wrong_company", "document_defective", "share_basis_not_unit_cost", "scope_partial_not_checked", "series_point_missing", "quantity_missing", "division_by_zero", "cost_share_in_price_missing", "geography_mismatch", "contract_terms_only", "unit_mismatch"]
+    },
+    "status": {"enum": ["supported", "partially_supported", "contradicted", "insufficient_data"], "x-contract": "C.5"},
+    "status_reason": {
+      "oneOf": [
+        {"const": "issuer_self_only", "x-rules": ["status"], "x-contract": "C.5 source filter (RD-3)"},
+        {"const": "only_post_statement_documents", "x-rules": ["status"], "x-contract": "C.5 date filter"},
+        {"const": "independent_confirmation_after_statement", "x-rules": ["status"], "x-contract": "C.12.1 item 3"}
+      ]
+    },
+    "note_code": {
+      "oneOf": [
+        {"const": "issued_after_statement", "x-rules": ["status"], "x-contract": "C.8.2; B.12 (document after the statement)"},
+        {"const": "self_documents_only_supported", "x-rules": ["status"], "x-contract": "C.5 (last item); C.8.2"},
+        {"const": "self_documents_only_contradicted", "x-rules": ["status"], "x-contract": "C.5 (last item); C.8.2"},
+        {"const": "independent_confirmation_after_statement", "x-rules": ["status"], "x-contract": "C.12.1 item 3"}
+      ]
+    },
+    "scope_note_code": {
+      "oneOf": [
+        {"const": "base", "x-rules": ["all"], "x-contract": "C.8.2 (base caveat)"},
+        {"const": "pass_through_bound", "x-rules": ["pass_through_bound"], "x-contract": "C.8.2; C.4.3 item 6"},
+        {"const": "market_context", "x-rules": ["market_context"], "x-contract": "C.8.2; C.4.5 item 4"},
+        {"const": "number_not_causality", "x-rules": ["value_match", "series_change"], "x-contract": "C.8.2 (supply_volume, demand_change)"},
+        {"const": "observation", "x-rules": ["check_case"], "x-contract": "C.7.2; C.8.2"}
+      ]
+    },
+    "defect_code": {
+      "oneOf": [
+        {"const": "bad_period", "x-rules": ["doc_integrity"], "x-contract": "C.4.1; C.12.2 item 1 (valid_from > valid_to)"},
+        {"const": "dated_before_period_end", "x-rules": ["doc_integrity"], "x-contract": "C.4.1 (not for supply_contract, C.12.2 item 1)"},
+        {"const": "dated_after_check", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "incomplete", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "sum_mismatch", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "unit_mismatch", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "date_out_of_period", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "duplicate_row", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "null_value", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "share_out_of_range", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "share_sum_exceeds_one", "x-rules": ["doc_integrity"], "x-contract": "C.4.1; C.12.3 item 2"},
+        {"const": "change_below_minus_one", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "negative_quantity", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "nonpositive_price", "x-rules": ["doc_integrity"], "x-contract": "C.4.1"},
+        {"const": "cost_share_out_of_range", "x-rules": ["doc_integrity"], "x-contract": "C.11.1 item 5 (RD-4)"}
+      ]
+    },
+    "refusal_code": {
+      "oneOf": [
+        {"const": "unreadable", "x-rules": ["load_case"], "x-contract": "C.3.3 (file cannot be read)"},
+        {"const": "encoding", "x-rules": ["load_case"], "x-contract": "C.3.3 (not UTF-8)"},
+        {"const": "bad_json", "x-rules": ["load_case"], "x-contract": "C.3.3; C.12.3 item 1 (invalid JSON, NaN/Infinity, repeated keys)"},
+        {"const": "not_decimal", "x-rules": ["load_case"], "x-contract": "C.12.3 item 1 (a value that is not Decimal or int)"},
+        {"const": "schema", "x-rules": ["load_case"], "x-contract": "C.3.3 (case schema); C.11.2 item 1"},
+        {"const": "bad_date", "x-rules": ["load_case"], "x-contract": "C.3.3 (date not in the calendar)"},
+        {"const": "L1", "x-rules": ["load_case"], "x-contract": "C.3.3 L1 (identifiers not unique)"},
+        {"const": "L2", "x-rules": ["load_case"], "x-contract": "C.3.3 L2 (unknown company_id)"},
+        {"const": "L3", "x-rules": ["load_case"], "x-contract": "C.3.3 L3 (statement missing or of another company)"},
+        {"const": "L4", "x-rules": ["load_case"], "x-contract": "C.3.3 L4 (period order; market period from = to)"},
+        {"const": "L5", "x-rules": ["load_case"], "x-contract": "C.3.3 L5 (pass_through_bound items not paired)"},
+        {"const": "L6", "x-rules": ["load_case"], "x-contract": "C.3.3 L6 (market product or window)"},
+        {"const": "L7", "x-rules": ["load_case"], "x-contract": "C.3.3 L7 (synthetic flag)"},
+        {"const": "L8", "x-rules": ["load_case"], "x-contract": "C.3.3 L8 (required_evidence not allowed for the type)"},
+        {"const": "L9", "x-rules": ["load_case"], "x-contract": "C.3.3 L9 (value_match field of the wrong kind)"},
+        {"const": "L10", "x-rules": ["load_case"], "x-contract": "C.3.3 L10 (aggregation does not fit the document kind)"},
+        {"const": "L11", "x-rules": ["load_case"], "x-contract": "C.3.3 L11 (statement after check_date)"},
+        {"const": "L12", "x-rules": ["load_case"], "x-contract": "C.3.3 L12 as redefined by the Director 02.12 item 1: doc_refs / doc_id names a document absent from the case (a document of another kind is not refused, the rule returns no_document)"},
+        {"const": "unknown_claim", "x-rules": ["check_claim"], "x-contract": "C.6 (claim_id not in the case)"},
+        {"const": "internal", "x-rules": ["check_claim", "check_case"], "x-contract": "C.6 (internal error; no exception leaves EV)"}
+      ]
+    },
+    "rule": {"enum": ["value_match", "pass_through_bound", "series_change", "market_context"]},
+    "number": {"type": "number"},
+    "text": {"type": "string", "minLength": 1},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},
+    "date_or_month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"},
+    "month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "period": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": {"from": {"$ref": "#/$defs/month"}, "to": {"$ref": "#/$defs/month"}}
+    },
+    "geography": {
+      "type": "object", "additionalProperties": false, "required": ["level", "name"],
+      "properties": {"level": {"enum": ["country", "region", "city", "company"]}, "name": {"$ref": "#/$defs/text"}}
+    },
+    "issuer": {
+      "type": "object", "additionalProperties": false, "required": ["type", "name"],
+      "properties": {"type": {"enum": ["self", "counterparty", "independent", "official"]}, "name": {"$ref": "#/$defs/text"}}
+    },
+    "origin": {
+      "description": "Value origin copied unchanged from the case (Director's extension of 2026-12-02).",
+      "properties": {
+        "source": {"enum": ["manual", "ai_recorded", "ai_live"]},
+        "source_span": {"type": "string"},
+        "source_at": {"type": "array"},
+        "doc_ref": {"type": "string"}
+      }
+    },
+    "coded_text": {
+      "type": "object", "additionalProperties": false, "required": ["code", "text_ru", "text_uz"],
+      "properties": {"code": {"type": "string"}, "text_ru": {"$ref": "#/$defs/text"}, "text_uz": {"$ref": "#/$defs/text"}}
+    },
+    "note": {"allOf": [{"$ref": "#/$defs/coded_text"}, {"properties": {"code": {"$ref": "#/$defs/note_code"}}}]},
+    "scope_note": {"allOf": [{"$ref": "#/$defs/coded_text"}, {"properties": {"code": {"$ref": "#/$defs/scope_note_code"}}}]},
+    "missing_item": {
+      "type": "object", "additionalProperties": false, "required": ["reason_code", "what_ru", "why_ru"],
+      "properties": {"reason_code": {"$ref": "#/$defs/reason_code"}, "what_ru": {"$ref": "#/$defs/text"}, "why_ru": {"$ref": "#/$defs/text"}}
+    },
+    "doc_ref": {
+      "type": "object", "additionalProperties": false, "required": ["doc_id", "date", "issuer"],
+      "properties": {"doc_id": {"$ref": "#/$defs/text"}, "date": {"$ref": "#/$defs/date"}, "issuer": {"$ref": "#/$defs/issuer"}}
+    },
+    "check_input": {
+      "description": "A document field ({doc_id, field, value, unit, date}) or a series row ({doc_id, month, qty, qty_unit, price?, price_unit?, supplier?, row_id?}); both may carry the value origin.",
+      "allOf": [
+        {"$ref": "#/$defs/origin"},
+        {
+          "type": "object", "required": ["doc_id"],
+          "properties": {
+            "doc_id": {"$ref": "#/$defs/text"}, "field": {"type": "string"}, "value": {"type": ["number", "null"]},
+            "unit": {"type": "string"}, "date": {"$ref": "#/$defs/date"}, "month": {"$ref": "#/$defs/month"},
+            "qty": {"type": ["number", "null"]}, "qty_unit": {"type": ["string", "null"]},
+            "price": {"type": ["number", "null"]}, "price_unit": {"type": ["string", "null"]},
+            "supplier": {"type": "string"}, "row_id": {"type": "string"},
+            "source": true, "source_span": true, "source_at": true, "doc_ref": true
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "computed": {
+      "description": "Computed value (fraction) with the formula over the original numbers; rule-specific extra fields are allowed.",
+      "type": "object", "required": ["value", "unit", "formula"],
+      "properties": {"value": {"$ref": "#/$defs/number"}, "unit": {"type": "string"}, "formula": {"$ref": "#/$defs/text"}}
+    },
+    "expected": {
+      "type": "object", "additionalProperties": false, "required": ["operator", "value", "from"],
+      "properties": {
+        "operator": {"enum": [">=", "<=", "in"]},
+        "value": {"oneOf": [{"$ref": "#/$defs/number"}, {"type": "array", "items": {"$ref": "#/$defs/number"}, "minItems": 2, "maxItems": 2}]},
+        "from": {"$ref": "#/$defs/text"}
+      }
+    },
+    "check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requirement_index", "rule", "doc", "inputs", "computed", "expected", "passed", "null_reason", "reason_code", "reason_ru", "reason_uz"],
+      "properties": {
+        "requirement_index": {"type": "integer", "minimum": 0},
+        "rule": {"$ref": "#/$defs/rule"},
+        "doc": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/doc_ref"}]},
+        "inputs": {"type": "array", "items": {"$ref": "#/$defs/check_input"}},
+        "computed": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/computed"}]},
+        "expected": {"$ref": "#/$defs/expected"},
+        "passed": {"type": ["boolean", "null"]},
+        "null_reason": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/null_reason"}]},
+        "reason_code": {"$ref": "#/$defs/reason_code"},
+        "reason_ru": {"$ref": "#/$defs/text"},
+        "reason_uz": {"$ref": "#/$defs/text"},
+        "f5": {"description": "market_context only: the original claims_live.check answer, unchanged (C.4.5 item 3).", "type": "object", "required": ["status"]},
+        "f5_form": {"description": "market_context only: the form sent to F5.", "type": "object"},
+        "f5_summary": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "verdict_status", "verdict_id", "verdict_label_ru", "refusal_reason"],
+          "properties": {
+            "status": {"type": ["string", "null"]}, "verdict_status": {"type": ["string", "null"]},
+            "verdict_id": {"type": ["string", "null"]}, "verdict_label_ru": {"type": ["string", "null"]},
+            "refusal_reason": {"type": ["string", "null"]}
+          }
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"passed": {"type": "null"}}},
+         "then": {"properties": {"null_reason": {"$ref": "#/$defs/null_reason"}, "reason_code": {"$ref": "#/$defs/null_reason"}, "computed": {"type": "null"}}},
+         "else": {"properties": {"null_reason": {"type": "null"}, "reason_code": {"enum": ["within_claim", "outside_claim"]}}}},
+        {"if": {"properties": {"passed": {"const": true}}}, "then": {"properties": {"reason_code": {"const": "within_claim"}}}},
+        {"if": {"properties": {"passed": {"const": false}}}, "then": {"properties": {"reason_code": {"const": "outside_claim"}}}},
+        {"if": {"properties": {"rule": {"const": "market_context"}}, "required": ["rule"]},
+         "then": {"properties": {"doc": {"type": "null"}}},
+         "else": {"not": {"anyOf": [{"required": ["f5"]}, {"required": ["f5_form"]}, {"required": ["f5_summary"]}]}}}
+      ]
+    },
+    "document_entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["doc_id", "kind", "integrity", "defects", "defect_details", "sum_check", "used", "not_used_reason", "issuer", "geography", "issued_after_statement"],
+      "properties": {
+        "doc_id": {"$ref": "#/$defs/text"},
+        "kind": {"enum": ["cost_breakdown", "invoice_series", "supply_contract", "delivery_log", "sales_report", "price_notice"]},
+        "integrity": {"enum": ["ok", "defective"]},
+        "defects": {"type": "array", "items": {"$ref": "#/$defs/defect_code"}, "uniqueItems": true},
+        "defect_details": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["code", "details_ru"],
+          "properties": {"code": {"$ref": "#/$defs/defect_code"}, "details_ru": {"type": "array", "items": {"type": "string"}, "minItems": 1}}
+        }},
+        "sum_check": {"enum": ["not_applicable", "ok", "mismatch", "incomplete"]},
+        "used": {"type": "boolean"},
+        "not_used_reason": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/not_used_reason"}]},
+        "issuer": {"$ref": "#/$defs/issuer"},
+        "geography": {"$ref": "#/$defs/geography"},
+        "issued_after_statement": {"type": "boolean"},
+        "valid_from": {"$ref": "#/$defs/date_or_month"},
+        "valid_to": {"$ref": "#/$defs/date_or_month"},
+        "doc_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Copied from the case: sha256 of the document text (quote markup)."}
+      },
+      "allOf": [
+        {"if": {"properties": {"used": {"const": true}}}, "then": {"properties": {"not_used_reason": {"type": "null"}}}},
+        {"if": {"properties": {"integrity": {"const": "ok"}}}, "then": {"properties": {"defects": {"maxItems": 0}}}, "else": {"properties": {"defects": {"minItems": 1}}}}
+      ]
+    },
+    "contradiction": {
+      "type": "object", "additionalProperties": false, "required": ["requirement_index", "claim_field", "stated", "computed", "docs", "source"],
+      "properties": {
+        "requirement_index": {"type": "integer", "minimum": 0},
+        "claim_field": {"const": "metric.value"},
+        "stated": {"$ref": "#/$defs/number"},
+        "computed": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/number"}]},
+        "docs": {"type": "array", "items": {"type": "string"}},
+        "source": {"enum": ["document", "market_f5"]}
+      }
+    },
+    "inconsistent": {
+      "type": "object", "additionalProperties": false, "required": ["requirement_index", "docs_true", "docs_false"],
+      "properties": {
+        "requirement_index": {"type": "integer", "minimum": 0},
+        "docs_true": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "docs_false": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    },
+    "metric": {
+      "allOf": [
+        {"$ref": "#/$defs/origin"},
+        {
+          "type": "object", "required": ["name", "unit", "period", "operator", "value", "tolerance"],
+          "properties": {
+            "name": {"$ref": "#/$defs/text"}, "unit": {"const": "ratio"}, "period": {"$ref": "#/$defs/period"},
+            "operator": {"enum": [">=", "<=", "="]}, "value": {"$ref": "#/$defs/number"},
+            "tolerance": {"$ref": "#/$defs/number"}, "source": true, "source_span": true, "source_at": true, "doc_ref": true
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["mvp_version", "core_tag", "inputs", "params", "ev_version", "rules_version", "case_sha256", "docs_sha256"],
+      "properties": {
+        "mvp_version": {"type": "string"}, "core_tag": {"type": "string"},
+        "inputs": {"type": "object", "required": ["case"], "properties": {"case": {
+          "type": "object", "required": ["path", "sha256"],
+          "properties": {"path": {"type": ["string", "null"]}, "sha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]}}
+        }}},
+        "params": {"type": "object"},
+        "ev_version": {"const": "ev-0.2"},
+        "rules_version": {"const": "ev-rules/0.2"},
+        "case_sha256": {"$ref": "#/$defs/sha256"},
+        "docs_sha256": {"type": "object", "additionalProperties": {"$ref": "#/$defs/sha256"}}
+      }
+    },
+    "claim_result": {
+      "description": "check_claim output (C.6).",
+      "type": "object", "additionalProperties": false,
+      "required": ["claim_id", "company_id", "statement_id", "type", "geography", "metric", "status", "status_label_ru", "status_label_uz", "status_reasons", "checks", "documents", "contradictions", "inconsistent_documents", "missing", "notes", "notes_ru", "notes_uz", "scope_notes", "scope_note_ru", "scope_note_uz", "uz_note", "synthetic", "provenance"],
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/text"}, "company_id": {"$ref": "#/$defs/text"}, "statement_id": {"$ref": "#/$defs/text"},
+        "type": {"enum": ["cost_pass_through", "cost_level", "supply_volume", "demand_change", "market_price_change"]},
+        "geography": {"$ref": "#/$defs/geography"},
+        "metric": {"$ref": "#/$defs/metric"},
+        "status": {"$ref": "#/$defs/status"},
+        "status_label_ru": {"$ref": "#/$defs/text"}, "status_label_uz": {"$ref": "#/$defs/text"},
+        "status_reasons": {"type": "array", "items": {"$ref": "#/$defs/status_reason"}, "maxItems": 1},
+        "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}, "minItems": 1},
+        "documents": {"type": "array", "items": {"$ref": "#/$defs/document_entry"}},
+        "contradictions": {"type": "array", "items": {"$ref": "#/$defs/contradiction"}},
+        "inconsistent_documents": {"type": "array", "items": {"$ref": "#/$defs/inconsistent"}},
+        "missing": {"type": "array", "items": {"$ref": "#/$defs/missing_item"}},
+        "notes": {"type": "array", "items": {"$ref": "#/$defs/note"}},
+        "notes_ru": {"type": "array", "items": {"type": "string"}},
+        "notes_uz": {"type": "array", "items": {"type": "string"}},
+        "scope_notes": {"type": "array", "items": {"$ref": "#/$defs/scope_note"}, "minItems": 1},
+        "scope_note_ru": {"$ref": "#/$defs/text"}, "scope_note_uz": {"$ref": "#/$defs/text"},
+        "uz_note": {"type": "string"},
+        "synthetic": {"type": "boolean"},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      },
+      "allOf": [
+        {"description": "C.6.1: contradicted <=> contradictions is not empty.",
+         "if": {"properties": {"status": {"const": "contradicted"}}},
+         "then": {"properties": {"contradictions": {"minItems": 1}}},
+         "else": {"properties": {"contradictions": {"maxItems": 0}}}},
+        {"description": "C.6.1: partially_supported and insufficient_data => missing is not empty.",
+         "if": {"properties": {"status": {"enum": ["partially_supported", "insufficient_data"]}}},
+         "then": {"properties": {"missing": {"minItems": 1}}}}
+      ]
+    },
+    "company_entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["company_id", "name_ru", "synthetic", "status", "status_label_ru", "status_label_uz", "claims"],
+      "properties": {
+        "company_id": {"$ref": "#/$defs/text"}, "name_ru": {"$ref": "#/$defs/text"}, "synthetic": {"type": "boolean"},
+        "status": {"$ref": "#/$defs/status"},
+        "status_label_ru": {"$ref": "#/$defs/text"}, "status_label_uz": {"$ref": "#/$defs/text"},
+        "claims": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["claim_id", "status"],
+          "properties": {"claim_id": {"$ref": "#/$defs/text"}, "status": {"$ref": "#/$defs/status"}}
+        }}
+      }
+    },
+    "case_summary": {
+      "description": "check_case output (C.7).",
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "case_id", "check_date", "synthetic", "synthetic_note_ru", "counts", "companies", "company_rule", "company_rule_ru", "results", "defective_documents", "missing", "observations", "scope_notes", "scope_note_ru", "scope_note_uz", "uz_note", "provenance"],
+      "properties": {
+        "status": {"const": "checked"},
+        "case_id": {"$ref": "#/$defs/text"},
+        "check_date": {"$ref": "#/$defs/date"},
+        "synthetic": {"type": "boolean"},
+        "synthetic_note_ru": {"type": ["string", "null"]},
+        "counts": {
+          "type": "object", "additionalProperties": false,
+          "required": ["supported", "partially_supported", "contradicted", "insufficient_data"],
+          "properties": {
+            "supported": {"type": "integer", "minimum": 0}, "partially_supported": {"type": "integer", "minimum": 0},
+            "contradicted": {"type": "integer", "minimum": 0}, "insufficient_data": {"type": "integer", "minimum": 0}
+          }
+        },
+        "companies": {"type": "array", "items": {"$ref": "#/$defs/company_entry"}},
+        "company_rule": {"const": "any_contradicted>all_supported>all_insufficient>partially_supported", "x-contract": "not in contract v0.2.1; ag01 rule pending the Director's confirmation"},
+        "company_rule_ru": {"$ref": "#/$defs/text"},
+        "results": {"type": "array", "items": {"$ref": "#/$defs/claim_result"}, "minItems": 1},
+        "defective_documents": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["doc_id", "defects"],
+          "properties": {"doc_id": {"$ref": "#/$defs/text"}, "defects": {"type": "array", "items": {"$ref": "#/$defs/defect_code"}, "minItems": 1}}
+        }},
+        "missing": {"type": "array", "items": {"$ref": "#/$defs/missing_item"}},
+        "observations": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["kind", "code", "rows", "text_ru", "text_uz"],
+          "properties": {
+            "kind": {"const": "price_notices"}, "code": {"const": "observation"},
+            "rows": {"type": "array", "minItems": 2, "items": {
+              "type": "object", "additionalProperties": false, "required": ["company_id", "doc_id", "effective_date", "change"],
+              "properties": {"company_id": {"type": "string"}, "doc_id": {"type": "string"}, "effective_date": {"$ref": "#/$defs/date"},
+                             "change": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/number"}]}}
+            }},
+            "text_ru": {"$ref": "#/$defs/text"}, "text_uz": {"$ref": "#/$defs/text"}
+          }
+        }},
+        "scope_notes": {"type": "array", "items": {"$ref": "#/$defs/scope_note"}, "minItems": 1},
+        "scope_note_ru": {"$ref": "#/$defs/text"}, "scope_note_uz": {"$ref": "#/$defs/text"},
+        "uz_note": {"type": "string"},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      }
+    },
+    "refusal": {
+      "description": "Input refused (C.3.3); no exception leaves EV.",
+      "type": "object", "additionalProperties": false, "required": ["status", "refusal_code", "refusal_reason", "errors"],
+      "properties": {
+        "status": {"const": "refused"},
+        "claim_id": {"type": "string"},
+        "refusal_code": {"$ref": "#/$defs/refusal_code"},
+        "refusal_reason": {"$ref": "#/$defs/text"},
+        "errors": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["code", "path", "message_ru"],
+          "properties": {"code": {"$ref": "#/$defs/refusal_code"}, "path": {"type": "string"}, "message_ru": {"$ref": "#/$defs/text"}}
+        }}
+      }
+    },
+    "internal_error": {
+      "description": "Internal error inside EV, reported instead of raised.",
+      "type": "object", "additionalProperties": false, "required": ["status", "refusal_code", "refusal_reason", "errors"],
+      "properties": {
+        "status": {"const": "error"},
+        "claim_id": {"type": "string"},
+        "refusal_code": {"const": "internal"},
+        "refusal_reason": {"$ref": "#/$defs/text"},
+        "errors": {"type": "array", "maxItems": 0}
+      }
+    }
+  }
+}
