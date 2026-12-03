@@ -12,7 +12,7 @@ small, and every number below can change with a few texts.
 | 1 | 059babd | Set v1 (`data/ai_eval/statements_v1.json`): 24 statements (14 RU, 10 UZ), 28 claims, labelled before any run |
 | 2 | afbee9b | Run 1: set v1, prompt `mc_ai-claims/3`, the validator of then. Findings below |
 | 3 | 8f80e47 | Set v2 (`data/ai_eval/statements_v2.json`): 26 statements (13 RU, 13 UZ), 29 claims, other wording, products and months; labelled after run 1 and before the fixes |
-| 4 | c353706 | Fixes chosen by the Director from the run 1 findings (validator, prompt `mc_ai-claims/4`, pass-through qualifier) |
+| 4 | c353706 | Fixes chosen by the project reviewer from the run 1 findings (validator, prompt `mc_ai-claims/4`, pass-through qualifier) |
 | 5 | this commit | Run 2: set v2 after the fixes (the measurement of the fixes). Run 3: set v1 after the fixes (for comparison only: v1 was seen while fixing) |
 
 ## Procedure (all runs)
@@ -87,7 +87,7 @@ Per field, precision / recall:
 
 ## What changed between run 1 and the later runs
 
-The Director chose these fixes from the run 1 findings (commit c353706):
+The project reviewer chose these fixes from the run 1 findings (commit c353706):
 
 - **Months in ranges with the year written once** (Russian "from January to June 2026"). A month word without its
   own year now takes the year of the nearest month in the same quote that has one. It takes the previous year when

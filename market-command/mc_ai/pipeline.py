@@ -1,7 +1,7 @@
 """Interface function: document -> proposed fields -> confirmed fields -> EV check.
 
 Proposed fields are accepted, or rejected with reasons; the specialist confirms them; EV checks them
-(mc_mvp.evidence.check_claim). The format is described in board/status/ag02.md.
+(mc_mvp.evidence.check_claim). The format is described in docs/ai/MC_AI.md.
 
     p = propose(text, meta, mode="auto")          # AI proposal (or recorded, or manual)
     c = confirm(p, decisions, text=text)          # specialist decisions -> EV document

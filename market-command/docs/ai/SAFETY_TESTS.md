@@ -9,7 +9,7 @@ Run from `market-command/`:
 <python venv> -m pytest -q -p no:cacheprovider mc_ai/tests/test_safety.py
 ```
 
-Result on 2026-12-03 (branch `ag02/m3` on `ag04/qa`): **88 passed**. The whole `mc_ai/tests`: 220 passed,
+Result on 2026-12-03 (this branch): **88 passed**. The whole `mc_ai/tests`: 220 passed,
 1 skipped (the live isolation test runs only with `MC_AI_LIVE=1`). `mc_ai/tests/conftest.py` fails any test that
 starts an external process; tests that simulate the CLI install their own fake `subprocess.run`.
 
