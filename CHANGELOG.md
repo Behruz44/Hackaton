@@ -19,7 +19,8 @@ that brings it; the three commits made directly on `main` before pull requests w
 - "Company explanations" block with EV statuses on the "Why the price changed" page (#5).
 - Document quotes on the EV screen with the sha256 of the text and the place of the quote (#5).
 - End-to-end test for companies A, B and C, from signal to case file (#5).
-- Independent EV acceptance suite written from the contract before the EV code was read, run by path (#8).
+- Independent EV acceptance suite written from the contract before the EV code was read (#8).
+- CI step "EV acceptance" in the `tests` job: the acceptance suite runs by path on every pull request (#8).
 - Independent Windows check of the offline package, with its evidence (#8).
 - Ported interface design: shell, side menu, home, the work and market screens, the specialist screens and demo mode (#7).
 - "Economist note" (F8) screen and the "Technical IDs" toggle (#7).
@@ -50,5 +51,6 @@ that brings it; the three commits made directly on `main` before pull requests w
 - Economist note: long lines wrap, and the list sum is no longer quadratic (#7).
 - Projector width, contrast and nested records in the ported design (#7).
 - The offline check covers the design toggle and fonts (#7).
+- Long pick lists scroll instead of wrapping into a hidden column (#7).
 
 [1.0.0-hackathon]: https://github.com/Behruz44/Hackaton/compare/hackathon-start...main
