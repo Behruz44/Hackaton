@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import importlib
 import json
 import math
 import re
@@ -18,17 +19,39 @@ from mc_mvp import workbench as workbench_logic
 from mc_report.doc import CODE_OK, rich_digits
 from mc_report.report import PARAM_OK, View, is_number, role_of
 
+from . import signals as signal_files
 from .cases import CASES_DIR, ROOT, Rejected, load_cases
-from .i18n import LANGS, ROLES_UZ
+from .i18n import LANGS, ROLES_UZ, tr
 from .monitor import REAL_DIR, SAMPLE_DIR, Monitor, MonitorError
 from .pipeline import Checked, load_claims, load_static, run_variant
 from .real import REAL_ID, RealCases, RealError
-from . import girih
-from . import signals as signal_files
-from .render import (DIGITS, MAX_SERIES, Badge, Code, Ctx, Date, Lit, Small, Source, inline, kv, line_chart, name, number, p, plaque,
-                     section, spans, strong, table, ul)
+from .render import (
+    DIGITS,
+    MAX_SERIES,
+    Badge,
+    Code,
+    Ctx,
+    Date,
+    Lit,
+    Small,
+    Source,
+    Tid,
+    hero_flag,
+    inline,
+    kv,
+    line_chart,
+    name,
+    number,
+    p,
+    plaque,
+    section,
+    spans,
+    strong,
+    table,
+    ul,
+)
 
-SCREENS = ("workbench", "monitor", "signals", "investigation", "proof", "blindspot", "journal", "limits")
+SCREENS = ("home", "workbench", "monitor", "signals", "investigation", "proof", "blindspot", "journal", "limits")
 QUALITY_FILE = "evidence/w2/open_large_core_0_4_0.json"  # W0 при интеграции волны 3: оценка ядра 0.4.0, прежний файл относился к ядру 0.3.0
 MODEL_FILE = "evidence/integration/model_structure.json"   # структура модели по совместным исходам (из оракула W2); W0 при интеграции волны 3
 # закрытая финальная оценка 28.11 (ядро freeze-core-1.0, протокол 1.0.1): решение по критериям и агрегаты report_strict
@@ -297,8 +320,9 @@ def monitor_banner(ctx: Ctx, m: Monitor, fallback: str | None = None) -> str:
         raw = first.get("raw_ref") or {}
         head = f'<span class="badge real">{html.escape(t("real_badge"))}</span> ' + inline(ctx, spans(
             t("mon_publisher"), ", ", name(first["source"]["name"]), "; ", t("mon_snapshot"), " ",
-            ctx.v.date(first["retrieved_at"]), spans("; ", t("mon_raw"), " ", code(raw["sha256"])) if raw.get("sha256")
-            else None))
+            ctx.v.date(first["retrieved_at"])))
+        if raw.get("sha256"):   # design: the raw file hash joins the file hashes in the technical line
+            files = spans(t("mon_raw"), " ", code(raw["sha256"]), *files)
         cls = "real"
     elif m.kind == "statcom":
         head = html.escape(t("mon_statcom")) + " " + inline(ctx, name(m.snapshot or ""))
@@ -309,7 +333,7 @@ def monitor_banner(ctx: Ctx, m: Monitor, fallback: str | None = None) -> str:
         cls = "syn"
     extra = f'<span class="files">{inline(ctx, spans(" ", t("mon_fallback"), ": ", rich_digits(fallback, "monitor", "error")))}</span>' \
         if fallback else ""
-    return f'<p class="origin-note {cls}">{head}<span class="files">{inline(ctx, files)}</span>{extra}</p>'
+    return f'<p class="origin-note {cls}">{head}<span class="files techline">{inline(ctx, files)}</span>{extra}</p>'
 
 
 def cell_number(ctx: Ctx, m: Monitor, cell, facts: list):
@@ -431,7 +455,9 @@ def monitor_view(state: State, lang: str, query: dict) -> str:
                        badge_cls="syn" if badge else "real"))
 
     if m.audit is not None and "audit" in m.files:
-        out.append(section(ctx, t("aud_title"), p(ctx, t("aud_note"), cls="note") + audit_block(ctx, m)))
+        out.append(f'<details class="record audit"><summary><span class="pm" aria-hidden="true"></span>'
+                   f'{html.escape(t("aud_title"))}</summary>{p(ctx, t("aud_note"), cls="note")}{audit_block(ctx, m)}'
+                   f'</details>')
 
     if m.prices:
         product = query.get("product") or m.products[0]
@@ -516,7 +542,7 @@ def pair_label(state: State, pid: str) -> list:
     pair = state.real.pairs.get(pid) if state.real is not None else None
     if pair is None:
         return code(pid)
-    return spans(name(pair["product"]), " ← ", name(pair["input"]), " (", code(pid), ")")
+    return spans(name(pair["product"]), " ← ", name(pair["input"]), Tid(" (", code(pid), ")"))
 
 
 def signal_detail(state: State, ctx: Ctx, f, i: int, s: dict) -> str:
@@ -554,14 +580,16 @@ def signal_detail(state: State, ctx: Ctx, f, i: int, s: dict) -> str:
 def signals_block(state: State, ctx: Ctx, f) -> str:
     """Один файл сигналов: подписи, происхождение, проверка хеша, таблица пар и раскрытие каждой пары."""
     t = ctx.t
-    out = [f'<p class="origin-note warn big"><strong>{html.escape(t("sig_caption"))}</strong></p>']
+    out = []
     if f.error:
+        out.append(f'<p class="origin-note warn big"><strong>{html.escape(t("sig_caption"))}</strong></p>')
         return "".join(out) + p(ctx, strong(t("sig_error")), ": ", code(f.rel), " — ",
                                 rich_digits(f.error, "signals", "error"), cls="check bad")
     doc = f.doc
     source = doc.get("source") if isinstance(doc.get("source"), dict) else {}
-    if source.get("viewed_before_declaration") is True:
-        out.append(f'<p class="origin-note warn big"><strong>{html.escape(t("sig_viewed"))}</strong></p>')
+    viewed = f" {html.escape(t('sig_viewed'))}" if source.get("viewed_before_declaration") is True else ""
+    out.append(signal_cards(state, ctx, doc))   # design: one card per pair first
+    out.append(f'<p class="origin-note warn"><strong>{html.escape(t("sig_caption"))}</strong>{viewed}</p>')
     out.append(data_plaque(ctx, doc.get("synthetic"), f.example))
     if doc.get("not_a_legal_finding") is not True:
         out.append(p(ctx, t("sig_not_legal_missing"), cls="check bad"))
@@ -571,8 +599,9 @@ def signals_block(state: State, ctx: Ctx, f) -> str:
                       code(f.recorded_hash) if f.recorded_hash else t("no_value"),
                       spans("; ", t("sig_hash_computed"), " ", code(f.computed_hash))
                       if not f.hash_ok and f.computed_hash else None)
-    out.append(f'<p class="check {"ok" if f.hash_ok else "bad"}">{html.escape(t("sig_hash"))}: {inline(ctx, hash_line)}</p>')
-    out.append(kv(ctx, [
+    state_cls = "ok" if f.hash_ok else "bad"
+    prov = [f'<p class="check {state_cls}">{html.escape(t("sig_hash"))}: {inline(ctx, hash_line)}</p>']
+    prov.append(kv(ctx, [
         (t("file"), spans(code(f.rel), " ", code("sha256:" + f.sha256))),
         (t("o_source"), spans(name(source["name"]) if isinstance(source.get("name"), str) else None,
                               spans(" · ", code(source["ref"])) if isinstance(source.get("ref"), str) else None)),
@@ -582,21 +611,48 @@ def signals_block(state: State, ctx: Ctx, f) -> str:
                                 code(fam["method"]) if isinstance(fam.get("method"), str) else t("no_value"), "; ",
                                 t("sig_family_size"), " ", scalar(ctx, f, "family.size", fam.get("size")))),
     ], "inlinekv"))
-    out.append(p(ctx, t("sig_what"), " ", t("sig_cpt_note"), cls="note"))
+    verdict = t("sig_hash_ok" if f.hash_ok else "sig_hash_bad")
+    out.append(f'<details class="record prov"{"" if f.hash_ok else " open"}><summary>'
+               f'<span class="pm" aria-hidden="true"></span>{html.escape(t("sig_prov"))} · '
+               f'{html.escape(t("sig_hash"))}: {html.escape(verdict)}</summary>'
+               f'{"".join(prov)}</details>')
+    expert = [p(ctx, t("sig_what"), " ", t("sig_cpt_note"), cls="note")]
     rows, classes = [], []
     for i, s in enumerate(doc["signals"]):
         base = f"signals.{i}"
         rows.append([pair_label(state, s["pair_id"]),
-                     spans(strong(t("sig_" + s["status"])), " (", code(s["status"]), ")"),
+                     spans(strong(t("sig_" + s["status"])), Tid(" (", code(s["status"]), ")")),
                      *[spans("—") if s.get(k) is None else scalar(ctx, f, f"{base}.{k}", s.get(k))   # пусто: короткий прочерк
                        for k in ("cpt_up", "cpt_down", "asymmetry", "p_adjusted", "n_input_up", "n_input_down")]])
         classes.append("sg-" + s["status"])
-    out.append(table(ctx, [t("sig_pair"), t("sig_status"), t("sig_cpt_up"), t("sig_cpt_down"), t("sig_asym"),
+    expert.append(table(ctx, [t("sig_pair"), t("sig_status"), t("sig_cpt_up"), t("sig_cpt_down"), t("sig_asym"),
                            t("sig_p_adj"), t("sig_up"), t("sig_down")], rows, numeric=(2, 3, 4, 5, 6, 7), cls="data",
                      row_cls=classes))
-    out.append(p(ctx, t("sig_fields_note"), cls="note"))
-    out += [signal_detail(state, ctx, f, i, s) for i, s in enumerate(doc["signals"])]
+    expert.append(p(ctx, t("sig_fields_note"), cls="note"))
+    expert += [signal_detail(state, ctx, f, i, s) for i, s in enumerate(doc["signals"])]
+    out.append(f'<details class="record expert"><summary><span class="pm" aria-hidden="true"></span>'
+               f'{html.escape(t("sig_expert"))}</summary>{"".join(expert)}</details>')
     return "".join(out)
+
+
+SIGNAL_CARD = {"signal": "refusal", "no_signal": "result", "insufficient_data": "none"}
+
+
+def signal_cards(state: State, ctx: Ctx, doc: dict) -> str:
+    """One card per pair: check status, pair names, what the status means in plain words, link to its analysis."""
+    t, cards = ctx.t, []
+    for s in doc["signals"]:
+        status = s["status"]
+        pair = state.real.pairs.get(s["pair_id"]) if state.real is not None else None
+        title = spans(*name(pair["product"]), " ← ", *name(pair["input"])) if pair else code(s["pair_id"])
+        word = t("home_st_" + {"insufficient_data": "insufficient"}.get(status, status))
+        href = html.escape("/?" + urlencode({"screen": "workbench", "lang": ctx.lang, "w.fn": "inv",
+                                             "w.pair": s["pair_id"]}))
+        go = (f'<a class="go" data-pair="{html.escape(s["pair_id"])}" href="{href}">{html.escape(t("sig_go"))}</a>'
+              if pair else "")
+        cards.append(f'<div class="sgc {SIGNAL_CARD.get(status, "none")}"><span class="sgc-st">{html.escape(word)}'
+                     f'</span><b>{inline(ctx, title)}</b><p>{html.escape(t("sig_card_" + status))}</p>{go}</div>')
+    return f'<div class="sg-board">{"".join(cards)}</div>'
 
 
 def signals_view(state: State, lang: str) -> str:
@@ -634,12 +690,13 @@ def journal_table(ctx: Ctx, checked: Checked) -> str:
     v = ctx.v
     rows = []
     for j in v.journal:
-        stop = spans(" — ", label(ctx, "stop_", j["stop_condition"], None), " (", v.ident(j["stop_condition"]), ")") \
+        stop = spans(" — ", label(ctx, "stop_", j["stop_condition"], None),
+                     Tid(" (", v.ident(j["stop_condition"]), ")")) \
             if j["stop_condition"] else None
         rows.append([
             v.ident(j["id"]),
             v.date(j["at"]),
-            spans(label(ctx, "act_", j["action"], None) or None, " (", v.ident(j["action"]), ")", stop),
+            spans(label(ctx, "act_", j["action"], None) or None, Tid(" (", v.ident(j["action"]), ")"), stop),
             _joined([v.ident(x) for x in j["refs"]]),
             v.text(j["reason"], None, "journal.reason"),
             v.ident(j["entry_hash"]),
@@ -734,7 +791,7 @@ def final_block(state: State, lang: str) -> str:
         return [cases] + [[c] if c is not None else spans(t("denominator_zero")) for c in cells[2:]]
 
     criteria = [c for c in d.get("criteria", []) if isinstance(c, dict)]
-    names = {c.get("id"): spans(label(ctx, "fc_", str(c.get("id")), "fc_other"), " (", code(c.get("id")), ")")
+    names = {c.get("id"): spans(label(ctx, "fc_", str(c.get("id")), "fc_other"), Tid(" (", code(c.get("id")), ")"))
              for c in criteria}
     overall = d.get("overall_protocol")
     failed = [names[x] for x in d.get("failed", []) if x in names]
@@ -743,7 +800,7 @@ def final_block(state: State, lang: str) -> str:
                  + p(ctx, t("fin_rule"), cls="kind")
                  + (p(ctx, strong(t("fin_failed")), cls="kind") + ul(ctx, failed, "failed") if failed else ""))
     kind = "alarm" if overall == "FAIL" else ("result" if overall == "PASS" else "refusal")
-    body = f'<div class="hero {kind}">{girih.HERO}{hero_body}</div>'
+    body = f'<div class="hero {kind}">{hero_flag(ctx, kind, ctx.t("fin_flag"))}{hero_body}</div>'
 
     core, proto = r.get("core", {}), d.get("protocol", {})
     isolated = r.get("runner", {}).get("isolation", {}).get("network", {}).get("isolated")
@@ -944,12 +1001,48 @@ def parse(state: State, query: dict[str, str]) -> tuple[str, object, dict, dict]
     return lang, case, selection, other
 
 
+# screens with the design's page header (title, lead) above the fragment
+PAGE_HEADER = ("monitor", "signals", "investigation", "proof", "blindspot", "journal", "limits")
+
+
+def page_header(lang: str, screen: str) -> str:
+    """The design's page header: menu title and the one-line lead of the screen."""
+    t = tr(lang)
+    return (f'<header class="ph"><div class="ph-t"><h2>{html.escape(t("menu_" + screen))}</h2>'
+            f'<p>{html.escape(t("ph_" + screen))}</p></div></header>')
+
+
+def _screen_body(state: State, screen: str, lang: str, parsed: tuple) -> str:
+    """Body of an analysis screen inside its fragment; parsed = (case, selection, other) from parse()."""
+    case, selection, other = parsed
+    verdicts = importlib.import_module("mc_demo.verdicts")
+    bodies = {
+        "monitor": lambda: monitor_view(state, lang, other),
+        "signals": lambda: signals_view(state, lang),
+        "investigation": lambda: verdicts.investigation_view(state, lang, case, selection),
+        "proof": lambda: verdicts.engine_view(state, lang, "proof_engine"),
+        "blindspot": lambda: verdicts.engine_view(state, lang, "blindspot"),
+        "journal": lambda: journal_view(state, lang, case, selection),
+        "limits": lambda: limits_view(state, lang, case),
+    }
+    if screen not in bodies:
+        raise Rejected("экран: значение вне объявленного списка")
+    return bodies[screen]()
+
+
 def render(state: State, screen: str, query: dict[str, str]) -> str:
     """HTML-фрагмент экрана. Rejected — запрос вне белого списка."""
     if screen not in SCREENS:
         raise Rejected("экран: значение вне объявленного списка")
     lang, case, selection, other = parse(state, query)
     from . import verdicts
+    if screen == "home":   # the design's page header sits above the fragment of the screen
+        home = importlib.import_module("mc_demo.home")
+        return home.home_header(lang) + (f'<div class="frag" data-screen="home" data-lang="{lang}">'
+                                         f'{home.home_view(state, lang)}</div>')
+    if screen in PAGE_HEADER:
+        body = _screen_body(state, screen, lang, (case, selection, other))
+        return page_header(lang, screen) + f'<div class="frag" data-screen="{screen}" data-lang="{lang}">{body}</div>'
     if screen == "workbench":
         from .workbench import workbench_view
         body = workbench_view(state, lang, other)

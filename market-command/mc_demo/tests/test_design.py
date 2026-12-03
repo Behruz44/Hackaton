@@ -22,12 +22,16 @@ def test_every_font_in_the_style_sheet_is_a_file_of_the_package_under_an_open_li
         assert re.fullmatch(r"/static/fonts/[a-z0-9-]+\.woff2", url), url
         data = font_file(url)
         assert data is not None and data[:4] == b"wOF2", url      # подпись формата WOFF2
-    for name, authors in (("OFL-Unbounded.txt", "The Unbounded Project Authors"),
-                          ("OFL-Onest.txt", "The Onest Project Authors"),
-                          ("OFL-JetBrainsMono.txt", "The JetBrains Mono Project Authors"),
+    # design fonts (snapshot 1796131629-29db): Onest, IBM Plex Mono, Noto Sans (superscript signs) under OFL 1.1,
+    # DejaVu Sans (arrows and signs) under the Bitstream Vera / DejaVu licence
+    for name, authors in (("OFL-Onest.txt", "The Onest Project Authors"),
+                          ("OFL-IBMPlexMono.txt", "IBM Corp."),
                           ("OFL-NotoSans.txt", "The Noto Project Authors")):
         text = (FONT_DIR / name).read_text(encoding="utf-8")
         assert "SIL Open Font License, Version 1.1" in text and authors in text
+    dejavu = (FONT_DIR / "LICENSE-DejaVu.txt").read_text(encoding="utf-8")
+    assert "Bitstream Vera" in dejavu
+    assert "DejaVu changes are in public domain" in dejavu
     assert sorted(p.name for p in FONT_DIR.glob("*.woff2")) == sorted(u.rsplit("/", 1)[1] for u in urls)
 
 

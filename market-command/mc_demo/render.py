@@ -39,6 +39,15 @@ class Lit:
 
 
 @dataclass(frozen=True)
+class Tid:
+    """Technical id next to a name, e.g. ' (code)': shown only with the technical-IDs toggle on (design's .tid)."""
+    spans: tuple
+
+    def __init__(self, *parts) -> None:
+        object.__setattr__(self, "spans", parts)
+
+
+@dataclass(frozen=True)
 class Small:
     """Пояснение под значением в ячейке (что именно сравнивается с порогом): текст и числа с источниками."""
     spans: tuple
@@ -125,6 +134,8 @@ def inline(ctx: Ctx, items) -> str:
             out.append("<strong>" + inline(ctx, list(s.spans)) + "</strong>")
         elif isinstance(s, Small):
             out.append('<small class="kd">' + inline(ctx, list(s.spans)) + "</small>")
+        elif isinstance(s, Tid):
+            out.append('<span class="tid">' + inline(ctx, list(s.spans)) + "</span>")
         elif isinstance(s, Badge):
             out.append(f'<span class="badge">{html.escape(s.s)}</span>')
         else:
@@ -188,6 +199,23 @@ def section(ctx: Ctx, title, body: str, cls: str = "", numbered: bool = False, b
     return f'<section class="panel {cls}">{mark}{h(ctx, 2, title, badge=badge, badge_cls=badge_cls)}{body}</section>'
 
 
+# ---------- result tile flag of the design (replaces the old girih edge) ----------
+
+FLAG_ICONS = {
+    "result": '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>',
+    "refusal": '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.3v.2"/>',
+    "alarm": '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5"/><path d="M12 17.3v.2"/>',
+}
+
+
+def hero_flag(ctx: Ctx, kind: str, label: str | None = None) -> str:
+    """Small line at the top of a result tile: an icon and the kind of result (or the given label)."""
+    icon = FLAG_ICONS.get(kind, FLAG_ICONS["refusal"])
+    text = label if label is not None else ctx.t("flag_" + kind)
+    return (f'<p class="flag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{icon}</svg>'
+            f'{html.escape(text)}</p>')
+
+
 # ---------- график: встроенный SVG ----------
 
 CHART_W, CHART_H = 760, 300
@@ -200,13 +228,15 @@ LABEL_GAP = 18      # наименьшее расстояние между по�
 LABEL_MAX = 30      # подпись длиннее не ставится у линии (поле справа отняло бы ширину графика): её несёт легенда
 
 
-def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], label: str, caption: str = "") -> str:
+def line_chart(  # noqa: PLR0913, PLR0915 - one chart, size and colours set per screen by the design
+        ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], label: str, caption: str = "", *,
+        size: tuple[int, int] = (0, 0), first: int = 0, legend: bool = True) -> str:
     """Линейный график. series: [(название, {период: Num})]; значение точки берётся из источника числа.
 
     Ось значений подписана наименьшим и наибольшим значением данных (оба — числа с источником), ось времени —
     первым, средним и последним периодом. Каждая точка — число с источником: подсказка и переход к «откуда».
     """
-    series = series[:MAX_SERIES]
+    series, chart_w, chart_h = series[:MAX_SERIES], size[0] or CHART_W, size[1] or CHART_H   # size: per screen
     values = [n.sources[0].value for _, pts in series for n in pts.values()]
     if not values or not periods:
         return ""
@@ -220,9 +250,9 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
     pad_l = max(PAD_L, 16 + round(longest * TICK_CHAR))
     # поле справа — по самой длинной подписи ряда у конца линии; без подписей — только запас под последнюю дату
     labelled = [t for t, pts in series if pts and not DIGITS & set(t) and len(t) <= LABEL_MAX] \
-        if len(series) <= DIRECT_LABELS else []
+        if len(series) <= DIRECT_LABELS and legend else []   # without a legend the panel heading names the series
     pad_r = max([24] + [24 + round(len(t) * LABEL_CHAR) for t in labelled])
-    w, hgt = CHART_W - pad_l - pad_r, CHART_H - PAD_T - PAD_B
+    w, hgt = chart_w - pad_l - pad_r, chart_h - PAD_T - PAD_B
     step = w / max(len(periods) - 1, 1)
     xs = {per: pad_l + i * step for i, per in enumerate(periods)}
 
@@ -233,7 +263,8 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
         return origin_attrs(ctx, n)
 
     # role="group", а не "img": точки и подписи оси — нажимаемые элементы, программа чтения должна их видеть
-    out = [f'<svg class="chart" viewBox="0 0 {CHART_W} {CHART_H}" role="group" aria-label="{html.escape(label)}">']
+    out = [(f'<svg class="chart" width="{chart_w}" height="{chart_h}" viewBox="0 0 {chart_w} {chart_h}" '
+            f'role="group" aria-label="{html.escape(label)}">')]
     ticks = [hi_n] if hi == lo else [lo_n, hi_n]
     for n in ticks:
         yy = y(n.sources[0].value)
@@ -245,7 +276,7 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
     marks = sorted({0, (len(periods) - 1) // 2, len(periods) - 1})
     for i in marks:
         anchor = "start" if i == 0 else ("end" if i == len(periods) - 1 and len(periods) > 1 else "middle")
-        out.append(f'<text class="dt tick" x="{xs[periods[i]]:.1f}" y="{CHART_H - 10}" text-anchor="{anchor}">'
+        out.append(f'<text class="dt tick" x="{xs[periods[i]]:.1f}" y="{chart_h - 10}" text-anchor="{anchor}">'
                    f'{html.escape(periods[i])}</text>')
     ends = []
     # длинный ряд: видимая метка только у последней точки (линия несёт форму ряда), нажимаются все точки;
@@ -254,7 +285,7 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
     for k, (title, pts) in enumerate(series):
         line = [(xs[per], y(pts[per].sources[0].value)) for per in periods if per in pts]
         if len(line) > 1:
-            out.append(f'<polyline class="ln s{k}" pathLength="1" points="'
+            out.append(f'<polyline class="ln s{k + first}" pathLength="1" points="'
                        + " ".join(f"{a:.1f},{b:.1f}" for a, b in line) + '"/>')
         last = max((per for per in periods if per in pts), default=None)
         for per in periods:
@@ -262,7 +293,7 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
                 n = pts[per]
                 cx, cy = xs[per], y(n.sources[0].value)
                 if not dense or per == last:
-                    out.append(f'<circle class="dot s{k}" r="4" cx="{cx:.1f}" cy="{cy:.1f}"/>')
+                    out.append(f'<circle class="dot s{k + first}" r="4" cx="{cx:.1f}" cy="{cy:.1f}"/>')
                 out.append(f'<circle class="num pt" cx="{cx:.1f}" cy="{cy:.1f}" r="{5 if dense else 10}" tabindex="0" '
                            f'role="button" {attrs(n)}>'
                            f'<title>{"≈" if n.approx else ""}{n.shown}</title></circle>')
@@ -276,12 +307,14 @@ def line_chart(ctx: Ctx, periods: list[str], series: list[tuple[str, dict]], lab
             out.append(f'<line class="lead" x1="{lx + 6:.1f}" y1="{ly:.1f}" x2="{pad_l + w + 9:.1f}" y2="{yy:.1f}"/>')
         out.append(f'<text class="end" x="{pad_l + w + 12}" y="{yy + 5:.1f}">{html.escape(title)}</text>')
     out.append("</svg>")
-    legend = "".join(f'<span class="lg"><span class="sw s{k}"></span>{inline(ctx, name(title))}</span>'
-                     for k, (title, _) in enumerate(series))
+    keys = "".join(f'<span class="lg"><span class="sw s{k + first}"></span>{inline(ctx, name(title))}</span>'
+                   for k, (title, _) in enumerate(series))
     single = " single" if len(series) == 1 and ends else ""   # один ряд, подписанный у линии: рамка легенды не нужна
     note = f'<figcaption class="cap">{html.escape(caption)}</figcaption>' if caption else ""
-    return f'<figure class="fig"><div class="legend{single}">{legend}</div>{"".join(out)}{note}</figure>'
+    head = f'<div class="legend{single}">{keys}</div>' if legend else ""   # the design drops it on single-series panels
+    return f'<figure class="fig">{head}{"".join(out)}{note}</figure>'
 
 
-__all__ = ["Badge", "Code", "Ctx", "Date", "Ext", "Label", "Lit", "Masked", "Num", "Small", "Source", "Strong", "Text", "h",
+__all__ = ["Badge", "Code", "Ctx", "Date", "Ext", "Label", "Lit", "Masked", "Num", "Small", "Source", "Strong", "Text",
+           "Tid", "h",
            "inline", "kv", "line_chart", "name", "number", "p", "plaque", "section", "spans", "strong", "table", "ul"]

@@ -23,8 +23,7 @@ import html
 from mc_contracts.hashing import canonical, sha256_hex
 from mc_report.doc import Date, spans, strong
 
-from . import girih
-from .render import Ctx, inline, line_chart, name, p
+from .render import Ctx, hero_flag, inline, line_chart, name, p
 
 STEPS = 6
 PAIR = "bread_flour1"
@@ -255,7 +254,8 @@ def step2(ctx: Ctx, res: dict) -> str:
     fam = (r.get("holm") or {}).get("family_size")
     big = {"signal": "dm_sig_signal", "no_signal": "dm_sig_none", "refused": "dm_sig_refused"}[status]
     hero = (f'<div class="hero {"refusal" if status == "refused" else "result"} dhero" data-status="{status}">'
-            f'{girih.HERO}<div class="dlabel">{html.escape(t("dm_f3_status"))}</div>'
+            f'{hero_flag(ctx, "refusal" if status == "refused" else "result")}'
+            f'<div class="dlabel">{html.escape(t("dm_f3_status"))}</div>'
             f'<div class="dstatus">{html.escape(t(big))}</div>'
             f'<p class="dnotice">{inline(ctx, name(r.get("notice") or ""))}</p></div>')
     tiles = (tile(ctx, t("wb_ov_col_p"), _num(ctx, "wbscr", r, "p_value", what), cls="key")
@@ -284,14 +284,15 @@ def _inv_block(ctx: Ctx, key: str, r: dict, title: str) -> str:
         label = t("v_" + vd) if vd and ("v_" + vd) in _w()._keys() else (vd or "—")
         kind = "refusal" if vd in ("insufficient_evidence", "non_identifiable", "depends_on_reading") else "result"
         alive = _num(ctx, key, r, "summary.alive_hypotheses", what)
-        return (f'<div class="hero {kind} dhero">{girih.HERO}<div class="dlabel">{html.escape(title)}</div>'
+        return (f'<div class="hero {kind} dhero">{hero_flag(ctx, kind)}<div class="dlabel">{html.escape(title)}</div>'
                 f'<div class="dstatus">{html.escape(label)}</div>'
                 f'<div class="dalive"><span class="dbig">{inline(ctx, alive)}</span> {html.escape(t("dm_alive"))}</div></div>')
     reason = r.get("refusal_reason") or ""
     head, _, rest = reason.partition("; сообщение ядра")   # главное — на плитке, сообщение ядра целиком — ниже
     more = (f'<details class="dmore"><summary>{html.escape(t("dm_core_message"))}</summary>'
             f'<p>{inline(ctx, name(reason))}</p></details>' if rest else "")
-    return (f'<div><div class="hero refusal dhero">{girih.HERO}<div class="dlabel">{html.escape(title)}</div>'
+    return (f'<div><div class="hero refusal dhero">{hero_flag(ctx, "refusal")}'
+            f'<div class="dlabel">{html.escape(title)}</div>'
             f'<div class="dstatus">{html.escape(t("dm_core_refused"))}</div>'
             f'<p class="dnotice small">{inline(ctx, name(head))}</p></div>{more}</div>')
 
@@ -359,7 +360,8 @@ def step5(ctx: Ctx, res: dict) -> str:
     label = t("v_" + vd) if vd and ("v_" + vd) in w._keys() else (vd or "—")
     kind = "result" if vd in ("supported_within_limits", "refuted") else "refusal"
     rec = r.get("recomputed") or {}
-    out.append(f'<div class="hero {kind} dhero">{girih.HERO}<div class="dlabel">{html.escape(t("dm_f5_status"))}</div>'
+    out.append(f'<div class="hero {kind} dhero">{hero_flag(ctx, kind)}'
+               f'<div class="dlabel">{html.escape(t("dm_f5_status"))}</div>'
                f'<div class="dstatus">{html.escape(label)}</div>'
                + (f'<div class="dalive"><span class="dbig">{inline(ctx, _num(ctx, "wbclm", r, "recomputed.value", "claims_live.check", 2))}</span> '
                   f'{inline(ctx, name(rec.get("unit") or ""))} · {html.escape(t("dm_recomputed"))}</div>' if rec else "")
@@ -386,9 +388,11 @@ def step6(ctx: Ctx, res: dict) -> str:
                     f'<span>{inline(ctx, spans(*name(x["title"]), " · ", *name(x["hash"])))}</span></li>'
                     for j, x in enumerate(c.get("bundle_steps") or []))
     b = c.get("bundle") or {}
-    out = [f'<div class="hero result dhero">{girih.HERO}<div class="dlabel">{html.escape(t("dm_case"))}</div>'
-           f'<div class="dalive"><span class="dbig">{inline(ctx, _num(ctx, "wbcase", c, "bundle.step_count", what)) if b else "—"}</span> '
-           f'{html.escape(t("wb_case_steps_in"))}</div></div>']
+    count = inline(ctx, _num(ctx, "wbcase", c, "bundle.step_count", what)) if b else "—"
+    out = [(f'<div class="hero result dhero">{hero_flag(ctx, "result")}'
+            f'<div class="dlabel">{html.escape(t("dm_case"))}</div>'
+            f'<div class="dalive"><span class="dbig">{count}</span> '
+            f'{html.escape(t("wb_case_steps_in"))}</div></div>')]
     if steps:
         out.append(f'<ul class="dlist">{steps}</ul>')
     if b.get("bundle_sha256"):

@@ -102,7 +102,7 @@ def test_case_file_step_for_ev() -> None:
                                           "request": {"case_path": CASE_PATH, "claim_id": "B-C1"}, "result": result}])
     assert bundle["schema"] == "mc_mvp.case_file/0.2"
     step = bundle["steps"][0]
-    assert step["title"] == "Проверка документов (EV)"
+    assert step["title"] == "Проверить документы (EV)"
     assert step["status"] == "contradicted"
     labels = {k["label"]: k["value"] for k in step["key_numbers"]}
     assert labels["утверждение"] == "B-C1"
@@ -110,7 +110,7 @@ def test_case_file_step_for_ev() -> None:
     assert labels["проверка 1: series_change, документ B-D1, расчёт"] == pytest.approx(-0.08)
     assert labels["расхождение 1: заявлено / по расчёту"] == [pytest.approx(-0.3), pytest.approx(-0.08)]
     assert any(x.startswith("Проверено конкретное числовое утверждение") for x in step["limits"])
-    assert "Проверка документов (EV)" in html_text
+    assert "Проверить документы (EV)" in html_text
     assert "s-warn" in html_text
 
 

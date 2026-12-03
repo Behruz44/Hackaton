@@ -40,8 +40,8 @@ THEMES = ("light", "dark")   # каждый экран снимается в о�
 # узкие окна: ноутбук с маленьким экраном и телефон — для экранов, которые показываются первыми
 NARROW = ((1024, 768), (390, 844))
 NARROW_SHOTS = ("monitor", "investigation_real_default", "investigation_conduct_base")
-# на экране расследования: заголовки, текст и коды; переменные шрифты объявлены диапазоном насыщенности
-FONTS_EXPECTED = ("Unbounded 500 800 normal", "Onest 400 800 normal", "JetBrains Mono 400 normal")
+# design fonts: Onest for text and headings, IBM Plex Mono for codes (mc_demo/static/app.css)
+FONTS_EXPECTED = ("Onest 400 normal", "Onest 600 normal", "IBM Plex Mono 400 normal")
 def shot_list(state: State) -> list[tuple[str, str, dict]]:
     """(имя, экран, параметры). Для реальных отказов берётся самое свежее окно первой пары с нужным условием
     остановки: снимки показывают оба вида отказа; на экране по умолчанию по результату ничего не отбирается."""
@@ -139,7 +139,7 @@ def interaction(binary: str, port: int, state: State, sources: Sources, shots: P
             expect("synthetic", seen, {
                 "status_before": ru("v_resolved_within_limits"), "status_after": ru("v_non_identifiable_data_unavailable"),
                 "status_after_reset": ru("v_resolved_within_limits"), "check_line": ok_line,
-                "origin_hidden_before_click": True, "origin_hidden_after_click": False, "theme_changed": True,
+                "origin_hidden_before_click": True, "origin_hidden_after_click": False, "ids_changed": True,
                 "external_requests": []})
             if f"{param}={value}" not in seen.get("address", "") or not seen.get("origin_text_length"):
                 problems.append("действия в браузере (synthetic): адрес или блок «откуда» не обновились")

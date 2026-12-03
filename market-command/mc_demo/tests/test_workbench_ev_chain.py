@@ -157,7 +157,7 @@ def test_chain_signal_to_case(server: tuple[State, Any], company: str) -> None: 
         assert step["result_sha256"] == sha256_obj(evidence_view.run_claim(CASE_PATH, claim_id))
     code, _, report = get("/case.html")
     assert code == 200
-    assert report.count("Проверка документов (EV)") >= len(claims)
+    assert report.count("Проверить документы (EV)") >= len(claims)
     for step in ev_steps:
         assert html.escape(step["hash"]) in report
     for _, codes in claims.values():

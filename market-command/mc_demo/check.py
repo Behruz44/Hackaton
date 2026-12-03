@@ -294,7 +294,7 @@ def bundles_for(state: State, screen: str, query: dict[str, str]) -> list[dict]:
     if screen == "workbench":
         bundle = workbench_result(state, query)["bundle"]
         out += [bundle] if bundle is not None else []
-    if screen in ("monitor", "origin") and state.monitor is not None:
+    if screen in ("monitor", "origin", "home") and state.monitor is not None:
         out.append(state.monitor.handoff)
     if screen in ("investigation", "journal"):
         out.append(run_variant(case, selection).bundle)
