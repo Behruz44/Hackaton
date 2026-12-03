@@ -1680,6 +1680,10 @@ def ai_result(ctx: Ctx, form: dict, res: dict) -> str:
         out.append(p(ctx, t("wb_ai_meta_note"), cls="note"))
     elif doc["status"] == "need_manual":
         out.append(p(ctx, t("wb_ai_manual_note"), cls="note"))
+    if doc["mode"] == "manual":
+        notes = ([t("wb_ai_no_record_manual")] if doc["fallback"] else []) + [t("wb_ai_not_applied")]
+        out.append(f'<div class="hero small"><div class="status">{html.escape(t("wb_ai_not_applied_title"))}</div>'
+                   + "".join(p(ctx, x, cls="kind") for x in notes) + "</div>")
     if doc["proposal"]:
         out.append(_ai_proposal(ctx, doc, f))
     if doc["confirmed"]:

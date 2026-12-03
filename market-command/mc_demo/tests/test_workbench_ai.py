@@ -14,6 +14,7 @@ import pytest
 from mc_ai import extractor as ai_extractor
 from mc_ai import screen as ai_screen
 from mc_demo import check
+from mc_demo.i18n import S
 from mc_demo.serve import respond
 from mc_demo.views import State
 from mc_demo.workbench import FNS, FUNCTION, ai_quote
@@ -158,6 +159,8 @@ def test_specialist_rejection_and_manual_mode(jstate: State, sources: check.Sour
     body = assert_traced(jstate, sources, {"w.fn": "ai", "w.a.doc": "A-D2.txt", "w.a.mode": "manual",
                                            "w.am.text": manual})
     assert "issuer.type" in html.unescape(body)
+    assert S["wb_ai_not_applied"][0] in html.unescape(body)           # manual mode: the AI was not applied
+    assert S["wb_ai_no_record_manual"][0] not in html.unescape(body)  # chosen, not a fallback
     assert last_journal(jstate)["params"]["source"] == "manual"
 
 
@@ -201,12 +204,18 @@ def test_new_document_in_an_operator_inbox(tmp_path, sources: check.Sources):
     inbox.mkdir()
     (inbox / "invoice_new.txt").write_text((ai_screen.DEFAULT_INBOX / "A-D2.txt").read_text(encoding="utf-8"),
                                            encoding="utf-8")
-    state = State(ai_docs=inbox)
+    state = State(ai_docs=inbox, journal_path=tmp_path / "runs.jsonl")
     body = page(state, {"w.fn": "ai", "w.a.doc": "invoice_new.txt"})
     assert 'data-param="w.a.co"' in body
     assert 'data-param="w.a.kind"' in body
     body = page(state, {"w.fn": "ai", "w.a.doc": "invoice_new.txt", "w.a.co": "A", "w.a.kind": "invoice_series"})
-    assert "<code>no_record</code>" in body                    # no recorded answer: manual or live
+    # No recorded answer and live off: the screen switches to manual mode and says that the AI was not applied.
+    assert "<code>no_record</code>" not in body
+    assert 'data-param="w.am.text"' in body
+    for key in ("wb_ai_not_applied_title", "wb_ai_not_applied", "wb_ai_no_record_manual"):
+        assert S[key][0] in html.unescape(body), key
+    params = last_journal(state)["params"]
+    assert (params["mode"], params["fallback"]) == ("manual", "no_record")
     query = {"w.fn": "ai", "w.a.doc": "invoice_new.txt", "w.a.co": "A", "w.a.kind": "invoice_series",
              "w.a.mode": "manual", "w.am.text": "date = 2026-11-06 | Дата составления реестра: 06.11.2026"}
     own = check.Sources.__new__(check.Sources)

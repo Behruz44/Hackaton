@@ -1313,6 +1313,15 @@ S.update({
     "wb_ai_meta_note": ("Документа нет в описании папки: выберите компанию и вид документа.",
                         "Hujjat papka tavsifida yoʻq: kompaniya va hujjat turini tanlang."),
     "wb_ai_manual_title": ("Поля вручную", "Maydonlar qoʻlda"),
+    "wb_ai_not_applied_title": ("ИИ не применялся", "SI qoʻllanilmadi"),
+    "wb_ai_not_applied": (("Поля вводит специалист; правила проверяют значения и цитаты по тексту документа. "
+                           "Модель на этом экране не вызывалась."),
+                          ("Maydonlarni mutaxassis kiritadi; qoidalar qiymatlar va iqtiboslarni hujjat matni "
+                           "boʻyicha tekshiradi. Bu ekranda model chaqirilmadi.")),
+    "wb_ai_no_record_manual": (("Для этого документа нет записанного ответа модели, а режим live выключен: экран "
+                                "перешёл в ручной режим."),
+                               ("Bu hujjat uchun yozib olingan model javobi yoʻq, live rejimi esa oʻchirilgan: ekran "
+                                "qoʻlda rejimga oʻtdi.")),
     "wb_ai_manual_note": (("Формат: путь = значение | цитата; поля разделяются точкой с запятой. Цитата "
                            "необязательна; если она есть, она проверяется по тексту документа."),
                           ("Format: yoʻl = qiymat | iqtibos; maydonlar nuqtali vergul bilan ajratiladi. Iqtibos "

@@ -82,7 +82,7 @@ def _start(state: State, f: Json) -> tuple[Json, Json]:
                  "modes": [m for m in ai_screen.MODES if m != "live" or state.ai_live],
                  "inbox": [{"name": x.name, "size": x.size, "known": x.meta is not None} for x in files],
                  "companies": ai_screen.companies(), "kinds": list(ai_fields.KINDS), "file": None, "meta": None,
-                 "error": None, "proposal": None, "rejected_paths": [], "confirmed": None, "ev": None}
+                 "error": None, "fallback": None, "proposal": None, "rejected_paths": [], "confirmed": None, "ev": None}
     return doc, {"event": "ai_open", "mode": f["mode"], "live_allowed": state.ai_live}
 
 
@@ -100,6 +100,15 @@ def _confirm(state: State, doc: Json, prop: Json, text: str, params: Json) -> Js
     return {**params, **cparams, "live_allowed": state.ai_live}
 
 
+def _no_record_manual(f: Json, doc: Json, params: Json) -> Json:
+    """No recorded answer and live is off: the screen switches to manual mode and says the AI was not applied."""
+    f["mode"] = doc["mode"] = "manual"
+    doc["fallback"] = {"code": "no_record", "mode": "manual"}
+    doc["status"] = "need_manual"
+    params.update(mode="manual", fallback="no_record")
+    return params
+
+
 def _process(state: State, f: Json, entry: ai_screen.InboxFile, doc: Json, params: Json) -> Json:
     """Read, propose and (on confirmation) check one inbox document; return the journal params."""
     read = state.ai_inbox.read(entry)
@@ -114,8 +123,13 @@ def _process(state: State, f: Json, entry: ai_screen.InboxFile, doc: Json, param
         doc["status"] = "need_manual"
         return params
     items = ai_screen.parse_manual(f["manual"]) if f["mode"] == "manual" else None
-    prop, params = ai_screen.propose(read["text"], meta, f["mode"], manual_items=items,
-                                     file_sha256=read["file_sha256"], live_allowed=state.ai_live)
+    try:
+        prop, params = ai_screen.propose(read["text"], meta, f["mode"], manual_items=items,
+                                         file_sha256=read["file_sha256"], live_allowed=state.ai_live)
+    except ai_screen.ScreenError as exc:
+        if exc.code != "no_record" or state.ai_live:
+            raise
+        return _no_record_manual(f, doc, params)
     params["file"] = entry.name
     if any(i >= len(prop["accepted"]) for i in f["rej"]):
         _refuse("w.a.rej: нет поля с таким номером")
