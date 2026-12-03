@@ -1,0 +1,21 @@
+# Strict lint profile for new code: every Python file added after the baseline root commit, plus mc_ai/
+# and mc_mvp/evidence.py (see scripts/new_code.py). Applied with: ruff check --config ruff-strict.toml <files>.
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["ALL"]
+ignore = [
+    "D203", "D213",    # conflicting docstring layouts; D211 and D212 are used
+    "COM812", "ISC001", # conflict with the formatter
+    "CPY001",          # no per-file copyright headers
+    "RUF001",          # Cyrillic user-interface strings are allowed in string literals (RU/UZ UI)
+]
+
+[lint.per-file-ignores]
+"**/tests/**" = ["S101", "PLR2004", "ANN", "D", "INP001", "SLF001"]
+"scripts/**" = ["INP001", "T201"]
+"trials/**" = ["S101"]
+
+[lint.pydocstyle]
+convention = "google"

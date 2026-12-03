@@ -120,7 +120,7 @@ def test_text_only_does_not_overwrite_example_and_fields(state):
     '"><img src=x onerror=alert(1)> Рис',
     "' onmouseover='alert(1)' Рис & &amp; &lt;b&gt;",
     "<style>*{display:none}</style>Картофель</mark><mark class=\"frag\" data-field=\"product\">",
-    "javascript:alert(1) Рис 5% ‮ rtl",
+    "javascript:alert(1) Рис 5% \u202e rtl",
 ])
 def test_hostile_text_is_escaped(http, state, sources, text):
     code, body = view(http, text)
