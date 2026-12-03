@@ -48,3 +48,20 @@ def test_core_refusal_keeps_entered_numbers_without_section_numbers(jstate: Stat
     body = assert_traced(jstate, sources, {**INV, "w.margin": "1", "w.margin0": "0.2", "w.margin1": "1.5"})
     assert 'class="hero refusal' in body
     assert len(re.findall(r'class="secnum"', body)) == STEPS     # only the form's three steps are numbered
+
+
+@pytest.mark.parametrize(("lang", "unit"), [("ru", "доли"), ("uz", "ulush")])
+def test_margin_share_change_is_not_shown_as_percent(jstate: State, sources: check.Sources,  # noqa: F811
+                                                     lang: str, unit: str) -> None:
+    """A share difference (margin share 0.2 -> 0.3, registry function "difference", share unit) is a change of
+    0.1 share = 10 percentage points; the answer card must not label it "%". Price changes keep "%"."""
+    query = {**INV, "lang": lang, "w.margin": "1", "w.margin0": "0.2", "w.margin1": "0.3"}
+    body = assert_traced(jstate, sources, query)
+    rows = re.findall(r'<div class="ac-val">.*?</div>', body)
+    share = [r for r in rows if "calc_margin_share_change" in r]
+    assert share, "the margin share change row is shown"
+    assert share[0].rstrip("</div>").endswith(unit)
+    assert not re.search(r"</strong> %", share[0])
+    price = [r for r in rows if "calc_retail_price_change" in r]
+    assert price
+    assert re.search(r"</strong> %", price[0])

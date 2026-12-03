@@ -175,6 +175,7 @@ S = {
     "inv_in": ("Цена того, с чем сравниваем", "Solishtirilayotgan narx"),
     "inv_up": ("выросла на", "oʻsdi:"),
     "inv_changed": ("изменилась на", "oʻzgardi:"),
+    "inv_unit_share": ("доли", "ulush"),
     "inv_for_period": ("за период", "davr uchun"),
     "inv_why": ("Почему так", "Nega shunday"),
     "inv_why_noise_limited": ("Изменение слишком маленькое: его нельзя отличить от обычных колебаний цены.",

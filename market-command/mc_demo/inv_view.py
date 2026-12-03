@@ -196,8 +196,21 @@ def _ac_row(ctx: Ctx, r: Json, mid: str, pair: Json, w: Json) -> str:
            f'<time>{w["end"]}</time></small>') if w else ""
     return (f'<div class="ac-row {way}"><div class="ac-lbl"><small>{html.escape(what)}</small>'
             f'<b>{inline(ctx, who)}</b></div><div class="ac-val"><span class="arrow" aria-hidden="true">{arrow}</span> '
-            f'{html.escape(verb)} <strong>{inline(ctx, _change(ctx, change["calculation_id"]))}</strong> %</div>'
-            f'{per}</div>')
+            f'{html.escape(verb)} <strong>{inline(ctx, _change(ctx, change["calculation_id"]))}</strong> '
+            f'{_change_unit(ctx, change.get("unit"))}</div>{per}</div>')
+
+
+def _change_unit(ctx: Ctx, unit: object) -> str:
+    """Return the unit shown after a change value, taken from the change record.
+
+    A percent change shows "%"; a share difference (the registry unit for shares, e.g. the margin share
+    0.2 -> 0.3) shows the share unit word, never "%".
+    """
+    if unit in (None, "процент"):
+        return "%"
+    if unit == "доля":
+        return html.escape(ctx.t("inv_unit_share"))
+    return inline(ctx, name(str(unit)))
 
 
 def ctx_keys() -> set[str]:
