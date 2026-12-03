@@ -1,0 +1,907 @@
+{
+ "claims": [
+  {
+   "required_evidence": [
+    {
+     "doc_id": "A-D3",
+     "doc_kinds": [
+      "cost_breakdown"
+     ],
+     "inputs": [
+      "cost_share.flour",
+      "cost_share.energy",
+      "cost_share.labor",
+      "cost_share.packaging",
+      "cost_share.rent",
+      "cost_change.flour",
+      "cost_change.energy",
+      "cost_change.labor",
+      "cost_change.packaging",
+      "cost_change.rent"
+     ],
+     "rule": "pass_through_bound"
+    }
+   ],
+   "metric": {
+    "tolerance": 0.005,
+    "value": 0.10,
+    "operator": ">=",
+    "period": {
+     "to": "2026-10",
+     "from": "2025-10"
+    },
+    "unit": "ratio",
+    "name": "price_change_explained_by_cost"
+   },
+   "text_ru": "Рост цены на 10% объясняется ростом себестоимости",
+   "geography": {
+    "name": "Оранжевый зонт",
+    "level": "company"
+   },
+   "scope": "full",
+   "type": "cost_pass_through",
+   "statement_id": "A-S1",
+   "company_id": "A",
+   "claim_id": "A-C1"
+  },
+  {
+   "required_evidence": [
+    {
+     "doc_id": "A-D2",
+     "aggregation": "qty_weighted_price",
+     "doc_kinds": [
+      "invoice_series"
+     ],
+     "rule": "series_change"
+    }
+   ],
+   "metric": {
+    "tolerance": 0.005,
+    "value": 0.125,
+    "operator": "=",
+    "period": {
+     "to": "2026-10",
+     "from": "2025-10"
+    },
+    "unit": "ratio",
+    "name": "flour_purchase_price_change"
+   },
+   "text_ru": "Мука подорожала на 12,5%",
+   "geography": {
+    "name": "Оранжевый зонт",
+    "level": "company"
+   },
+   "type": "cost_level",
+   "statement_id": "A-S1",
+   "company_id": "A",
+   "claim_id": "A-C2"
+  },
+  {
+   "required_evidence": [
+    {
+     "doc_id": "B-D1",
+     "aggregation": "sum_qty",
+     "doc_kinds": [
+      "delivery_log"
+     ],
+     "rule": "series_change"
+    }
+   ],
+   "metric": {
+    "tolerance": 0.05,
+    "value": -0.30,
+    "operator": "=",
+    "period": {
+     "to": "2026-10",
+     "from": "2025-10"
+    },
+    "unit": "ratio",
+    "name": "flour_supply_volume_change"
+   },
+   "text_ru": "Поставки сократились на 30%",
+   "geography": {
+    "name": "Медный компас",
+    "level": "company"
+   },
+   "type": "supply_volume",
+   "statement_id": "B-S1",
+   "company_id": "B",
+   "claim_id": "B-C1"
+  },
+  {
+   "required_evidence": [
+    {
+     "doc_id": "B-D2",
+     "aggregation": "qty_weighted_price",
+     "doc_kinds": [
+      "invoice_series"
+     ],
+     "rule": "series_change"
+    }
+   ],
+   "metric": {
+    "tolerance": 0.005,
+    "value": 0.11,
+    "operator": "=",
+    "period": {
+     "to": "2026-10",
+     "from": "2025-10"
+    },
+    "unit": "ratio",
+    "name": "flour_purchase_price_change"
+   },
+   "text_ru": "Мука в среднем подорожала примерно на 11%",
+   "geography": {
+    "name": "Медный компас",
+    "level": "company"
+   },
+   "type": "cost_level",
+   "statement_id": "B-S1",
+   "company_id": "B",
+   "claim_id": "B-C2"
+  },
+  {
+   "required_evidence": [
+    {
+     "doc_id": "C-D1",
+     "aggregation": "sum_qty",
+     "doc_kinds": [
+      "sales_report"
+     ],
+     "rule": "series_change"
+    }
+   ],
+   "metric": {
+    "tolerance": 0.02,
+    "value": 0.15,
+    "operator": "=",
+    "period": {
+     "to": "2026-10",
+     "from": "2025-10"
+    },
+    "unit": "ratio",
+    "name": "sales_volume_change"
+   },
+   "text_ru": "Спрос за год вырос на 15%",
+   "geography": {
+    "name": "Синий маяк",
+    "level": "company"
+   },
+   "type": "demand_change",
+   "statement_id": "C-S1",
+   "company_id": "C",
+   "claim_id": "C-C1"
+  },
+  {
+   "required_evidence": [
+    {
+     "doc_kinds": [],
+     "rule": "market_context"
+    }
+   ],
+   "metric": {
+    "region": "Н",
+    "product": "Хлеб пшеничный из муки 1-го сорта",
+    "tolerance": 0.01,
+    "value": 0.10,
+    "operator": "=",
+    "period": {
+     "to": "2026-10",
+     "from": "2025-10"
+    },
+    "unit": "ratio",
+    "name": "market_price_change"
+   },
+   "text_ru": "Хлеб в нашем городе подорожал примерно на 10%",
+   "geography": {
+    "name": "Н",
+    "level": "city"
+   },
+   "type": "market_price_change",
+   "statement_id": "C-S1",
+   "company_id": "C",
+   "claim_id": "C-C2"
+  }
+ ],
+ "documents": [
+  {
+   "integrity": [
+    {
+     "lines": [
+      {
+       "unit": "UZS/kg",
+       "value": 3240,
+       "label_ru": "мука"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 600,
+       "label_ru": "газ и электроэнергия"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 700,
+       "label_ru": "оплата труда"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 260,
+       "label_ru": "упаковка и прочее"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 200,
+       "label_ru": "аренда и амортизация"
+      }
+     ],
+     "declared_total": {
+      "unit": "UZS/kg",
+      "value": 5000
+     },
+     "block_id": "A-D1-cost-2025-10"
+    },
+    {
+     "lines": [
+      {
+       "unit": "UZS/kg",
+       "value": 3645,
+       "label_ru": "мука"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 720,
+       "label_ru": "газ и электроэнергия"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 742,
+       "label_ru": "оплата труда"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 273,
+       "label_ru": "упаковка и прочее"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 200,
+       "label_ru": "аренда и амортизация"
+      }
+     ],
+     "declared_total": {
+      "unit": "UZS/kg",
+      "value": 5580
+     },
+     "block_id": "A-D1-cost-2026-10"
+    }
+   ],
+   "fields": {
+    "cost_change.rent": {
+     "unit": "ratio",
+     "value": 0
+    },
+    "cost_change.packaging": {
+     "unit": "ratio",
+     "value": 0.05
+    },
+    "cost_change.labor": {
+     "unit": "ratio",
+     "value": 0.06
+    },
+    "cost_change.energy": {
+     "unit": "ratio",
+     "value": 0.2
+    },
+    "cost_change.flour": {
+     "unit": "ratio",
+     "value": 0.125
+    },
+    "cost_share.rent": {
+     "unit": "share",
+     "value": 0.04
+    },
+    "cost_share.packaging": {
+     "unit": "share",
+     "value": 0.052
+    },
+    "cost_share.labor": {
+     "unit": "share",
+     "value": 0.14
+    },
+    "cost_share.energy": {
+     "unit": "share",
+     "value": 0.12
+    },
+    "cost_share.flour": {
+     "unit": "share",
+     "value": 0.648
+    }
+   },
+   "share_basis": "unit_cost_at_period_start",
+   "period": {
+    "to": "2026-10",
+    "from": "2025-10"
+   },
+   "geography": {
+    "name": "Оранжевый зонт",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "Оранжевый зонт",
+    "type": "self"
+   },
+   "synthetic": true,
+   "date": "2026-11-05",
+   "kind": "cost_breakdown",
+   "company_id": "A",
+   "doc_id": "A-D1"
+  },
+  {
+   "integrity": [],
+   "series": {
+    "rows": [
+     {
+      "supplier": "Каменный брод",
+      "price": 4800,
+      "qty": 216,
+      "month": "2025-10"
+     },
+     {
+      "supplier": "Каменный брод",
+      "price": 5400,
+      "qty": 216,
+      "month": "2026-10"
+     }
+    ],
+    "price_unit": "UZS/kg",
+    "qty_unit": "t"
+   },
+   "fields": {},
+   "period": {
+    "to": "2026-10",
+    "from": "2025-10"
+   },
+   "geography": {
+    "name": "Оранжевый зонт",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "мельница «Каменный брод»",
+    "type": "counterparty"
+   },
+   "synthetic": true,
+   "date": "2026-11-06",
+   "kind": "invoice_series",
+   "company_id": "A",
+   "doc_id": "A-D2"
+  },
+  {
+   "integrity": [
+    {
+     "lines": [
+      {
+       "unit": "UZS/kg",
+       "value": 3240,
+       "label_ru": "мука"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 600,
+       "label_ru": "газ и электроэнергия"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 700,
+       "label_ru": "оплата труда"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 260,
+       "label_ru": "упаковка и прочее"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 200,
+       "label_ru": "аренда и амортизация"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 800,
+       "label_ru": "наценка"
+      }
+     ],
+     "declared_total": {
+      "unit": "UZS/kg",
+      "value": 5800
+     },
+     "block_id": "A-D3-price-2025-10"
+    },
+    {
+     "lines": [
+      {
+       "unit": "UZS/kg",
+       "value": 3645,
+       "label_ru": "мука"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 720,
+       "label_ru": "газ и электроэнергия"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 742,
+       "label_ru": "оплата труда"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 273,
+       "label_ru": "упаковка и прочее"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 200,
+       "label_ru": "аренда и амортизация"
+      },
+      {
+       "unit": "UZS/kg",
+       "value": 800,
+       "label_ru": "наценка"
+      }
+     ],
+     "declared_total": {
+      "unit": "UZS/kg",
+      "value": 6380
+     },
+     "block_id": "A-D3-price-2026-10"
+    }
+   ],
+   "fields": {
+    "unit_price_at_period_start": {
+     "unit": "UZS/kg",
+     "value": 5800
+    },
+    "unit_cost_at_period_start": {
+     "unit": "UZS/kg",
+     "value": 5000
+    },
+    "cost_change.rent": {
+     "unit": "ratio",
+     "value": 0
+    },
+    "cost_change.packaging": {
+     "unit": "ratio",
+     "value": 0.05
+    },
+    "cost_change.labor": {
+     "unit": "ratio",
+     "value": 0.06
+    },
+    "cost_change.energy": {
+     "unit": "ratio",
+     "value": 0.2
+    },
+    "cost_change.flour": {
+     "unit": "ratio",
+     "value": 0.125
+    },
+    "cost_share.rent": {
+     "unit": "share",
+     "value": 0.04
+    },
+    "cost_share.packaging": {
+     "unit": "share",
+     "value": 0.052
+    },
+    "cost_share.labor": {
+     "unit": "share",
+     "value": 0.14
+    },
+    "cost_share.energy": {
+     "unit": "share",
+     "value": 0.12
+    },
+    "cost_share.flour": {
+     "unit": "share",
+     "value": 0.648
+    }
+   },
+   "share_basis": "unit_cost_at_period_start",
+   "period": {
+    "to": "2026-10",
+    "from": "2025-10"
+   },
+   "geography": {
+    "name": "Оранжевый зонт",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "аудиторская организация «Прозрачный квадрат»",
+    "type": "independent"
+   },
+   "synthetic": true,
+   "date": "2026-11-10",
+   "kind": "cost_breakdown",
+   "company_id": "A",
+   "doc_id": "A-D3"
+  },
+  {
+   "integrity": [],
+   "effective_date": "2026-10-01",
+   "price_unit": "UZS/kg",
+   "price_after": 6380,
+   "price_before": 5800,
+   "geography": {
+    "name": "Оранжевый зонт",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "Оранжевый зонт",
+    "type": "self"
+   },
+   "synthetic": true,
+   "date": "2026-09-25",
+   "kind": "price_notice",
+   "company_id": "A",
+   "doc_id": "A-N1"
+  },
+  {
+   "integrity": [],
+   "series": {
+    "rows": [
+     {
+      "supplier": "Белая долина",
+      "qty": 390,
+      "month": "2025-08"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 395,
+      "month": "2025-09"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 400,
+      "month": "2025-10"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 398,
+      "month": "2025-11"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 405,
+      "month": "2025-12"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 402,
+      "month": "2026-01"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 396,
+      "month": "2026-02"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 400,
+      "month": "2026-03"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 404,
+      "month": "2026-04"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 398,
+      "month": "2026-05"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 390,
+      "month": "2026-06"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 385,
+      "month": "2026-07"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 260,
+      "month": "2026-08"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 340,
+      "month": "2026-09"
+     },
+     {
+      "supplier": "Белая долина",
+      "qty": 368,
+      "month": "2026-10"
+     }
+    ],
+    "price_unit": null,
+    "qty_unit": "t"
+   },
+   "fields": {},
+   "period": {
+    "to": "2026-10",
+    "from": "2025-08"
+   },
+   "geography": {
+    "name": "Медный компас",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "Медный компас",
+    "type": "self"
+   },
+   "synthetic": true,
+   "date": "2026-11-07",
+   "kind": "delivery_log",
+   "company_id": "B",
+   "doc_id": "B-D1"
+  },
+  {
+   "integrity": [],
+   "series": {
+    "rows": [
+     {
+      "supplier": "Белая долина",
+      "price": 4600,
+      "qty": 400,
+      "month": "2025-10"
+     },
+     {
+      "supplier": "Белая долина",
+      "price": 5060,
+      "qty": 368,
+      "month": "2026-10"
+     },
+     {
+      "supplier": "Полевой циркуль",
+      "price": 5800,
+      "qty": 32,
+      "month": "2026-10"
+     }
+    ],
+    "price_unit": "UZS/kg",
+    "qty_unit": "t"
+   },
+   "fields": {},
+   "period": {
+    "to": "2026-10",
+    "from": "2025-10"
+   },
+   "geography": {
+    "name": "Медный компас",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "«Белая долина» и «Полевой циркуль»",
+    "type": "counterparty"
+   },
+   "synthetic": true,
+   "date": "2026-11-07",
+   "kind": "invoice_series",
+   "company_id": "B",
+   "doc_id": "B-D2"
+  },
+  {
+   "integrity": [],
+   "fields": {},
+   "valid_to": "2026-12",
+   "valid_from": "2025-01",
+   "period": {
+    "to": "2026-12",
+    "from": "2025-01"
+   },
+   "geography": {
+    "name": "Медный компас",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "«Белая долина»",
+    "type": "counterparty"
+   },
+   "synthetic": true,
+   "date": "2025-01-12",
+   "kind": "supply_contract",
+   "company_id": "B",
+   "doc_id": "B-D3"
+  },
+  {
+   "integrity": [],
+   "effective_date": "2026-10-06",
+   "price_unit": "UZS/kg",
+   "price_after": 6850,
+   "price_before": 6250,
+   "geography": {
+    "name": "Медный компас",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "Медный компас",
+    "type": "self"
+   },
+   "synthetic": true,
+   "date": "2026-09-30",
+   "kind": "price_notice",
+   "company_id": "B",
+   "doc_id": "B-N1"
+  },
+  {
+   "integrity": [],
+   "series": {
+    "rows": [
+     {
+      "qty": 610,
+      "month": "2026-01"
+     },
+     {
+      "qty": 598,
+      "month": "2026-02"
+     },
+     {
+      "qty": 615,
+      "month": "2026-03"
+     },
+     {
+      "qty": 620,
+      "month": "2026-04"
+     },
+     {
+      "qty": 618,
+      "month": "2026-05"
+     },
+     {
+      "qty": 612,
+      "month": "2026-06"
+     },
+     {
+      "qty": 625,
+      "month": "2026-07"
+     },
+     {
+      "qty": 630,
+      "month": "2026-08"
+     },
+     {
+      "qty": 640,
+      "month": "2026-09"
+     },
+     {
+      "qty": 655,
+      "month": "2026-10"
+     }
+    ],
+    "price_unit": null,
+    "qty_unit": "t"
+   },
+   "fields": {},
+   "period": {
+    "to": "2026-10",
+    "from": "2026-01"
+   },
+   "geography": {
+    "name": "Синий маяк",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "Синий маяк",
+    "type": "self"
+   },
+   "synthetic": true,
+   "date": "2026-11-12",
+   "kind": "sales_report",
+   "company_id": "C",
+   "doc_id": "C-D1"
+  },
+  {
+   "integrity": [],
+   "fields": {},
+   "valid_to": "2026-12",
+   "valid_from": "2026-01",
+   "period": {
+    "to": "2026-12",
+    "from": "2026-01"
+   },
+   "geography": {
+    "name": "Синий маяк",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "торговая сеть «Северный двор»",
+    "type": "counterparty"
+   },
+   "synthetic": true,
+   "date": "2026-01-15",
+   "kind": "supply_contract",
+   "company_id": "C",
+   "doc_id": "C-D2"
+  },
+  {
+   "integrity": [],
+   "effective_date": "2026-10-10",
+   "price_unit": "UZS/kg",
+   "price_after": 6348,
+   "price_before": 5750,
+   "geography": {
+    "name": "Синий маяк",
+    "level": "company"
+   },
+   "issuer": {
+    "name": "Синий маяк",
+    "type": "self"
+   },
+   "synthetic": true,
+   "date": "2026-10-03",
+   "kind": "price_notice",
+   "company_id": "C",
+   "doc_id": "C-N1"
+  }
+ ],
+ "statements": [
+  {
+   "text_ru": "С 1 октября мы подняли отпускную цену хлеба на 10%. Это целиком рост себестоимости.",
+   "date": "2026-11-12",
+   "company_id": "A",
+   "statement_id": "A-S1"
+  },
+  {
+   "text_ru": "Основной поставщик сократил поставки муки на 30%, мука в среднем подорожала примерно на 11%.",
+   "date": "2026-11-14",
+   "company_id": "B",
+   "statement_id": "B-S1"
+  },
+  {
+   "text_ru": "Спрос за год вырос на 15%. Хлеб в нашем городе подорожал примерно на 10%.",
+   "date": "2026-11-18",
+   "company_id": "C",
+   "statement_id": "C-S1"
+  }
+ ],
+ "companies": [
+  {
+   "explanation_type": "cost_increase",
+   "synthetic": true,
+   "name_ru": "Вымышленная пекарня «Оранжевый зонт»",
+   "company_id": "A"
+  },
+  {
+   "explanation_type": "supply_disruption",
+   "synthetic": true,
+   "name_ru": "Вымышленная пекарня «Медный компас»",
+   "company_id": "B"
+  },
+  {
+   "explanation_type": "demand_change",
+   "synthetic": true,
+   "name_ru": "Вымышленная пекарня «Синий маяк»",
+   "company_id": "C"
+  }
+ ],
+ "market_context": {
+  "geography": {
+   "name": "Республика Узбекистан",
+   "level": "country"
+  },
+  "role": "context_only",
+  "source": "siat 1329 (агрегированный ряд, средние цены в магазинах по стране)",
+  "window": {
+   "end": "2026-10",
+   "start": "2025-10"
+  },
+  "pair_id": "bread_flour1"
+ },
+ "check_date": "2026-11-25",
+ "synthetic_note_ru": "Компании, документы и числа вымышлены. Реальный ряд — только рыночный контекст: в агрегированной статистике отдельные компании не видны.",
+ "synthetic": true,
+ "case_id": "ev_demo_three_companies_v1",
+ "schema": "mc_mvp.evidence_case/0.2"
+}

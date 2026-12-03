@@ -1,0 +1,116 @@
+server health: ok after 2.5 s
+  server: mc_demo: самопроверка PASS: заморозка — без изменений; данные 5/5; модули функций готовы 7/7; ядро freeze-core-1.0, mc_mvp mvp-0.2.2
+  server: mc_demo: журнал запусков: <WS>\lab\tmp\ag04\out\userpath\runs.jsonl
+  server: mc_demo: откройте в браузере  http://127.0.0.1:8772/   (остановка: Ctrl+C)
+  server: mc_demo: "GET /health HTTP/1.1" 200 -
+[PASS] F9 самопроверка при старте (stdout сервера): mc_demo: самопроверка PASS: заморозка — без изменений; данные 5/5; модули функций готовы 7/7; ядро freeze-core-1.0, mc_mvp mvp-0.2.2
+[PASS] F9 запись server_start в журнале до первого запроса: {"at": "2026-12-01T06:13:28Z", "function": "F9", "status": "PASS"} params.selfcheck=PASS
+  screenshot A01_catalog.png (841553 B) url=/?lang=ru&w.fn=catalog&screen=workbench&theme=light
+[PASS] A1 каталог F1 открыт: 7423 знаков текста; есть «Хлеб»: True
+  screenshot A02_overview_monitoring.png (669097 B) url=/?lang=ru&w.fn=overview&screen=workbench&theme=auto
+[PASS] A2 обзор всех пар (F3) содержит пару bread_flour1 со ссылкой на расследование: ?lang=ru&w.fn=overview&screen=workbench&theme=auto
+  screenshot A03_investigation.png (636477 B) url=/?lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&screen=workbench&theme=auto
+[PASS] A3 расследование F4 bread_flour1 открыто: ?lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&screen=workbench&theme=auto
+  screenshot A04_investigation_with_volume_margin.png (413174 B) url=/?lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.volume=1&w.volume0=1200&w.volume1=1100&w.margin=1&w.margin0=0.2&w.margin1=0.3&screen=workbench&theme=auto
+[PASS] A4 объём и маржа введены через форму (адрес содержит все 6 параметров), страница пересчитана: ?lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.volume=1&w.volume0=1200&w.volume1=1100&w.margin=1&w.margin0=0.2&w.margin1=0.3&screen=workbench&theme=auto
+  screenshot A05_claim_from_pair.png (170414 B) url=/?lang=ru&w.fn=claim&w.c.lk.product=%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%B7%20%D0%BC%D1%83%D0%BA%D0%B8%201-%D0%B3%D0%BE%20%D1%81%D0%BE%D1%80%D1%82%D0%B0&w.c.lk.period_a=2026-10&w.c.lk.period_b=2025-10&screen=workbench&theme=auto
+[PASS] A5 переход «проверить утверждение» со страницы пары (товар и периоды пары в ссылке): ?lang=ru&w.fn=claim&w.c.lk.product=Хлеб пшеничный из муки 1-го сорта&w.c.lk.period_a=2026-10&w.c.lk.period_b=2025-10&screen=workbench&theme=auto
+  screenshot A06_claim_bread_result.png (1089696 B) url=/?lang=ru&w.fn=claim&w.c.lk.product=%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%B7%20%D0%BC%D1%83%D0%BA%D0%B8%201-%D0%B3%D0%BE%20%D1%81%D0%BE%D1%80%D1%82%D0%B0&w.c.lk.period_a=2026-10&w.c.lk.period_b=2025-10&w.c.text=%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BD%D0%B0%20%D1%85%D0%BB%D0%B5%D0%B1%20%D0%B2%D1%8B%D1%80%D0%BE%D1%81%D0%BB%D0%B0%20%D0%BD%D0%B0%205%25%20%D1%81%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202024%20%D0%BF%D0%BE%20%D0%BC%D0%B0%D1%80%D1%82%202025&screen=workbench&theme=auto
+  claim url: ?lang=ru&w.fn=claim&w.c.lk.product=Хлеб пшеничный из муки 1-го сорта&w.c.lk.period_a=2026-10&w.c.lk.period_b=2025-10&w.c.text=Цена на хлеб выросла на 5% с марта 2024 по март 2025&screen=workbench&theme=auto
+[PASS] A6 утверждение о хлебе разобрано и проверено (есть результат и ссылка «Добавить в дело»): ссылка «Добавить в дело»: True
+  screenshot A07_case_after_add.png (267696 B) url=/?lang=ru&w.fn=case&w.add=9&screen=workbench&theme=auto
+[PASS] A7 «Добавить в дело»: страница дела, ссылки /case.html и /case.json: ?lang=ru&w.fn=case&w.add=9&screen=workbench&theme=auto
+  case.json keys: ['builder_sha256', 'bundle_sha256', 'core_tag', 'disclaimer', 'function', 'limits', 'mvp_version', 'refusal_reason', 'schema', 'scope_note', 'session_sha256', 'status', 'step_count', 'steps']
+  case.json status: ok steps: 1 fns: ['claims_live.check']
+[PASS] A8 выгрузка /case.html и /case.json (HTTP 200, дело со статусом ok и шагом claims_live.check): case.html 200 10494 B; case.json 200 16273 B status=ok steps=1
+  screenshot B01_claim_bananas_from_bread_pair.png (164990 B) url=/?lang=ru&w.fn=claim&w.c.lk.product=%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%B7%20%D0%BC%D1%83%D0%BA%D0%B8%201-%D0%B3%D0%BE%20%D1%81%D0%BE%D1%80%D1%82%D0%B0&w.c.lk.period_a=2026-10&w.c.lk.period_b=2025-10&w.c.text=%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BD%D0%B0%20%D0%B1%D0%B0%D0%BD%D0%B0%D0%BD%D1%8B%20%D0%B2%D1%8B%D1%80%D0%BE%D1%81%D0%BB%D0%B0%20%D0%BD%D0%B0%205%25%20%D1%81%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202024%20%D0%BF%D0%BE%20%D0%BC%D0%B0%D1%80%D1%82%202025&screen=workbench&theme=auto
+  bananas url: ?lang=ru&w.fn=claim&w.c.lk.product=Хлеб пшеничный из муки 1-го сорта&w.c.lk.period_a=2026-10&w.c.lk.period_b=2025-10&w.c.text=Цена на бананы выросла на 5% с марта 2024 по март 2025&screen=workbench&theme=auto
+  bananas hero: hero refusal small | Отказ: ответ не выдан
+
+поле product: выберите товар
+  bananas: case-add link present: True
+  screenshot C01_demo_step1.png (171413 B) url=/?lang=ru&w.fn=demo&w.step=1&screen=workbench&theme=light
+  demo step 1: url ok=True error_text=False chars=975
+  screenshot C02_demo_step2.png (213073 B) url=/?lang=ru&w.fn=demo&w.step=2&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.from=2021-01&w.to=2026-10&screen=workbench&theme=auto
+  demo step 2: url ok=True error_text=False chars=1305
+  screenshot C03_demo_step3.png (186570 B) url=/?lang=ru&w.fn=demo&w.step=3&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.from=2021-01&w.to=2026-10&screen=workbench&theme=auto
+  demo step 3: url ok=True error_text=False chars=1159
+  screenshot C04_demo_step4.png (207759 B) url=/?lang=ru&w.fn=demo&w.step=4&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.from=2021-01&w.to=2026-10&w.margin=1&w.margin0=0.2&w.margin1=0.3&w.volume=1&w.volume0=1200&w.volume1=1100&screen=workbench&theme=auto
+  demo step 4: url ok=True error_text=False chars=1166
+  screenshot C05_demo_step5.png (183093 B) url=/?lang=ru&w.fn=demo&w.step=5&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.from=2021-01&w.to=2026-10&w.margin=1&w.margin0=0.2&w.margin1=0.3&w.volume=1&w.volume0=1200&w.volume1=1100&w.c.text=%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%B7%20%D0%BC%D1%83%D0%BA%D0%B8%201-%D0%B3%D0%BE%20%D1%81%D0%BE%D1%80%D1%82%D0%B0%20%D0%BF%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%B0%D0%BB%20%D0%B1%D0%BE%D0%BB%D0%B5%D0%B5%20%D1%87%D0%B5%D0%BC%20%D0%BD%D0%B0%201%25%20%D0%B2%20%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D0%B5%202026%20%D0%B3%D0%BE%D0%B4%D0%B0%20%D0%BA%20%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8E%202025%20%D0%B3%D0%BE%D0%B4%D0%B0.&screen=workbench&theme=auto
+  demo step 5: url ok=True error_text=False chars=881
+  screenshot C06_demo_step6.png (172695 B) url=/?lang=ru&w.fn=demo&w.step=6&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.from=2021-01&w.to=2026-10&w.margin=1&w.margin0=0.2&w.margin1=0.3&w.volume=1&w.volume0=1200&w.volume1=1100&w.c.text=%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BF%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%B7%20%D0%BC%D1%83%D0%BA%D0%B8%201-%D0%B3%D0%BE%20%D1%81%D0%BE%D1%80%D1%82%D0%B0%20%D0%BF%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%B0%D0%BB%20%D0%B1%D0%BE%D0%BB%D0%B5%D0%B5%20%D1%87%D0%B5%D0%BC%20%D0%BD%D0%B0%201%25%20%D0%B2%20%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D0%B5%202026%20%D0%B3%D0%BE%D0%B4%D0%B0%20%D0%BA%20%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8E%202025%20%D0%B3%D0%BE%D0%B4%D0%B0.&screen=workbench&theme=auto
+  demo step 6: url ok=True error_text=False chars=974
+[PASS] C1 режим демонстрации: шаги 1–6 открываются кнопкой «дальше», шаг 6 даёт ссылки на дело: шаги: [True, True, True, True, True, True]; ссылки дела на шаге 6: True
+  case after demo: ok ['claims_live.check', 'screening_live.run', 'investigate.run', 'investigate.run', 'claims_live.check']
+  screenshot D01_status_journal.png (527111 B) url=/?lang=ru&w.fn=status&screen=workbench&theme=light
+  journal entries by function: {'F9': 1, 'F1': 3, 'F3': 2, 'F4': 10, 'F5': 6, 'F7': 11, 'DEMO': 6} DEMO steps: [1, 2, 3, 4, 5, 6]
+[PASS] D1 в журнале запусков есть записи DEMO для шагов 1–6 (файл) и они видны на экране F9: {'F9': 1, 'F1': 3, 'F3': 2, 'F4': 10, 'F5': 6, 'F7': 11, 'DEMO': 6}; DEMO steps [1, 2, 3, 4, 5, 6]
+  [ok] 400 GET неизвестный экран (13 зн.)
+  [ok] 400 GET неизвестная тема (9 зн.)
+  [ok] 400 GET неизвестный язык (9 зн.)
+  [ok] 400 GET повтор параметра (17 зн.)
+  [ok] 400 GET параметр без '=' (5 зн.)
+  [ok] 400 GET пустое имя параметра (4 зн.)
+  [ok] 400 GET битый UTF-8 в значении (45 зн.)
+  [ok] 400 GET битое %-кодирование (12 зн.)
+  [ok] 400 GET 25 параметров (141 зн.)
+  [ok] 400 GET значение 201 знак (210 зн.)
+  [ok] 400 GET неизвестная функция (26 зн.)
+  [ok] 400 GET неизвестная пара (44 зн.)
+  [ok] 400 GET окно вне списка (61 зн.)
+  [ok] 400 GET длина окна вне списка (35 зн.)
+  [ok] 400 GET число не число (64 зн.)
+  [ok] 400 GET число без отметки (51 зн.)
+  [ok] 400 GET отметка не 0/1 (38 зн.)
+  [ok] 400 GET NaN (64 зн.)
+  [ok] 400 GET шаг демо 7 (37 зн.)
+  [ok] 400 GET шаг демо вне demo (36 зн.)
+  [ok] 400 GET шаг дела 0 (36 зн.)
+  [ok] 400 GET шаг дела не существует (41 зн.)
+  [ok] 400 GET текст 501 знак (3045 зн.)
+  [ok] 400 GET управляющий знак в тексте (48 зн.)
+  [ok] 400 GET U+2028 в тексте (48 зн.)
+  [ok] 400 GET язык текста вне списка (50 зн.)
+  [ok] 400 GET поле формы не существует (40 зн.)
+  [ok] 400 GET пример не существует (41 зн.)
+  [ok] 400 GET журнал F6 путём (54 зн.)
+  [ok] 400 GET неизвестный параметр w. (26 зн.)
+  [ok] 400 GET неизвестный параметр (25 зн.)
+  [ok] 400 GET месяцы обзора наоборот (60 зн.)
+  [ok] 400 GET /health с параметром (11 зн.)
+  [ok] 400 GET /case.json с параметром (14 зн.)
+  [ok] 400 GET /case.html с параметром (14 зн.)
+  [ok] 400 GET /origin чужой параметр (24 зн.)
+  [ok] 400 GET /origin неизвестная запись (24 зн.)
+  [ok] 404 GET /view неизвестный экран (20 зн.)
+  [ok] 404 GET шрифт с .. (25 зн.)
+  [ok] 404 GET шрифт закодированный .. (31 зн.)
+  [ok] 404 GET шрифт не из списка (21 зн.)
+  [ok] 404 GET файл пакета (17 зн.)
+  [ok] 404 GET неизвестный путь (11 зн.)
+  [XX] 200 GET абсолютный URI в строке запроса (20 зн.)
+  [ok] 414 GET адрес 4001 знак (4011 зн.)
+  [ok] 414 GET адрес 70000 знаков (70002 зн.)
+  [ok] 405 POST POST (1 зн.)
+  [ok] 405 POST POST с телом (10 зн.)
+  [ok] 405 PUT PUT (1 зн.)
+  [ok] 405 DELETE DELETE (10 зн.)
+  [ok] 405 PATCH PATCH (1 зн.)
+  [ok] 405 OPTIONS OPTIONS (1 зн.)
+  [ok] 405 HEAD HEAD (1 зн.)
+  [ok] 501 TRACE TRACE (1 зн.)
+  [ok] 501 CONNECT CONNECT (11 зн.)
+  [ok] 501 FOO метод-мусор (1 зн.)
+  [ok] 400 RAW чужой Host
+  [ok] 400 RAW Host с другим портом
+  [ok] 400 RAW без Host (HTTP/1.0)
+  [XX] None RAW мусорная строка запроса
+  [ok] None RAW HTTP/0.9
+  [XX] None RAW версия HTTP/9.9
+  [ok] 431 RAW 101 заголовок
+  [ok] 431 RAW заголовок 70000 знаков
+[FAIL] F9 отказ на мусорном вводе (параметры, длинный адрес, не-GET, заголовки): 61/64 как ожидалось; расхождения: абсолютный URI в строке запроса→200; мусорная строка запроса→None; версия HTTP/9.9→None
+[PASS] F9 сервер жив после мусорного ввода (/health): (200, b'ok')
+[FAIL] F9 нет внутренних сбоев (500/Traceback) в журнале сервера за весь прогон: 1: ['Traceback (most recent call last):']
+SUMMARY: 13 PASS, 2 FAIL

@@ -1,0 +1,77 @@
+[
+ [
+  "F9 самопроверка при старте (stdout сервера)",
+  "PASS",
+  "mc_demo: самопроверка PASS: заморозка — без изменений; данные 5/5; модули функций готовы 7/7; ядро freeze-core-1.0, mc_mvp mvp-0.2.2"
+ ],
+ [
+  "F9 запись server_start в журнале до первого запроса",
+  "PASS",
+  "{\"at\": \"2026-12-01T06:13:28Z\", \"function\": \"F9\", \"status\": \"PASS\"} params.selfcheck=PASS"
+ ],
+ [
+  "A1 каталог F1 открыт",
+  "PASS",
+  "7423 знаков текста; есть «Хлеб»: True"
+ ],
+ [
+  "A2 обзор всех пар (F3) содержит пару bread_flour1 со ссылкой на расследование",
+  "PASS",
+  "?lang=ru&w.fn=overview&screen=workbench&theme=auto"
+ ],
+ [
+  "A3 расследование F4 bread_flour1 открыто",
+  "PASS",
+  "?lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&screen=workbench&theme=auto"
+ ],
+ [
+  "A4 объём и маржа введены через форму (адрес содержит все 6 параметров), страница пересчитана",
+  "PASS",
+  "?lang=ru&w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=2026-10&w.volume=1&w.volume0=1200&w.volume1=1100&w.margin=1&w.margin0=0.2&w.margin1=0.3&screen=workbench&theme=auto"
+ ],
+ [
+  "A5 переход «проверить утверждение» со страницы пары (товар и периоды пары в ссылке)",
+  "PASS",
+  "?lang=ru&w.fn=claim&w.c.lk.product=Хлеб пшеничный из муки 1-го сорта&w.c.lk.period_a=2026-10&w.c.lk.period_b=2025-10&screen=workbench&theme=auto"
+ ],
+ [
+  "A6 утверждение о хлебе разобрано и проверено (есть результат и ссылка «Добавить в дело»)",
+  "PASS",
+  "ссылка «Добавить в дело»: True"
+ ],
+ [
+  "A7 «Добавить в дело»: страница дела, ссылки /case.html и /case.json",
+  "PASS",
+  "?lang=ru&w.fn=case&w.add=9&screen=workbench&theme=auto"
+ ],
+ [
+  "A8 выгрузка /case.html и /case.json (HTTP 200, дело со статусом ok и шагом claims_live.check)",
+  "PASS",
+  "case.html 200 10494 B; case.json 200 16273 B status=ok steps=1"
+ ],
+ [
+  "C1 режим демонстрации: шаги 1–6 открываются кнопкой «дальше», шаг 6 даёт ссылки на дело",
+  "PASS",
+  "шаги: [True, True, True, True, True, True]; ссылки дела на шаге 6: True"
+ ],
+ [
+  "D1 в журнале запусков есть записи DEMO для шагов 1–6 (файл) и они видны на экране F9",
+  "PASS",
+  "{'F9': 1, 'F1': 3, 'F3': 2, 'F4': 10, 'F5': 6, 'F7': 11, 'DEMO': 6}; DEMO steps [1, 2, 3, 4, 5, 6]"
+ ],
+ [
+  "F9 отказ на мусорном вводе (параметры, длинный адрес, не-GET, заголовки)",
+  "FAIL",
+  "61/64 как ожидалось; расхождения: абсолютный URI в строке запроса→200; мусорная строка запроса→None; версия HTTP/9.9→None"
+ ],
+ [
+  "F9 сервер жив после мусорного ввода (/health)",
+  "PASS",
+  "(200, b'ok')"
+ ],
+ [
+  "F9 нет внутренних сбоев (500/Traceback) в журнале сервера за весь прогон",
+  "FAIL",
+  "1: ['Traceback (most recent call last):']"
+ ]
+]
