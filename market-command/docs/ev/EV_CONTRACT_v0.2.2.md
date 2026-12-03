@@ -55,6 +55,16 @@ the claim period, but did not name the fields. They are:
 Everything else is a question of evidence and is decided by the rules with a status and a `reason_code`
 (for example, an existing document of the wrong kind gives `no_document`; different units give `unit_mismatch`).
 
+## Clarification (2026-12-03)
+
+1. `unit_mismatch` (section 3) applies only to values that a rule compares or combines **between the claim and the
+   documents, or between documents**.
+2. Different units **inside one document** (for example, a row and its total) are a defect of that document under
+   v0.2.1 section C.4.1: `unit_mismatch` is listed in the document's `defects`, its `integrity` is `defective`, and a
+   rule that would use it gets `passed: null` with `null_reason = document_defective`.
+3. The canonical unit for shares and changes is `ratio`; it replaces `share` from v0.2.1. A non-canonical unit, for
+   example `percent`, refuses the case at load (rule L12, section 4).
+
 ## Where this is enforced
 
 - Case schema `mc_mvp/schemas/evidence_case.schema.json` (`mc_mvp.evidence_case/0.2`): the two field names of
