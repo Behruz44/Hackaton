@@ -10,7 +10,7 @@ lists).
 | File | What it is |
 |---|---|
 | `build_cases.py` | case generator, standard library only; numbers are written as Decimal text; `--check` compares the files with the generator |
-| `cases/*.json` | 33 input cases: `base` (A/B/C from CASE_PACK), edge variants, observer T01-T23 for v0.2.1, `base_crlf_reordered` |
+| `cases/*.json` | 34 input cases: `base` (A/B/C from CASE_PACK), edge variants, observer T01-T23 for v0.2.1 (T23 in two variants), `base_crlf_reordered` |
 | `ev_v021_acceptance.py` | pytest, 87 tests. The file is not named `test_*`, so the common pytest run and `ci.py` do not collect it. Run it only by path |
 
 Run from `market-command/`; the command is light, under a minute:
@@ -28,7 +28,7 @@ references), 6 failed (`test_no_float_in_module`: no file; `test_expected_codes_
 Every outcome is asserted on its code, not on text:
 - undecided check: `checks[].reason_code` (helper `null_codes`); for every check `reason_code` equals `null_reason`
   when `passed` is null, and is `within_claim` / `outside_claim` otherwise (`invariants`);
-- `status_reasons`, `documents[].defects`, `notes[].code`, the load refusal `refusal_code` (T15: `L8`);
+- `status_reasons`, `documents[].defects`, `notes[].code`, the load refusal `refusal_code` (T15: `L8`; T23: `schema`);
 - every code of an output (`checks`, `missing`, `status_reasons`, `notes`, `defects`, `not_used_reason`) must be a
   code of the result schema;
 - `test_expected_codes_are_schema_codes`: every code this file expects exists in the schema.
@@ -88,7 +88,8 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
 | T01 | rewritten: the company's own cost breakdown -> `insufficient_data`, `issuer_self_only`, computed 0.1 | `T_TABLE` |
 | T07 + T25 | merged: a document inside the last month -> `dated_before_period_end` | `T_TABLE` |
 | T08 | rewritten for RD-4: "flour alone" 0.862069 x 0.081 = 0.069828 -> `contradicted` | `T_TABLE` |
-| T09, T10, T12, T13, T19, T23 | kept; codes by v0.2 (`share_basis_not_unit_cost`, `sum_mismatch`, `incomplete`, `wrong_company` as `null_reason`, `period_mismatch`, `unit_mismatch`) | `T_TABLE` |
+| T09, T10, T12, T13, T19 | kept; codes by v0.2 (`share_basis_not_unit_cost`, `sum_mismatch`, `incomplete`, `wrong_company` as `null_reason`, `period_mismatch`) | `T_TABLE` |
+| T23 | split by the Director decision of 2026-12-03 (contract v0.2.2): case `T23` (unit `percent`, not canonical) -> refused at load, `refusal_code` `schema`; case `T23_canonical` (canonical unit `UZS/kg` on a change field) -> defect `unit_mismatch`, `document_defective` | `test_T23_...`, `T_TABLE` |
 | T11 | kept: total within 0.5% -> `supported` (on A-D3, independent) | `T_TABLE` |
 | T14 | kept, code `duplicate_row`; the status is not `contradicted` | `T_TABLE` |
 | T15 | rewritten: two entries for `cost_pass_through` -> the case is refused (`refusal_code` L8) | `test_T15_...` |
@@ -97,6 +98,6 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
 | T20 | rewritten: August to August -0.333333, the company's own log -> `insufficient_data` (`issuer_self_only`) | `T_TABLE` |
 | T21, T22 | rewritten: status = F5 verdict translated by the RD-1 table (F5 is called in the test) | `test_T21_T22_...` |
 | T24 | kept: 18% against 11.287% -> `contradicted`; 5430 / 18.04% appear nowhere | `test_weighted_average_18_vs_11_3` |
-| N01, N02 | stricter: the §C.8.3 list without exceptions plus the Russian word for "guilt" | `test_no_banned_words` (30 cases), `test_company_text_not_copied` |
+| N01, N02 | stricter: the §C.8.3 list without exceptions plus the Russian word for "guilt" | `test_no_banned_words` (31 cases that load), `test_company_text_not_copied` |
 | N03 | observation "not evidence of coordination" (Russian text in the output, `code: observation`) | `test_case_summary` |
 | N04, N05, N06 | kept | `test_N04...`, `test_N05...`, `test_N06...` |

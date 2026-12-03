@@ -276,7 +276,7 @@ EXPECTED_CODES = {
     "note_code": {"self_documents_only_contradicted", "independent_confirmation_after_statement"},
     "defect_code": {"share_sum_exceeds_one", "dated_after_check", "dated_before_period_end", "sum_mismatch",
                     "incomplete", "duplicate_row", "unit_mismatch"},
-    "refusal_code": {"L8"},
+    "refusal_code": {"L8", "schema"},
 }
 
 
@@ -506,7 +506,17 @@ def test_weighted_quantity_missing(ev: ModuleType) -> None:
 ALL_CASES = ["base", "share_total_one", "no_price_doc", "a_c1_both_docs", "float_trap", "share_sum_over",
              "after_check", "indep_after_statement", "indep_after_statement_false", "contract", "geo_doc",
              "weighted_18", "qty_missing", "unit_mismatch_money", "quote_trap", "T01", "T07", "T08", "T09", "T10",
-             "T11", "T12", "T13", "T14", "T16", "T17", "T18", "T19", "T20", "T21_22", "T23"]
+             "T11", "T12", "T13", "T14", "T16", "T17", "T18", "T19", "T20", "T21_22", "T23_canonical"]
+REFUSED_AT_LOAD = ["T15", "T23"]          # not passed to check_case; refusal codes in test_T15_... and test_T23_...
+
+
+@pytest.mark.parametrize("name", REFUSED_AT_LOAD)
+def test_refusal_at_load_has_no_banned_words(ev: ModuleType, name: str) -> None:
+    """Cases refused at load are checked as refusals, not through check_case; the refusal text has no banned word."""
+    case = ev.load_case(case_path(name))
+    assert isinstance(case, dict)
+    assert case.get("status") == "refused", (name, case)
+    assert not banned_hits(case, ALWAYS + IF_INSUFFICIENT)
 
 
 @pytest.mark.parametrize("name", ALL_CASES)
@@ -559,7 +569,7 @@ T_TABLE = [
     ("T18", "T18", "A-C2", "contradicted", {}, D("0.125")),
     ("T19", "T19", "A-C1", "insufficient_data", {"null": "period_mismatch"}, None),
     ("T20", "T20", "B-C1", "insufficient_data", {"status_reason": "issuer_self_only"}, D("-0.3333333333")),
-    ("T23", "T23", "A-C1", "insufficient_data",
+    ("T23", "T23_canonical", "A-C1", "insufficient_data",
      {"defect": ("A-D3", "unit_mismatch"), "null": "document_defective"}, None),
 ]
 
@@ -589,6 +599,18 @@ def test_T15_two_requirements_for_pass_through_refused(ev: ModuleType) -> None: 
     assert isinstance(case, dict)
     assert case.get("status") == "refused", "case with two cost_pass_through entries accepted"
     assert case["refusal_code"] == "L8", case
+
+
+def test_T23_noncanonical_unit_refused_at_load(ev: ModuleType) -> None:  # noqa: N802 - named after the case ID
+    """T23: unit percent is not canonical (contract v0.2.2 sections 3-4), so the case is refused at load.
+
+    A unit outside the canonical form is a schema error: refusal_code schema, the reason names the field.
+    """
+    case = ev.load_case(case_path("T23"))
+    assert isinstance(case, dict)
+    assert case.get("status") == "refused", "case with unit percent accepted"
+    assert case["refusal_code"] == "schema", case
+    assert "cost_change.flour.unit" in str(case.get("refusal_reason")), case
 
 
 F5_MAP = {"supported_within_limits": "supported", "refuted": "contradicted",

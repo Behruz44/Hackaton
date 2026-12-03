@@ -444,8 +444,19 @@ def t21_22(case: Json) -> None:
 
 
 def t23(case: Json) -> None:
-    """T23: the flour change is written in percent (12.5, unit percent) instead of a fraction."""
+    """T23: the flour change is written in percent (12.5, unit percent) instead of a fraction.
+
+    Contract v0.2.2 section 3: percent is not a canonical unit, so the case is refused at load (schema error).
+    """
     _doc(case, "A-D3")["fields"]["cost_change.flour"] = {"value": D("12.5"), "unit": "percent"}
+
+
+def t23_canonical(case: Json) -> None:
+    """T23, document defect: the flour change has a canonical unit of another kind (UZS/kg, not ratio).
+
+    The case loads; inside A-D3 the change fields do not have one unit, so the document is defective.
+    """
+    _doc(case, "A-D3")["fields"]["cost_change.flour"] = {"value": D("12.5"), "unit": ASSUMED["money_unit"]}
 
 
 VARIANTS: dict[str, Callable[[Json], None]] = {
@@ -456,6 +467,7 @@ VARIANTS: dict[str, Callable[[Json], None]] = {
     "unit_mismatch_money": v_unit_mismatch_money, "quote_trap": v_quote_trap,
     "T01": t01, "T07": t07, "T08": t08, "T09": t09, "T10": t10, "T11": t11, "T12": t12, "T13": t13, "T14": t14,
     "T15": t15, "T16": t16, "T17": t17, "T18": t18, "T19": t19, "T20": t20, "T21_22": t21_22, "T23": t23,
+    "T23_canonical": t23_canonical,
 }
 
 
