@@ -1185,9 +1185,12 @@ def _candidates(ctx: _Ctx) -> list[JSON] | JSON:
     """
     claim = ctx.claim
     ids = _linked_ids(ctx.req)
-    if not ids:
+    if not ids and not any(_linked_ids(r) for r in claim["required_evidence"]):   # claim level (Director 02.12)
         return _null(ctx, None, "no_linked_document",
                      "у утверждения нет ссылки на документ: связь с документами не подбирается автоматически")
+    if not ids:   # the claim links documents, this requirement does not: no document of the needed kind
+        return _null(ctx, None, "no_document",
+                     f"у утверждения нет связанного документа вида {_kinds(ctx)} для этого требования")
     by_id = {d["doc_id"]: d for d in ctx.case["documents"]}
     linked = [by_id[i] for i in sorted(ids) if i in by_id]     # an absent id is refused at load (L12)
     kinds = ctx.req["doc_kinds"]
@@ -1254,12 +1257,7 @@ def _document_check(ctx: _Ctx, d: JSON) -> JSON:
     if not _same_geo(d["geography"], claim["geography"]):           # C.11.2 item 5
         reason = "geography_mismatch"
         text = f"документ относится к ({_geo_text(d['geography'])}), утверждение — к ({_geo_text(claim['geography'])})"
-    elif "unit_mismatch" in ctx.integrity[d["doc_id"]]["defects"]:          # v0.2.2: different units
-        reason = "unit_mismatch"
-        details = "; ".join(next(x["details_ru"] for x in ctx.integrity[d["doc_id"]]["defect_details"]
-                                 if x["code"] == "unit_mismatch"))
-        text = f"в документе {d['doc_id']} разные единицы: {details}"
-    elif ctx.integrity[d["doc_id"]]["integrity"] != "ok":
+    elif ctx.integrity[d["doc_id"]]["integrity"] != "ok":   # units differing inside a document too (C.4.1)
         reason = "document_defective"
         defects = ", ".join(ctx.integrity[d["doc_id"]]["defects"])
         text = f"документ {d['doc_id']} не прошёл проверку целостности: {defects}"

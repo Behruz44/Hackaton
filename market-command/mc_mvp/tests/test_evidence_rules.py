@@ -444,14 +444,17 @@ def test_module_calls_no_ai_or_network() -> None:
 
 # ---------- units (contract v0.2.2)
 
-def test_cost_and_price_in_different_units_is_unit_mismatch() -> None:
+def test_units_differing_inside_a_document_are_a_defect() -> None:
+    """Director 03.12 item 1 (contract C.4.1): units that differ inside one document are a doc_integrity defect:
+    unit_mismatch among the defects, integrity defective, the check is null with document_defective."""
     d = pt_doc()
     d["fields"]["unit_price_at_period_start"] = val("5800000", "UZS/t")
     out = run(pt_case(docs=[d]))
-    assert reason_codes(out) == ["unit_mismatch"]
     assert out["status"] == "insufficient_data"
-    assert out["documents"][0]["not_used_reason"] == "unit_mismatch"
-    assert missing_codes(out) == ["unit_mismatch", "other_cost_structure"]
+    assert out["documents"][0]["integrity"] == "defective"
+    assert "unit_mismatch" in out["documents"][0]["defects"]
+    assert reason_codes(out) == ["document_defective"]
+    assert out["documents"][0]["not_used_reason"] == "document_defective"
 
 
 def test_other_defects_stay_document_defective() -> None:

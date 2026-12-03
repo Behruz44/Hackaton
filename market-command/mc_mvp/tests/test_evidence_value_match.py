@@ -308,3 +308,26 @@ def test_other_kind_link_next_to_right_kind_is_not_used() -> None:
     assert out["status"] == "supported"
     assert {d["doc_id"]: (d["used"], d["not_used_reason"]) for d in out["documents"]} == {
         "X-D1": (True, None), "X-D2": (False, "no_document")}
+
+
+def test_requirement_without_link_next_to_a_linked_one_is_no_document() -> None:
+    """Director 03.12 item 2 (T16): the claim links a document for one requirement; another requirement has no link of
+    its own -> no_document (rule level), not no_linked_document (claim level). C.5 step 3: ok=1, nodoc=1, n=2 ->
+    partially_supported."""
+    case = base_case()
+    case["claims"][0]["required_evidence"].append(
+        {"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"]})
+    out = run(case)
+    assert reason_codes(out) == [ev.WITHIN_CLAIM, "no_document"]
+    assert out["status"] == "partially_supported"
+    assert missing_codes(out) == ["no_document"]
+
+
+def test_claim_without_any_link_stays_no_linked_document() -> None:
+    """The claim-level code stays when no requirement of the claim links a document."""
+    case = base_case()
+    case["claims"][0]["required_evidence"][0].pop("doc_refs")
+    case["claims"][0]["required_evidence"].append(
+        {"rule": "value_match", "inputs": ["cost_change.flour"], "doc_kinds": ["cost_breakdown"]})
+    out = _insufficient(case)
+    assert reason_codes(out) == ["no_linked_document", "no_linked_document"]
