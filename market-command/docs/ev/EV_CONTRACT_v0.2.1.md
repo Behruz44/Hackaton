@@ -1,340 +1,370 @@
-# Evidence Verification (EV) — контракт v0.2.1
+# Evidence Verification (EV): contract v0.2.1
 
-**ЧЕРНОВИК v0.2.1 — до утверждения Директором; код по нему не пишется.**
+**DRAFT v0.2.1 at the time of writing: pending approval; no code was to be written against it.** Contract v0.2.2
+(`docs/ev/EV_CONTRACT_v0.2.2.md`, where present) adds four changes on top of this text.
 
-## Изменения v0.2 → v0.2.1 (ночь 01→02.12, решения Директора по находкам ag05; больше ничего не менялось)
+> Translated from the Russian original; the original text is in the git history of this file. Section numbers, rule
+> names, field names, reason codes and examples are unchanged. Labels of the sources: `K:NN` are line numbers of
+> contract v0.1; `R4.N` are fixes from section 4 of the implementation review; `P1`-`P11` are fixes from the observer
+> review; `FORK-*` are forks from the acceptance scenarios; `RD-N` are numbered project decisions.
 
-| № | решение | где в тексте |
+## Changes v0.2 → v0.2.1 (night of 2026-12-01/02, project decisions on the findings of the case review; nothing else changed)
+
+| # | decision | where in the text |
 |---|---|---|
-| а | Доля 1,0 по умолчанию запрещена; для `cost_pass_through` доля = себестоимость единицы ÷ цена единицы из документа; нет документа → `insufficient_data` (вписано ещё в v0.2, РД-4) | §C.11.1 (без изменений) |
-| б | `geography` обязательна у утверждения, у ряда **и у документа**; сравнение только при совпадении географии, иначе `insufficient_data` с причиной | §C.11.2 (дополнено п. 1, 5) |
-| в | Лазейка с датами: независимое подтверждение (`issuer.type ≠ self`) должно быть датировано не позже заявления; если все независимые документы выпущены после заявления — статус не выше `partially_supported` с пометкой «подтверждение выпущено после заявления» | §C.12.1 (новый; важнее «фильтра даты» §C.5 и строки §C.10) |
-| г | Договоры: период действия позже даты подписания — не дефект; договор подтверждает только условия (цена, объём по договору), а не факт поставки; факт поставки — накладная или акт | §C.12.2 (новый; важнее §C.3.2 для `supply_contract` и §C.4.1 `dated_before_period_end`) |
-| д | Числа из JSON — только `Decimal` (`json.loads(..., parse_float=Decimal)`), `float` в модуле запрещён, сумма долей сравнивается точно; приёмка: кейс A с суммой долей ровно 1 | §C.12.3 (новый; важнее §C.6 о `float` в выходе), §C.10 (пункт приёмки) |
+| a | A default share of 1.0 is forbidden; for `cost_pass_through` the share = unit cost ÷ unit price from a document; no document → `insufficient_data` (already written into v0.2, RD-4) | §C.11.1 (unchanged) |
+| b | `geography` is required on a claim, on a series **and on a document**; comparison only when the geography matches, otherwise `insufficient_data` with a reason | §C.11.2 (items 1 and 5 added) |
+| c | The date loophole: independent confirmation (`issuer.type ≠ self`) must be dated no later than the statement; if all independent documents were issued after the statement, the status is at most `partially_supported`, with the note "confirmation issued after the statement" | §C.12.1 (new; takes precedence over the "date filter" of §C.5 and the row of §C.10) |
+| d | Contracts: a validity period later than the signing date is not a defect; a contract confirms only the terms (contract price and volume), not the fact of delivery; the fact of delivery comes from a delivery note or an acceptance certificate | §C.12.2 (new; takes precedence over §C.3.2 for `supply_contract` and over `dated_before_period_end` of §C.4.1) |
+| e | Numbers from JSON are `Decimal` only (`json.loads(..., parse_float=Decimal)`), `float` is forbidden in the module, the sum of shares is compared exactly; acceptance: case A with a sum of shares of exactly 1 | §C.12.3 (new; takes precedence over §C.6 on `float` in the output), §C.10 (acceptance item) |
 
-Составлено 01.12.2026 помощником ведущего. Основа:
-- контракт v0.1 `docs/EV_CONTRACT.md` (коммит 7b0f822). Ссылки `К:NN` — номера строк этого файла;
-- разбор Agent 01 `docs/EV_CONTRACT_REVIEW.md` (коммит cb0febb). `Р4.N` — правка N из его §4;
-- разбор наблюдателя `docs/defense_draft/01_EV_ARCHITECTURE_REVIEW.md` (ветка ag05). `П1`–`П11` — его правки;
-- сценарии Agent 04 `docs/ev_prep/SCENARIOS.md` (ветка ag04-ev-scenarios-draft). `FORK-*` — его развилки;
-- черновик схем и правил Agent 01 `docs/ev_prep/schema/` (ветка ag01-ev-prep): имена полей и кодов взяты оттуда, где не сказано иное;
-- решения Директора `РД-1` (market_context), `РД-2` (series_change), `РД-3` (issuer);
-- решения Директора вечера 01.12 по находкам ag05: `РД-4` (доля себестоимости в цене, доля 1,0 по умолчанию запрещена), `РД-5` (`geography`). Внесены разделом §C.11, он важнее §C.3, §C.4.3, §C.4.5 при расхождении.
+Compiled on 2026-12-01. Basis:
+- contract v0.1 `docs/EV_CONTRACT.md`. References `K:NN` are line numbers of that file;
+- the implementation review `docs/EV_CONTRACT_REVIEW.md`. `R4.N` is fix N from its section 4;
+- the observer review `docs/defense_draft/01_EV_ARCHITECTURE_REVIEW.md`. `P1`-`P11` are its fixes;
+- the acceptance scenarios `docs/ev_prep/SCENARIOS.md`. `FORK-*` are its forks;
+- the draft schemas and rules `docs/ev_prep/schema/`: field and code names are taken from there unless stated
+  otherwise;
+- project decisions `RD-1` (market_context), `RD-2` (series_change), `RD-3` (issuer);
+- project decisions of the evening of 2026-12-01 on the findings of the case review: `RD-4` (share of cost in price,
+  a default share of 1.0 is forbidden), `RD-5` (`geography`). Added as section §C.11, which takes precedence over
+  §C.3, §C.4.3 and §C.4.5 in case of disagreement.
 
-Метка **«РЕШЕНИЕ ДИРЕКТОРА ТРЕБУЕТСЯ»** стоит там, где порога или выбора нет ни в v0.1, ни в решениях Директора.
-В таких местах выбран консервативный вариант: исход `insufficient_data`, а не `supported`.
+The label **"DECISION REQUIRED"** marks places where neither v0.1 nor the project decisions give a threshold or a
+choice. In such places the conservative option was chosen: the outcome `insufficient_data`, not `supported`.
 
-Структура: часть A — сводная таблица 12 развилок; часть B — каждая развилка «было → стало → почему»; часть C — полный
-текст контракта v0.2 (самодостаточный, v0.1 для кода не нужен); часть D — открытые вопросы к Директору; часть E — что
-меняется для тестов наблюдателя и сценариев Agent 04.
+Structure: part A is a summary table of the 12 forks; part B is each fork as "before → after → why"; part C is the
+full text of contract v0.2 (self-contained; v0.1 is not needed for the code); part D is the open questions; part E is
+what changes for the observer's tests and the acceptance scenarios.
 
 ---
 
-## Часть A. Сводная таблица развилок
+## Part A. Summary table of the forks
 
-Развилки 1–12 — правки §4 разбора Agent 01 в том же порядке. Колонка «П» — пересечение с правками наблюдателя,
-«FORK» — с развилками Agent 04, «РД» — с решениями Директора.
+Forks 1-12 are the fixes of section 4 of the implementation review, in the same order. Column "P" is the overlap with
+the observer's fixes, "FORK" with the acceptance forks, "RD" with project decisions.
 
-| № | Тема | Было | Стало (кратко) | П | FORK | РД |
+| # | Topic | Before | After (in short) | P | FORK | RD |
 |---|---|---|---|---|---|---|
-| 1 | Имя функции для дела и журнала | К:28, К:116 | `evidence.check_claim` в деле и журнале; `check_case` — только сводка | — | — | — |
-| 2 | `doc_integrity` | К:51, К:73, К:108 | точный список дефектов; оба поля суммы `null` → сумма не проверяется; допуск 0,5% относительный, граница включительно; дата документа позже последнего месяца периода и не позже даты проверки; чужая компания и иной период — проверка без вердикта | П2, П4, П5 (дубли), П9 | FORK-NULLNULL, FORK-TOL, FORK-DOCDATE | — |
-| 3 | `market_context` | К:43, К:77, К:106, К:115 | только `market_price_change` со средней по стране; таблица статусов F5 → EV; город и закупочная цена → `insufficient_data` «агрегированный ряд не раскрывает этот показатель» | П6 | FORK-MARKET, FORK-S5 | РД-1 |
-| 4 | `pass_through_bound` | К:75, К:79, К:90 | «намного» убрано, строгое сравнение с допуском; Σ по статьям; обязательные `share_basis` и `scope`; смысл `true` — «расчёт не исключает» | П1 | FORK-PT | РД-3 |
-| 5 | `series_change` | К:49, К:76 | формат ряда в документе; цена — взвешенная по количеству средняя последнего месяца ÷ базового − 1; объём — сумма за месяц; нет количеств → `insufficient_data`; невзвешенная средняя запрещена | П5 | FORK-SERIES | РД-2 |
-| 6 | `passed`, блок документов, порядок статусов | К:86–91, К:99–108 | `passed ∈ {true,false,null}` с `null_reason`; блок `documents`; `partially_supported` строго по v0.1 («без документа» = документа нет); `supported` по затратам, поставкам и спросу — только при документе с `issuer.type ≠ self`; документ после заявления не даёт `supported` один; поле `inconsistent_documents` | П3, П4, П7 | FORK-PARTIAL | РД-3 |
-| 7 | Происхождение и хеши | К:95 | `mc_mvp.provenance.provenance(...)` + версии; `case_sha256` от канонического JSON; документы только внутри `case.json` | — | FORK-DOCS | — |
-| 8 | Запрещённые слова | К:94, К:109, К:129 | оговорка переписана без запрещённых основ; тест без исключений; текст компании в выход не копируется; RU и UZ списки | П11 (оговорки) | FORK-SCOPE, FORK-QUOTE | — |
-| 9 | Журнал | К:117 | `fn = "evidence.check_claim"`, запрос `{case_path (относительный), claim_id}` | — | — | — |
-| 10 | Исполнители правок вне EV | К:114–118 | правки `case_file.py`, `journal.py`, `workbench.py`, `mc_demo/workbench.py` — отдельная задача, исполнителя назначает ведущий; модуль EV их не трогает | — | — | — |
-| 11 | Разбор текста | К:22 | из текста разбирается только `market_price_change` через `claims_text.parse`; прочие утверждения — из структурированного кейса | — | — | — |
-| 12 | Дата заявления и даты документов | К:45, К:77 | дата заявления в F5 не передаётся, `scope_note` это называет; документ, выпущенный после заявления, помечается и не даёт `supported` один | П2 | FORK-DOCDATE | — |
+| 1 | Function name for the case file and the journal | K:28, K:116 | `evidence.check_claim` in the case file and the journal; `check_case` is only the summary | - | - | - |
+| 2 | `doc_integrity` | K:51, K:73, K:108 | an exact list of defects; both sum fields `null` → the sum is not checked; tolerance 0.5% relative, bound inclusive; the document date is later than the last month of the period and no later than the check date; another company and another period are a check without a verdict | P2, P4, P5 (duplicates), P9 | FORK-NULLNULL, FORK-TOL, FORK-DOCDATE | - |
+| 3 | `market_context` | K:43, K:77, K:106, K:115 | only `market_price_change` with the national average; table of F5 statuses → EV; a city and a purchase price → `insufficient_data` "the aggregated series does not disclose this indicator" | P6 | FORK-MARKET, FORK-S5 | RD-1 |
+| 4 | `pass_through_bound` | K:75, K:79, K:90 | "much" removed, strict comparison with a tolerance; Σ over items; required `share_basis` and `scope`; the meaning of `true` is "the computation does not rule it out" | P1 | FORK-PT | RD-3 |
+| 5 | `series_change` | K:49, K:76 | the series format in a document; price is the quantity-weighted average of the last month ÷ the base month − 1; volume is the monthly sum; no quantities → `insufficient_data`; an unweighted average is forbidden | P5 | FORK-SERIES | RD-2 |
+| 6 | `passed`, the documents block, the order of statuses | K:86-91, K:99-108 | `passed ∈ {true,false,null}` with `null_reason`; a `documents` block; `partially_supported` strictly as in v0.1 ("without a document" = there is no document); `supported` for costs, supply and demand only with a document with `issuer.type ≠ self`; a document issued after the statement does not give `supported` on its own; the field `inconsistent_documents` | P3, P4, P7 | FORK-PARTIAL | RD-3 |
+| 7 | Provenance and hashes | K:95 | `mc_mvp.provenance.provenance(...)` plus versions; `case_sha256` of canonical JSON; documents only inside `case.json` | - | FORK-DOCS | - |
+| 8 | Forbidden words | K:94, K:109, K:129 | the caveat rewritten without forbidden stems; a test without exceptions; the company's text is not copied into the output; RU and UZ lists | P11 (caveats) | FORK-SCOPE, FORK-QUOTE | - |
+| 9 | Journal | K:117 | `fn = "evidence.check_claim"`, request `{case_path (relative), claim_id}` | - | - | - |
+| 10 | Who makes the changes outside EV | K:114-118 | changes to `case_file.py`, `journal.py`, `workbench.py`, `mc_demo/workbench.py` are a separate task, assigned by the lead; the EV module does not touch them | - | - | - |
+| 11 | Text parsing | K:22 | only `market_price_change` is parsed from text, through `claims_text.parse`; other claims come from the structured case | - | - | - |
+| 12 | Statement date and document dates | K:45, K:77 | the statement date is not passed to F5, and `scope_note` says so; a document issued after the statement is marked and does not give `supported` on its own | P2 | FORK-DOCDATE | - |
 
-Проверка полноты: в таблице развилки 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 — все 12.
+Completeness check: the table has forks 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, all 12.
 
-Вне 12 развилок, но в v0.2 (раздел B.13): обязательные `check_date` кейса и `issuer` документа (РД-3, П3);
-вид документа `price_notice` и наблюдение о ценах компаний (П8, FORK-SIMUL); оговорки П11 и о номинальных ценах;
-П10 (НДС) отложен.
+Outside the 12 forks but in v0.2 (section B.13): the required `check_date` of the case and `issuer` of a document
+(RD-3, P3); the document kind `price_notice` and the observation about company prices (P8, FORK-SIMUL); caveats P11
+and on nominal prices; P10 (VAT) postponed.
 
-Покрытие правок наблюдателя: П1 → 4; П2 → 2, 12; П3 → 6, B.13; П4 → 2, 6; П5 → 5, 2; П6 → 3; П7 → 6;
-П8 → B.13. П9 (допуск) — открытый вопрос D.2; П10 — D.6; П11 — 8, B.13.
+Coverage of the observer's fixes: P1 → 4; P2 → 2, 12; P3 → 6, B.13; P4 → 2, 6; P5 → 5, 2; P6 → 3; P7 → 6;
+P8 → B.13. P9 (tolerance) is open question D.2; P10 is D.6; P11 is 8, B.13.
 
 ---
 
-## Часть B. Развилки: было → стало → почему
+## Part B. Forks: before → after → why
 
-### B.1. Имя функции (Р4.1)
+### B.1. Function name (R4.1)
 
-**Было.** К:28 — модуль даёт `load_case`, `check_claim`, `check_case`. К:116 — в деле регистрируется `"evidence.check"`:
-такой функции нет.
+**Before.** K:28: the module provides `load_case`, `check_claim`, `check_case`. K:116: the case file registers
+`"evidence.check"`; there is no such function.
 
-**Стало.**
-> В `mc_mvp/case_file.FUNCTIONS` и в журнале регистрируется `"evidence.check_claim"`. Его результат — выход по одному
-> утверждению (§C.6). `evidence.check_case` возвращает сводку по кейсу (§C.7), в дело и журнал не регистрируется.
+**After.**
+> `mc_mvp/case_file.FUNCTIONS` and the journal register `"evidence.check_claim"`. Its result is the output for one
+> claim (§C.6). `evidence.check_case` returns the case summary (§C.7) and is not registered in the case file or the
+> journal.
 
-**Почему.** Дело и журнал принимают только имя `модуль.функция` из реестра (`journal.py:76-82`); имя должно совпадать
-с настоящей функцией.
+**Why.** The case file and the journal accept only a `module.function` name from the registry (`journal.py:76-82`);
+the name must match a real function.
 
-### B.2. `doc_integrity` (Р4.2)
+### B.2. `doc_integrity` (R4.2)
 
-**Было.** К:73 — «сумма строк = заявленный итог (допуск 0,5%), даты внутри периода, единицы совпадают»; нужные поля
-`integrity.lines`, `integrity.declared_total`, `period`. В примере К:51 оба поля `null`, а пример К:85 всё равно даёт
-`contradicted`, хотя К:108 запрещает `contradicted` по документу, не прошедшему `doc_integrity`. Дата примера `2026-10-01`
-(К:47) при периоде по `2026-10` включительно.
+**Before.** K:73: "sum of rows = declared total (tolerance 0.5%), dates within the period, units match"; required
+fields `integrity.lines`, `integrity.declared_total`, `period`. In example K:51 both fields are `null`, yet example
+K:85 still gives `contradicted`, although K:108 forbids `contradicted` by a document that did not pass
+`doc_integrity`. The example date is `2026-10-01` (K:47) with a period up to and including `2026-10`.
 
-**Стало** (точный текст правила — §C.4.1):
-> Документ целостен, если у него нет ни одного дефекта из перечня: `bad_period`, `dated_before_period_end`,
+**After** (exact text of the rule: §C.4.1):
+> A document is intact if it has none of the defects in the list: `bad_period`, `dated_before_period_end`,
 > `dated_after_check`, `incomplete`, `sum_mismatch`, `unit_mismatch`, `date_out_of_period`, `duplicate_row`,
 > `null_value`, `share_out_of_range`, `share_sum_exceeds_one`, `change_below_minus_one`, `negative_quantity`,
-> `nonpositive_price`. Пустой список блоков суммы (`integrity: []`) — сумма не проверяется (`not_applicable`), документ
-> не становится дефектным. Допуск суммы: `|S − T| ≤ 0,005 × |T|` — относительный, граница включительно.
-> Дата документа: месяц `date` строго позже `period.to`, а `date` не позже `case.check_date`.
-> Документ другой компании, документ без нужного поля и документ за другой период — не дефект документа,
-> а проверка без вердикта (`passed: null`) с причинами `wrong_company`, `missing_field`, `period_mismatch`.
+> `nonpositive_price`. An empty list of sum blocks (`integrity: []`) means the sum is not checked (`not_applicable`),
+> and the document does not become defective. Sum tolerance: `|S − T| ≤ 0.005 × |T|`, relative, bound inclusive.
+> Document date: the month of `date` is strictly later than `period.to`, and `date` is no later than
+> `case.check_date`.
+> A document of another company, a document without the required field and a document for another period are not
+> a defect of the document but a check without a verdict (`passed: null`) with the reasons `wrong_company`,
+> `missing_field`, `period_mismatch`.
 
-**Почему.** Пример v0.1 противоречил собственному правилу. Решение FORK-NULLNULL по прочтению A (оба `null` — сумма
-не проверяется) сохраняет калькуляции в долях, где итога по природе нет; Agent 04 советовал исправить пример, а не
-правило — пример в §C.3 исправлен по дате (П2, тесты T07, T08, T25). Допуск 0,5% взят из v0.1 без изменения; его
-величина — открытый вопрос П9 (D.2). «Даты внутри периода» (FORK-DOCDATE) читается так: строки и точки ряда — внутри
-периода, сам документ — после конца периода. Документ, датированный внутри последнего месяца, не может содержать итог
-этого месяца. Дата не позже даты проверки — требование задания Директора к v0.2. Чужая компания и иной период —
-свойство связи «утверждение — документ», а не самого документа (П4, тесты T13, T19).
+**Why.** The v0.1 example contradicted its own rule. Deciding FORK-NULLNULL by reading A (both `null` means the sum
+is not checked) keeps breakdowns in shares, which by nature have no total; the acceptance author advised fixing the
+example, not the rule, and the example in §C.3 was fixed by its date (P2, tests T07, T08, T25). The 0.5% tolerance is
+taken from v0.1 unchanged; its size is open question P9 (D.2). "Dates within the period" (FORK-DOCDATE) reads as:
+rows and points of a series are within the period, the document itself is after the end of the period. A document
+dated within the last month cannot contain the total of that month. "No later than the check date" is a requirement
+of the task for v0.2. Another company and another period are a property of the "claim - document" link, not of the
+document itself (P4, tests T13, T19).
 
-### B.3. `market_context` (Р4.3, РД-1)
+### B.3. `market_context` (R4.3, RD-1)
 
-**Было.** К:77 — вызов F5 `claims_live.check`, «её вердикт переносится без изменений». К:43 — `role: "context_only"`.
-К:103 требует документ, прошедший `doc_integrity`, а у рынка документа нет: `market_price_change` никогда не мог бы
-получить `supported`. К:106 — «агрегированный рынок не раскрывает показатель компании», без правила, когда это так.
+**Before.** K:77: a call of F5 `claims_live.check`, "its verdict is carried over unchanged". K:43:
+`role: "context_only"`. K:103 requires a document that passed `doc_integrity`, but the market has no document:
+`market_price_change` could never get `supported`. K:106: "the aggregated market does not disclose the company's
+indicator", with no rule for when that is the case.
 
-**Стало** (§C.4.5):
-> Правило `market_context` проверяет только утверждение типа `market_price_change` о средней цене по стране
-> (`metric.region = "national"`). Для этого правила вместо «документ прошёл `doc_integrity`» требуется «F5 вернула
-> `status = checked`». Перевод вердикта F5: `supported_within_limits` → `passed: true` (статус `supported`);
-> `refuted` → `passed: false` (статус `contradicted`); `non_identifiable` и `depends_on_reading` → `passed: null`
-> (статус `insufficient_data`). Ответы F5 `refused` и `error` → `passed: null` (`insufficient_data`).
-> Утверждение о цене в городе или регионе, о закупочной цене компании и о любом другом показателе компании по этому
-> ряду → `passed: null`, `null_reason = aggregate_series_not_disclosing`, причина «агрегированный ряд не раскрывает
-> этот показатель». Если `market_context` не входит в `required_evidence` утверждения, рынок показывается рядом как
-> контекст и на статус не влияет.
+**After** (§C.4.5):
+> The `market_context` rule checks only a claim of type `market_price_change` about the national average price
+> (`metric.region = "national"`). For this rule, instead of "the document passed `doc_integrity`", the requirement
+> is "F5 returned `status = checked`". Mapping of the F5 verdict: `supported_within_limits` → `passed: true` (status
+> `supported`); `refuted` → `passed: false` (status `contradicted`); `non_identifiable` and `depends_on_reading` →
+> `passed: null` (status `insufficient_data`). F5 answers `refused` and `error` → `passed: null`
+> (`insufficient_data`). A claim about the price in a city or region, about the company's purchase price or about any
+> other indicator of the company on this series → `passed: null`, `null_reason = aggregate_series_not_disclosing`,
+> reason "the aggregated series does not disclose this indicator". If `market_context` is not in the claim's
+> `required_evidence`, the market is shown alongside as context and does not affect the status.
 
-**Почему.** Это решение Директора РД-1, дословно по смыслу. Перевод `refused`/`error` в `insufficient_data` —
-консервативное продолжение РД-1: определённого вердикта нет. FORK-MARKET решён по прочтению B (F5 `checked` заменяет
-`doc_integrity`), FORK-S5 — по прочтению A: кейс с `market_context` у показателя компании не отвергается, а даёт
-`insufficient_data` с названной причиной (так велит РД-1). Регион (П6, T06): ряд siat 1329 — средние цены в магазинах
-по республике, город в нём не виден.
+**Why.** This is project decision RD-1, word for word in meaning. Mapping `refused`/`error` to `insufficient_data`
+is a conservative extension of RD-1: there is no definite verdict. FORK-MARKET is decided by reading B (F5 `checked`
+replaces `doc_integrity`), FORK-S5 by reading A: a case with `market_context` on a company indicator is not rejected
+but gives `insufficient_data` with a named reason (as RD-1 requires). Region (P6, T06): the siat 1329 series is
+average prices in stores for the republic; a city is not visible in it.
 
-### B.4. `pass_through_bound` (Р4.4, П1)
+### B.4. `pass_through_bound` (R4.4, P1)
 
-**Было.** К:75 — «верхняя граница вклада статьи: `share × change`». К:79 — «если `share × change` намного меньше роста
-цены, утверждение противоречит документам». К:90 — строгое сравнение с `value − tolerance`. По К:103 одна такая
-проверка с `true` давала `supported`.
+**Before.** K:75: "the upper bound of an item's contribution: `share × change`". K:79: "if `share × change` is much
+smaller than the price rise, the claim contradicts the documents". K:90: strict comparison with
+`value − tolerance`. By K:103 one such check with `true` gave `supported`.
 
-**Стало** (§C.4.3):
-> Правило считает `B = Σ_i share_i × change_i` по всем статьям из `inputs` и сравнивает `B ≥ value − tolerance`.
-> Слово «намного» не применяется: другого порога, кроме допуска утверждения, нет. Правило применяется, только если
-> у документа `share_basis = "unit_cost_at_period_start"` (доли от себестоимости единицы на начало периода), иначе
-> `passed: null`, `share_basis_not_unit_cost`. У утверждения обязательно `scope ∈ {full, partial}`; при `partial`
-> правило не проверяет (`passed: null`, `scope_partial_not_checked`). `passed: true` значит «расчёт при
-> пропорциональном переносе не исключает утверждение», а не «рост цены объяснён». В `missing` всегда стоит запись
-> о структуре остальных затрат. Подпись правила в интерфейсе: «вклад статей при пропорциональном переносе»
-> (идентификатор `pass_through_bound` сохранён ради совместимости схем).
+**After** (§C.4.3):
+> The rule computes `B = Σ_i share_i × change_i` over all items in `inputs` and compares `B ≥ value − tolerance`.
+> The word "much" is not used: there is no threshold other than the claim's tolerance. The rule applies only if the
+> document has `share_basis = "unit_cost_at_period_start"` (shares of unit cost at the start of the period);
+> otherwise `passed: null`, `share_basis_not_unit_cost`. The claim must have `scope ∈ {full, partial}`; with
+> `partial` the rule does not check (`passed: null`, `scope_partial_not_checked`). `passed: true` means "the
+> computation under proportional pass-through does not rule the claim out", not "the price rise is explained".
+> `missing` always contains an entry about the structure of the other costs. The rule's label in the interface:
+> "contribution of items under proportional pass-through" (the identifier `pass_through_bound` is kept for schema
+> compatibility).
 
-**Почему.** Наблюдатель показал (T09): при долях от цены, а не от себестоимости, `share × change` занижает вклад
-и даёт ложное «противоречит» компании, которая просто сохранила процентную наценку. Без `share_basis` правило не
-вправе выносить ни `true`, ни `false`. FORK-PT: `supported` по одному такому расчёту остаётся возможным, но по РД-3 только
-если калькуляцию выпустил не сам заявитель (`issuer.type ≠ self`); калькуляция самой компании даёт не больше
-`insufficient_data` (или `contradicted`). Оговорка о смысле `true` обязательна в `scope_note`.
+**Why.** The observer showed (T09): with shares of price rather than of unit cost, `share × change` understates the
+contribution and gives a false "contradicts" for a company that simply kept its percentage markup. Without
+`share_basis` the rule may give neither `true` nor `false`. FORK-PT: `supported` from one such computation remains
+possible, but by RD-3 only if the breakdown was not issued by the claimant itself (`issuer.type ≠ self`); the
+company's own breakdown gives at most `insufficient_data` (or `contradicted`). The caveat on the meaning of `true` is
+required in `scope_note`.
 
-### B.5. `series_change` (Р4.5, РД-2)
+### B.5. `series_change` (R4.5, RD-2)
 
-**Было.** К:76 — «изменение по ряду документов (счета, журнал поставок, продажи) за период утверждения», без формулы
-и без формата ряда; К:49 — в документе только скаляры.
+**Before.** K:76: "the change over a series of documents (invoices, delivery log, sales) for the period of the
+claim", with no formula and no series format; K:49: only scalars in a document.
 
-**Стало** (§C.4.4):
-> Ряд хранится внутри документа: `series = {qty_unit, price_unit, rows: [{month, qty, price?, supplier?, row_id?}]}`.
-> Способ свёртки `aggregation` задан в записи `required_evidence` и зависит от вида документа: `invoice_series` →
-> `qty_weighted_price`; `delivery_log`, `sales_report` → `sum_qty`.
-> `qty_weighted_price`: `P(m) = Σ(qty × price) / Σ qty` по всем строкам месяца `m`; изменение
-> `c = P(period.to) / P(period.from) − 1`. Если у любой строки этих двух месяцев нет `qty` → `passed: null`,
-> `quantity_missing` (статус `insufficient_data`). Невзвешенная средняя цен запрещена.
+**After** (§C.4.4):
+> The series is stored inside the document:
+> `series = {qty_unit, price_unit, rows: [{month, qty, price?, supplier?, row_id?}]}`.
+> The aggregation method `aggregation` is set in the `required_evidence` entry and depends on the document kind:
+> `invoice_series` → `qty_weighted_price`; `delivery_log`, `sales_report` → `sum_qty`.
+> `qty_weighted_price`: `P(m) = Σ(qty × price) / Σ qty` over all rows of month `m`; the change is
+> `c = P(period.to) / P(period.from) − 1`. If any row of these two months has no `qty` → `passed: null`,
+> `quantity_missing` (status `insufficient_data`). An unweighted average of prices is forbidden.
 > `sum_qty`: `Q(m) = Σ qty`; `c = Q(period.to) / Q(period.from) − 1`.
-> Нет строк в одном из двух месяцев → `passed: null`, `series_point_missing`. Месяцы задаёт утверждение; правило само
-> месяц не подбирает, промежуточные месяцы в расчёт не входят. Сравнение `c` с утверждением — как в `value_match`.
+> No rows in one of the two months → `passed: null`, `series_point_missing`. The months are set by the claim; the rule
+> does not pick a month itself, and intermediate months do not enter the computation. `c` is compared with the claim
+> as in `value_match`.
 
-**Почему.** РД-2 дословно по смыслу. Тест наблюдателя T24: компания B купила 368 т по 5 060 и 32 т по 5 800 сум/кг;
-взвешенная цена 5 119,2 даёт +11,29%, невзвешенная 5 430 — +18,04% и ложно «подтвердила» бы заявленные 18%.
-FORK-SERIES решён по прочтению A (ряд внутри документа). Объёмы складываются по месяцу, утверждение само называет
-месяцы (П5): вывод для «октябрь к октябрю» и «август к августу» может различаться (T03 и T20), и подбирать месяц
-правило не вправе.
+**Why.** RD-2, word for word in meaning. Observer test T24: company B bought 368 t at 5,060 and 32 t at
+5,800 UZS/kg; the weighted price 5,119.2 gives +11.29%, the unweighted 5,430 gives +18.04% and would falsely
+"confirm" a claimed 18%. FORK-SERIES is decided by reading A (the series inside the document). Volumes are summed by
+month, and the claim itself names the months (P5): the result for "October to October" and "August to August" can
+differ (T03 and T20), and the rule may not pick the month.
 
-### B.6. `passed`, блок документов, порядок статусов (Р4.6, РД-3)
+### B.6. `passed`, the documents block, the order of statuses (R4.6, RD-3)
 
-**Было.** К:86–91 — у проверки только `passed: true|false`. К:99–107 — таблица статусов без порядка при смешанных
-исходах; `partially_supported` — «записей ≥ 2; ≥ 1 проверка `passed: true` на целостном документе; ни одной `false`;
-остальные без документа» (К:104). Метки `defective` в выходе нет (К:108 говорит о ней, К:84–96 поля не дают). Кто
-выпустил документ, не записывается.
+**Before.** K:86-91: a check has only `passed: true|false`. K:99-107: a status table with no order for mixed
+outcomes; `partially_supported` is "entries ≥ 2; ≥ 1 check `passed: true` on an intact document; no `false`; the
+rest without a document" (K:104). There is no `defective` mark in the output (K:108 mentions it, K:84-96 give no
+field). Who issued a document is not recorded.
 
-**Стало** (§C.5):
-> `passed ∈ {true, false, null}`; `null` всегда с `null_reason`. В выходе блок `documents`. Статус вычисляется по
-> шагам: (1) есть `false` → `contradicted`; (2) у каждой записи `required_evidence` все проверки `true` → кандидат
-> `supported`; (3) записей ≥ 2, у ≥ 1 записи все проверки `true`, у остальных единственная проверка с
-> `null_reason = no_document` → кандидат `partially_supported`; (4) иначе `insufficient_data`. Кандидат (2) или (3)
-> проходит два фильтра, иначе становится `insufficient_data`: фильтр источника — для типов `cost_pass_through`,
-> `cost_level`, `supply_volume` (и `demand_change`, см. D.1) среди документов с `true` есть хотя бы один с
-> `issuer.type ≠ self`, иначе причина «нужен документ контрагента или независимый»; фильтр даты — у каждой записи с `true`
-> есть хотя бы один документ с `true`, выпущенный не позже даты заявления. `contradicted` фильтрам не подчиняется:
-> расхождение в документах самой компании — допустимый `contradicted`. Если в одной записи одни документы дали `true`,
-> а другие `false`, статус `contradicted` и заполняется `inconsistent_documents`.
+**After** (§C.5):
+> `passed ∈ {true, false, null}`; `null` always comes with `null_reason`. The output has a `documents` block. The
+> status is computed in steps: (1) there is a `false` → `contradicted`; (2) every `required_evidence` entry has all
+> checks `true` → candidate `supported`; (3) entries ≥ 2, ≥ 1 entry has all checks `true`, the others have a single
+> check with `null_reason = no_document` → candidate `partially_supported`; (4) otherwise `insufficient_data`.
+> Candidate (2) or (3) must pass two filters, otherwise it becomes `insufficient_data`: the source filter: for the
+> types `cost_pass_through`, `cost_level`, `supply_volume` (and `demand_change`, see D.1) the documents with `true`
+> include at least one with `issuer.type ≠ self`, otherwise the reason is "a counterparty or independent document is
+> needed"; the date filter: every entry with `true` has at least one document with `true` issued no later than the
+> statement date. `contradicted` is not subject to the filters: a discrepancy in the company's own documents is a
+> valid `contradicted`. If within one entry some documents gave `true` and others `false`, the status is
+> `contradicted` and `inconsistent_documents` is filled.
 
-**Почему.** Порядок «`false` побеждает» и «`supported` — только без единого `null`» взят из v0.1 (К:103, К:105) и
-разбора Agent 01. FORK-PARTIAL решён по прочтению A, буквально по К:104: «без документа» — только когда документа
-нужного вида у компании нет; дефектный документ, документ без поля, иной период, неопределённый ряд или F5 дают
-`insufficient_data`. Это строгое правило v0.1, как требует задание. Фильтр источника — РД-3 (П3); распространение на
-`partially_supported` и `demand_change` консервативно и вынесено в D.1. Фильтр даты — требование задания Директора к
-v0.2 (развилка 12). Поле `inconsistent_documents` (П7) показывает, что расхождение — между документами, статус не
-меняет.
+**Why.** The order "`false` wins" and "`supported` only without a single `null`" is taken from v0.1 (K:103, K:105)
+and the implementation review. FORK-PARTIAL is decided by reading A, literally by K:104: "without a document" only
+when the company has no document of the required kind; a defective document, a document without the field, another
+period, an undetermined series or F5 give `insufficient_data`. This is the strict rule of v0.1, as the task
+requires. The source filter is RD-3 (P3); extending it to `partially_supported` and `demand_change` is conservative
+and moved to D.1. The date filter is a requirement of the task for v0.2 (fork 12). The field `inconsistent_documents`
+(P7) shows that the discrepancy is between documents; it does not change the status.
 
-### B.7. Происхождение и хеши (Р4.7)
+### B.7. Provenance and hashes (R4.7)
 
-**Было.** К:95 — `provenance: {ev_version, rules_version, case_sha256, inputs_sha256}`; не сказано, от чего хеш.
-К:30 — документы в `documents/*.json`, К:46 — внутри `case.json`.
+**Before.** K:95: `provenance: {ev_version, rules_version, case_sha256, inputs_sha256}`; it is not said what the
+hash is computed from. K:30: documents in `documents/*.json`, K:46: inside `case.json`.
 
-**Стало** (§C.6.3):
-> `provenance` = результат `mc_mvp.provenance.provenance(inputs, params)` (`mvp_version`, `core_tag`,
-> `inputs: {"case": {path, sha256}}`, `params`) плюс `ev_version = "ev-0.2"`, `rules_version = "ev-rules/0.2"`,
-> `case_sha256` и `docs_sha256: {doc_id: sha256}`. Хеши кейса и документа — `sha256_obj` канонического JSON
-> (ключи отсортированы, UTF-8, разделители без пробелов). Документы в v0.2 только внутри `case.json`.
-> Расчёты — в `Decimal`; числа выхода — `float`, округлённые до 10 знаков после запятой (`ROUND_HALF_EVEN`).
+**After** (§C.6.3):
+> `provenance` = the result of `mc_mvp.provenance.provenance(inputs, params)` (`mvp_version`, `core_tag`,
+> `inputs: {"case": {path, sha256}}`, `params`) plus `ev_version = "ev-0.2"`, `rules_version = "ev-rules/0.2"`,
+> `case_sha256` and `docs_sha256: {doc_id: sha256}`. The hashes of the case and of a document are `sha256_obj` of
+> canonical JSON (sorted keys, UTF-8, separators without spaces). In v0.2 documents are only inside `case.json`.
+> Computations are in `Decimal`; output numbers are `float`, rounded to 10 decimal places (`ROUND_HALF_EVEN`).
 
-**Почему.** Хеш от байтов файла меняется от CRLF/LF (тест N05 наблюдателя); дело F7 и журнал читают происхождение из
-`provenance.inputs` (`case_file.py:173-180`) и отвергают `Decimal` (`case_file.py:86-88`, `journal.py:150-153`).
-FORK-DOCS — документы внутри кейса: так устроены пример v0.1, сценарии Agent 04 и кейс наблюдателя.
+**Why.** A hash of the file bytes changes with CRLF/LF (observer test N05); the F7 case file and the journal read
+provenance from `provenance.inputs` (`case_file.py:173-180`) and reject `Decimal` (`case_file.py:86-88`,
+`journal.py:150-153`). FORK-DOCS: documents inside the case, as in the v0.1 example, the acceptance scenarios and
+the observer's case.
 
-### B.8. Запрещённые слова (Р4.8)
+### B.8. Forbidden words (R4.8)
 
-**Было.** К:94 — `scope_note_ru` содержит оговорку с основой из запрещённого списка (`наруш*`). К:109 — тест требует,
-чтобы таких слов в выводе не было. К:129 — при `insufficient_data` нет «противоречит» и «не подтверждено, значит ложно».
+**Before.** K:94: `scope_note_ru` contains a caveat with a stem from the forbidden list (the Russian stem for
+"violation"). K:109: the test requires that such words are absent from the output. K:129: with `insufficient_data`
+there is no "contradicts" and no "not confirmed, therefore false".
 
-**Стало** (§C.8):
-> Во всех строках выхода EV (результат по утверждению и сводка, рекурсивно, RU и UZ) нет совпадений с регулярными
-> выражениями списка §C.8. Исключений нет: фиксированные оговорки EV сами составлены без запрещённых основ. Текст
-> заявлений и утверждений компании (`statement.text_ru`, `claim.text_ru`) в выход EV не копируется.
+**After** (§C.8):
+> No string of the EV output (the per-claim result and the summary, recursively, RU and UZ) matches the regular
+> expressions of the §C.8 list. There are no exceptions: the fixed EV caveats are themselves written without the
+> forbidden stems. The text of the company's statements and claims (`statement.text_ru`, `claim.text_ru`) is not
+> copied into the EV output.
 
-**Почему.** FORK-SCOPE по прочтению A (совет Agent 04): тест без исключений проверить проще, и его нельзя обойти,
-объявив любую фразу «оговоркой». FORK-QUOTE — нет: компания может сама написать запрещённое слово, тест упал бы на
-чужом тексте. Оговорка «не правовая квалификация» уже используется в F5 (`claims_live.py`, `DISCLAIMER`). Оговорки П11
-(«проверено число, не причинная связь») добавлены в тот же перечень.
+**Why.** FORK-SCOPE by reading A (advice of the acceptance author): a test without exceptions is easier to check and
+cannot be bypassed by declaring any phrase a "caveat". FORK-QUOTE: no; a company may itself write a forbidden word,
+and the test would fail on someone else's text. The caveat "not a legal qualification" is already used in F5
+(`claims_live.py`, `DISCLAIMER`). The caveats of P11 ("the number is checked, not a causal link") are added to the
+same list.
 
-### B.9. Журнал (Р4.9)
+### B.9. Journal (R4.9)
 
-**Было.** К:117 — «вызов `evidence.check` пишется с кодом функции, например `EV`».
+**Before.** K:117: "the call of `evidence.check` is written with a function code, for example `EV`".
 
-**Стало.**
-> Журнал: `fn = "evidence.check_claim"`, запрос `{"case_path": <путь относительно корня репозитория>, "claim_id": …}`.
-> Абсолютный путь не допускается.
+**After.**
+> Journal: `fn = "evidence.check_claim"`, request `{"case_path": <path relative to the repository root>,
+> "claim_id": …}`. An absolute path is not allowed.
 
-**Почему.** Кодов вида `EV` журнал не знает; `fn` — имя из реестра, абсолютные пути запрещены (`journal.py:30, 106`).
+**Why.** The journal does not know codes like `EV`; `fn` is a name from the registry, absolute paths are forbidden
+(`journal.py:30, 106`).
 
-### B.10. Исполнители правок вне EV (Р4.10)
+### B.10. Who makes the changes outside EV (R4.10)
 
-**Было.** К:114–118 — правки F4, F5, F7, журнала и названий интерфейса без исполнителя.
+**Before.** K:114-118: changes to F4, F5, F7, the journal and the interface names, with no one assigned.
 
-**Стало.**
-> Модуль EV (`mc_mvp/evidence.py`, схемы, тесты EV) не меняет `case_file.py`, `journal.py`, `workbench.py`,
-> `mc_demo/workbench.py`. Нужные там правки (§C.9) — отдельная задача; исполнителя назначает ведущий. Пока правки не
-> внесены, EV работает и тестируется без дела F7.
+**After.**
+> The EV module (`mc_mvp/evidence.py`, schemas, EV tests) does not change `case_file.py`, `journal.py`,
+> `workbench.py`, `mc_demo/workbench.py`. The changes needed there (§C.9) are a separate task, assigned by the lead.
+> Until they are made, EV works and is tested without the F7 case file.
 
-**Почему.** Эти файлы вне разрешённых путей исполнителя EV; смена версии схемы дела меняет хеши примеров дела
-(`bundle_sha256`), это нужно делать одним согласованным коммитом.
+**Why.** These files are outside the paths allowed to the EV implementer; changing the version of the case-file
+schema changes the hashes of the case-file examples (`bundle_sha256`), which must be done in one agreed commit.
 
-### B.11. Разбор текста (Р4.11)
+### B.11. Text parsing (R4.11)
 
-**Было.** К:22 — утверждения из структурированного кейса и «при желании, из текста детерминированным разбором по
-образцу `mc_mvp/claims_text.py`».
+**Before.** K:22: claims from the structured case and, "if desired, from text by deterministic parsing following
+`mc_mvp/claims_text.py`".
 
-**Стало.**
-> Из текста разбирается только `market_price_change`, существующим `claims_text.parse`. Остальные типы утверждений
-> берутся только из структурированного кейса. Каждое извлечённое поле подтверждает специалист.
+**After.**
+> Only `market_price_change` is parsed from text, by the existing `claims_text.parse`. Other claim types are taken
+> only from the structured case. Every extracted field is confirmed by the analyst.
 
-**Почему.** `claims_text` разбирает только изменение цены товара каталога (`claims_text.py:30`); разборщика долей
-затрат, поставок и спроса нет, писать его в 48 часов — новый риск.
+**Why.** `claims_text` parses only a change in the price of a catalogue product (`claims_text.py:30`); there is no
+parser for cost shares, supply or demand, and writing one in 48 hours is a new risk.
 
-### B.12. Дата заявления и даты документов (Р4.12)
+### B.12. Statement date and document dates (R4.12)
 
-**Было.** К:45 — у заявления есть `date`, но нигде не используется. К:77 — F5 вызывается без даты заявления.
+**Before.** K:45: the statement has a `date`, but it is not used anywhere. K:77: F5 is called without the statement
+date.
 
-**Стало** (§C.4.5, §C.5):
-> Дата заявления в F5 не передаётся (F5 принимает момент утверждения равным моменту снимка). `scope_note` для
-> `market_context` говорит: «сверка с данными снимка; дата заявления компании не учитывается». Документ с
-> `date > statement.date` помечается `issued_after_statement: true` и в результате получает заметку; по фильтру даты
-> (§C.5) такой документ один не даёт `supported` или `partially_supported`. `contradicted` по нему возможен.
+**After** (§C.4.5, §C.5):
+> The statement date is not passed to F5 (F5 takes the moment of the claim to be the moment of the snapshot).
+> `scope_note` for `market_context` says: "compared with the snapshot data; the company's statement date is not
+> taken into account". A document with `date > statement.date` is marked `issued_after_statement: true` and gets a
+> note in the result; by the date filter (§C.5) such a document alone does not give `supported` or
+> `partially_supported`. `contradicted` based on it is possible.
 
-**Почему.** Требование задания Директора: документ, выпущенный после заявления, не может один подтверждать заявление
-— иначе подтверждение можно изготовить задним числом. Расхождение по такому документу всё равно сведения для
-специалиста, поэтому `contradicted` не запрещён.
+**Why.** A requirement of the task: a document issued after the statement cannot confirm the statement on its own,
+otherwise a confirmation could be produced after the fact. A discrepancy found in such a document is still
+information for the analyst, so `contradicted` is not forbidden.
 
-### B.13. Вне 12 развилок, но в v0.2
+### B.13. Outside the 12 forks but in v0.2
 
-1. **`check_date` кейса** (обязательное поле): дата проверки, которую задаёт специалист. Часы машины не используются —
-   повторный прогон даёт тот же выход (N06).
-2. **`issuer` документа** (РД-3, обязательное поле): `{type: self | counterparty | independent | official, name}`.
-3. **`price_notice`** (П8): уведомление компании о цене (`price_before`, `price_after`, `price_unit`,
-   `effective_date`). В правилах v0.2 не участвует; нужно для наблюдения о ценах компаний (§C.7.2).
-4. **Наблюдение К:110** (FORK-SIMUL): порогов «почти одновременный и одинаковый» нет ни в v0.1, ни в решениях
-   Директора. В v0.2 близость не оценивается: если у ≥ 2 компаний есть `price_notice`, показывается таблица дат и
-   величин изменения цен с пометкой «не доказательство координации». РЕШЕНИЕ ДИРЕКТОРА ТРЕБУЕТСЯ (D.3).
-5. **Оговорки** (П11 и номинальные цены) — §C.8.2.
-6. **П10 (НДС)** отложен: поле `vat_included` не вводится, оговорки о НДС в выходе нет; вопрос — D.6.
+1. **`check_date` of the case** (required field): the date of the check, set by the analyst. The machine clock is
+   not used, so a repeated run gives the same output (N06).
+2. **`issuer` of a document** (RD-3, required field): `{type: self | counterparty | independent | official, name}`.
+3. **`price_notice`** (P8): the company's price notice (`price_before`, `price_after`, `price_unit`,
+   `effective_date`). It does not take part in the v0.2 rules; it is needed for the observation about company prices
+   (§C.7.2).
+4. **Observation K:110** (FORK-SIMUL): there are no thresholds for "almost simultaneous and equal" either in v0.1 or
+   in the project decisions. In v0.2 closeness is not assessed: if ≥ 2 companies have a `price_notice`, a table of
+   dates and sizes of price changes is shown, marked "not evidence of coordination". DECISION REQUIRED (D.3).
+5. **Caveats** (P11 and nominal prices): §C.8.2.
+6. **P10 (VAT)** is postponed: the field `vat_included` is not introduced and there is no VAT caveat in the output;
+   the question is D.6.
 
 ---
 
-## Часть C. Контракт EV v0.2 (полный текст)
+## Part C. EV contract v0.2 (full text)
 
-### C.1. Что делает EV
+### C.1. What EV does
 
-EV берёт объяснения компаний («выросли расходы», «перебои поставок», «изменился спрос», «выросли цены на рынке»)
-в виде числовых утверждений и сверяет каждое с приложенными документами и рыночными данными по детерминированным
-правилам. Результат по утверждению: статус, проверки с источниками, расхождения, недостающие сведения, оговорки.
+EV takes companies' explanations ("costs went up", "supply disruptions", "demand changed", "market prices went up")
+in the form of numerical claims and checks each one against the attached documents and market data by deterministic
+rules. The result for a claim: a status, checks with sources, discrepancies, missing information, caveats.
 
-Чего EV не делает:
-- не даёт правовой квалификации действий компании и не оценивает, обоснована ли цена;
-- не делает вывода из отсутствия документа;
-- не считает параллельный рост цен доказательством координации;
-- не запрашивает документы у бизнеса: список «что может понадобиться» — подготовка для специалиста;
-- не проверяет причинную связь: проверяется число.
+What EV does not do:
+- it gives no legal qualification of the company's actions and does not assess whether the price is justified;
+- it draws no conclusion from the absence of a document;
+- it does not treat a parallel price rise as evidence of coordination;
+- it does not request documents from businesses: the list "what may be needed" is preparation for the analyst;
+- it does not check a causal link: the number is checked.
 
-LLM не используется. Из текста разбирается только `market_price_change` через `claims_text.parse`; остальные
-утверждения задаются в кейсе структурированно. Каждое извлечённое поле подтверждает специалист.
+No LLM is used. Only `market_price_change` is parsed from text, through `claims_text.parse`; the other claims are
+given in the case in structured form. Every extracted field is confirmed by the analyst.
 
-Замороженное ядро (`protocol/freeze/*.json`, `mc_contracts/`) не меняется.
+The frozen core (`protocol/freeze/*.json`, `mc_contracts/`) does not change.
 
-### C.2. Файлы
+### C.2. Files
 
-| Что | Где |
+| What | Where |
 |---|---|
-| Модуль | `mc_mvp/evidence.py`: `load_case(path)`, `check_claim(case, claim_id)`, `check_case(case)` |
-| Схема кейса | `mc_mvp/schemas/evidence_case.schema.json` (JSON Schema 2020-12, `jsonschema`), версия `mc_mvp.evidence_case/0.2` |
-| Схема результата | `mc_mvp/schemas/evidence_result.schema.json` |
-| Демонстрационный кейс | `data/synthetic/ev_case_three_companies_v1/case.json` (документы внутри) |
-| Тесты исполнителя EV | `mc_mvp/tests/test_evidence_*.py` |
-| Независимые сценарии Agent 04 | `trials/ev/` (ожидания коммитятся до прогона) |
+| Module | `mc_mvp/evidence.py`: `load_case(path)`, `check_claim(case, claim_id)`, `check_case(case)` |
+| Case schema | `mc_mvp/schemas/evidence_case.schema.json` (JSON Schema 2020-12, `jsonschema`), version `mc_mvp.evidence_case/0.2` |
+| Result schema | `mc_mvp/schemas/evidence_result.schema.json` |
+| Demo case | `data/synthetic/ev_case_three_companies_v1/case.json` (documents inside) |
+| Tests of the EV implementer | `mc_mvp/tests/test_evidence_*.py` |
+| Independent acceptance scenarios | `trials/ev/` (expectations are committed before the run) |
 
-### C.3. Вход: кейс
+### C.3. Input: the case
+
+Values of the `*_ru` fields are Russian text; in this translation they are replaced by descriptions in angle brackets.
 
 ```json
 {
   "schema": "mc_mvp.evidence_case/0.2",
   "case_id": "ev_demo_three_companies_v1",
   "synthetic": true,
-  "synthetic_note_ru": "Компании, документы и числа вымышлены. Реальный ряд — только рыночный контекст: в агрегированной статистике отдельные компании не видны.",
+  "synthetic_note_ru": "<Companies, documents and numbers are fictional. The real series is market context only: individual companies are not visible in aggregated statistics.>",
   "check_date": "2026-11-25",
   "market_context": {"pair_id": "bread_flour1", "window": {"start": "2025-10", "end": "2026-10"},
-                     "source": "siat 1329 (агрегированный ряд, средние цены в магазинах по стране)", "role": "context_only"},
-  "companies": [{"company_id": "A", "name_ru": "Вымышленная пекарня А", "synthetic": true, "explanation_type": "cost_increase"}],
-  "statements": [{"statement_id": "A-S1", "company_id": "A", "date": "2026-11-10", "text_ru": "…слова компании…"}],
+                     "source": "<siat 1329 (aggregated series, national average prices in stores)>", "role": "context_only"},
+  "companies": [{"company_id": "A", "name_ru": "<Fictional bakery A>", "synthetic": true, "explanation_type": "cost_increase"}],
+  "statements": [{"statement_id": "A-S1", "company_id": "A", "date": "2026-11-10", "text_ru": "<the company's words>"}],
   "documents": [{
     "doc_id": "A-D1", "company_id": "A", "kind": "cost_breakdown", "date": "2026-11-05", "synthetic": true,
-    "issuer": {"type": "self", "name": "Вымышленная пекарня А"},
+    "issuer": {"type": "self", "name": "<Fictional bakery A>"},
     "period": {"from": "2025-10", "to": "2026-10"},
     "share_basis": "unit_cost_at_period_start",
     "fields": {"cost_share.flour": {"value": 0.42, "unit": "share"},
@@ -343,7 +373,7 @@ LLM не используется. Из текста разбирается то
   }],
   "claims": [{
     "claim_id": "A-C1", "company_id": "A", "statement_id": "A-S1", "type": "cost_pass_through", "scope": "full",
-    "text_ru": "Рост цены на 9% полностью объясняется ростом стоимости муки",
+    "text_ru": "<The 9% price rise is fully explained by the rise in the cost of flour>",
     "metric": {"name": "price_change_explained_by_cost", "unit": "ratio", "period": {"from": "2025-10", "to": "2026-10"},
                "operator": ">=", "value": 0.09, "tolerance": 0.005},
     "required_evidence": [
@@ -353,254 +383,266 @@ LLM не используется. Из текста разбирается то
 }
 ```
 
-Изменения против примера v0.1: дата документа 2026-11-05 (после конца периода), дата заявления 2026-11-10,
-добавлены `check_date`, `issuer`, `share_basis`, `scope`, `integrity: []`.
+Changes against the v0.1 example: document date 2026-11-05 (after the end of the period), statement date
+2026-11-10; `check_date`, `issuer`, `share_basis`, `scope`, `integrity: []` added.
 
-#### C.3.1. Поля
+#### C.3.1. Fields
 
-- `check_date` (`ГГГГ-ММ-ДД`, обязательно) — дата проверки. Все даты заявлений не позже неё (иначе кейс отвергается).
-- `companies[].explanation_type` — информационное поле, на статус не влияет.
-- `documents[]` — обязательные поля: `doc_id`, `company_id`, `kind`, `date`, `synthetic`, `issuer`, `integrity`;
-  `period` обязателен для всех видов, кроме `price_notice`.
-  - `issuer = {"type": "self" | "counterparty" | "independent" | "official", "name": строка}`. `self` — сама
-    компания; `counterparty` — поставщик или покупатель; `independent` — третья сторона (аудитор, лаборатория);
-    `official` — государственный орган.
-  - `fields` — скаляры `{value, unit}`: `cost_share.<статья>` в `share`, `cost_change.<статья>`,
-    `supply_change.<что>`, `sales_change.<что>` в `ratio`.
-  - `share_basis` — у `cost_breakdown`: `unit_cost_at_period_start` | `unit_cost_at_period_end` | `price_at_period_start` |
-    `other`. Отсутствие = не `unit_cost_at_period_start`.
-  - `series` — у `invoice_series`, `delivery_log`, `sales_report`: `{"qty_unit": строка, "price_unit": строка | null,
-    "rows": [{"month": "ГГГГ-ММ", "qty": число | null, "price": число | null, "supplier": строка?, "row_id": строка?}]}`.
-    У `delivery_log` и `sales_report` `price_unit = null` и `price` нет.
-  - `integrity` — список блоков суммы `[{"block_id", "declared_total": {value, unit} | null, "lines": [{label_ru, value,
-    unit, date?}] | null}]`. Пустой список — сумма не проверяется. Для калькуляции на начало и конец периода — два блока.
+- `check_date` (`YYYY-MM-DD`, required): the date of the check. All statement dates are no later than it (otherwise
+  the case is rejected).
+- `companies[].explanation_type`: an informational field; it does not affect the status.
+- `documents[]`: required fields `doc_id`, `company_id`, `kind`, `date`, `synthetic`, `issuer`, `integrity`;
+  `period` is required for all kinds except `price_notice`.
+  - `issuer = {"type": "self" | "counterparty" | "independent" | "official", "name": string}`. `self` is the company
+    itself; `counterparty` is a supplier or a buyer; `independent` is a third party (an auditor, a laboratory);
+    `official` is a state body.
+  - `fields`: scalars `{value, unit}`: `cost_share.<item>` in `share`; `cost_change.<item>`,
+    `supply_change.<what>`, `sales_change.<what>` in `ratio`.
+  - `share_basis` of a `cost_breakdown`: `unit_cost_at_period_start` | `unit_cost_at_period_end` |
+    `price_at_period_start` | `other`. Absence = not `unit_cost_at_period_start`.
+  - `series` of `invoice_series`, `delivery_log`, `sales_report`: `{"qty_unit": string, "price_unit": string | null,
+    "rows": [{"month": "YYYY-MM", "qty": number | null, "price": number | null, "supplier": string?,
+    "row_id": string?}]}`. For `delivery_log` and `sales_report`, `price_unit = null` and there is no `price`.
+  - `integrity`: a list of sum blocks `[{"block_id", "declared_total": {value, unit} | null, "lines": [{label_ru,
+    value, unit, date?}] | null}]`. An empty list means the sum is not checked. A breakdown for the start and the end
+    of the period has two blocks.
   - `price_notice`: `price_before`, `price_after`, `price_unit`, `effective_date`.
-- `claims[]` — `claim_id`, `company_id`, `statement_id`, `type`, `text_ru`, `metric`, `required_evidence`;
-  `scope ∈ {full, partial}` обязателен для `cost_pass_through`.
-  - `metric = {name, unit: "ratio", period: {from, to}, operator: ">=" | "<=" | "=", value, tolerance}`; для
-    `market_price_change` ещё `product` (название из каталога F5) и `region` (`"national"` или иное значение).
-  - `required_evidence[] = {rule, inputs?, doc_kinds, doc_id?, aggregation?}`. `doc_id` — необязательная ссылка на
-    конкретный документ.
+- `claims[]`: `claim_id`, `company_id`, `statement_id`, `type`, `text_ru`, `metric`, `required_evidence`;
+  `scope ∈ {full, partial}` is required for `cost_pass_through`.
+  - `metric = {name, unit: "ratio", period: {from, to}, operator: ">=" | "<=" | "=", value, tolerance}`; for
+    `market_price_change` also `product` (a name from the F5 catalogue) and `region` (`"national"` or another value).
+  - `required_evidence[] = {rule, inputs?, doc_kinds, doc_id?, aggregation?}`. `doc_id` is an optional link to a
+    specific document.
 
-#### C.3.2. Типы утверждений, правила, виды документов
+#### C.3.2. Claim types, rules, document kinds
 
-| Тип | Допустимые записи `required_evidence` | Фильтр источника (§C.5) |
+| Type | Allowed `required_evidence` entries | Source filter (§C.5) |
 |---|---|---|
-| `cost_pass_through` | ровно одна: `pass_through_bound` по `cost_breakdown` | да |
-| `cost_level` | `value_match` по `cost_breakdown` (поле `cost_change.*`); `series_change` (`qty_weighted_price`) по `invoice_series` | да |
-| `supply_volume` | `value_match` по `supply_contract`/`delivery_log` (поле `supply_change.*`); `series_change` (`sum_qty`) по `delivery_log` | да |
-| `demand_change` | `value_match` по `sales_report` (поле `sales_change.*`); `series_change` (`sum_qty`) по `sales_report` | да (D.1) |
-| `market_price_change` | ровно одна: `market_context` | нет (документов нет) |
+| `cost_pass_through` | exactly one: `pass_through_bound` on `cost_breakdown` | yes |
+| `cost_level` | `value_match` on `cost_breakdown` (field `cost_change.*`); `series_change` (`qty_weighted_price`) on `invoice_series` | yes |
+| `supply_volume` | `value_match` on `supply_contract`/`delivery_log` (field `supply_change.*`); `series_change` (`sum_qty`) on `delivery_log` | yes |
+| `demand_change` | `value_match` on `sales_report` (field `sales_change.*`); `series_change` (`sum_qty`) on `sales_report` | yes (D.1) |
+| `market_price_change` | exactly one: `market_context` | no (there are no documents) |
 
-Правило `market_context` у типа, отличного от `market_price_change`, кейс не отвергает: проверка даёт `passed: null`,
-`aggregate_series_not_disclosing` (§C.4.5).
+A `market_context` rule on a type other than `market_price_change` does not make the case rejected: the check gives
+`passed: null`, `aggregate_series_not_disclosing` (§C.4.5).
 
-Виды документов: `cost_breakdown`, `invoice_series`, `supply_contract`, `delivery_log`, `sales_report`, `price_notice`.
+Document kinds: `cost_breakdown`, `invoice_series`, `supply_contract`, `delivery_log`, `sales_report`, `price_notice`.
 
-Числа хранятся в долях (`ratio`, `share`) или с явной единицей. Проценты — только в тексте и интерфейсе.
+Numbers are stored as fractions (`ratio`, `share`) or with an explicit unit. Percentages appear only in text and in
+the interface.
 
-#### C.3.3. Загрузка (`load_case`): когда кейс отвергается целиком
+#### C.3.3. Loading (`load_case`): when the whole case is rejected
 
-Кейс отвергается с кодом, если: не проходит схему (в том числе нет `issuer`, `check_date`, `scope` у
-`cost_pass_through`); L1 — идентификаторы не уникальны; L2 — `company_id` не из `companies`; L3 — `statement_id` не
-существует или принадлежит другой компании; L4 — `period.from > period.to` у утверждения или окна; для
-`market_price_change` `from = to`; L5 — в `pass_through_bound` статьи `cost_share.X` и `cost_change.X` не парные;
-L6 — `market_price_change`: `product` не товар и не вход пары `market_context.pair_id`, или период вне окна; L7 —
-`synthetic: false` у кейса при синтетических компаниях или документах; L8 — запись `required_evidence` недопустима
-для типа (таблица C.3.2), кроме `market_context`; L9 — поле `value_match` не того вида для типа; L10 — `aggregation`
-не соответствует виду документа; L11 — `statement.date > check_date`; L12 — `doc_id` записи указывает на документ
-вида не из `doc_kinds`.
+The case is rejected with a code if: it does not pass the schema (including a missing `issuer`, `check_date`, or
+`scope` of a `cost_pass_through`); L1: identifiers are not unique; L2: a `company_id` is not in `companies`; L3: a
+`statement_id` does not exist or belongs to another company; L4: `period.from > period.to` of a claim or a window;
+for `market_price_change`, `from = to`; L5: in `pass_through_bound` the items `cost_share.X` and `cost_change.X` are
+not paired; L6: `market_price_change`: `product` is neither the product nor the input of the pair
+`market_context.pair_id`, or the period is outside the window; L7: `synthetic: false` on the case with synthetic
+companies or documents; L8: a `required_evidence` entry is not allowed for the type (table C.3.2), except
+`market_context`; L9: a `value_match` field of the wrong kind for the type; L10: `aggregation` does not match the
+document kind; L11: `statement.date > check_date`; L12: the `doc_id` of an entry points to a document of a kind not in
+`doc_kinds`.
 
-Содержательные ошибки документа кейс не отвергают: их ловит `doc_integrity`.
+Substantive errors in a document do not make the case rejected: `doc_integrity` catches them.
 
-### C.4. Правила (`rules_version: ev-rules/0.2`)
+### C.4. Rules (`rules_version: ev-rules/0.2`)
 
-Общие соглашения: расчёты в `Decimal` (точность 28, `ROUND_HALF_EVEN`), сравнения точные, границы включительно.
-Месяц даты — `дата[:7]`; месяцы сравниваются как строки `ГГГГ-ММ`.
+General conventions: computations in `Decimal` (precision 28, `ROUND_HALF_EVEN`), comparisons are exact, bounds are
+inclusive. The month of a date is `date[:7]`; months are compared as `YYYY-MM` strings.
 
-#### C.4.0. Отбор документов для записи `r` утверждения `c` (правила с документами)
+#### C.4.0. Selecting documents for entry `r` of claim `c` (rules with documents)
 
-1. Если задан `r.doc_id`: документа нет → одна проверка `null`, `no_document`; `company_id` документа ≠
-   `c.company_id` → одна проверка `null`, `wrong_company`. Иначе `D = [этот документ]`.
-   Если `doc_id` не задан: `D` = документы компании `c.company_id` с `kind ∈ r.doc_kinds`; пусто → `null`,
-   `no_document`. Документ другой компании без явного `doc_id` не рассматривается.
-2. `E` = документы из `D`, где есть все поля `r.inputs` (для `series_change` — `series`). Пусто → `null`,
+1. If `r.doc_id` is set: there is no such document → one check `null`, `no_document`; the document's `company_id` ≠
+   `c.company_id` → one check `null`, `wrong_company`. Otherwise `D = [this document]`.
+   If `doc_id` is not set: `D` = the documents of company `c.company_id` with `kind ∈ r.doc_kinds`; empty → `null`,
+   `no_document`. A document of another company without an explicit `doc_id` is not considered.
+2. `E` = the documents from `D` that have all fields of `r.inputs` (for `series_change`, `series`). Empty → `null`,
    `missing_field`.
-3. `P` = документы из `E`, совместимые по периоду: для `value_match` и `pass_through_bound` `doc.period =
-   c.metric.period`; для `series_change` период документа покрывает период утверждения. Пусто → `null`,
-   `period_mismatch`.
-4. По каждому документу из `P` (порядок по `doc_id`) — одна проверка. Документ с дефектом → `null`,
-   `document_defective`. Иначе применяется правило.
+3. `P` = the documents from `E` compatible by period: for `value_match` and `pass_through_bound`,
+   `doc.period = c.metric.period`; for `series_change`, the document's period covers the claim's period. Empty →
+   `null`, `period_mismatch`.
+4. For each document from `P` (in `doc_id` order), one check. A document with a defect → `null`,
+   `document_defective`. Otherwise the rule is applied.
 
-В `documents` результата перечисляются все документы из `D` с итогом `doc_integrity`, признаком «использован» и
-причиной, если нет.
+The `documents` block of the result lists all documents from `D` with the outcome of `doc_integrity`, a "used" flag
+and the reason if not used.
 
 #### C.4.1. `doc_integrity`
 
-Свойство документа целиком. Проверяются все условия, дефекты собираются все.
+A property of the document as a whole. All conditions are checked, and all defects are collected.
 
-| Код | Условие дефекта |
+| Code | Defect condition |
 |---|---|
 | `bad_period` | `period.from > period.to` |
-| `dated_before_period_end` | месяц `date` ≤ `period.to` (документ не может содержать итог последнего месяца) |
+| `dated_before_period_end` | month of `date` ≤ `period.to` (the document cannot contain the total of the last month) |
 | `dated_after_check` | `date > case.check_date` |
-| `incomplete` | в блоке `integrity` ровно одно из `declared_total`, `lines` равно `null`, или `lines = []` |
-| `sum_mismatch` | `S = Σ lines.value`, `T = declared_total.value`: при `T ≠ 0` — `\|S − T\| > 0,005 × \|T\|`; при `T = 0` — `S ≠ 0` |
-| `unit_mismatch` | единица строки ≠ единице итога; `cost_share.*` не в `share`; `*_change` не в `ratio`; у ряда нет `qty_unit`, а у `invoice_series` — `price_unit` |
-| `date_out_of_period` | дата строки блока или месяц строки ряда вне `[period.from; period.to]` |
-| `duplicate_row` | в ряду две строки с одинаковыми `(month, supplier, row_id)` (отсутствующее поле считается `null`) |
-| `null_value` | `value = null` у поля из `fields`; `qty = null` в ряду `sum_qty`; `price = null` в `invoice_series` |
-| `share_out_of_range` | `cost_share.*` вне `[0; 1]` |
-| `share_sum_exceeds_one` | `Σ cost_share.* > 1` (без допуска; D.4) |
+| `incomplete` | in an `integrity` block exactly one of `declared_total`, `lines` is `null`, or `lines = []` |
+| `sum_mismatch` | `S = Σ lines.value`, `T = declared_total.value`: with `T ≠ 0`, `\|S − T\| > 0.005 × \|T\|`; with `T = 0`, `S ≠ 0` |
+| `unit_mismatch` | the unit of a line ≠ the unit of the total; `cost_share.*` not in `share`; `*_change` not in `ratio`; a series has no `qty_unit`, and an `invoice_series` has no `price_unit` |
+| `date_out_of_period` | the date of a block line or the month of a series row is outside `[period.from; period.to]` |
+| `duplicate_row` | a series has two rows with the same `(month, supplier, row_id)` (a missing field counts as `null`) |
+| `null_value` | `value = null` of a field in `fields`; `qty = null` in a `sum_qty` series; `price = null` in an `invoice_series` |
+| `share_out_of_range` | `cost_share.*` outside `[0; 1]` |
+| `share_sum_exceeds_one` | `Σ cost_share.* > 1` (no tolerance; D.4) |
 | `change_below_minus_one` | `*_change < −1` |
 | `negative_quantity` | `qty < 0` |
 | `nonpositive_price` | `price ≤ 0` |
 
-Документ с дефектом никогда не даёт `true` или `false`: правила к нему не применяются.
+A document with a defect never gives `true` or `false`: the rules are not applied to it.
 
 #### C.4.2. `value_match`
 
-Вход: документ, поле `f = r.inputs[0]`, `x = fields[f].value`; утверждение `v`, `t`, `op`.
+Input: a document, the field `f = r.inputs[0]`, `x = fields[f].value`; the claim's `v`, `t`, `op`.
 
-| `op` | `passed = true`, если | `expected` |
+| `op` | `passed = true` if | `expected` |
 |---|---|---|
 | `>=` | `x ≥ v − t` | `{">=", v − t}` |
 | `<=` | `x ≤ v + t` | `{"<=", v + t}` |
 | `=` | `\|x − v\| ≤ t` | `{"in", [v − t, v + t]}` |
 
-Иначе `false`; расхождение `{claim_field: "metric.value", stated: v, computed: x, docs: [doc_id]}`.
+Otherwise `false`; the discrepancy is `{claim_field: "metric.value", stated: v, computed: x, docs: [doc_id]}`.
 
-#### C.4.3. `pass_through_bound` — вклад статей при пропорциональном переносе
+#### C.4.3. `pass_through_bound`: contribution of items under proportional pass-through
 
-> **Изменено РД-4 (§C.11.1):** перед сравнением `B` умножается на долю себестоимости в цене `s_cost` из документа; без такого документа — `insufficient_data`.
+> **Changed by RD-4 (§C.11.1):** before the comparison, `B` is multiplied by the share of cost in price `s_cost` from
+> a document; without such a document, `insufficient_data`.
 
 1. `c.scope = partial` → `null`, `scope_partial_not_checked`.
 2. `doc.share_basis ≠ unit_cost_at_period_start` → `null`, `share_basis_not_unit_cost`.
-3. `B = Σ_i share_i × change_i` по всем парам статей из `inputs`; `passed = (B ≥ v − t)`; оператор утверждения
-   только `>=` (схема).
-4. `computed = {B, "ratio", "0.42 × 0.12 + …"}`; при `false` расхождение `{claim_field: "metric.value", stated: v,
-   computed: B, docs}`.
-5. В `missing` всегда: «структура остальных затрат за тот же период» — «без неё нельзя оценить, объясняют ли рост
-   другие статьи».
-6. `passed: true` значит «расчёт не исключает утверждение». Обязательная оговорка — §C.8.2.
+3. `B = Σ_i share_i × change_i` over all item pairs in `inputs`; `passed = (B ≥ v − t)`; the claim's operator is only
+   `>=` (schema).
+4. `computed = {B, "ratio", "0.42 × 0.12 + …"}`; with `false`, the discrepancy is `{claim_field: "metric.value",
+   stated: v, computed: B, docs}`.
+5. `missing` always contains: "structure of the other costs for the same period": "without it one cannot assess
+   whether other items explain the rise".
+6. `passed: true` means "the computation does not rule the claim out". The required caveat is in §C.8.2.
 
 #### C.4.4. `series_change`
 
-1. `m0 = c.metric.period.from`, `m1 = c.metric.period.to`. Строки месяца `m0` или `m1` отсутствуют → `null`,
+1. `m0 = c.metric.period.from`, `m1 = c.metric.period.to`. No rows for month `m0` or `m1` → `null`,
    `series_point_missing`.
-2. `aggregation = qty_weighted_price` (`invoice_series`): у любой строки месяцев `m0`, `m1` нет `qty` → `null`,
-   `quantity_missing`. `P(m) = Σ(qty × price) / Σ qty`; `Σ qty = 0` в `m0` или `m1` → `null`, `division_by_zero`;
-   `x = P(m1) / P(m0) − 1`. Невзвешенная средняя цен не вычисляется ни в каком виде.
+2. `aggregation = qty_weighted_price` (`invoice_series`): any row of months `m0`, `m1` has no `qty` → `null`,
+   `quantity_missing`. `P(m) = Σ(qty × price) / Σ qty`; `Σ qty = 0` in `m0` or `m1` → `null`, `division_by_zero`;
+   `x = P(m1) / P(m0) − 1`. An unweighted average of prices is not computed in any form.
 3. `aggregation = sum_qty` (`delivery_log`, `sales_report`): `Q(m) = Σ qty`; `Q(m0) = 0` → `null`,
    `division_by_zero`; `x = Q(m1) / Q(m0) − 1`.
-4. Сравнение `x` с утверждением — по таблице §C.4.2. `computed.formula` показывает суммы: например
+4. `x` is compared with the claim using the table of §C.4.2. `computed.formula` shows the sums, for example
    `"((368×5060 + 32×5800)/400) / ((400×4600)/400) − 1"`.
-5. Месяцы задаёт утверждение. Правило не подбирает месяц и не использует промежуточные строки; весь ряд показывается
-   специалисту в `checks[].inputs`.
+5. The months are set by the claim. The rule does not pick a month and does not use intermediate rows; the whole
+   series is shown to the analyst in `checks[].inputs`.
 
 #### C.4.5. `market_context`
 
-> **Изменено РД-5 (§C.11.2):** условие п. 1 «`metric.region ≠ "national"`» заменено сравнением `geography` утверждения и ряда.
+> **Changed by RD-5 (§C.11.2):** the condition of item 1, "`metric.region ≠ "national"`", is replaced by a comparison
+> of the `geography` of the claim and of the series.
 
-1. Утверждение не типа `market_price_change`, или `metric.region ≠ "national"` → `null`,
-   `aggregate_series_not_disclosing`; `reason_ru`: «агрегированный ряд не раскрывает этот показатель». Ряд показывается
-   рядом как контекст.
-2. Иначе вызывается `claims_live.check(form)`: `product = metric.product`; `period_a = period.to`;
-   `period_b = period.from`; `unit = "percent"`; `magnitude = |v| × 100`; `tolerance = t × 100`; `region` не
-   передаётся (в снимке один регион — республика).
+1. The claim is not of type `market_price_change`, or `metric.region ≠ "national"` → `null`,
+   `aggregate_series_not_disclosing`; `reason_ru`: "the aggregated series does not disclose this indicator" (in
+   Russian in the output). The series is shown alongside as context.
+2. Otherwise `claims_live.check(form)` is called: `product = metric.product`; `period_a = period.to`;
+   `period_b = period.from`; `unit = "percent"`; `magnitude = |v| × 100`; `tolerance = t × 100`; `region` is not
+   passed (the snapshot has one region, the republic).
 
-   | `op` | знак `v` | `direction` | `qualifier` |
+   | `op` | sign of `v` | `direction` | `qualifier` |
    |---|---|---|---|
    | `>=` | `v ≥ 0` | `up` | `at_least` |
    | `<=` | `v ≤ 0` | `down` | `at_least` |
    | `=` | `v > 0` / `v < 0` / `v = 0` | `up` / `down` / `same` | `about` |
-   | `<=` при `v > 0`; `>=` при `v < 0` | — | — | не выражается в F5 → `null`, `f5_inexpressible` |
+   | `<=` with `v > 0`; `>=` with `v < 0` | - | - | not expressible in F5 → `null`, `f5_inexpressible` |
 
-3. Перевод ответа F5 (РД-1):
+3. Mapping of the F5 answer (RD-1):
 
-   | Ответ F5 | `passed` | `null_reason` | Статус утверждения |
+   | F5 answer | `passed` | `null_reason` | Claim status |
    |---|---|---|---|
-   | `checked` + `supported_within_limits` | `true` | — | `supported` |
-   | `checked` + `refuted` | `false` | — | `contradicted`; расхождение с `source: "market_f5"` |
+   | `checked` + `supported_within_limits` | `true` | - | `supported` |
+   | `checked` + `refuted` | `false` | - | `contradicted`; discrepancy with `source: "market_f5"` |
    | `checked` + `non_identifiable` | `null` | `f5_non_identifiable` | `insufficient_data` |
    | `checked` + `depends_on_reading` | `null` | `f5_depends_on_reading` | `insufficient_data` |
    | `refused` | `null` | `f5_refused` | `insufficient_data` |
    | `error` | `null` | `f5_error` | `insufficient_data` |
 
-   Исходный ответ F5 (статус, вердикт, `verdict.id`) копируется без изменений в `checks[].f5`.
-4. Дата заявления в F5 не передаётся. Рынок не пересчитывается: считает F5.
-5. Если `market_context` не входит в `required_evidence` утверждения, рынок на статус не влияет (`context_only`).
+   The original F5 answer (status, verdict, `verdict.id`) is copied unchanged into `checks[].f5`.
+4. The statement date is not passed to F5. The market is not recomputed: F5 computes it.
+5. If `market_context` is not in the claim's `required_evidence`, the market does not affect the status
+   (`context_only`).
 
-### C.5. Статусы
+### C.5. Statuses
 
-Вход: проверки утверждения; у каждой `requirement_index`, `passed`, `null_reason`, документ. `n` — число записей
-`required_evidence`.
+Input: the checks of the claim; each has `requirement_index`, `passed`, `null_reason`, a document. `n` is the number
+of `required_evidence` entries.
 
 ```
 def status(claim, checks, docs, statement):
     if any(ch.passed is False for ch in checks):
-        return "contradicted"                                    # шаг 1, фильтрам не подчиняется
-    per_req = сгруппировать checks по requirement_index
+        return "contradicted"                                    # step 1, not subject to the filters
+    per_req = group checks by requirement_index
     ok    = [i for i in per_req if all(ch.passed is True for ch in per_req[i])]
     nodoc = [i for i in per_req if len(per_req[i]) == 1 and per_req[i][0].null_reason == "no_document"]
-    if len(ok) == n:                                      cand = "supported"            # шаг 2
-    elif n >= 2 and len(ok) >= 1 and len(ok) + len(nodoc) == n: cand = "partially_supported"  # шаг 3
-    else:                                                 return "insufficient_data"    # шаг 4
+    if len(ok) == n:                                      cand = "supported"            # step 2
+    elif n >= 2 and len(ok) >= 1 and len(ok) + len(nodoc) == n: cand = "partially_supported"  # step 3
+    else:                                                 return "insufficient_data"    # step 4
     if claim.type in SOURCE_FILTERED:                    # cost_pass_through, cost_level, supply_volume, demand_change
         true_docs = [ch.doc for i in ok for ch in per_req[i]]
         if all(d.issuer.type == "self" for d in true_docs):
             return "insufficient_data"                   # status_reasons: issuer_self_only
-    for i in ok:                                         # фильтр даты; у market_context документов нет — пропуск
+    for i in ok:                                         # date filter; market_context has no documents: skipped
         ds = [ch.doc for ch in per_req[i] if ch.doc is not None]
         if ds and all(d.date > statement.date for d in ds):
             return "insufficient_data"                   # status_reasons: only_post_statement_documents
     return cand
 ```
 
-| Статус | Когда | Чего НЕ значит |
+| Status | When | What it does NOT mean |
 |---|---|---|
-| `supported` | все проверки всех записей `true` на целостных документах (или F5 `checked`) и оба фильтра пройдены | что цена экономически обоснована; что рост объяснён именно этим (для `pass_through_bound`) |
-| `partially_supported` | записей ≥ 2; у ≥ 1 записи все проверки `true`; у остальных документа нужного вида нет (`no_document`); ни одной `false`; оба фильтра пройдены | что недостающая часть подтвердится |
-| `contradicted` | ≥ 1 проверка `false` на целостном документе (в том числе документе самой компании или выпущенном после заявления) или F5 `refuted` | что компания действовала недобросовестно |
-| `insufficient_data` | всё остальное | что объяснение ложно |
+| `supported` | all checks of all entries are `true` on intact documents (or F5 `checked`) and both filters pass | that the price is economically justified; that the rise is explained by exactly this (for `pass_through_bound`) |
+| `partially_supported` | entries ≥ 2; ≥ 1 entry has all checks `true`; for the others there is no document of the required kind (`no_document`); no `false`; both filters pass | that the missing part will be confirmed |
+| `contradicted` | ≥ 1 check `false` on an intact document (including a document of the company itself or one issued after the statement) or F5 `refuted` | that the company acted in bad faith |
+| `insufficient_data` | everything else | that the explanation is false |
 
-- Дефектный документ, документ без поля, иной период, чужая компания, отсутствие точки ряда, отсутствие количеств,
-  неопределённый ответ F5 дают `null` и никогда не приводят к `supported`, `partially_supported` или `contradicted`.
-- Если в одной записи одни документы дали `true`, а другие `false`: статус `contradicted`, в `inconsistent_documents`
-  пишется `{requirement_index, docs_true, docs_false}`.
-- Фильтр источника (РД-3): если не пройден, в `status_reasons` — `issuer_self_only`, в `missing` — «документ
-  контрагента или независимый документ» — «нужен документ контрагента или независимый».
-- Фильтр даты: если не пройден, в `status_reasons` — `only_post_statement_documents`, в `missing` — «документ,
-  выпущенный не позже даты заявления» — «документ, выпущенный после заявления, один не подтверждает заявление».
-- Если все документы с `true` или `false` — документы самой компании, в `notes` пишется: «Согласуется с документами
-  самой компании; независимого подтверждения нет» (при `supported`) или «Сверка проведена только по документам самой
-  компании» (при `contradicted`).
+- A defective document, a document without the field, another period, another company, a missing series point,
+  missing quantities, an undetermined F5 answer give `null` and never lead to `supported`, `partially_supported` or
+  `contradicted`.
+- If within one entry some documents gave `true` and others `false`: the status is `contradicted`, and
+  `inconsistent_documents` gets `{requirement_index, docs_true, docs_false}`.
+- Source filter (RD-3): if it fails, `status_reasons` gets `issuer_self_only`, and `missing` gets "a counterparty
+  document or an independent document": "a counterparty or independent document is needed".
+- Date filter: if it fails, `status_reasons` gets `only_post_statement_documents`, and `missing` gets "a document
+  issued no later than the statement date": "a document issued after the statement does not confirm the statement on
+  its own".
+- If all documents with `true` or `false` are the company's own, `notes` gets: "Consistent with the company's own
+  documents; there is no independent confirmation" (with `supported`) or "The check used only the company's own
+  documents" (with `contradicted`).
 
-### C.6. Выход по утверждению (`check_claim`)
+### C.6. Output for a claim (`check_claim`)
+
+Values of the `*_ru` and `*_uz` fields are Russian and Uzbek text; here they are replaced by English renderings in
+angle brackets (the exact strings: §C.8).
 
 ```json
 {
   "claim_id": "A-C1", "company_id": "A", "type": "cost_pass_through",
-  "status": "contradicted", "status_label_ru": "Число расходится с приложенными документами",
-  "status_label_uz": "Raqam ilova qilingan hujjatlarga mos kelmaydi", "status_reasons": [],
+  "status": "contradicted", "status_label_ru": "<The number differs from the attached documents>",
+  "status_label_uz": "<the same label in Uzbek: STATUS_LABELS>", "status_reasons": [],
   "checks": [{"requirement_index": 0, "rule": "pass_through_bound",
-              "doc": {"doc_id": "A-D1", "date": "2026-11-05", "issuer": {"type": "self", "name": "Вымышленная пекарня А"}},
+              "doc": {"doc_id": "A-D1", "date": "2026-11-05", "issuer": {"type": "self", "name": "<Fictional bakery A>"}},
               "inputs": [{"doc_id": "A-D1", "field": "cost_share.flour", "value": 0.42, "unit": "share", "date": "2026-11-05"},
                          {"doc_id": "A-D1", "field": "cost_change.flour", "value": 0.12, "unit": "ratio", "date": "2026-11-05"}],
               "computed": {"value": 0.0504, "unit": "ratio", "formula": "0.42 × 0.12"},
               "expected": {"operator": ">=", "value": 0.085, "from": "claim.metric.value − tolerance"},
               "passed": false, "null_reason": null,
-              "reason_ru": "вклад муки при пропорциональном переносе 5,04%, заявлено не меньше 9% (допуск 0,5 п.п.)"}],
+              "reason_ru": "<contribution of flour under proportional pass-through 5.04%, claimed at least 9% (tolerance 0.5 p.p.)>"}],
   "documents": [{"doc_id": "A-D1", "integrity": "ok", "defects": [], "sum_check": "not_applicable", "used": true,
-                 "not_used_reason": null, "issuer": {"type": "self", "name": "Вымышленная пекарня А"},
+                 "not_used_reason": null, "issuer": {"type": "self", "name": "<Fictional bakery A>"},
                  "issued_after_statement": false}],
   "contradictions": [{"requirement_index": 0, "claim_field": "metric.value", "stated": 0.09, "computed": 0.0504,
                       "docs": ["A-D1"], "source": "document"}],
   "inconsistent_documents": [],
-  "missing": [{"what_ru": "структура остальных затрат за тот же период",
-               "why_ru": "без неё нельзя оценить, объясняют ли рост другие статьи"}],
-  "notes_ru": ["Сверка проведена только по документам самой компании."],
-  "scope_note_ru": "…базовая оговорка + оговорка pass_through_bound (§C.8.2)…",
+  "missing": [{"what_ru": "<structure of the other costs for the same period>",
+               "why_ru": "<without it one cannot assess whether other items explain the rise>"}],
+  "notes_ru": ["<The check used only the company's own documents.>"],
+  "scope_note_ru": "<base caveat + pass_through_bound caveat (§C.8.2)>",
   "scope_note_uz": "…",
   "provenance": {"mvp_version": "…", "core_tag": "…", "inputs": {"case": {"path": "data/synthetic/ev_case_three_companies_v1/case.json", "sha256": "…"}},
                  "params": {"claim_id": "A-C1"}, "ev_version": "ev-0.2", "rules_version": "ev-rules/0.2",
@@ -608,248 +650,285 @@ def status(claim, checks, docs, statement):
 }
 ```
 
-#### C.6.1. Поля проверки
+#### C.6.1. Fields of a check
 
-`requirement_index`, `rule`, `doc` (или `null` для `market_context` и для `no_document`), `inputs`, `computed`
-(или `null`), `expected`, `passed`, `null_reason` (обязателен при `null`), `reason_ru`, `reason_uz`, `f5` (только у
+`requirement_index`, `rule`, `doc` (or `null` for `market_context` and for `no_document`), `inputs`, `computed`
+(or `null`), `expected`, `passed`, `null_reason` (required with `null`), `reason_ru`, `reason_uz`, `f5` (only for
 `market_context`).
 
-Перечень `null_reason`: `no_document`, `missing_field`, `period_mismatch`, `wrong_company`, `document_defective`,
+List of `null_reason`: `no_document`, `missing_field`, `period_mismatch`, `wrong_company`, `document_defective`,
 `share_basis_not_unit_cost`, `scope_partial_not_checked`, `series_point_missing`, `quantity_missing`,
 `division_by_zero`, `aggregate_series_not_disclosing`, `f5_inexpressible`, `f5_non_identifiable`,
 `f5_depends_on_reading`, `f5_refused`, `f5_error`.
 
-Перечень `status_reasons`: `issuer_self_only`, `only_post_statement_documents`.
+List of `status_reasons`: `issuer_self_only`, `only_post_statement_documents`.
 
-Инварианты: `contradicted ⇔ contradictions ≠ []`; `partially_supported` и `insufficient_data` ⇒ `missing ≠ []`.
+Invariants: `contradicted ⇔ contradictions ≠ []`; `partially_supported` and `insufficient_data` ⇒ `missing ≠ []`.
 
-#### C.6.2. Тексты `missing` по причине `null`
+#### C.6.2. `missing` texts by `null` reason
+
+The texts are Russian in the output. The exact strings are in `mc_mvp/evidence.py`: RU `what_ru` and `why_ru` in
+`_missing_text` (the `table` mapping by `null_reason`), UZ reasons in `NULL_REASON_UZ`. English renderings:
 
 | `null_reason` | `what_ru` | `why_ru` |
 |---|---|---|
-| `no_document`, `missing_field` | документ вида {doc_kinds} с показателем {inputs} за {period} | без него эту часть утверждения нечем сверить |
-| `period_mismatch` | тот же показатель за период утверждения {period} | показатель за другой период — другое число |
-| `wrong_company` | документ компании {company_id} | документ другой компании не относится к этому утверждению |
-| `document_defective` | исправленный или полный документ {doc_id} | документ не прошёл проверку целостности: {defects} |
-| `share_basis_not_unit_cost` | доли статей от себестоимости единицы на начало периода | при другой базе долей расчёт вклада неверен |
-| `scope_partial_not_checked` | — | утверждение о частичном объяснении этим правилом не проверяется |
-| `series_point_missing` | строки ряда {input} за {from} и {to} | изменение считается по названным месяцам |
-| `quantity_missing` | количество по каждой строке за {from} и {to} | цена считается как средняя, взвешенная по количеству |
-| `division_by_zero` | ненулевое количество за {from} | изменение от нуля не определено |
-| `aggregate_series_not_disclosing` | данные по показателю {name} для {region} | агрегированный ряд не раскрывает этот показатель |
-| `f5_*` | рыночные данные за {from} и {to} по товару {product} | сверка с рынком не дала определённого результата |
+| `no_document`, `missing_field` | a document of kind {doc_kinds} with indicator {inputs} for {period} | without it there is nothing to check this part of the claim against |
+| `period_mismatch` | the same indicator for the period of the claim {period} | an indicator for another period is another number |
+| `wrong_company` | a document of company {company_id} | a document of another company does not relate to this claim |
+| `document_defective` | a corrected or complete document {doc_id} | the document did not pass the integrity check: {defects} |
+| `share_basis_not_unit_cost` | item shares of unit cost at the start of the period | with another basis of shares the contribution computation is wrong |
+| `scope_partial_not_checked` | - | a claim of a partial explanation is not checked by this rule |
+| `series_point_missing` | rows of series {input} for {from} and {to} | the change is computed for the named months |
+| `quantity_missing` | the quantity of each row for {from} and {to} | the price is computed as a quantity-weighted average |
+| `division_by_zero` | a non-zero quantity for {from} | a change from zero is not defined |
+| `aggregate_series_not_disclosing` | data on indicator {name} for {region} | the aggregated series does not disclose this indicator |
+| `f5_*` | market data for {from} and {to} for product {product} | the check against the market gave no definite result |
 
-Формулировки — подготовка для специалиста: без «предоставьте», «обязаны», «требуется от компании».
+The wording is preparation for the analyst: no "provide", "are obliged", "is required of the company".
 
-#### C.6.3. Происхождение
+#### C.6.3. Provenance
 
-`provenance` = `mc_mvp.provenance.provenance({"case": <путь относительно корня>}, {"claim_id": …})` плюс
-`ev_version = "ev-0.2"`, `rules_version = "ev-rules/0.2"`, `case_sha256 = sha256_obj(кейс)`,
-`docs_sha256 = {doc_id: sha256_obj(документ)}`. `sha256_obj` — канонический JSON (`sort_keys`, `separators=(",", ":")`,
-UTF-8). Числа выхода — `float`, округлённые до 10 знаков (`ROUND_HALF_EVEN`) после расчёта в `Decimal`; поле
-`formula` — исходные числа без округления. Повторный прогон того же кейса с тем же `check_date` даёт тот же выход
-байт в байт.
+`provenance` = `mc_mvp.provenance.provenance({"case": <path relative to the root>}, {"claim_id": …})` plus
+`ev_version = "ev-0.2"`, `rules_version = "ev-rules/0.2"`, `case_sha256 = sha256_obj(case)`,
+`docs_sha256 = {doc_id: sha256_obj(document)}`. `sha256_obj` is canonical JSON (`sort_keys`,
+`separators=(",", ":")`, UTF-8). Output numbers are `float`, rounded to 10 places (`ROUND_HALF_EVEN`) after the
+computation in `Decimal`; the field `formula` holds the original numbers without rounding. A repeated run of the
+same case with the same `check_date` gives the same output byte for byte.
 
-### C.7. Сводка по кейсу (`check_case`)
+### C.7. Case summary (`check_case`)
 
-#### C.7.1. Состав
+#### C.7.1. Contents
 
-`{case_id, check_date, counts: {supported, partially_supported, contradicted, insufficient_data}, results: [выход
-check_claim по каждому утверждению], defective_documents: [{doc_id, defects}], missing: [объединение без повторов],
-observations: [...], scope_note_ru, scope_note_uz, provenance}`. В дело F7 и журнал не регистрируется.
+`{case_id, check_date, counts: {supported, partially_supported, contradicted, insufficient_data}, results: [the
+check_claim output for each claim], defective_documents: [{doc_id, defects}], missing: [union without repeats],
+observations: [...], scope_note_ru, scope_note_uz, provenance}`. It is not registered in the F7 case file or the
+journal.
 
-#### C.7.2. Наблюдение о ценах компаний (К:110)
+#### C.7.2. Observation about company prices (K:110)
 
-Если у ≥ 2 компаний есть `price_notice`, в `observations` пишется таблица `{company_id, effective_date,
-change = price_after / price_before − 1}` и текст: «Наблюдение: даты и величины изменения цен компаний по их
-уведомлениям. Это не доказательство координации.» Близость дат и величин в v0.2 не оценивается и статуса не получает
-(D.3).
+If ≥ 2 companies have a `price_notice`, `observations` gets a table `{company_id, effective_date,
+change = price_after / price_before − 1}` and the text (in Russian): "Observation: dates and sizes of the companies'
+price changes according to their notices. This is not evidence of coordination." In v0.2 the closeness of dates and
+sizes is not assessed and gets no status (D.3).
 
-### C.8. Тексты и запрещённые слова
+### C.8. Texts and forbidden words
 
-#### C.8.1. Метки статусов
+The exact RU and UZ strings of this section are output data of the interface and live only in code and tests, not
+in this document. This section describes them in English and names where each one is:
 
-| Статус | RU | UZ |
-|---|---|---|
-| `supported` | Подтверждается приложенными документами | Ilova qilingan hujjatlar bilan tasdiqlanadi |
-| `partially_supported` | Подтверждается частично; остальная часть не проверена | Qisman tasdiqlanadi; qolgan qismi tekshirilmagan |
-| `contradicted` | Число расходится с приложенными документами | Raqam ilova qilingan hujjatlarga mos kelmaydi |
-| `insufficient_data` | Недостаточно данных для проверки | Tekshirish uchun maʼlumot yetarli emas |
+| What | Exact strings |
+|---|---|
+| Status labels (§C.8.1) | `mc_mvp/evidence.py`: `STATUS_LABELS` (code → (RU, UZ)); for `market_price_change`, `STATUS_LABELS_MARKET` |
+| Note on unreviewed Uzbek | `mc_mvp/evidence.py`: `UZ_NOTE` |
+| Fixed caveats (§C.8.2) | `mc_mvp/evidence.py`: `SCOPE_NOTES` (keys `base`, `pass_through_bound`, `market_context`, `number_not_causality`, `observation`) |
+| Notes (only own documents, document after the statement, confirmation after the statement) | `mc_mvp/evidence.py`: `NOTES` (keys `self_documents_only_supported`, `self_documents_only_contradicted`, `issued_after_statement`, `independent_confirmation_after_statement`) |
+| Forbidden stems (§C.8.3) | `mc_mvp/tests/test_evidence_demo.py`: `ALWAYS` and `WHEN_INSUFFICIENT`, used by `test_no_forbidden_words` |
 
-Для `market_price_change` в метках `supported` и `contradicted` «приложенными документами» заменяется на «рыночными
-данными снимка» (UZ: «snimokdagi bozor maʼlumotlari»). Узбекские тексты не вычитаны носителем языка, в выходе — `uz_note`.
+The English text below gives the meaning; where it and the code differ, the code and its tests are authoritative for
+the exact wording.
 
-#### C.8.2. Фиксированные оговорки (единственный перечень, в `evidence.py`)
+#### C.8.1. Status labels
 
-- Базовая: «Проверено конкретное числовое утверждение по приложенным документам и, где указано, по рыночным данным
-  снимка. Это не оценка обоснованности цены и не правовая квалификация. Числа номинальные, без поправки на инфляцию.»
-  (UZ: «Ilova qilingan hujjatlar va, koʻrsatilgan joyda, snimokdagi bozor maʼlumotlari boʻyicha aniq raqamli tasdiq
-  tekshirildi. Bu narx asoslanganligiga baho emas va huquqiy baho emas. Raqamlar nominal, inflyatsiyaga tuzatishsiz.»)
-- `pass_through_bound`: «Расчёт вклада предполагает пропорциональный перенос: доли статей от себестоимости единицы на
-  начало периода и неизменную процентную наценку. Совпадение с расчётом не исключает других причин роста цены.»
-- `market_context`: «Сверка с агрегированными средними ценами по стране на момент снимка; дата заявления компании не
-  учитывается, отдельные компании в этих данных не видны.»
-- `supply_volume`, `demand_change`: «Проверено число, а не причинная связь между ним и ценой.»
-- Только документы самой компании: «Согласуется с документами самой компании; независимого подтверждения нет.» /
-  «Сверка проведена только по документам самой компании.»
-- Документ после заявления: «Документ {doc_id} выпущен после заявления компании ({date}).»
-- Наблюдение: «Наблюдение: даты и величины изменения цен компаний по их уведомлениям. Это не доказательство
-  координации.»
+| Status | Meaning of the label (exact RU and UZ: `STATUS_LABELS`) |
+|---|---|
+| `supported` | Supported by the attached documents |
+| `partially_supported` | Partially supported; the rest was not checked |
+| `contradicted` | The number differs from the attached documents |
+| `insufficient_data` | Not enough data for the check |
 
-UZ-переводы оговорок, кроме базовой, — у исполнителя по образцу черновика Agent 01 (`RULES.md` §8.2), с `uz_note`.
+For `market_price_change`, in the labels of `supported` and `contradicted` "the attached documents" is replaced by
+"the market data of the snapshot" (`STATUS_LABELS_MARKET`). The Uzbek texts have not been reviewed by a native
+speaker; the output carries `uz_note` (`UZ_NOTE`).
 
-#### C.8.3. Тест слов
+#### C.8.2. Fixed caveats (the single list: `SCOPE_NOTES` and `NOTES` in `mc_mvp/evidence.py`)
 
-Проверяются все строки выхода `check_claim` и `check_case` рекурсивно, после нормализации (нижний регистр; `ʻ ʼ ‘ ’ \``
-→ `'`), совпадение с начала слова. Исключений нет. Текст компании в выход не копируется.
+Each item gives the key in the code and the meaning of the RU and UZ text.
 
-- Всегда запрещено (RU): `\bнаруш`, `\bсговор`, `\bкартел`, `\bвиновн`, `\bзлоупотреб`, `\bмошенн`, `\bобман`,
-  `\bнезаконн`, `\bпреступ`, `\bлжив`, `\bложь`.
-  (UZ): `\bqoidabuzar`, `\bqonunbuzar`, `\bhuquqbuzar`, `\btil\s*biriktir`, `\bkartel`, `\baybdor`, `\bfiribgar`,
-  `\baldov`, `\baldash`, `\byolg'on`, `\bnoqonuniy`, `\bjinoy`.
-- Дополнительно при `insufficient_data` в результате этого утверждения: RU `\bпротивореч`, `\bрасходит`,
-  `\bне\s+подтвержд`, `\bложн`, `\bопроверг`; UZ `\bzid\b`, `\bmos\s+kelmay`, `\btasdiqlanmad`.
+- `SCOPE_NOTES["base"]`: "A specific numerical claim was checked against the attached documents and, where
+  indicated, against the market data of the snapshot. This is not an assessment of whether the price is justified
+  and not a legal qualification. The numbers are nominal, not adjusted for inflation."
+- `SCOPE_NOTES["pass_through_bound"]`: "The contribution computation assumes proportional pass-through: item shares
+  of unit cost at the start of the period and an unchanged percentage markup. Agreement with the computation does
+  not rule out other causes of the price rise."
+- `SCOPE_NOTES["market_context"]`: "Checked against aggregated national average prices at the time of the snapshot;
+  the company's statement date is not taken into account, individual companies are not visible in these data."
+- `SCOPE_NOTES["number_not_causality"]` (for `supply_volume`, `demand_change`): "The number was checked, not a causal
+  link between it and the price."
+- Only the company's own documents: `NOTES["self_documents_only_supported"]`: "Consistent with the company's own
+  documents; there is no independent confirmation."; `NOTES["self_documents_only_contradicted"]`: "The check used
+  only the company's own documents."
+- Document after the statement: `NOTES["issued_after_statement"]`: "Document {doc_id} was issued after the company's
+  statement ({date})."
+- `SCOPE_NOTES["observation"]`: "Observation: dates and sizes of the companies' price changes according to their
+  notices. This is not evidence of coordination."
 
-Тест проверяет выход функций EV, а не выгрузку дела F7: оговорка дела (`case_file.DISCLAIMER`) — вне EV.
+Every caveat has a UZ text next to the RU one in the same constant; the Uzbek texts carry `uz_note`.
 
-### C.9. Связь с F4, F5, F7 и журналом
+#### C.8.3. Word test
 
-Исполнителя правок в файлах вне EV назначает ведущий (B.10). Модуль EV эти файлы не меняет.
+All strings of the `check_claim` and `check_case` output are checked recursively, after normalisation (lower case;
+`ʻ ʼ ‘ ’ \`` → `'`), matching from the start of a word. There are no exceptions. The company's text is not copied
+into the output. The exact regular expressions are `ALWAYS` and `WHEN_INSUFFICIENT` in
+`mc_mvp/tests/test_evidence_demo.py` (test `test_no_forbidden_words`).
 
-- **F4 «Разбор ситуации».** Если `market_context.pair_id` и окно кейса совпадают с парой и окном разбора, на странице
-  блок «Объяснения компаний: N утверждений, статусы» со ссылкой на страницу EV. `investigate.run` не меняется.
-- **F5 «Проверка фактов».** Правило `market_context` вызывает `claims_live.check` (§C.4.5). Пересчёт рынка не
-  дублируется.
-- **F7 «Аналитическое дело».** В `case_file.FUNCTIONS` регистрируется `"evidence.check_claim"`. Ключевые поля
-  (`claim_id`, `status`, правила проверок, `computed.value`, `contradictions`, `missing`) выбираются отдельной веткой
-  `_key_numbers` (путь по спискам `_get` не умеет). Нужны: статусы EV в `_CHIP`; `scope_note_ru` в `_limits_of`; версия
-  схемы дела `mc_mvp.case_file/0.2` здесь и в `mc_demo/workbench.py`; пересчёт `bundle_sha256` примера
-  `evidence/mvp/case/`.
-- **Журнал.** `fn = "evidence.check_claim"`, запрос `{"case_path": <относительный путь>, "claim_id": …}`; входы — из
-  `provenance.inputs`.
-- **Рабочее место.** EV добавляется в `workbench.FUNCTIONS`.
-- **Названия в интерфейсе** (К:118): в v0.2 строки названий в `case_file.py` не меняются (это изменило бы хеши дел);
-  переименование — отдельное решение (D.5).
+- Always forbidden (`ALWAYS`): RU stems meaning violation, collusion, cartel, guilty, abuse, fraud, deception,
+  unlawful, crime, deceitful, lie; UZ stems meaning violation of rules, violation of law, offence, collusion,
+  cartel, guilty, fraudster, deception (two stems), lie, unlawful, crime.
+- Additionally, with `insufficient_data` in the result of this claim (`WHEN_INSUFFICIENT`): RU stems meaning
+  contradicts, differs, not confirmed, false, refuted; UZ stems meaning contradiction, does not match, not confirmed.
 
-### C.10. Обязательные тесты
+The test checks the output of the EV functions, not the export of the F7 case file: the case-file caveat
+(`case_file.DISCLAIMER`) is outside EV.
 
-- По каждому статусу — минимум два случая; отдельно каждый код дефекта §C.4.1 и каждый `null_reason` §C.6.1.
-- Фильтр источника: `supported` только по `self` → `insufficient_data`; `contradicted` только по `self` остаётся.
-- Фильтр даты: `true` только по документу после заявления → `insufficient_data`; `false` по нему → `contradicted`.
-- `series_change`: взвешенная цена (случай T24 наблюдателя: +11,287% при заявленных 18% → `contradicted`; невзвешенное
-  +18,04% не должно появиться нигде в выходе); нет количеств → `insufficient_data`; дубль строки → дефект.
-- `market_context`: все шесть строк таблицы перевода F5; утверждение о городе и о закупочной цене →
+### C.9. Link with F4, F5, F7 and the journal
+
+The lead assigns who makes the changes in files outside EV (B.10). The EV module does not change these files.
+
+- **F4 "Situation analysis".** If the case's `market_context.pair_id` and window match the pair and window of the
+  analysis, the page shows a block "Company explanations: N claims, statuses" with a link to the EV page.
+  `investigate.run` does not change.
+- **F5 "Fact check".** The `market_context` rule calls `claims_live.check` (§C.4.5). The market computation is not
+  duplicated.
+- **F7 "Analytical case file".** `case_file.FUNCTIONS` registers `"evidence.check_claim"`. The key fields
+  (`claim_id`, `status`, check rules, `computed.value`, `contradictions`, `missing`) are selected by a separate
+  branch of `_key_numbers` (`_get` cannot walk through lists). Needed: EV statuses in `_CHIP`; `scope_note_ru` in
+  `_limits_of`; the case-file schema version `mc_mvp.case_file/0.2` here and in `mc_demo/workbench.py`; recomputing
+  `bundle_sha256` of the example in `evidence/mvp/case/`.
+- **Journal.** `fn = "evidence.check_claim"`, request `{"case_path": <relative path>, "claim_id": …}`; inputs come
+  from `provenance.inputs`.
+- **Workstation.** EV is added to `workbench.FUNCTIONS`.
+- **Names in the interface** (K:118): in v0.2 the name strings in `case_file.py` do not change (that would change the
+  hashes of case files); renaming is a separate decision (D.5).
+
+### C.10. Required tests
+
+- For each status, at least two cases; separately, each defect code of §C.4.1 and each `null_reason` of §C.6.1.
+- Source filter: `supported` only by `self` → `insufficient_data`; `contradicted` only by `self` stays.
+- Date filter: `true` only by a document issued after the statement → `insufficient_data`; `false` by it →
+  `contradicted`.
+- `series_change`: weighted price (the observer's case T24: +11.287% against a claimed 18% → `contradicted`; the
+  unweighted +18.04% must not appear anywhere in the output); no quantities → `insufficient_data`; a duplicate row →
+  a defect.
+- `market_context`: all six rows of the F5 mapping table; a claim about a city and about a purchase price →
   `aggregate_series_not_disclosing`.
-- Пять независимых сценариев Agent 04: документ согласуется; документ противоречит; документа нет; документ с ошибкой
-  или неполный; рыночные показатели недостаточны.
-- Тест слов §C.8.3.
-- Хеш кейса не зависит от CRLF/LF и порядка ключей; повторный прогон — тот же выход байт в байт.
-- (v0.2.1) Кейс A с суммой долей ровно 1 — без дефекта; `float` в модуле не используется (§C.12.3). Независимые документы
-  только после заявления → `partially_supported` с пометкой (§C.12.1). Договор против факта поставки → `null`,
-  `contract_terms_only` (§C.12.2). Документ иной `geography` → `null`, `geography_mismatch` (§C.11.2 п. 5).
-- Пересчёт демо-кейса совпадает с эталоном Agent 06 (эталон считается отдельно, не кодом EV).
-- После изменения: полный `pytest`, `python -m mc_demo.check` (0 замечаний), сквозной сценарий.
+- The five independent acceptance scenarios: the document agrees; the document contradicts; there is no document;
+  the document has an error or is incomplete; the market indicators are insufficient.
+- The word test of §C.8.3.
+- The case hash does not depend on CRLF/LF or key order; a repeated run gives the same output byte for byte.
+- (v0.2.1) Case A with a sum of shares of exactly 1: no defect; `float` is not used in the module (§C.12.3).
+  Independent documents only after the statement → `partially_supported` with a note (§C.12.1). A contract against
+  the fact of delivery → `null`, `contract_terms_only` (§C.12.2). A document with another `geography` → `null`,
+  `geography_mismatch` (§C.11.2 item 5).
+- The recomputation of the demo case matches the independent reference (the reference is computed separately, not by
+  the EV code).
+- After a change: the full `pytest`, `python -m mc_demo.check` (0 findings), the end-to-end scenario.
 
 ---
 
-### C.11. Решения Директора вечера 01.12 (РД-4, РД-5) — важнее §C.3, §C.4.3, §C.4.5
+### C.11. Project decisions of the evening of 2026-12-01 (RD-4, RD-5): take precedence over §C.3, §C.4.3, §C.4.5
 
-Внесены ведущим дословно по смыслу решений; остальной текст v0.2 не менялся (указание Директора: «больше контракт не
-меняй, пока я его не проверю»).
+Added by the lead, word for word in the meaning of the decisions; the rest of the v0.2 text did not change (the
+instruction was not to change the contract further until it was reviewed).
 
-#### C.11.1. РД-4: доля себестоимости в цене, доля 1,0 по умолчанию запрещена
+#### C.11.1. RD-4: share of cost in price; a default share of 1.0 is forbidden
 
-1. Для `cost_pass_through` доля — это **себестоимость в цене**: `s_cost = себестоимость единицы ÷ цена единицы`,
-   обе величины — из документа кейса (калькуляция себестоимости и цены за один период, начало периода утверждения).
-2. Расчёт правила: `B = s_cost × Σ_i share_i × change_i` (`share_i` — доли статей в себестоимости единицы, как в
-   §C.4.3), затем `passed = (B ≥ v − t)`. `computed.formula` показывает `s_cost` и его документ.
-3. Нет документа, из которого берутся себестоимость единицы и цена единицы → `passed: null`,
-   `null_reason = cost_share_in_price_missing`, статус утверждения — `insufficient_data` с причиной
-   «нужна калькуляция: себестоимость единицы и цена единицы из документа».
-4. Значение по умолчанию запрещено: `s_cost` не подставляется как 1,0 и не берётся из строки «итого» калькуляции
-   с долей 1,0. Такая строка как источник `s_cost` → `passed: null`, `cost_share_in_price_missing`.
-   Причина: доля 1,0 завышает объяснимую часть роста цены и даёт ложное `supported`.
-5. `s_cost ≤ 0` или `s_cost > 1` → документ `defective` (`cost_share_out_of_range`).
-6. РД-3 действует: `supported` по этому правилу — только если документ с `s_cost` выпустил не сам заявитель
+1. For `cost_pass_through` the share is **cost within price**: `s_cost = unit cost ÷ unit price`, both values from a
+   case document (a breakdown of cost and price for one period, the start of the claim period).
+2. The rule computes `B = s_cost × Σ_i share_i × change_i` (`share_i` are item shares of unit cost, as in §C.4.3),
+   then `passed = (B ≥ v − t)`. `computed.formula` shows `s_cost` and its document.
+3. There is no document from which the unit cost and the unit price are taken → `passed: null`,
+   `null_reason = cost_share_in_price_missing`, the claim status is `insufficient_data` with the reason "a breakdown
+   is needed: unit cost and unit price from a document".
+4. A default value is forbidden: `s_cost` is not substituted as 1.0 and is not taken from a "total" line of a
+   breakdown with a share of 1.0. Such a line as the source of `s_cost` → `passed: null`,
+   `cost_share_in_price_missing`. Reason: a share of 1.0 overstates the explainable part of the price rise and gives
+   a false `supported`.
+5. `s_cost ≤ 0` or `s_cost > 1` → the document is `defective` (`cost_share_out_of_range`).
+6. RD-3 applies: `supported` by this rule only if the document with `s_cost` was not issued by the claimant itself
    (`issuer.type ≠ self`).
 
-#### C.11.2. РД-5: `geography` у утверждения и у ряда обязательна
+#### C.11.2. RD-5: `geography` is required on a claim and on a series
 
-1. Обязательное поле у каждого утверждения и у каждого рыночного ряда: `geography: {level: country | region | city |
-   company, name}`. Нет поля → кейс отклоняется при загрузке (`refused`, ошибка схемы).
-2. `market_context` проверяет утверждение, только если его `geography` совпадает с `geography` ряда
-   (`level` и `name`). Ряд F5 в снимке — страна (`level = country`, «Республика Узбекистан»).
-3. Иначе → `passed: null`, `null_reason = geography_mismatch`, статус `insufficient_data`, причина
-   «агрегированный ряд по {geography ряда} не раскрывает показатель для {geography утверждения}».
-   Пример: утверждение компании C о ценах в городе против ряда по стране — не «противоречит», а `insufficient_data`.
-4. Условие §C.4.5 п. 1 о `metric.region` заменяется этим пунктом; перевод статусов F5 (РД-1) не меняется.
-5. (v0.2.1) `geography` обязательна и у каждого документа кейса. Проверка документа против утверждения выполняется,
-   только если их `geography` совпадает (`level` и `name`); иначе проверка → `passed: null`,
-   `null_reason = geography_mismatch`, причина «документ относится к {geography документа}, утверждение —
-   к {geography утверждения}»; итоговый статус по такой записи — не выше `insufficient_data`.
+1. A required field on every claim and on every market series: `geography: {level: country | region | city |
+   company, name}`. No field → the case is rejected at load (`refused`, a schema error).
+2. `market_context` checks a claim only if its `geography` matches the `geography` of the series (`level` and
+   `name`). The F5 series in the snapshot is the country (`level = country`, "Republic of Uzbekistan").
+3. Otherwise → `passed: null`, `null_reason = geography_mismatch`, status `insufficient_data`, reason "the
+   aggregated series for {series geography} does not disclose the indicator for {claim geography}".
+   Example: company C's claim about prices in its city against the national series is not "contradicts" but
+   `insufficient_data`.
+4. The condition of §C.4.5 item 1 about `metric.region` is replaced by this item; the mapping of F5 statuses (RD-1)
+   does not change.
+5. (v0.2.1) `geography` is also required on every document of the case. A document is checked against a claim only
+   if their `geography` match (`level` and `name`); otherwise the check → `passed: null`,
+   `null_reason = geography_mismatch`, reason "the document refers to {document geography}, the claim to {claim
+   geography}"; the resulting status for such an entry is at most `insufficient_data`.
 
-### C.12. Решения Директора ночи 01→02.12 (v0.2.1) — важнее §C.3–§C.6 и §C.10 при расхождении
+### C.12. Project decisions of the night of 2026-12-01/02 (v0.2.1): take precedence over §C.3-§C.6 and §C.10 in case of disagreement
 
-#### C.12.1. Независимое подтверждение и дата заявления
+#### C.12.1. Independent confirmation and the statement date
 
-1. Независимое подтверждение — документ с `issuer.type ≠ self`, датированный **не позже** даты заявления
+1. Independent confirmation is a document with `issuer.type ≠ self` dated **no later** than the statement date
    (`doc.date ≤ statement.date`).
-2. `supported` требует хотя бы одного такого документа (вместе с фильтром источника РД-3).
-3. Если у утверждения все проверки `true`, документы с `issuer.type ≠ self` есть, но **все** они выпущены после
-   заявления (`doc.date > statement.date`) — статус **не выше `partially_supported`**; в `status_reasons` —
-   `independent_confirmation_after_statement`, в `notes` — «подтверждение выпущено после заявления».
-   Это правило заменяет для такого случая исход `insufficient_data` из «фильтра даты» §C.5.
-4. `false` по такому документу по-прежнему даёт `contradicted` (как в §C.5).
-5. Тесты: независимый документ до заявления → `supported` возможен; все независимые после заявления →
-   `partially_supported` с пометкой; только `self` → `insufficient_data` (РД-3, без изменений).
+2. `supported` requires at least one such document (together with the source filter of RD-3).
+3. If all checks of a claim are `true` and there are documents with `issuer.type ≠ self`, but **all** of them were
+   issued after the statement (`doc.date > statement.date`), the status is **at most `partially_supported`**;
+   `status_reasons` gets `independent_confirmation_after_statement`, and `notes` gets "confirmation issued after the
+   statement". For this case the rule replaces the outcome `insufficient_data` of the "date filter" of §C.5.
+4. `false` by such a document still gives `contradicted` (as in §C.5).
+5. Tests: an independent document before the statement → `supported` is possible; all independent documents after
+   the statement → `partially_supported` with a note; only `self` → `insufficient_data` (RD-3, unchanged).
 
-#### C.12.2. Договоры
+#### C.12.2. Contracts
 
-1. У `supply_contract` период действия (`valid_from`…`valid_to`) может быть позже даты подписания (`date`). Это не
-   дефект: правило `dated_before_period_end` к договору не применяется; для договора проверяется только
-   `date ≤ check_date`.
-2. Договор подтверждает только **условия**: цену и объём **по договору**. Утверждение о факте поставки (что поставлено
-   и сколько) договором не подтверждается: проверка по договору → `passed: null`, `null_reason = contract_terms_only`,
-   причина «договор подтверждает условия, а не факт поставки».
-3. Факт поставки подтверждает накладная или акт: `invoice_series` (накладные) или `delivery_log` (акт/журнал
-   поставок).
+1. A `supply_contract` may have a validity period (`valid_from`…`valid_to`) later than its signing date (`date`).
+   This is not a defect: the rule `dated_before_period_end` does not apply to a contract; for a contract only
+   `date ≤ check_date` is checked.
+2. A contract confirms only **terms**: the price and the volume **under the contract**. A claim about the fact of
+   delivery (what was delivered and how much) is not confirmed by a contract: a check against a contract →
+   `passed: null`, `null_reason = contract_terms_only`, reason "a contract confirms terms, not the fact of delivery".
+3. The fact of delivery is confirmed by a delivery note or an acceptance certificate: `invoice_series` (delivery
+   notes) or `delivery_log` (acceptance certificate or delivery log).
 
-#### C.12.3. Числа: только Decimal
+#### C.12.3. Numbers: Decimal only
 
-1. Числа из JSON кейса читаются только как `Decimal`: `json.loads(text, parse_float=Decimal)` (целые — `int`,
-   переводятся в `Decimal` без потерь). `float` в модуле EV запрещён — в расчётах, сравнениях и промежуточных
-   значениях.
-2. Сумма долей сравнивается точно: `Σ share = 1` — норма, `Σ share > 1` — дефект `share_sum_exceeds_one`
-   (без допуска, как в v0.2).
-3. Числа выхода: `Decimal`, записанные строкой или JSON-числом из `Decimal` без перехода через `float` (заменяет
-   формулировку §C.6 «числа выхода — `float`, округлённые до 10 знаков»; округление `ROUND_HALF_EVEN` до 10 знаков
-   сохраняется).
-4. Обязательный пункт приёмки: кейс A с суммой долей **ровно 1** (например, 0,1 + 0,2 + 0,7) — документ целостен,
-   дефекта `share_sum_exceeds_one` нет; тот же кейс, прочитанный через `float`, дал бы 1,0000000000000002 — тест
-   проверяет, что модуль так не читает.
+1. Numbers from the case JSON are read only as `Decimal`: `json.loads(text, parse_float=Decimal)` (integers are
+   `int` and convert to `Decimal` without loss). `float` is forbidden in the EV module: in computations, comparisons
+   and intermediate values.
+2. The sum of shares is compared exactly: `Σ share = 1` is normal, `Σ share > 1` is the defect
+   `share_sum_exceeds_one` (no tolerance, as in v0.2).
+3. Output numbers: `Decimal`, written as a string or as a JSON number from `Decimal` without passing through `float`
+   (replaces the wording of §C.6 "output numbers are `float`, rounded to 10 places"; rounding `ROUND_HALF_EVEN` to 10
+   places is kept).
+4. A required acceptance item: case A with a sum of shares of **exactly 1** (for example, 0.1 + 0.2 + 0.7): the
+   document is intact, there is no `share_sum_exceeds_one` defect; the same case read through `float` would give
+   1.0000000000000002, and the test checks that the module does not read it that way.
 
-## Часть D. Открытые вопросы к Директору
+## Part D. Open questions
 
-1. **Фильтр источника за пределами РД-3.** РД-3 говорит о `supported` по затратам и поставкам. В v0.2 фильтр
-   консервативно распространён на `partially_supported` и на `demand_change` (отчёт о продажах самой компании).
-   Подтвердить или сузить.
-2. **Допуск суммы 0,5% (П9).** Оставлен из v0.1: относительный, граница включительно. Наблюдатель отмечает, что для
-   калькуляции 1 кг хлеба это 25 сум (T11). Альтернатива наблюдателя — «половина единицы последнего знака × число строк».
-3. **Наблюдение о ценах (К:110, FORK-SIMUL).** Порогов «почти одновременный и одинаковый» нет. В v0.2 показывается
-   таблица без оценки близости. Если нужна оценка — назвать пороги (предложение Agent 01: ≥ 2 компании, 31 день,
-   разница ≤ 1 п.п.).
-4. **Порог `share_sum_exceeds_one`** и сверка долей со строками калькуляции (П1, наблюдатель предлагает ±0,0005).
-   В v0.2: сумма долей > 1 без допуска — дефект; сверка долей со строками не выполняется.
-5. **Переименование F4/F5 в деле** (К:118): меняет хеши дел. В v0.2 не делается.
-6. **НДС (П10).** Поле `vat_included` не введено; ограничение не оговорено в выходе. Отложить на после хакатона или
-   добавить оговорку.
-7. **Заявление о незакончившемся периоде.** Если `statement.date` раньше конца `metric.period`, любой целостный
-   документ выпущен после заявления, и `supported` невозможен по фильтру даты. Это задумано так или нужна отдельная
-   пометка утверждения?
-8. **Отрицательные уровни и нулевые цены** в рядах: v0.2 считает `qty < 0` и `price ≤ 0` дефектом — подтвердить.
+1. **The source filter beyond RD-3.** RD-3 speaks of `supported` for costs and supply. In v0.2 the filter is
+   conservatively extended to `partially_supported` and to `demand_change` (the company's own sales report).
+   Confirm or narrow.
+2. **The 0.5% sum tolerance (P9).** Kept from v0.1: relative, bound inclusive. The observer notes that for a
+   breakdown of 1 kg of bread this is 25 UZS (T11). The observer's alternative: "half a unit of the last digit × the
+   number of lines".
+3. **Observation about prices (K:110, FORK-SIMUL).** There are no thresholds for "almost simultaneous and equal". In
+   v0.2 a table is shown without assessing closeness. If an assessment is needed, name the thresholds (the
+   implementation review proposes: ≥ 2 companies, 31 days, difference ≤ 1 p.p.).
+4. **The `share_sum_exceeds_one` threshold** and the reconciliation of shares with breakdown lines (P1; the observer
+   proposes ±0.0005). In v0.2: a sum of shares > 1 without tolerance is a defect; shares are not reconciled with
+   lines.
+5. **Renaming F4/F5 in the case file** (K:118): changes the hashes of case files. Not done in v0.2.
+6. **VAT (P10).** The field `vat_included` is not introduced; the limitation is not stated in the output. Postpone
+   until after the hackathon or add a caveat.
+7. **A statement about a period that has not ended.** If `statement.date` is earlier than the end of
+   `metric.period`, any intact document is issued after the statement, and `supported` is impossible by the date
+   filter. Is this intended, or does the claim need a separate mark?
+8. **Negative levels and zero prices** in series: v0.2 treats `qty < 0` and `price ≤ 0` as defects; confirm.
 
 ---
 
-## Часть E. Влияние на тесты
+## Part E. Impact on tests
 
-Вынесено из контракта: тесты EV независимы от автора кода. Файл у ведущего (board), для Директора и Agent 04.
+Moved out of the contract: the EV tests are independent of the code author. The file is kept by the lead, for the
+project owner and the acceptance-test author.
