@@ -148,8 +148,8 @@ jobs:
         run: python scripts/check_english.py --base "$BASE_SHA" --event "$GITHUB_EVENT_PATH"
 
   windows:
-    # Windows minutes count double: run only on pushes to main.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Windows minutes count double: run only on pushes to main, or on a manual run (to check a fix before merging).
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
@@ -165,16 +165,26 @@ jobs:
         timeout-minutes: 10
         run: |
           $empty = New-TemporaryFile   # empty stdin: 'pause' in run_demo.bat cannot block on failure
-          $p = Start-Process -FilePath cmd.exe -ArgumentList '/c', 'run_demo.bat' -PassThru -RedirectStandardInput $empty
+          $out = Join-Path $env:RUNNER_TEMP 'run_demo.out.txt'
+          $err = Join-Path $env:RUNNER_TEMP 'run_demo.err.txt'
+          $p = Start-Process -FilePath cmd.exe -ArgumentList '/c', 'run_demo.bat' -PassThru `
+            -RedirectStandardInput $empty -RedirectStandardOutput $out -RedirectStandardError $err
           $ok = $false
-          for ($i = 0; $i -lt 90 -and -not $ok; $i++) {
+          $start = Get-Date
+          while (-not $ok -and ((Get-Date) - $start).TotalSeconds -lt 180 -and -not $p.HasExited) {
             Start-Sleep -Seconds 2
             try { $ok = (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8765/health -TimeoutSec 5).StatusCode -eq 200 } catch {}
           }
+          $elapsed = [int]((Get-Date) - $start).TotalSeconds
           Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*mc_demo.serve*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
-          if (-not $ok) { Write-Error "run_demo.bat did not serve /health within 180 s"; exit 1 }
-          Write-Output "run_demo.bat: /health 200"
+          if (-not $ok) {
+            Write-Output "run_demo.bat exited: $($p.HasExited); elapsed: $elapsed s"
+            Write-Output "--- run_demo.bat stdout ---"; Get-Content $out -ErrorAction SilentlyContinue
+            Write-Output "--- run_demo.bat stderr ---"; Get-Content $err -ErrorAction SilentlyContinue
+            Write-Error "run_demo.bat did not serve /health"; exit 1
+          }
+          Write-Output "run_demo.bat: /health 200 after $elapsed s"
       - run: pip install -r requirements-ci.txt
       - name: mc_demo tests (known platform exceptions deselected, each with a reason)
         run: |
