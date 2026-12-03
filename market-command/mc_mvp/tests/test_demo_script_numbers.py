@@ -45,5 +45,5 @@ def test_every_reference_in_the_script_resolves_and_no_stray_numbers_are_typed()
 
 def test_honest_caveats_are_present():
     t = (ROOT / "demo/SCRIPT_4MIN.md").read_text(encoding="utf-8")
-    for s in ("не доказательство нарушения", "FAIL по двум критериям", "Мощность скрининга низкая"):
+    for s in ("not evidence of a violation", "FAIL on two criteria", "Screening power is low"):
         assert s in t

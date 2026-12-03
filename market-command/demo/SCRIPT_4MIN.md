@@ -1,61 +1,69 @@
-# Сценарий защиты на четыре минуты (6 шагов)
+# Demo walkthrough: four minutes, six steps
 
-Подготовлено для показа жюри. Числа в этот файл не вписаны: каждое число читается с экрана, а ссылка вида
-`[ключ]` указывает, где оно записано. `[ключ]` — путь внутри `evidence/mvp/demo/script_numbers.json`; файл пишет
-`python3 scripts/demo_script_numbers.py` живыми вызовами функций `mc_mvp` на снимке данных (в файле же sha256 снимка и
-HEAD репозитория). Проверка, что файл свежий: `python3 scripts/demo_script_numbers.py --check`.
+Prepared for showing to the jury. No numbers are written into this file: every number is read from the screen, and
+a key in square brackets, such as `[step1_signal.p_adjusted]`, says where it is recorded. The key is a path inside
+`evidence/mvp/demo/script_numbers.json`; that file is written by `python3 scripts/demo_script_numbers.py` through
+live calls of `mc_mvp` functions on the data snapshot (the file also records the sha256 of the snapshot and the
+repository HEAD). To check that the file is fresh: `python3 scripts/demo_script_numbers.py --check`.
 
-Запуск: `python -m mc_demo.serve --port 8765`, адрес `http://127.0.0.1:8765`, язык RU. Адреса ниже — адреса рабочего места
-(`/view/workbench?...`), они работают всегда. Когда SCREEN выпустит режим демонстрации (T-DEMO-1), тот же шаг открывается
-адресом `w.fn=demo&w.step=N` (N — номер шага); сейчас такого режима в этой ветке нет, пользуйтесь адресами рабочего места.
-Товар сценария — «Хлеб пшеничный из муки 1-го сорта», вход — «Мука пшеничная первого сорта», реальные цены Статкомитета
-(набор 1329). Окна и числа выбраны правилом из кода (`choice_rule` в файле чисел), а не подобраны под красивый ответ.
+Launch: `python -m mc_demo.serve --port 8765`, address `http://127.0.0.1:8765`, language RU. The addresses below
+are workstation addresses (`/view/workbench?...`); they always work. In demo mode the same step also opens with
+`w.fn=demo&w.step=N` (N is the step number). The product of the walkthrough is "Wheat bread from first-grade
+flour", the input is "First-grade wheat flour", real Statistics Committee prices (dataset 1329). Windows and
+numbers are chosen by a rule in the code (`choice_rule` in the numbers file), not picked for a nice answer.
 
-| Шаг | Время | Что нажать | Что появится | Что я говорю |
+Screen names, buttons and captions are English renderings of the Russian interface; the spoken text is given in
+English translation.
+
+| Step | Time | What to click | What appears | What I say |
 |---|---|---|---|---|
-| 1. Ценовой сигнал | 0:00–0:35 | Открыть `w.fn=screen&w.in=flour_first&w.out=bread_first&w.from=<start>&w.to=<end>`, где окно — `[step1_signal.request]` | Статус «сигнал»; p с поправкой Холма `[step1_signal.p_adjusted]`, размер семьи `[step1_signal.family_size]`, месяцев в расчёте `[step1_signal.n_months_used]`; подпись «Сигнал для исследования, не доказательство нарушения»; плашка, что ряды просмотрены до объявления процедуры | «Это результат скрининга по реальным ценам. Я называю его сигналом, не доказательством: он говорит, что пару стоит разобрать. Данные я видел до объявления процедуры, поэтому это применение метода, а не его проверка. Мощность скрининга низкая, о ней скажу в конце.» |
-| 2. Расследование | 0:35–1:20 | Открыть `w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=<end>`, где `<end>` — `[step2_investigation.request.end]` | Плашка «РЕАЛЬНЫЕ ДАННЫЕ»; изменение цены товара `[step2_investigation.retail_price_change_pct]` и цены входа `[step2_investigation.input_price_change_pct]`; статус `[step2_investigation.status]`, число живых гипотез `[step2_investigation.alive_hypotheses]`; блоки «Оставшиеся гипотезы» и «Какие данные нужны» | «Определённого вывода о поведении продавцов система не даёт, и это сделано намеренно: цена входа — заместитель издержек, а не сами издержки. Взамен она называет, какие гипотезы остались и какие данные их разделят. Данные о продажах и марже у специалиста есть, у системы нет.» |
-| 3. Данные специалиста | 1:20–2:05 | На той же странице включить «объём продаж» и «доля маржи», ввести начало и конец окна `[step3_specialist_data.entered]` (адрес: `...&w.volume=1&w.volume0=<начало>&w.volume1=<конец>&w.margin=1&w.margin0=<начало>&w.margin1=<конец>`) | Введённые изменения `[step3_specialist_data.entered_changes]`; ядро отвечает отказом (`[step3_specialist_data.refusal_kind]`, на реальных данных определённый ответ не выдаётся); рядом наблюдённые цены товара `[step3_specialist_data.observed_price]` и входа `[step3_specialist_data.observed_input_price]` из снимка | «Я ввожу свои числа. Система пересчитывает их теми же функциями, что и ядро, но на реальных данных ответа не выдаёт и говорит это прямо, а рядом оставляет то, что действительно наблюдалось в ценах. Введённое отделено от наблюдённого.» |
-| 4. Проверка утверждения | 2:05–2:50 | Открыть `w.fn=claim&w.c.text=<текст>`, где текст — `[step4_claim.text]`; нажать «Проверить». Ход для жюри: попросить жюри продиктовать своё утверждение про товар каталога и месяцы, ввести его в поле «Текст утверждения» (после перехода со страницы пары текст сильнее значений ссылки; если товара или периодов в тексте нет, рядом видна пометка «не из текста») | Разобранные поля со вставленными фрагментами текста (`[step4_claim.fields]`), пересчитанное значение `[step4_claim.recomputed_pct]`, вердикт `[step4_claim.verdict]` | «Это утверждение, как его написали бы в новости. Система разбирает текст на поля, показывает, что поняла, и пересчитывает по данным. Вердикт определённый, но в пределах ограничений: она проверяет число, а не причину. Если у вас есть своё утверждение, продиктуйте его, я введу его текстом, и вы увидите, что система поняла, а что нет.» |
-| 5. Готовое дело | 2:50–3:20 | Открыть `w.fn=case`, отметить шаги сценария, нажать «HTML» (`/case.html`) и «JSON» (`/case.json`) | Дело со всеми шагами `[step5_case.steps]`, хеш дела `[step5_case.bundle_sha256]`, оговорки каждого шага | «Всё, что я сейчас показал, собирается в одно дело. У каждого шага свой хеш и ссылка на источник. Дело я могу отдать человеку, который не видел экран.» |
-| 6. Границы | 3:20–4:00 | Открыть вкладку «Качество и границы» (блок «Закрытая финальная оценка») | Итог `[limits.closed_evaluation_1_0.overall]`; невыполненные критерии `[limits.closed_evaluation_1_0.failed]`; верхняя граница пропуска тревоги `[limits.closed_evaluation_1_0.missed_alarm_upper_95]` против порога `[limits.closed_evaluation_1_0.missed_alarm_threshold]`; разность стоимости `[limits.closed_evaluation_1_0.cost_difference_mean]` | «Теперь то, что система не умеет. Закрытая оценка ядра 1.0 завершилась FAIL по двум критериям: пропуск тревоги вне объявленных семейств и стоимость против базовой стратегии. Мощность скрининга низкая: из точек без пониженного шума ни в одной достижение целевой мощности не подтверждено (`[limits.f3_power.points_without_lowered_noise_below_target]` из `[limits.f3_power.points_total]`), окна набора короче, чем нужно. Вину система не устанавливает.» |
+| 1. Price signal | 0:00–0:35 | Open `w.fn=screen&w.in=flour_first&w.out=bread_first&w.from=<start>&w.to=<end>`, where the window is `[step1_signal.request]` | Status "signal"; Holm-adjusted p `[step1_signal.p_adjusted]`, family size `[step1_signal.family_size]`, months in the computation `[step1_signal.n_months_used]`; caption "Signal for investigation, not evidence of a violation"; a badge saying that the series were viewed before the procedure was declared | "This is the result of screening on real prices. I call it a signal, not evidence: it says the pair is worth analysing. I saw the data before the procedure was declared, so this is an application of the method, not a test of it. Screening power is low; I will come back to it at the end." |
+| 2. Investigation | 0:35–1:20 | Open `w.fn=inv&w.pair=bread_flour1&w.len=12&w.end=<end>`, where `<end>` is `[step2_investigation.request.end]` | "REAL DATA" badge; change in the product price `[step2_investigation.retail_price_change_pct]` and in the input price `[step2_investigation.input_price_change_pct]`; status `[step2_investigation.status]`, number of live hypotheses `[step2_investigation.alive_hypotheses]`; blocks "Remaining hypotheses" and "What data is needed" | "The system gives no definite conclusion about sellers' conduct, and this is intentional: the input price is a proxy for costs, not the costs themselves. Instead it names the hypotheses that remain and the data that would separate them. The analyst has sales and margin data; the system does not." |
+| 3. Analyst's data | 1:20–2:05 | On the same page switch on "sales volume" and "margin share", enter the start and end of the window `[step3_specialist_data.entered]` (address: `...&w.volume=1&w.volume0=<start>&w.volume1=<end>&w.margin=1&w.margin0=<start>&w.margin1=<end>`) | The entered changes `[step3_specialist_data.entered_changes]`; the core declines (`[step3_specialist_data.refusal_kind]`; no definite answer is given on real data); next to it the observed product price `[step3_specialist_data.observed_price]` and input price `[step3_specialist_data.observed_input_price]` from the snapshot | "I enter my own numbers. The system recomputes them with the same functions as the core, but on real data it gives no answer and says so directly, and next to it keeps what was actually observed in prices. What was entered is kept apart from what was observed." |
+| 4. Claim check | 2:05–2:50 | Open `w.fn=claim&w.c.text=<text>`, where the text is `[step4_claim.text]`; click "Check". Move for the jury: ask the jury to dictate their own claim about a catalogue product and months, and type it into the "Claim text" field (after coming from the pair page the text overrides the link values; if the product or periods are not in the text, a "not from the text" mark is shown next to them) | Parsed fields with the matched fragments of text (`[step4_claim.fields]`), the recomputed value `[step4_claim.recomputed_pct]`, the verdict `[step4_claim.verdict]` | "This is a claim as a news item would put it. The system parses the text into fields, shows what it understood and recomputes from the data. The verdict is definite but within limits: it checks the number, not the cause. If you have a claim of your own, dictate it, I will type it in, and you will see what the system understood and what it did not." |
+| 5. Case file | 2:50–3:20 | Open `w.fn=case`, tick the steps of the walkthrough, click "HTML" (`/case.html`) and "JSON" (`/case.json`) | The case file with all steps `[step5_case.steps]`, the case hash `[step5_case.bundle_sha256]`, the caveats of each step | "Everything I have just shown is collected into one case file. Each step has its own hash and a link to the source. I can hand this case file to a person who has not seen the screen." |
+| 6. Limits | 3:20–4:00 | Open the "Quality and limits" tab (block "Closed final evaluation") | Result `[limits.closed_evaluation_1_0.overall]`; unmet criteria `[limits.closed_evaluation_1_0.failed]`; upper bound of missed alarms `[limits.closed_evaluation_1_0.missed_alarm_upper_95]` against the threshold `[limits.closed_evaluation_1_0.missed_alarm_threshold]`; cost difference `[limits.closed_evaluation_1_0.cost_difference_mean]` | "Now what the system cannot do. The closed evaluation of core 1.0 ended with FAIL on two criteria: missed alarms outside the declared families and cost against the baseline strategy. Screening power is low: among the points without lowered noise, none confirms reaching the target power (`[limits.f3_power.points_without_lowered_noise_below_target]` of `[limits.f3_power.points_total]`); the windows of the dataset are shorter than needed. The system does not establish guilt." |
 
-Итого шести шагов: 4:00. Запас во времени нет, поэтому шаг 5 при задержке сокращается до показа `/case.html`.
+Total for the six steps: 4:00. There is no time reserve, so if there is a delay, step 5 is cut down to showing
+`/case.html`.
 
-## Обязательные оговорки (сказать вслух, не пропускать)
+## Mandatory caveats (say them aloud, do not skip)
 
-1. Сигнал — не доказательство нарушения. Он повод для исследования.
-2. Закрытая оценка ядра 1.0 — FAIL по двум критериям: `core_out_of_family_missed_alarm` и `core_cost`
-   (`[limits.closed_evaluation_1_0.failed]`, источник `evidence/w2/final_decision_1_0.json`).
-3. Мощность скрининга F3 низкая. Причина: окно набора не длиннее 70 месяцев, а целевая мощность `[limits.f3_power.target_power]` без пониженного шума в
-   записанных измерениях не достигнута (`[limits.f3_power.reason]`, источник `evidence/mvp/screening/power_by_length.json`).
-4. Цена входа — заместитель издержек. Определённого вывода о поведении продавцов на реальных данных нет.
-5. Данные просмотрены до объявления процедуры (`[step1_signal.viewed_before_declaration]`): это применение, не проверка.
+1. A signal is not evidence of a violation. It is a reason for investigation.
+2. The closed evaluation of core 1.0 is FAIL on two criteria: `core_out_of_family_missed_alarm` and `core_cost`
+   (`[limits.closed_evaluation_1_0.failed]`, source `evidence/w2/final_decision_1_0.json`).
+3. The power of F3 screening is low. Reason: the dataset window is no longer than 70 months, and the target power
+   `[limits.f3_power.target_power]` is not reached without lowered noise in the recorded measurements
+   (`[limits.f3_power.reason]`, source `evidence/mvp/screening/power_by_length.json`).
+4. The input price is a proxy for costs. There is no definite conclusion about sellers' conduct on real data.
+5. The data were viewed before the procedure was declared (`[step1_signal.viewed_before_declaration]`): this is an
+   application, not a test.
 
-## Запасной ход при сбое шага
+## Fallback when a step fails
 
-Общий запасной путь: резервное видео `MARKET_COMMAND_demo_backup_18c6f7539c.mp4` (3:01, 1920×1080, без звука; передаётся
-отдельным файлом, в git не хранится). Это запись настоящей работы режима демонстрации (шаги 1–6 и `/case.html`) на сервере
-без сети; как записано и чем проверено — `evidence/mvp/demo/video/manifest_18c6f7539c.json`, скрипты
-`scripts/record_demo_video.py` и `scripts/build_demo_video.py`. Ещё — скриншоты `evidence/w6/screens/`.
+General fallback: the backup video `MARKET_COMMAND_demo_backup_18c6f7539c.mp4` (3:01, 1920×1080, no sound; handed
+over as a separate file, not stored in git). It records the real work of demo mode (steps 1-6 and `/case.html`) on a
+server without network; how it was recorded and checked: `evidence/mvp/demo/video/manifest_18c6f7539c.json`,
+scripts `scripts/record_demo_video.py` and `scripts/build_demo_video.py`. Also the screenshots in
+`evidence/w6/screens/`.
 
-| Шаг | Если не открылось | Что делаю |
+| Step | If it did not open | What I do |
 |---|---|---|
-| 1 | страница F3 не отвечает | Адрес рабочего места `w.fn=overview` (обзор всех пар): там та же пара и тот же статус; затем видео, фрагмент шага 1. |
-| 2 | страница F4 не отвечает | `w.fn=overview` -> «Исследовать эту пару»; затем видео. Числа в крайнем случае читаю из `evidence/mvp/demo/script_numbers.json` (`step2_investigation`). |
-| 3 | ядро ответило иначе, чем в записи | Это не сбой: показываю то, что на экране, и сверяю с `step3_specialist_data`. Если форма не принимает числа, адрес с параметрами `w.volume*`/`w.margin*` из таблицы. |
-| 4 | текст не разобран (в том числе у утверждения жюри) | Сказать: «Система не поняла эту формулировку и прямо пишет, чего не поняла; это сознательный отказ, а не угадывание. Я задаю поля вручную, и проверка идёт по ним, а правка помечена как моя». Затем ввести поля вручную: `w.fn=claim&w.c.product=...&w.c.period_a=...&w.c.period_b=...` (значения из `step4_claim.fields`). |
-| 5 | дело не собралось | Открыть заранее сохранённый `/case.html` (сохранить перед показом) или читать `step5_case` из файла чисел. |
-| 6 | вкладка не открылась | Читать `evidence/w2/final_decision_1_0.json` и `limits` из файла чисел; оговорки 2 и 3 произнести в любом случае. |
+| 1 | the F3 page does not respond | Workstation address `w.fn=overview` (overview of all pairs): the same pair and the same status are there; then the video, the fragment of step 1. |
+| 2 | the F4 page does not respond | `w.fn=overview` -> "Investigate this pair"; then the video. As a last resort I read the numbers from `evidence/mvp/demo/script_numbers.json` (`step2_investigation`). |
+| 3 | the core answered differently from the record | This is not a failure: I show what is on screen and compare it with `step3_specialist_data`. If the form does not accept the numbers, the address with the `w.volume*`/`w.margin*` parameters from the table. |
+| 4 | the text was not parsed (including the jury's claim) | Say: "The system did not understand this wording and states directly what it did not understand; this is a deliberate refusal, not guessing. I set the fields by hand, the check runs on them, and the edit is marked as mine." Then enter the fields by hand: `w.fn=claim&w.c.product=...&w.c.period_a=...&w.c.period_b=...` (values from `step4_claim.fields`). |
+| 5 | the case file was not assembled | Open the `/case.html` saved in advance (save it before the demo) or read `step5_case` from the numbers file. |
+| 6 | the tab did not open | Read `evidence/w2/final_decision_1_0.json` and `limits` from the numbers file; say caveats 2 and 3 in any case. |
 
-## Перед показом
+## Before the demo
 
-1. `python3 scripts/demo_script_numbers.py --check` — файл чисел совпадает с живым пересчётом.
-2. Пройти шаги 1–6 по адресам рабочего места, заранее открыть `/case.html` и сохранить копию.
-3. Сервер сети не использует, показ работает без интернета.
+1. `python3 scripts/demo_script_numbers.py --check`: the numbers file matches a live recomputation.
+2. Go through steps 1-6 at the workstation addresses, open `/case.html` in advance and save a copy.
+3. The server does not use the network; the demo works without internet.
 
-## Что не проверено
+## Not verified
 
-Хронометраж оценён по объёму речи, живой прогон со временем и жюри не проводился. Режим демонстрации
-`w.fn=demo&w.step=1..6` влит (T-DEMO-1) и проверен независимо (W7, report_12: 36/36). Резервное видео записано
-на вершине 18c6f7539c.
+Timing is estimated from the amount of speech; no live run with timing and a jury has been held. Demo mode
+`w.fn=demo&w.step=1..6` is merged and was checked independently (36 of 36 checks). The backup video was recorded
+at revision 18c6f7539c.

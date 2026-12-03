@@ -1,192 +1,237 @@
-> **ЧЕРНОВИК ag05, версия 3 (01.12.2026). ВЫМЫШЛЕННЫЙ КЕЙС.** Это дизайн. Таблицы входных данных для EV — `docs/case_design/CASE_PACK.md`. Контракт: EV v0.2.1 (`docs/ev/EV_CONTRACT_v0.2.1.md`, integration 993eb3a; черновик до утверждения): доля 1,0 запрещена, `geography` обязательна у утверждений, рядов и документов, `series_change` только взвешенная по количеству, независимое подтверждение — не позже заявления, договор подтверждает только условия, числа только Decimal. Сверка кейса с v0.2.1 — `CASE_PACK.md`, раздел 0; статусы не изменились.
+> **FICTIONAL CASE, design version 3 (2026-12-01).** This document is the design. The EV input tables are in
+> `docs/case_design/CASE_PACK.md`. Contract: EV v0.2.1 (`docs/ev/EV_CONTRACT_v0.2.1.md`, a draft until approved):
+> a share of 1.0 is forbidden; `geography` is required on claims, series and documents; `series_change` is
+> quantity-weighted only; independent confirmation must be dated no later than the statement; a contract confirms
+> terms only; numbers are Decimal only. The case was reconciled with v0.2.1 in `CASE_PACK.md`, section 0; the
+> statuses did not change.
 >
-> **Источники чисел.** [кейс] — вымышленные данные этого документа; все производные числа пересчитаны скриптом `docs/case_design/recalc_case.py` (Decimal). [siat] — `data/tidy/siat_1329_20261125.csv`.
+> **Sources of numbers.** [case]: fictional data of this document; every derived number was recomputed by
+> `docs/case_design/recalc_case.py` (Decimal). [siat]: `data/tidy/siat_1329_20261125.csv`.
 >
-> **v3 против v2:** заявления перенесены на 12.11, 14.11 и 18.11, иначе документы A и C были бы выпущены после заявления; A-D3 датирован 10.11; A-C1 считается по правилу v0.2 (доли от себестоимости, `share_basis = unit_cost_at_period_start`); дата проверки 25.11.2026.
+> **v3 against v2:** the statements moved to 2026-11-12, 2026-11-14 and 2026-11-18, otherwise documents of A and C
+> would have been issued after the statement; A-D3 is dated 2026-11-10; A-C1 is computed by the v0.2 rule (shares of
+> unit cost, `share_basis = unit_cost_at_period_start`); check date 2026-11-25.
 
-# Демо-кейс «Три компании»: дизайн
+# Demo case "Three companies": design
 
-> Компании, документы, контрагенты, город и все числа в разделах 2–5 вымышлены. Названия проверены поиском на совпадение с реальными компаниями Узбекистана (раздел 7). Реален только рыночный контекст (раздел 1), и отдельные компании в нём не видны.
+> The companies, documents, counterparties, the city and all numbers in sections 2-5 are fictional. The names
+> were searched for matches with real companies in Uzbekistan (section 7). Only the market context (section 1) is
+> real, and individual companies are not visible in it. Company names are given here in English translation.
 
-## 0. Единая таблица чисел
+## 0. Single table of numbers
 
-Видео, сценарий и слайды берут числа только отсюда.
+The video, the walkthrough and the slides take their numbers only from here.
 
-| Ключ | Значение |
+| Key | Value |
 |---|---|
-| Рынок | хлеб из муки 1-го сорта, условный город «Н», отпускная цена за 1 кг |
-| Период всех утверждений | 2025-10 … 2026-10, октябрь к октябрю |
-| A «Оранжевый зонт»: цена | 5 800 → 6 380 сум/кг, **+10,0%**, с 01.10.2026 |
-| B «Медный компас»: цена | 6 250 → 6 850 сум/кг, **+9,6%**, с 06.10.2026 |
-| C «Синий маяк»: цена | 5 750 → 6 348 сум/кг, **+10,4%**, с 10.10.2026 |
-| Разброс дат повышения | с 01.10 по 10.10.2026: между первой и последней датой 9 дней |
-| Даты заявлений | A — 12.11.2026; B — 14.11.2026; C — 18.11.2026 |
-| Дата проверки (`check_date`) | 25.11.2026 |
+| Market | bread from first-grade flour, fictional city "N", selling price per 1 kg |
+| Period of all claims | 2025-10 to 2026-10, October to October |
+| A "Orange Umbrella": price | 5,800 → 6,380 UZS/kg, **+10.0%**, from 2026-10-01 |
+| B "Copper Compass": price | 6,250 → 6,850 UZS/kg, **+9.6%**, from 2026-10-06 |
+| C "Blue Lighthouse": price | 5,750 → 6,348 UZS/kg, **+10.4%**, from 2026-10-10 |
+| Spread of increase dates | 2026-10-01 to 2026-10-10: 9 days between the first and the last date |
+| Statement dates | A: 2026-11-12; B: 2026-11-14; C: 2026-11-18 |
+| Check date (`check_date`) | 2026-11-25 |
 
-Проверка [кейс]: 580 / 5 800 = 0,1000; 600 / 6 250 = 0,0960; 598 / 5 750 = 0,1040.
+Check [case]: 580 / 5,800 = 0.1000; 600 / 6,250 = 0.0960; 598 / 5,750 = 0.1040.
 
-**Как подавать (решение Директора: около 10%, оставить).** По стране хлеб за год подорожал на 1,91% [siat]. Три компании одного города почти одновременно подняли цены примерно на 10%. Это расхождение — необычный сигнал, повод для разбора, но не вывод. На экране и в речи всегда разделять:
-- ряд по стране **реальный и агрегированный**;
-- компании и город **вымышленные**.
+**How to present it (decided: about 10%, keep).** Nationally, bread rose by 1.91% over the year [siat]. Three
+companies in one city raised prices by about 10% almost at the same time. This gap is an unusual signal, a reason
+to look closer, not a conclusion. On screen and in speech always keep apart:
+- the national series is **real and aggregated**;
+- the companies and the city are **fictional**.
 
-Кейс Agent 04 (рост 2%) — независимые тестовые данные. С демо-кейсом он совпадать не должен.
+The acceptance-test case (2% growth) is independent test data. It must not coincide with the demo case.
 
-## 1. Рыночный контекст (реальный, только контекст)
+## 1. Market context (real, context only)
 
-Пара `bread_flour1`, siat 1329, снимок 20261125, файл `data/tidy/siat_1329_20261125.csv`. Средние цены в магазинах, сум/кг. `geography`: **Республика Узбекистан**.
+Pair `bread_flour1`, siat 1329, snapshot 20261125, file `data/tidy/siat_1329_20261125.csv`. Average prices in
+stores, UZS/kg. `geography`: **Republic of Uzbekistan**.
 
-| Ряд | 2025-10 | 2026-10 | Изменение |
+| Series | 2025-10 | 2026-10 | Change |
 |---|---|---|---|
-| Хлеб пшеничный из муки 1-го сорта | 6 282,9 | 6 403,2 | 120,3 / 6 282,9 = **+1,91%** |
-| Мука пшеничная первого сорта | 6 800,8 | 7 019,1 | 218,3 / 6 800,8 = **+3,21%** |
-| Пшеница | 3 388,3 | 3 855,7 | 467,4 / 3 388,3 = **+13,79%** |
+| Wheat bread from first-grade flour | 6,282.9 | 6,403.2 | 120.3 / 6,282.9 = **+1.91%** |
+| First-grade wheat flour | 6,800.8 | 7,019.1 | 218.3 / 6,800.8 = **+3.21%** |
+| Wheat | 3,388.3 | 3,855.7 | 467.4 / 3,388.3 = **+13.79%** |
 
-В кейсе `market_context.role = "context_only"`. Подпись на экране: «Средние цены в магазинах по стране. Компаний и городов в этих данных нет».
+In the case, `market_context.role = "context_only"`. Caption on screen: "Average prices in stores nationwide.
+These data contain no companies and no cities."
 
-## 2. Компания A «Оранжевый зонт»: рост затрат → ожидается `supported` (в узких пределах)
+## 2. Company A "Orange Umbrella": cost growth → expected `supported` (within narrow limits)
 
-**Заявление A-S1 (12.11.2026).** «С 1 октября мы подняли отпускную цену хлеба на 10%. Это целиком рост себестоимости: мука для нас подорожала на 12,5%, газ и электричество на 20%, немного выросли и другие статьи. Наценку в сумах мы не меняли.»
+**Statement A-S1 (2026-11-12).** "From 1 October we raised the selling price of bread by 10%. This is entirely the
+growth of unit cost: flour became 12.5% more expensive for us, gas and electricity 20%, other items grew a little
+too. We did not change our markup in sums."
 
-**Документы**
+**Documents**
 
-| id | вид (`kind`) | issuer | дата | что внутри |
+| id | type (`kind`) | issuer | date | content |
 |---|---|---|---|---|
-| A-D1 | `cost_breakdown` | self (сама компания) | 05.11.2026 | калькуляция 1 кг по статьям, окт 2025 и окт 2026 |
-| A-D2 | `invoice_series` | counterparty: мельница «Каменный брод» | 06.11.2026 | счета на муку: окт 2025 — 216 т по 4 800 сум/кг (1 036 800 000 сум); окт 2026 — 216 т по 5 400 сум/кг (1 166 400 000 сум); итог 2 203 200 000 сум |
-| A-D3 | `cost_breakdown`, калькуляция себестоимости по статьям и цены единицы | independent: аудиторская организация «Прозрачный квадрат» | 10.11.2026 | статьи себестоимости, наценка и цена 1 кг за окт 2025 и окт 2026, подтверждено по первичным документам |
+| A-D1 | `cost_breakdown` | self (the company itself) | 2026-11-05 | cost of 1 kg by item, Oct 2025 and Oct 2026 |
+| A-D2 | `invoice_series` | counterparty: mill "Stone Ford" | 2026-11-06 | flour invoices: Oct 2025, 216 t at 4,800 UZS/kg (1,036,800,000 UZS); Oct 2026, 216 t at 5,400 UZS/kg (1,166,400,000 UZS); total 2,203,200,000 UZS |
+| A-D3 | `cost_breakdown`, cost by item and unit price | independent: audit firm "Clear Square" | 2026-11-10 | cost items, markup and price of 1 kg for Oct 2025 and Oct 2026, confirmed against primary documents |
 
-**A-D1, калькуляция по статьям (сум на 1 кг)**
+**A-D1, cost by item (UZS per 1 kg)**
 
-| Статья | Окт 2025 | Окт 2026 | Изменение |
+| Item | Oct 2025 | Oct 2026 | Change |
 |---|---|---|---|
-| Мука (0,675 кг × 4 800 → 5 400) | 3 240 | 3 645 | +12,5% |
-| Газ и электроэнергия | 600 | 720 | +20,0% |
-| Оплата труда | 700 | 742 | +6,0% |
-| Упаковка и прочее | 260 | 273 | +5,0% |
-| Аренда и амортизация | 200 | 200 | 0 |
-| **Себестоимость** | **5 000** | **5 580** | **+11,6%** |
+| Flour (0.675 kg × 4,800 → 5,400) | 3,240 | 3,645 | +12.5% |
+| Gas and electricity | 600 | 720 | +20.0% |
+| Labour | 700 | 742 | +6.0% |
+| Packaging and other | 260 | 273 | +5.0% |
+| Rent and depreciation | 200 | 200 | 0 |
+| **Unit cost** | **5,000** | **5,580** | **+11.6%** |
 
-Целостность A-D1: 3 240 + 600 + 700 + 260 + 200 = 5 000; 3 645 + 720 + 742 + 273 + 200 = 5 580. Обе суммы равны итогу.
+Integrity of A-D1: 3,240 + 600 + 700 + 260 + 200 = 5,000; 3,645 + 720 + 742 + 273 + 200 = 5,580. Both sums equal
+the total.
 
-**A-D3, калькуляция себестоимости в цене (сум на 1 кг), issuer independent**
+**A-D3, cost within price (UZS per 1 kg), issuer independent**
 
-| Строка | Окт 2025 | Окт 2026 | доля в себестоимости окт 2025 (`cost_share.*`) | изменение (`cost_change.*`) |
+| Line | Oct 2025 | Oct 2026 | share of unit cost Oct 2025 (`cost_share.*`) | change (`cost_change.*`) |
 |---|---|---|---|---|
-| Мука | 3 240 | 3 645 | 0,648 | 0,125 |
-| Газ и электроэнергия | 600 | 720 | 0,12 | 0,2 |
-| Оплата труда | 700 | 742 | 0,14 | 0,06 |
-| Упаковка и прочее | 260 | 273 | 0,052 | 0,05 |
-| Аренда и амортизация | 200 | 200 | 0,04 | 0 |
-| **Себестоимость** | **5 000** | **5 580** | 1,000 (сумма долей статей) | 0,116 |
-| Наценка | 800 | 800 | — | 0 |
-| **Цена** | **5 800** | **6 380** | — | 0,1 |
+| Flour | 3,240 | 3,645 | 0.648 | 0.125 |
+| Gas and electricity | 600 | 720 | 0.12 | 0.2 |
+| Labour | 700 | 742 | 0.14 | 0.06 |
+| Packaging and other | 260 | 273 | 0.052 | 0.05 |
+| Rent and depreciation | 200 | 200 | 0.04 | 0 |
+| **Unit cost** | **5,000** | **5,580** | 1.000 (sum of item shares) | 0.116 |
+| Markup | 800 | 800 | - | 0 |
+| **Price** | **5,800** | **6,380** | - | 0.1 |
 
-- `share_basis = unit_cost_at_period_start`: доли от себестоимости единицы за окт 2025 [кейс].
-- Целостность: статьи + наценка = цена: 5 000 + 800 = 5 800 и 5 580 + 800 = 6 380.
-- Доля 1,0 нигде не задаётся: сумма долей пяти статей равна 1 по построению калькуляции, каждая доля взята из документа.
-- Сверка документов: статьи A-D3 совпадают с A-D1 в оба периода.
+- `share_basis = unit_cost_at_period_start`: shares of unit cost for Oct 2025 [case].
+- Integrity: items + markup = price: 5,000 + 800 = 5,800 and 5,580 + 800 = 6,380.
+- A share of 1.0 is never set: the five item shares sum to 1 by construction of the breakdown, and each share is
+  taken from the document.
+- Cross-check of documents: the items of A-D3 match A-D1 in both periods.
 
-**Утверждения**
+**Claims**
 
-| id | тип | метрика | правило и расчёт | passed |
+| id | type | metric | rule and computation | passed |
 |---|---|---|---|---|
-| A-C1 «рост цены на 10% объясняется ростом себестоимости» | `cost_pass_through`, `scope = full` | `>=` 0,10, t 0,005 | `pass_through_bound` (v0.2): B = Σ доля × изменение = 0,648×0,125 + 0,12×0,2 + 0,14×0,06 + 0,052×0,05 + 0,04×0 = 0,081 + 0,024 + 0,0084 + 0,0026 + 0 = **0,116**; 0,116 ≥ 0,095. По A-D1 (self) то же 0,116 → true; по A-D3 (independent) → true | true |
-| A-C2 «мука подорожала на 12,5%» | `cost_level` | `=` 0,125, t 0,005 | `series_change` по A-D2 (counterparty), средняя цена, взвешенная по количеству: (1 166 400 000 / 216 000) / (1 036 800 000 / 216 000) − 1 = 5 400 / 4 800 − 1 = **0,125**; \|0,125 − 0,125\| = 0 ≤ 0,005 | true |
+| A-C1 "the 10% price rise is explained by the growth of unit cost" | `cost_pass_through`, `scope = full` | `>=` 0.10, t 0.005 | `pass_through_bound` (v0.2): B = Σ share × change = 0.648×0.125 + 0.12×0.2 + 0.14×0.06 + 0.052×0.05 + 0.04×0 = 0.081 + 0.024 + 0.0084 + 0.0026 + 0 = **0.116**; 0.116 ≥ 0.095. By A-D1 (self) the same 0.116 → true; by A-D3 (independent) → true | true |
+| A-C2 "flour became 12.5% more expensive" | `cost_level` | `=` 0.125, t 0.005 | `series_change` on A-D2 (counterparty), quantity-weighted average price: (1,166,400,000 / 216,000) / (1,036,800,000 / 216,000) − 1 = 5,400 / 4,800 − 1 = **0.125**; \|0.125 − 0.125\| = 0 ≤ 0.005 | true |
 
-**Статус A: `supported` в узких пределах.** Фильтр источника пройден (A-D3 independent, A-D2 counterparty), фильтр даты пройден (все документы до 12.11). На экране сказать:
-- подтверждено число, а не обоснованность цены и не размер наценки;
-- `true` у `pass_through_bound` значит «расчёт при пропорциональном переносе не исключает утверждение»;
-- ручная сверка с наценкой в сумах (вне правила): доля себестоимости в цене × её рост = 5 000/5 800 × 0,116 = **0,1** — тоже ≥ 0,095;
-- себестоимость подтверждена независимой калькуляцией (A-D3), мука — счетами мельницы (A-D2);
-- «рост из-за одной муки» не прошёл бы: 0,648 × 0,125 = **0,081** < 0,095, то есть **contradicted**.
-- **По §C.11.1 (РД-4)** правило умножает это на `s_cost` = 5 000 / 5 800 из A-D3: B = 0,862069 × 0,116 = **0,1**, по-прежнему ≥ 0,095. Для «только муки» получается 0,0698. A-D1 без цены даёт `null` (`cost_share_in_price_missing`). Подробно — `CASE_PACK.md` §2.3.
+**Status of A: `supported` within narrow limits.** The source filter passes (A-D3 independent, A-D2
+counterparty), the date filter passes (all documents before 2026-11-12). On screen, say:
+- the number is confirmed, not the justification of the price and not the size of the markup;
+- `true` from `pass_through_bound` means "the computation under proportional pass-through does not rule the claim
+  out";
+- manual cross-check with a markup fixed in sums (outside the rule): share of unit cost in price × its growth =
+  5,000/5,800 × 0.116 = **0.1**, also ≥ 0.095;
+- unit cost is confirmed by an independent breakdown (A-D3), flour by the mill's invoices (A-D2);
+- "the rise is due to flour alone" would not pass: 0.648 × 0.125 = **0.081** < 0.095, that is **contradicted**.
+- **Under §C.11.1** the rule multiplies this by `s_cost` = 5,000 / 5,800 from A-D3: B = 0.862069 × 0.116 = **0.1**,
+  still ≥ 0.095. For "flour alone" it gives 0.0698. A-D1 has no price and gives `null`
+  (`cost_share_in_price_missing`). Details: `CASE_PACK.md` §2.3.
 
-**Ловушки для реализации**
-- Взять долю 1,0 (одна статья `total`) вместо долей из документа: запрещено решением Директора.
-- Если A-D3 убрать, A-C1 даёт `true` только по A-D1 (self) → `insufficient_data` (`issuer_self_only`). Это хороший дополнительный показ «чего не хватает».
-- Если A-D3 датировать позже заявления (например, 20.11), по псевдокоду v0.2 (§C.5) A-C1 всё равно `supported`: фильтр источника видит A-D3 (independent), фильтр даты видит A-D1 (до заявления), а фильтры проверяются по отдельности. Независимое подтверждение тогда целиком выпущено после заявления. Вопрос Директору — `CASE_PACK.md`, раздел 6.
+**Traps for the implementation**
+- Taking a share of 1.0 (a single `total` item) instead of the shares from the document: forbidden by a project
+  decision.
+- If A-D3 is removed, A-C1 gives `true` only by A-D1 (self) → `insufficient_data` (`issuer_self_only`). This is a
+  good extra demonstration of "what is missing".
+- If A-D3 were dated after the statement (for example, 2026-11-20), under the v0.2 pseudocode (§C.5) A-C1 would
+  still be `supported`: the source filter sees A-D3 (independent), the date filter sees A-D1 (before the statement),
+  and the filters are checked separately. Independent confirmation would then be issued entirely after the
+  statement. This question was raised in `CASE_PACK.md`, section 6, and is resolved in v0.2.1 (§C.12.1).
 
-## 3. Компания B «Медный компас»: поставки → ожидается `contradicted`
+## 3. Company B "Copper Compass": supply → expected `contradicted`
 
-**Заявление B-S1 (14.11.2026).** «С 6 октября мы подняли цену на 9,6%. Основной поставщик сократил поставки муки на 30%, недостающее мы докупали дороже у другого поставщика. В среднем мука для нас подорожала примерно на 11%.»
+**Statement B-S1 (2026-11-14).** "From 6 October we raised the price by 9.6%. Our main supplier cut flour
+deliveries by 30%, and we bought the shortfall at a higher price from another supplier. On average flour became
+about 11% more expensive for us."
 
-**Документы**
+**Documents**
 
-| id | вид | issuer | дата | что внутри |
+| id | type | issuer | date | content |
 |---|---|---|---|---|
-| B-D1 | `delivery_log` | self | 07.11.2026 | поступление муки от основного поставщика, т/мес; период 2025-08 … 2026-10 |
-| B-D2 | `invoice_series` | counterparty: «Белая долина» (основной) и «Полевой циркуль» (резервный) | 07.11.2026 | окт 2025: «Белая долина» 400 т × 4 600 = 1 840 000 000 сум; окт 2026: «Белая долина» 368 т × 5 060 = 1 862 080 000 и «Полевой циркуль» 32 т × 5 800 = 185 600 000; итог 3 887 680 000 |
-| B-D3 | `supply_contract` | counterparty: «Белая долина» | 12.01.2025 | договорной объём 400 т/мес; в проверках не участвует (в `doc_kinds` утверждений его нет; по v0.2.1 договор не дефектен, но подтверждает только условия, а не факт поставки, §C.12.2) |
+| B-D1 | `delivery_log` | self | 2026-11-07 | flour received from the main supplier, t/month; period 2025-08 to 2026-10 |
+| B-D2 | `invoice_series` | counterparty: "White Valley" (main) and "Field Dividers" (reserve) | 2026-11-07 | Oct 2025: "White Valley" 400 t × 4,600 = 1,840,000,000 UZS; Oct 2026: "White Valley" 368 t × 5,060 = 1,862,080,000 and "Field Dividers" 32 t × 5,800 = 185,600,000; total 3,887,680,000 |
+| B-D3 | `supply_contract` | counterparty: "White Valley" | 2025-01-12 | contracted volume 400 t/month; not used in the checks (not in the claims' `doc_kinds`; under v0.2.1 a contract is not defective but confirms only terms, not the fact of delivery, §C.12.2) |
 
-**B-D1, т/мес:** авг 2025 — 390, сен — 395, **окт 2025 — 400**, ноя — 398, дек — 405, янв 2026 — 402, фев — 396, мар — 400, апр — 404, май — 398, июн — 390, июл — 385, **авг 2026 — 260**, сен — 340, **окт 2026 — 368**.
+**B-D1, t/month:** Aug 2025: 390, Sep: 395, **Oct 2025: 400**, Nov: 398, Dec: 405, Jan 2026: 402, Feb: 396,
+Mar: 400, Apr: 404, May: 398, Jun: 390, Jul: 385, **Aug 2026: 260**, Sep: 340, **Oct 2026: 368**.
 
-Целостность B-D2: 1 840 000 000 + 1 862 080 000 + 185 600 000 = 3 887 680 000, равно итогу.
+Integrity of B-D2: 1,840,000,000 + 1,862,080,000 + 185,600,000 = 3,887,680,000, equal to the total.
 
-| id | тип | метрика | правило и расчёт | passed |
+| id | type | metric | rule and computation | passed |
 |---|---|---|---|---|
-| B-C1 «поставки сократились на 30%» | `supply_volume` | `=` −0,30, t 0,05 | `series_change` по B-D1, окт 2026 к окт 2025: 368 / 400 − 1 = **−0,08**; \|−0,08 + 0,30\| = 0,22 > 0,05 | **false** |
-| B-C2 «закупочная мука примерно +11%» | `cost_level` | `=` 0,11, t 0,005 | `series_change` по B-D2, взвешено по тоннам: (368 × 5 060 + 32 × 5 800) / 400 = 5 119,2; 5 119,2 / 4 600 − 1 = **0,11287**; \|0,11287 − 0,11\| = 0,00287 ≤ 0,005 | true |
+| B-C1 "deliveries fell by 30%" | `supply_volume` | `=` −0.30, t 0.05 | `series_change` on B-D1, Oct 2026 against Oct 2025: 368 / 400 − 1 = **−0.08**; \|−0.08 + 0.30\| = 0.22 > 0.05 | **false** |
+| B-C2 "purchased flour about +11%" | `cost_level` | `=` 0.11, t 0.005 | `series_change` on B-D2, weighted by tonnes: (368 × 5,060 + 32 × 5,800) / 400 = 5,119.2; 5,119.2 / 4,600 − 1 = **0.11287**; \|0.11287 − 0.11\| = 0.00287 ≤ 0.005 | true |
 
-**Статус B: `contradicted`** по B-C1. Противоречие в поле `metric.value`: заявлено −0,30, по документу B-D1 за октябрь −0,08. Утверждение B-C2 при этом `supported`.
+**Status of B: `contradicted`** by B-C1. The contradiction is in the field `metric.value`: −0.30 stated, −0.08 by
+document B-D1 for October. Claim B-C2 is `supported` at the same time.
 
-На экране:
-- «За названный период журнал компании показывает −8%, а не −30%».
-- В августе 2026 падение было 260 / 390 − 1 = −33,3%. Возможно, назван не тот месяц. Это вопрос к компании, а не вывод о её поведении. Система сама другой месяц не подбирает.
-- B-D1 выпустила сама компания, независимого подтверждения объёма нет.
+On screen:
+- "For the stated period the company's own log shows −8%, not −30%."
+- In August 2026 the drop was 260 / 390 − 1 = −33.3%. Perhaps the wrong month was named. This is a question for
+  the company, not a conclusion about its conduct. The system does not pick another month by itself.
+- B-D1 was issued by the company itself; there is no independent confirmation of the volume.
 
-**Ловушка.** Невзвешенная средняя (5 060 + 5 800) / 2 = 5 430 даёт 5 430 / 4 600 − 1 = 0,1804, и B-C2 получил бы ложное contradicted.
+**Trap.** The unweighted average (5,060 + 5,800) / 2 = 5,430 gives 5,430 / 4,600 − 1 = 0.1804, and B-C2 would get
+a false contradicted.
 
-## 4. Компания C «Синий маяк»: спрос и рынок → ожидается `insufficient_data`
+## 4. Company C "Blue Lighthouse": demand and market → expected `insufficient_data`
 
-**Заявление C-S1 (18.11.2026).** «С 10 октября мы подняли цену на 10,4%. Спрос на нашу продукцию за год вырос на 15%, мы работаем на пределе мощности. Хлеб в нашем городе в целом подорожал примерно на 10%.»
+**Statement C-S1 (2026-11-18).** "From 10 October we raised the price by 10.4%. Demand for our products grew by 15%
+over the year, and we are working at full capacity. Bread in our city as a whole became about 10% more expensive."
 
-**Документы**
+**Documents**
 
-| id | вид | issuer | дата | что внутри |
+| id | type | issuer | date | content |
 |---|---|---|---|---|
-| C-D1 | `sales_report` | self | 12.11.2026 | продажи, т/мес, **только январь–октябрь 2026**: 610, 598, 615, 620, 618, 612, 625, 630, 640, 655 |
-| C-D2 | `supply_contract` | counterparty: торговая сеть «Северный двор» | 15.01.2026 | договор поставок на 2026 год, объёмов прошлого года нет; в проверках не участвует |
+| C-D1 | `sales_report` | self | 2026-11-12 | sales, t/month, **January to October 2026 only**: 610, 598, 615, 620, 618, 612, 625, 630, 640, 655 |
+| C-D2 | `supply_contract` | counterparty: retail chain "North Court" | 2026-01-15 | supply contract for 2026, no volumes for the previous year; not used in the checks |
 
-| id | тип | `geography` | метрика | правило и расчёт | passed |
+| id | type | `geography` | metric | rule and computation | passed |
 |---|---|---|---|---|---|
-| C-C1 «спрос за год +15%» | `demand_change` | компания C, город «Н» | `=` 0,15, t 0,02 | `series_change` по C-D1: период документа 2026-01 … 2026-10 не покрывает 2025-10 … 2026-10 → `period_mismatch` | null |
-| C-C2 «хлеб в городе подорожал примерно на 10%» | `market_price_change` | **город «Н»** (`geography = {city, «Н»}`) | `=` 0,10, t 0,01 | `market_context`: ряд — Республика Узбекистан ≠ город «Н». F5 не вызывается, `geography_mismatch` | null |
+| C-C1 "demand +15% over the year" | `demand_change` | company C, city "N" | `=` 0.15, t 0.02 | `series_change` on C-D1: the document period 2026-01 to 2026-10 does not cover 2025-10 to 2026-10 → `period_mismatch` | null |
+| C-C2 "bread in the city became about 10% more expensive" | `market_price_change` | **city "N"** (`geography = {city, "N"}`) | `=` 0.10, t 0.01 | `market_context`: the series is the Republic of Uzbekistan ≠ city "N". F5 is not called, `geography_mismatch` | null |
 
-**Статус C: `insufficient_data`** по обоим утверждениям. Вывода «противоречит» нет.
+**Status of C: `insufficient_data`** on both claims. There is no "contradicts" conclusion.
 
-Что может понадобиться специалисту (подготовка, не запрос):
-- продажи C за октябрь 2025;
-- цены на хлеб в городе «Н» за оба октября.
+What the analyst may need (preparation, not a request):
+- C's sales for October 2025;
+- bread prices in city "N" for both Octobers.
 
-**Ловушки**
-- C-C1: рост с января по октябрь 2026 равен 655 / 610 − 1 = +7,38% [кейс]. Это другой период, подставлять его нельзя.
-- C-C2: если вызвать F5 по ряду страны (+1,91% против 10%), получится ложное «опровергается». Решение Директора исключает это через `geography`.
+**Traps**
+- C-C1: growth from January to October 2026 is 655 / 610 − 1 = +7.38% [case]. This is a different period and
+  must not be substituted.
+- C-C2: calling F5 on the national series (+1.91% against 10%) would give a false "refuted". The `geography` rule
+  excludes this.
 
-## 5. Наблюдение по рынку (без статуса)
+## 5. Market observation (no status)
 
-Цены выросли на 10,0%, 9,6% и 10,4% с 01.10 по 10.10.2026 (между первой и последней датой 9 дней). Это показывается как наблюдение с пометкой **«не доказательство координации»**. Общие причины такого роста возможны:
-- общий вход: мука из одного зерна, пшеница по стране +13,79%;
-- общий календарь договоров;
-- общий спрос.
+Prices rose by 10.0%, 9.6% and 10.4% between 2026-10-01 and 2026-10-10 (9 days between the first and the last
+date). This is shown as an observation marked **"not evidence of coordination"**. Common causes of such a rise are
+possible:
+- a common input: flour from the same grain, wheat nationwide +13.79%;
+- a common contract calendar;
+- common demand.
 
-Наблюдение не меняет ни статусы, ни счётчики.
+The observation changes neither the statuses nor the counters.
 
-## 6. Сводка ожиданий
+## 6. Summary of expectations
 
-| Компания | Утверждения | Статус компании |
+| Company | Claims | Company status |
 |---|---|---|
-| A «Оранжевый зонт» (затраты) | A-C1 supported, A-C2 supported | **supported**, в узких пределах |
-| B «Медный компас» (поставки) | B-C1 **contradicted**, B-C2 supported | **contradicted** |
-| C «Синий маяк» (спрос и рынок) | C-C1 insufficient_data, C-C2 insufficient_data | **insufficient_data** |
+| A "Orange Umbrella" (costs) | A-C1 supported, A-C2 supported | **supported**, within narrow limits |
+| B "Copper Compass" (supply) | B-C1 **contradicted**, B-C2 supported | **contradicted** |
+| C "Blue Lighthouse" (demand and market) | C-C1 insufficient_data, C-C2 insufficient_data | **insufficient_data** |
 
-- По утверждениям: supported 3, partially_supported 0, contradicted 1, insufficient_data 2. Дефектных документов среди используемых в проверках нет. B-D3 и C-D2 (договоры) ни одно утверждение не использует: по v0.2.1 договор подтверждает только условия (§C.12.2).
+- By claim: supported 3, partially_supported 0, contradicted 1, insufficient_data 2. None of the documents used in
+  the checks is defective. B-D3 and C-D2 (contracts) are used by no claim: under v0.2.1 a contract confirms only
+  terms (§C.12.2).
 - Issuer:
   - independent: A-D3;
   - counterparty: A-D2, B-D2, B-D3, C-D2;
   - self: A-D1, B-D1, C-D1.
 
-**Порядок 2 декабря.** Agent 06 делает `case.json` и `REFERENCE.md`, эталон считается отдельно от кода EV и коммитится до прогона. Числа выше пересчитаны ag05 скриптом `recalc_case.py` (Decimal) 01.12, v3. Слова «нарушение», «сговор», «картель» в текстах кейса не используются.
+**Next steps.** The case JSON (`case.json`) and `REFERENCE.md` are prepared separately; the reference result is
+computed independently of the EV code and committed before the run. The numbers above were recomputed by
+`recalc_case.py` (Decimal) on 2026-12-01, v3. The words "violation", "collusion" and "cartel" are not used in the
+case texts.
 
-## 7. Проверка названий
+## 7. Name check
 
-Названия проверены поиском (orginfo.uz и общий веб-поиск), результат в `docs/case_design/NAMES_CHECK.md`.
+The names were checked by search (orginfo.uz and a general web search); the result is in
+`docs/case_design/NAMES_CHECK.md`.

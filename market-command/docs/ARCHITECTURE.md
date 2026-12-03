@@ -23,8 +23,8 @@ not import `mc_ai`, even indirectly; otherwise `mc_mvp` would reach `mc_ai` thro
 ## The mc_ai boundary
 
 - `mc_core`, `mc_mvp` and EV **do not import `mc_ai`**: not directly, not through a chain of modules, and not via
-  `importlib.import_module` / `__import__`. Enforced by the CI step `layers` (`scripts/check_layers.py`, introduced by branch `lead/ci-layers`), which builds
-  a module-level import graph and searches for a path to `mc_ai`.
+  `importlib.import_module` / `__import__`. Enforced by the CI step `layers` (`scripts/check_layers.py`), which builds a
+  module-level import graph and searches for a path to `mc_ai`.
 - `mc_ai` returns JSON that follows the EV case schema (`mc_mvp/schemas/evidence_case.schema.json`,
   `mc_mvp.evidence_case/0.2`). Every field carries a value **and a verbatim quote** from the source, with a document
   reference. A field is rejected if the quote is missing, if it does not occur verbatim in the source text, or if
