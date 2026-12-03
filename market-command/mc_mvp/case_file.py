@@ -343,7 +343,8 @@ def _render(bundle: dict) -> str:
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
            "<title>Дело специалиста — SABAB</title>", f"<style>{_CSS}</style></head><body>",
            "<header><h1>Дело специалиста</h1>",
-           f"<p>SABAB · шагов: {bundle['step_count']} · версия mc_mvp {_e(bundle['mvp_version'])} · ядро {_e(bundle['core_tag'])}</p>",
+           (f"<p>SABAB · шагов: {bundle['step_count']} · версия mc_mvp {_e(bundle['mvp_version'])}"
+            f" · ядро {_e(bundle['core_tag'])}</p>"),
            f"<p>bundle sha256: {_e(bundle['bundle_sha256'])}</p></header><main>",
            f'<div class="notice">{_e(bundle["disclaimer"])}</div>', f"<p>{_e(bundle['scope_note'])}</p>",
            "<h2>Шаги сессии</h2><table><tr><th>№</th><th>Функция</th><th>Статус</th><th>Хеш результата</th></tr>"]
