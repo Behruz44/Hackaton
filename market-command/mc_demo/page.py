@@ -136,6 +136,8 @@ details.dmore summary{cursor:pointer;font-weight:700;color:var(--turq-ink)}
 # Projector width 1024x768: the design keeps the parameter panel beside the result down to 980px, which leaves
 # the result too narrow next to the side menu (horizontal scroll); below 1180px the panel goes above the result.
 LAYOUT_CSS = ("@media (max-width:1180px){.inv{grid-template-columns:minmax(0,1fr)}}"
+              # a long pick list scrolls down; with wrapping its rest went into a hidden column on the right
+              ".picks.col{flex-wrap:nowrap}"
               # nested record trees: one column, so a value is never squeezed into a sliver (no page scroll)
               "dl.kv.tree dl.kv.tree{grid-template-columns:minmax(0,1fr);gap:0}")
 CSS = APP_CSS + LAYOUT_CSS + DEMO_TOKENS + DEMO_CSS
