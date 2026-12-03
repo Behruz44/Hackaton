@@ -176,8 +176,11 @@ jobs:
             try { $ok = (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8765/health -TimeoutSec 5).StatusCode -eq 200 } catch {}
           }
           $elapsed = [int]((Get-Date) - $start).TotalSeconds
-          Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*mc_demo.serve*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
-          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          # Cleanup must not fail the step: the venv launcher and its child both match, and stopping one ends the other.
+          & taskkill.exe /T /F /PID $p.Id 2>&1 | Out-Null
+          Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*mc_demo.serve*' } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+          $global:LASTEXITCODE = 0
           if (-not $ok) {
             Write-Output "run_demo.bat exited: $($p.HasExited); elapsed: $elapsed s"
             Write-Output "--- run_demo.bat stdout ---"; Get-Content $out -ErrorAction SilentlyContinue
