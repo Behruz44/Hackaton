@@ -506,7 +506,7 @@ def test_weighted_quantity_missing(ev: ModuleType) -> None:
 ALL_CASES = ["base", "share_total_one", "no_price_doc", "a_c1_both_docs", "float_trap", "share_sum_over",
              "after_check", "indep_after_statement", "indep_after_statement_false", "contract", "geo_doc",
              "weighted_18", "qty_missing", "unit_mismatch_money", "quote_trap", "T01", "T07", "T08", "T09", "T10",
-             "T11", "T12", "T13", "T14", "T16", "T17", "T18", "T19", "T20", "T21_22", "T23_canonical"]
+             "T11", "T12", "T13", "T14", "T16", "T17", "T18", "T19", "T20", "T21_22", "T23b"]
 REFUSED_AT_LOAD = ["T15", "T23"]          # not passed to check_case; refusal codes in test_T15_... and test_T23_...
 
 
@@ -569,8 +569,6 @@ T_TABLE = [
     ("T18", "T18", "A-C2", "contradicted", {}, D("0.125")),
     ("T19", "T19", "A-C1", "insufficient_data", {"null": "period_mismatch"}, None),
     ("T20", "T20", "B-C1", "insufficient_data", {"status_reason": "issuer_self_only"}, D("-0.3333333333")),
-    ("T23", "T23_canonical", "A-C1", "insufficient_data",
-     {"defect": ("A-D3", "unit_mismatch"), "null": "document_defective"}, None),
 ]
 
 
@@ -611,6 +609,20 @@ def test_T23_noncanonical_unit_refused_at_load(ev: ModuleType) -> None:  # noqa:
     assert case.get("status") == "refused", "case with unit percent accepted"
     assert case["refusal_code"] == "schema", case
     assert "cost_change.flour.unit" in str(case.get("refusal_reason")), case
+
+
+def test_T23b_unit_mismatch_inside_document(ev: ModuleType) -> None:  # noqa: N802 - named after the case ID
+    """T23b: all units canonical, but the change fields of A-D3 do not share one unit (UZS/kg among ratio).
+
+    The case loads; A-D3 is defective with unit_mismatch, so the claim is insufficient_data with null reason
+    document_defective (contract v0.2.2 section 3; the same expectation as test_unit_mismatch_line_vs_total).
+    """
+    r = claim(ev, "T23b", "A-C1")
+    d3 = doc_entry(r, "A-D3")
+    assert "unit_mismatch" in d3["defects"], d3
+    assert d3["integrity"] == "defective", d3
+    assert null_codes(r) == ["document_defective"], null_codes(r)
+    assert r["status"] == "insufficient_data", r
 
 
 F5_MAP = {"supported_within_limits": "supported", "refuted": "contradicted",

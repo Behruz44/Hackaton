@@ -89,7 +89,7 @@ Russian texts (`notes_ru`, observation `text_ru`, banned words) are still assert
 | T07 + T25 | merged: a document inside the last month -> `dated_before_period_end` | `T_TABLE` |
 | T08 | rewritten for RD-4: "flour alone" 0.862069 x 0.081 = 0.069828 -> `contradicted` | `T_TABLE` |
 | T09, T10, T12, T13, T19 | kept; codes by v0.2 (`share_basis_not_unit_cost`, `sum_mismatch`, `incomplete`, `wrong_company` as `null_reason`, `period_mismatch`) | `T_TABLE` |
-| T23 | split by the Director decision of 2026-12-03 (contract v0.2.2): case `T23` (unit `percent`, not canonical) -> refused at load, `refusal_code` `schema`; case `T23_canonical` (canonical unit `UZS/kg` on a change field) -> defect `unit_mismatch`, `document_defective` | `test_T23_...`, `T_TABLE` |
+| T23 | split by the Director decision of 2026-12-03 (contract v0.2.2): case `T23` (unit `percent`, not canonical) -> refused at load, `refusal_code` `schema`; case `T23b` (canonical units, but `UZS/kg` on one change field of A-D3 among `ratio`) -> defect `unit_mismatch`, integrity `defective`, `document_defective`, `insufficient_data` | `test_T23_...`, `test_T23b_...` |
 | T11 | kept: total within 0.5% -> `supported` (on A-D3, independent) | `T_TABLE` |
 | T14 | kept, code `duplicate_row`; the status is not `contradicted` | `T_TABLE` |
 | T15 | rewritten: two entries for `cost_pass_through` -> the case is refused (`refusal_code` L8) | `test_T15_...` |
