@@ -657,6 +657,7 @@ def test_offline_proof_refuses_to_run_outside_isolation():
 def test_package_imports_only_standard_library_and_project_packages():
     allowed = set(sys.stdlib_module_names) | {"mc_demo", "mc_report", "mc_core", "mc_contracts", "mc_verify",
                                               "mc_model", "mc_mvp", "pytest"}  # mc_mvp — слой MVP этого же проекта
+    allowed.add("mc_ai")  # AI layer of this project (M3 screen); mc_demo/__init__ itself does not import it
     for path in sorted(PACKAGE.rglob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):

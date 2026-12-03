@@ -127,6 +127,9 @@ def test_digest_rules():
     # elsewhere: only a full digest next to a digest key (assignment, mapping or comparison)
     assert secrets.accepted_by_rule(HEX, f'"sha256": "{full}"', CODE)
     assert secrets.accepted_by_rule(HEX, f'assert x["sha256"] == "{full}"', CODE)
+    record = "market-command/data/ai_recorded/x.json"                                     # mc_ai record id
+    assert secrets.accepted_by_rule(HEX, f' "record_key": "{full}",', record)
+    assert not secrets.accepted_by_rule(HEX, f' "record_key": "{short}",', record)
     assert not secrets.accepted_by_rule(HEX, f'API_KEY = "{"3f9a" * 8}"', CODE)          # hex API key shape
     assert not secrets.accepted_by_rule(HEX, f'token = "{full}"', CODE)
     assert not secrets.accepted_by_rule(HEX, f'"sha256": "{short}"', CODE)                # truncated, not a digest

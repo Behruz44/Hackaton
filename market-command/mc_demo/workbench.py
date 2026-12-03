@@ -37,15 +37,16 @@ from mc_report.doc import Masked
 from mc_report.trace_check import PLAIN_NUMBER
 from mc_report.report import STATUS_KIND
 
-from . import inv_view
+from . import ai_input, ais_input, inv_view
 from .cases import Rejected
 from .pipeline import _LOCK, Checked, _check
 from .render import (Code, Ctx, Date, Lit, Text, Tid, inline, kv, name, number, p, plaque, section, spans, strong,
                      table, ul)
 from .views import DemoView, State, code, record_origin
 
-FNS = ("inv", "catalog", "overview", "screen", "claim", "ev", "det", "econ", "case", "demo", "status")
-FUNCTION = {"inv": "F4", "catalog": "F1", "overview": "F3", "screen": "F3", "claim": "F5", "ev": "EV", "det": "F6",
+FNS = ("inv", "catalog", "overview", "screen", "claim", "ev", "ai", "ais", "det", "econ", "case", "demo", "status")
+FUNCTION = {"inv": "F4", "catalog": "F1", "overview": "F3", "screen": "F3", "claim": "F5", "ev": "EV", "ai": "AI",
+            "ais": "AIS", "det": "F6",
             "econ": "F8", "case": "F7", "demo": "DEMO", "status": "F9"}
 # функции, шаги которых можно добавить в дело: экран -> имя функции в mc_mvp.case_file
 CASE_FNS = {"screen": "screening_live.run", "inv": "investigate.run", "claim": "claims_live.check",
@@ -403,6 +404,8 @@ def parse_form(query: dict[str, str]) -> dict:
             form["ev"] = evidence_view.select(ev_q["w.e.case"], ev_q["w.e.co"], ev_q["w.e.claim"])
         except evidence_view.SelectionError as exc:
             raise Rejected(str(exc)) from exc
+    form["ai"] = ai_input.parse(q, fn)   # AI document input: file name from the inbox, mode, decisions
+    form["ais"] = ais_input.parse(q, fn)   # statement -> claims: text or demo statement, mode, decisions
     if q:
         raise Rejected(f"неизвестные параметры: {sorted(q)}")
     return form
@@ -523,6 +526,12 @@ def compute(state: State, form: dict) -> dict:
     elif fn == "econ":
         out["result"] = wb.call("F8", "note", form["pair"])
         out["docs"]["wbeco"] = out["result"]
+    elif fn == "ai":   # AI document input: the screen document is also the result; journal params come with it
+        doc, params = ai_input.compute(state, form["ai"])
+        out["result"], out["docs"]["wbai"], out["journal_params"] = doc, doc, params
+    elif fn == "ais":   # statement -> claims: the screen document is also the result
+        doc, params = ais_input.compute(state, form["ais"])
+        out["result"], out["docs"]["wbais"], out["journal_params"] = doc, doc, params
     elif fn == "ev":   # JSON-safe EV result (no Decimal): the same object goes to the journal, case file and checks
         vm = evidence_view.view(form["ev"])
         if vm["status"] == "checked":   # quotes marked by the ag02 rule when the document text is in the inbox
@@ -664,7 +673,7 @@ def fn_menu(ctx: Ctx, form: dict, reg: dict) -> str:
     items = []
     for fn in FNS:
         fid = FUNCTION[fn]
-        ready = fid in ("F9", "DEMO") or state.get(fid) == "ready"
+        ready = fid in ("F9", "DEMO", "AI", "AIS") or state.get(fid) == "ready"
         mark = "" if ready else f' <span class="dev">{html.escape(t("wb_in_dev"))}</span>'
         items.append(pick("w.fn", fn, f'<code>{fid}</code> {html.escape(t("wb_fn_" + fn))}{mark}', fn == form["fn"],
                           cls="fn"))
@@ -1521,6 +1530,309 @@ def ev_result(ctx: Ctx, res: dict) -> str:
     return "".join(out) + raw
 
 
+# ---------- AI: document input of the EV check (mc_ai, M3): markup only ----------
+#
+# Parameters, the screen document and the journal params come from mc_demo.ai_input; this part renders them.
+
+
+def ai_quote(sha: str, text: str, span: list, tag: str = "span") -> str:
+    """A verbatim fragment of the document: mc_demo.check compares it with the document text at that place."""
+    start, length = span
+    return (f'<{tag} class="quote" data-doc="{html.escape(sha)}" data-at="{int(start)}" data-len="{int(length)}">'
+            f"{html.escape(text[start:start + length])}</{tag}>")
+
+
+def _ai_table(header: list, rows: list, cls: str = "data") -> str:
+    """Table of pre-rendered cells (quote elements are HTML, not inline items)."""
+    head = "".join(f"<th>{x}</th>" for x in header)
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
+    return f'<div class="tw"><table class="{cls}"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def _ai_value(ctx: Ctx, doc: dict, base: str, x: dict) -> str:
+    v = x.get("value")
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        items = _num(ctx, "wbai", doc, base + ".value", ctx.t("wb_ai_value"))
+    else:
+        items = text_of(v)
+    if x.get("unit"):
+        items = spans(*items, " ", *name(x["unit"]))
+    return inline(ctx, items)
+
+
+def _ai_rej_href(rej: list, i: int) -> str:
+    return ",".join(str(k) for k in sorted(set(rej) ^ {i}))
+
+
+def ai_form(ctx: Ctx, form: dict, res: dict) -> str:
+    t, f, doc = ctx.t, form["ai"], res["docs"]["wbai"]
+    drop_doc = "w.a.rej w.a.ok w.a.co w.a.kind w.am.text"
+    files = [pick("w.a.doc", x["name"], inline(ctx, name(x["name"])) +
+                  ("" if x["known"] else " " + badge(t("wb_ai_new"), "syn")), x["name"] == f["doc"], drop=drop_doc,
+                  cls="sm") for x in doc["inbox"]]
+    out = [f'<p class="ctl-name">{html.escape(t("wb_ai_inbox"))}</p>',
+           f'<div class="picks col">{"".join(files)}</div>' if files else p(ctx, t("wb_ai_empty_inbox"), cls="note"),
+           p(ctx, t("wb_ai_inbox_note"), cls="note")]
+    modes = [pick("w.a.mode", m, html.escape(t("wb_ai_mode_" + m)), m == f["mode"], drop="w.a.rej w.a.ok w.am.text",
+                  cls="sm") for m in doc["modes"]]
+    out += [f'<p class="ctl-name">{html.escape(t("wb_ai_mode"))}</p><div class="picks col">{"".join(modes)}</div>']
+    if not doc["live_allowed"]:
+        out.append(p(ctx, t("wb_ai_live_off"), cls="note"))
+    if doc["file"] and not doc["file"]["known"]:
+        cos = [pick("w.a.co", c["company_id"], inline(ctx, spans(Code(c["company_id"]), " ", *name(c["name_ru"]))),
+                    c["company_id"] == f["co"], drop="w.a.rej w.a.ok", cls="sm") for c in doc["companies"]]
+        kinds = [pick("w.a.kind", k, inline(ctx, [Code(k)]), k == f["kind"], drop="w.a.rej w.a.ok", cls="sm")
+                 for k in doc["kinds"]]
+        out += [f'<p class="ctl-name">{html.escape(t("wb_ai_company"))}</p><div class="picks col">{"".join(cos)}</div>',
+                f'<p class="ctl-name">{html.escape(t("wb_ai_kind"))}</p><div class="picks col">{"".join(kinds)}</div>',
+                p(ctx, t("wb_ai_meta_note"), cls="note")]
+    if f["mode"] == "manual":
+        title = t("wb_ai_manual_title")
+        out.append(f'<label class="ctl num-in"><span class="ctl-name">{html.escape(title)}</span>'
+                   f'<input type="text" autocomplete="off" spellcheck="false" maxlength="{ai_input.MANUAL_MAX}" '
+                   f'data-text="1" data-param="w.am.text" aria-label="{html.escape(title)}"></label>'
+                   + p(ctx, t("wb_ai_manual_note"), cls="note"))
+    return "".join(out)
+
+
+def _ai_proposal(ctx: Ctx, doc: dict, f: dict) -> str:
+    t, prop, fl = ctx.t, doc["proposal"], doc["file"]
+    sha, text = fl["doc_sha256"], fl["text"]
+    out = []
+    if prop["fallback"]:
+        out.append(f'<p class="origin-note warn">{html.escape(t("wb_ai_fallback"))}: '
+                   f'{inline(ctx, [Code(prop["fallback"]["code"])])}</p>')
+    out.extend(f'<p class="origin-note warn">{inline(ctx, text_of(w["message_ru"]))}</p>'
+               for w in prop["text_warnings"])
+    rows = []
+    for i, x in enumerate(prop["accepted"]):
+        off = i in f["rej"]
+        quote = ai_quote(sha, text, x["span"]) if x["span"] else inline(ctx, spans("—"))
+        label = t("wb_ai_restore") if off else t("wb_ai_reject")
+        decision = (pick("w.a.rej", _ai_rej_href(f["rej"], i), html.escape(label), off, drop="w.a.ok", cls="sm")
+                    + (" " + badge(t("wb_ai_rejected_by_you"), "syn") if off else ""))
+        note = inline(ctx, text_of(x["note"])) if x.get("note") else ""
+        rows.append([inline(ctx, [Code(x["path"])]), _ai_value(ctx, doc, f"proposal.accepted.{i}", x),
+                     quote + (f" <small class=\"kd\">{note}</small>" if note else ""), decision])
+    header = [html.escape(t(k)) for k in ("wb_ai_path", "wb_ai_value", "wb_ai_quote", "wb_ai_decision")]
+    out.append(section(ctx, t("wb_ai_accepted"), _ai_table(header, rows) if rows else p(ctx, t("wb_ai_no_fields")),
+                       numbered=True))
+    if prop["rejected"]:
+        rrows = []
+        for i, x in enumerate(prop["rejected"]):
+            if x["span"]:
+                quote = ai_quote(sha, text, x["span"])
+            else:
+                quote = inline(ctx, text_of(x["quote"])) if x.get("quote") else inline(ctx, spans("—"))
+            rrows.append([inline(ctx, [Code(str(x["path"]))]) if x.get("path") else inline(ctx, spans("—")),
+                          _ai_value(ctx, doc, f"proposal.rejected.{i}", x), quote,
+                          inline(ctx, spans(Code(x["reason_code"]), " ", *text_of(x["reason_ru"])))])
+        header = [html.escape(t(k)) for k in ("wb_ai_path", "wb_ai_value", "wb_ai_quote", "wb_ai_reason")]
+        out.append(section(ctx, t("wb_ai_rejected"), _ai_table(header, rrows), numbered=True))
+    confirm = pick("w.a.ok", "1", html.escape(t("wb_ai_confirm")), f["ok"], cls="go")
+    out.append(f'<p>{confirm}</p>' + p(ctx, t("wb_ai_confirm_note"), cls="note"))
+    return "".join(out)
+
+
+def _ai_ev(ctx: Ctx, doc: dict) -> str:
+    t, c = ctx.t, doc["confirmed"]
+    facts = kv(ctx, [(t("wb_ai_confirmed"), _num(ctx, "wbai", doc, "confirmed.confirmed", t("wb_ai_confirmed"))),
+                     (t("wb_ai_rejected_by_you"), _codes(c["rejected_by_specialist"]))])
+    if doc["ev"] is None:
+        errs = [spans(Code(e["code"]), " ", *text_of(e["path"])) for e in c["schema_errors"]]
+        return section(ctx, t("wb_ai_result"), facts + p(ctx, t("wb_ai_not_ready")) + (ul(ctx, errs) if errs else ""),
+                       numbered=True)
+    ev = doc["ev"]
+    if ev["case_refused"]:
+        refusal = ev["case_refused"]
+        return section(ctx, t("wb_ai_result"), facts + p(ctx, t("wb_ai_refused"), " ",
+                                                         *_codes([refusal.get("refusal_code") or "refused"])),
+                       numbered=True)
+    rows = [[[Code(x["claim_id"])], [Code(x["status"])], _codes(x["status_reasons"]), _codes(x["missing"])]
+            for x in ev["claims"]]
+    header = [t("wb_ai_claim"), t("wb_ai_status"), t("wb_ai_reasons"), t("wb_ai_missing")]
+    warn = [text_of(w["message_ru"]) for w in c["warnings"]]
+    return section(ctx, t("wb_ai_result"), facts + table(ctx, header, rows, cls="data")
+                   + (ul(ctx, warn) if warn else "") + p(ctx, t("wb_ai_ev_note"), cls="note"), numbered=True)
+
+
+def ai_result(ctx: Ctx, form: dict, res: dict) -> str:
+    t, f, doc = ctx.t, form["ai"], res["docs"]["wbai"]
+    if doc["file"] is None:
+        return p(ctx, t("wb_ai_pick_doc"), cls="note")
+    fl = doc["file"]
+    facts = kv(ctx, [(t("wb_ai_file"), name(fl["name"])), (t("wb_ai_format"), [Code(fl["format"])]),
+                     (t("wb_ai_chars"), _num(ctx, "wbai", doc, "file.chars", t("wb_ai_chars"))),
+                     (t("wb_ai_doc_hash"), [Lit(fl["doc_sha256"])])])
+    if doc["proposal"]:
+        prop = doc["proposal"]
+        facts += kv(ctx, [(t("wb_ai_source"), [Code(prop["source"])]),
+                          (t("wb_ai_model"), name(prop["model"]) if prop["model"] else spans("—")),
+                          (t("wb_ai_answer"), [Lit(prop["answer_sha256"])])])
+    text_block = (f'<details class="record"><summary>{html.escape(t("wb_ai_text"))}</summary>'
+                  + ai_quote(fl["doc_sha256"], fl["text"], [0, len(fl["text"])], tag="pre") + "</details>")
+    out = [section(ctx, t("wb_ai_document"), facts + text_block, numbered=True)]
+    if doc["error"]:
+        err = inline(ctx, spans(Code(doc["error"]["code"]), " ", *text_of(doc["error"]["message_ru"])))
+        out.append(f'<div class="hero refusal small"><div class="status">{html.escape(t("wb_ai_error"))}</div>'
+                   f'<p class="kind">{err}</p></div>')
+    elif doc["status"] == "need_meta":
+        out.append(p(ctx, t("wb_ai_meta_note"), cls="note"))
+    elif doc["status"] == "need_manual":
+        out.append(p(ctx, t("wb_ai_manual_note"), cls="note"))
+    if doc["mode"] == "manual":
+        notes = ([t("wb_ai_no_record_manual")] if doc["fallback"] else []) + [t("wb_ai_not_applied")]
+        out.append(f'<div class="hero small"><div class="status">{html.escape(t("wb_ai_not_applied_title"))}</div>'
+                   + "".join(p(ctx, x, cls="kind") for x in notes) + "</div>")
+    if doc["proposal"]:
+        out.append(_ai_proposal(ctx, doc, f))
+    if doc["confirmed"]:
+        out.append(_ai_ev(ctx, doc))
+    return "".join(out)
+
+
+# ---------- AIS: company statement -> claims (mc_ai.statement): markup only ----------
+#
+# Parameters, the screen document and the journal params come from mc_demo.ais_input; this part renders them.
+
+
+def ais_form(ctx: Ctx, form: dict, res: dict) -> str:
+    t, f, doc = ctx.t, form["ais"], res["docs"]["wbais"]
+    drop_all = "w.s.text w.s.rej w.s.ok w.s.co w.s.lang"
+    demos = [pick("w.s.demo", d["id"], inline(ctx, [Code(d["id"])]), d["id"] == f["demo"], drop=drop_all, cls="sm")
+             for d in doc["demos"]]
+    title = t("wb_ais_text")
+    out = [f'<p class="ctl-name">{html.escape(t("wb_ais_demo"))}</p><div class="picks col">{"".join(demos)}</div>',
+           (f'<label class="ctl num-in"><span class="ctl-name">{html.escape(title)}</span>'
+            f'<input type="text" autocomplete="off" spellcheck="true" maxlength="{ais_input.st.MAX_CHARS}" '
+            f'data-text="1" data-param="w.s.text" aria-label="{html.escape(title)}"></label>'),
+           p(ctx, t("wb_ais_text_note"), cls="note")]
+    langs = [pick("w.s.lang", x, html.escape(t("wb_ais_lang_" + x)), x == f["lang"], drop="w.s.rej w.s.ok", cls="sm")
+             for x in doc["langs"]]
+    modes = [pick("w.s.mode", m, html.escape(t("wb_ais_mode_" + m)), m == f["mode"], drop="w.s.rej w.s.ok", cls="sm")
+             for m in doc["modes"]]
+    cos = [pick("w.s.co", c["company_id"], inline(ctx, spans(Code(c["company_id"]), " ", *name(c["name_ru"]))),
+                c["company_id"] == doc["company"], drop="w.s.ok", cls="sm") for c in doc["companies"]]
+    out += [f'<p class="ctl-name">{html.escape(t("wb_ais_lang"))}</p><div class="picks col">{"".join(langs)}</div>',
+            f'<p class="ctl-name">{html.escape(t("wb_ai_mode"))}</p><div class="picks col">{"".join(modes)}</div>']
+    if not doc["live_allowed"]:
+        out.append(p(ctx, t("wb_ai_live_off"), cls="note"))
+    out += [f'<p class="ctl-name">{html.escape(t("wb_ai_company"))}</p><div class="picks col">{"".join(cos)}</div>',
+            p(ctx, t("wb_ais_company_note"), cls="note")]
+    return "".join(out)
+
+
+def _ais_quote(q: str | None, number: list) -> list:
+    """A quote of the statement: the verbatim string of the result (a data string, not a code).
+
+    A quote that is only a number (the rule parser quotes the digits alone) is the value itself: shown with its source.
+    """
+    if not q:
+        return spans("—")
+    return number if PLAIN_NUMBER.fullmatch(q.strip()) else [Lit(q)]
+
+
+def _ais_value(ctx: Ctx, doc: dict, base: str, x: dict) -> str:
+    v = x.get("value")
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        items = _num(ctx, "wbais", doc, base + ".value", ctx.t("wb_ai_value"))
+    else:
+        items = text_of(v)
+    if x.get("unit"):
+        items = spans(*items, " ", *name(x["unit"]))
+    return inline(ctx, items)
+
+
+def _ais_claim(ctx: Ctx, doc: dict, f: dict, i: int, c: dict) -> str:
+    t, base = ctx.t, f"proposal.claims.{i}"
+    rows = [[inline(ctx, [Code(x["path"])]), _ais_value(ctx, doc, f"{base}.accepted.{j}", x),
+             inline(ctx, _ais_quote(x.get("quote"), _num(ctx, "wbais", doc, f"{base}.accepted.{j}.value",
+                                                         t("wb_ai_quote"))))] for j, x in enumerate(c["accepted"])]
+    header = [html.escape(t(k)) for k in ("wb_ai_path", "wb_ai_value", "wb_ai_quote")]
+    body = _ai_table(header, rows) if rows else p(ctx, t("wb_ai_no_fields"))
+    if c["rejected"]:
+        rrows = [[inline(ctx, [Code(str(x["path"]))]) if x.get("path") else inline(ctx, spans("—")),
+                  _ais_value(ctx, doc, f"{base}.rejected.{j}", x),
+                  inline(ctx, _ais_quote(x.get("quote"), spans("—"))),
+                  inline(ctx, spans(Code(x["reason_code"]), " ", *text_of(x["reason_ru"])))]
+                 for j, x in enumerate(c["rejected"])]
+        header = [html.escape(t(k)) for k in ("wb_ai_path", "wb_ai_value", "wb_ai_quote", "wb_ai_reason")]
+        body += p(ctx, t("wb_ai_rejected")) + _ai_table(header, rrows)
+    m = c["market"]
+    form_rows = []
+    for k, v in m["form"].items():
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            val = _num(ctx, "wbais", doc, f"{base}.market.form.{k}", t("wb_ai_value"))
+        else:
+            val = [Code(v)] if k in ("direction", "unit", "qualifier") else text_of(v)
+        form_rows.append((k, val))
+    market = kv(ctx, [*form_rows, (t("wb_ais_missing"), _codes(m["missing"])), (t("wb_ais_notes"), _codes(m["notes"]))])
+    link = wb_href(ctx, **{"w.fn": "claim", **{f"w.c.lk.{k}": str(v) for k, v in c["market_link"].items()}})
+    market += (f'<p><a class="go" data-go="claim" href="{link}">{html.escape(t("wb_ais_to_f5"))}</a></p>')
+    off = c["index"] in f["rej"]
+    decision = (pick("w.s.rej", _ai_rej_href(f["rej"], c["index"]), html.escape(t("wb_ai_restore" if off else
+                                                                                  "wb_ai_reject")), off,
+                     drop="w.s.ok", cls="sm") + (" " + badge(t("wb_ai_rejected_by_you"), "syn") if off else ""))
+    head = kv(ctx, [(t("wb_ais_type"), [Code(c["type"])] if c["type"] else spans("—"))])
+    body += p(ctx, t("wb_ais_market_form")) + market + f"<p>{decision}</p>"
+    return section(ctx, t("wb_ais_claim"), head + body, numbered=True)
+
+
+def _ais_checked(ctx: Ctx, doc: dict) -> str:
+    t, ch = ctx.t, doc["checked"]
+    rows = []
+    for k, r in enumerate(ch["results"]):
+        mk, ev = r["market"], r["ev"]
+        rec = (_num(ctx, "wbais", doc, f"checked.results.{k}.market.recomputed", t("wb_ais_recomputed"))
+               if mk.get("recomputed") is not None else spans("—"))
+        kind = doc["proposal"]["claims"][r["index"]]["type"]
+        rows.append([[Code(kind)] if kind else spans("—"),
+                     [Code(mk["verdict"] or mk["status"])], rec, _codes(mk.get("missing") or []),
+                     [Code(ev["status"])], [Code(ev.get("plan_claim_id") or ev.get("reason") or "—")],
+                     _codes(ev.get("missing") or [])])
+    header = [t("wb_ais_type"), t("wb_ais_market"), t("wb_ais_recomputed"), t("wb_ais_missing"), t("wb_ais_ev"),
+              t("wb_ais_plan"), t("wb_ai_missing")]
+    facts = kv(ctx, [(t("wb_ai_company"), [Code(ch["company"])] if ch["company"] else spans("—")),
+                     (t("wb_ai_rejected_by_you"), _codes([doc["proposal"]["claims"][i]["type"] or "rules"
+                                                          for i in ch["rejected_by_specialist"]]))])
+    return section(ctx, t("wb_ais_result"), facts + table(ctx, header, rows, cls="data")
+                   + p(ctx, t("wb_ais_result_note"), cls="note"), numbered=True)
+
+
+def ais_result(ctx: Ctx, form: dict, res: dict) -> str:
+    t, f, doc = ctx.t, form["ais"], res["docs"]["wbais"]
+    if doc["text"] is None:
+        return p(ctx, t("wb_ais_pick"), cls="note")
+    facts = [(t("wb_ais_lang"), [Code(doc["lang"])])]
+    prop = doc["proposal"]
+    if prop:
+        facts += [(t("wb_ai_source"), [Code(prop["source"])]),
+                  (t("wb_ai_model"), name(prop["model"]) if prop["model"] else spans("—")),
+                  (t("wb_ais_text_hash"), [Lit(prop["text_sha256"])]),
+                  (t("wb_ai_answer"), [Lit(prop["answer_sha256"])] if prop["answer_sha256"] else spans("—"))]
+    text_block = (f'<details class="record"><summary>{html.escape(t("wb_ais_text"))}</summary>'
+                  f'{p(ctx, "", *text_of(doc["text"]))}</details>')
+    out = [section(ctx, t("wb_ais_statement"), kv(ctx, facts) + text_block, numbered=True)]
+    if doc["error"]:
+        err = inline(ctx, spans(Code(doc["error"]["code"]), " ", *text_of(doc["error"]["message_ru"])))
+        out.append(f'<div class="hero refusal small"><div class="status">{html.escape(t("wb_ai_error"))}</div>'
+                   f'<p class="kind">{err}</p></div>')
+        return "".join(out)
+    if prop["fallback"]:
+        out.append(f'<p class="origin-note warn">{html.escape(t("wb_ais_fallback"))}: '
+                   f'{inline(ctx, [Code(prop["fallback"]["code"])])}</p>')
+    out.extend(f'<p class="origin-note warn">{inline(ctx, text_of(w["message_ru"]))}</p>'
+               for w in prop["text_warnings"])
+    out += [_ais_claim(ctx, doc, f, i, c) for i, c in enumerate(prop["claims"])]
+    if not prop["claims"]:
+        out.append(p(ctx, t("wb_ais_no_claims"), cls="note"))
+    confirm = pick("w.s.ok", "1", html.escape(t("wb_ais_confirm")), f["ok"], cls="go")
+    out.append(f"<p>{confirm}</p>" + p(ctx, t("wb_ais_confirm_note"), cls="note"))
+    if doc["checked"]:
+        out.append(_ais_checked(ctx, doc))
+    return "".join(out)
+
+
 # ---------- обзор F3 и сводка результата F3 (T-UI-1) ----------
 
 OVERVIEW_SCHEMA = "mc_mvp.screening_overview/0.1"
@@ -2116,7 +2428,8 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
         return demo_mode.view(state, ctx, form, res) + ctx.origins(record_origin)
     if state.journal is not None and fn not in ("status", "case"):   # F1 тоже журналируется (W2 F9-1, условие 4)
         wq = {k: v for k, v in query.items() if k.startswith("w.")}
-        entry = state.journal.append(FUNCTION[fn], form_params(form), res["result"] or {}, query=wq)
+        params = res["journal_params"] if fn in ("ai", "ais") else form_params(form)
+        entry = state.journal.append(FUNCTION[fn], params, res["result"] or {}, query=wq)
         if fn in CASE_FNS and session is not None and isinstance(res["result"], dict) and not res["result"].get("stub") \
                 and res["result"].get("status") != "empty":
             sid = session.record(fn, form, wq, res["result"], entry)
@@ -2147,6 +2460,10 @@ def workbench_view(state: State, lang: str, query: dict[str, str]) -> str:
         controls, main = econ_form(ctx, form), econ_result(ctx, res)
     elif fn == "ev":
         controls, main = ev_form(ctx, form, res), ev_result(ctx, res)
+    elif fn == "ai":
+        controls, main = ai_form(ctx, form, res), ai_result(ctx, form, res)
+    elif fn == "ais":
+        controls, main = ais_form(ctx, form, res), ais_result(ctx, form, res)
     elif fn == "case":
         controls, main = "", case_result(ctx, res)   # design: the header lead is enough
     else:

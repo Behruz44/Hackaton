@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlencode
 
+from mc_ai.screen import DEFAULT_INBOX, Inbox
 from mc_model.declared import VERSION as MODEL_VERSION
 from mc_mvp import workbench as workbench_logic
 from mc_report.doc import CODE_OK, rich_digits
@@ -104,8 +105,12 @@ class State:
     """Всё, что сервер читает при запуске: случаи, данные мониторинга, пакет из передач и файлы с оценками."""
 
     def __init__(self, data_dir: Path | None = None, cases_dir: Path | None = None, root: Path = ROOT,
-                 signals_path: Path | None = None, claims_paths: tuple = (), journal_path: Path | None = None):
+                 signals_path: Path | None = None, claims_paths: tuple = (), journal_path: Path | None = None,
+                 ai_docs: Path | None = None, ai_live: bool = False):
         self.root = root
+        # AI document input (mc_ai): the operator's inbox folder and the live-mode flag, both from the command line
+        self.ai_inbox = Inbox(ai_docs if ai_docs is not None else DEFAULT_INBOX)
+        self.ai_live = bool(ai_live)
         # F9: самопроверка при старте (замороженное ядро, данные, версии, модули) и журнал запусков функций
         self.selfcheck = workbench_logic.selfcheck(root)
         self.journal = workbench_logic.Journal(journal_path) if journal_path is not None else None
