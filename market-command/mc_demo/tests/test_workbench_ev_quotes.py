@@ -2,6 +2,7 @@
 the sha256 of the document text and its place only when that text is known and matches; otherwise a data string."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import html
 import json
@@ -66,14 +67,16 @@ def verified_quotes(body: str, texts: dict[str, str]) -> tuple[str, list[tuple[s
         assert texts[sha][at:at + size] == shown
     ag02 = getattr(check, "check_quotes", None)
     if ag02 is not None:
-        stripped, problems = ag02(body, texts)
+        _, problems = ag02(body, texts)
         assert problems == []
-        return stripped, found
+        return body, found              # check_fragment checks and blanks the quotes itself on this build
     return QUOTE_RE.sub(lambda m: m.group(0).replace(m.group(4), ""), body), found
 
 
 def traced(state: State, srcs: check.Sources, query: dict[str, str]) -> list[tuple[str, int, int, str]]:
     body, found = verified_quotes(page(state, query), {SHA: TEXT})
+    srcs = copy.copy(srcs)
+    srcs.texts = {SHA: TEXT}            # the inbox of the upload fixture, as the independent check reads it
     r = check.check_fragment(body, check.bundles_for(state, "workbench", query),
                              check.sources_for(state, "workbench", query, srcs))
     assert r["problems"] == [], r["problems"][:5]
