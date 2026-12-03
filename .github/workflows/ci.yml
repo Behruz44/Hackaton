@@ -91,6 +91,10 @@ jobs:
       - run: pip install -r requirements-ci.txt
       - name: Full pytest
         run: python -m pytest -q -p no:cacheprovider --basetemp="$RUNNER_TEMP/pytest"
+      # The independent EV acceptance (ag04) is not collected by the common run (its file name does not start
+      # with test_); this step runs it by path, so a green CI means the EV engine passes the acceptance.
+      - name: EV acceptance (independent tests, contract v0.2.2)
+        run: python -m pytest -q -p no:cacheprovider trials/ev/v021/ev_v021_acceptance.py
 
   project:
     runs-on: ubuntu-latest
