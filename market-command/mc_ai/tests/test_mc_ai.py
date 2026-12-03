@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from mc_ai import demo
+from mc_ai import extractor as ext
 from mc_ai import fields as fl
 from mc_ai import pipeline as pl
 from mc_ai import textcheck as tc
@@ -318,7 +319,10 @@ def test_incomplete_integrity_block_not_passed_to_ev():
 
 # ---------------------------------------------------------------- modes and CLI errors
 
-def test_fallback_when_cli_missing():
+def test_fallback_when_cli_missing(monkeypatch):
+    def no_cli(*_a, **_k):
+        raise FileNotFoundError(2, "not found", "mc_ai_no_such_claude_cli")   # what Windows raises; no process starts
+    monkeypatch.setattr(ext.subprocess, "run", no_cli)
     meta, text = demo.documents()[0]
     out = FallbackExtractor(live=ClaudeCliExtractor(exe="mc_ai_no_such_claude_cli")).extract_document(text, meta)
     assert out["fallback"]["code"] == "no_cli"
