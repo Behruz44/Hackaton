@@ -1,0 +1,36 @@
+/* SABAB style (owner's presentation): light gradient with soft corner waves, glass cards, one accent.
+   Loaded after app.css (the accepted design snapshot) and overrides its tokens; layout and markup are unchanged.
+   Text colours: the palette greys #6B7A93, green #1F9D61 and the accent on its soft tint stay under 4.5:1 for small
+   text, so text uses the nearest darker shades (#5E6D86, #156F45, #1A5FC8); the palette colours fill marks and lines.
+   No images: the waves are CSS gradients (the page keeps img-src 'none'). */
+@font-face{font-family:"Onest";font-style:normal;font-weight:700;font-display:swap;src:url(/static/fonts/onest-var.woff2) format("woff2")}
+:root{
+--bg:#F8FAFE;--surface:rgba(255,255,255,.76);--surface2:#F1F5FC;--surface3:#E7EEF9;
+--hover:rgba(31,111,229,.08);--press:rgba(31,111,229,.16);
+--text:#0B1B3B;--text2:#3F4F6B;--text3:#5E6D86;--text4:#6B7A93;
+--border:rgba(110,140,190,.28);--border2:rgba(110,140,190,.20);--border3:rgba(110,140,190,.36);
+--primary:#1F6FE5;--primary-hover:#185BC0;--primary-text:#1A5FC8;--primary-tint:#E7F0FD;--primary-line:#B8D0F6;
+--success:#1F9D61;--success-text:#156F45;--success-tint:#E6F5EE;
+--focus:rgba(31,111,229,.55);
+--ring:0 0 0 1px rgba(110,140,190,.20);
+--glass:rgba(255,255,255,.76);--glass-line:rgba(110,140,190,.20);--glass-shadow:0 18px 48px rgba(28,62,120,.08);
+--r:10px;--r-sm:6px;
+--ink:#0B1B3B;--ink2:#15284D;
+--c0:#1F6FE5;--c1:#D9692A;
+--co-a:#D9692A;--co-b:#33415C;--co-c:#1F6FE5}
+body{background:
+ radial-gradient(70rem 26rem at -12% -14%,rgba(31,111,229,.10),rgba(31,111,229,0) 62%),
+ radial-gradient(60rem 22rem at 112% 112%,rgba(31,111,229,.09),rgba(31,111,229,0) 60%),
+ radial-gradient(44rem 16rem at 104% -6%,rgba(217,105,42,.05),rgba(217,105,42,0) 60%),
+ linear-gradient(160deg,#F8FAFE 0%,#E9F0FB 100%);background-attachment:fixed;color:var(--text)}
+h1,h2,h3,.ph h2,.wb-lead h2,.hero h2,.hero .status{font-weight:700;color:var(--text)}
+/* glass cards */
+.panel,.px-fig,.kpis,.sgc,.ac-row,.econ-intro,.tour{background:var(--glass);border:1px solid var(--glass-line);
+ box-shadow:var(--glass-shadow);border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.controls.panel>h2:first-child{background:rgba(255,255,255,.92);border-radius:14px 14px 0 0}
+.side{background:rgba(255,255,255,.62);box-shadow:1px 0 0 var(--glass-line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.side a.mi[aria-current="page"]{background:var(--primary-tint);color:var(--primary-text)}
+/* companies: A orange, B graphite, C blue (a mark next to the letter; the letter itself keeps the text colour) */
+.pick[data-param="w.e.co"][data-v="A"],.pick[data-param="w.a.co"][data-v="A"],.pick[data-param="w.s.co"][data-v="A"]{box-shadow:inset 3px 0 0 var(--co-a)}
+.pick[data-param="w.e.co"][data-v="B"],.pick[data-param="w.a.co"][data-v="B"],.pick[data-param="w.s.co"][data-v="B"]{box-shadow:inset 3px 0 0 var(--co-b)}
+.pick[data-param="w.e.co"][data-v="C"],.pick[data-param="w.a.co"][data-v="C"],.pick[data-param="w.s.co"][data-v="C"]{box-shadow:inset 3px 0 0 var(--co-c)}

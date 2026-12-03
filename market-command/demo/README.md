@@ -1,4 +1,4 @@
-# MARKET COMMAND analyst workstation: demo
+# SABAB analyst workstation: demo
 
 This is preparatory material for a demo, not a finished competition solution. The screens show real prices from
 the Statistics Committee and one synthetic teaching case; which is which is stated on every screen by a badge:

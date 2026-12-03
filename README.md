@@ -1,4 +1,4 @@
-# MARKET COMMAND
+# SABAB
 
 **A workstation for competition analysts: price signals on open data and number-by-number checks of the
 explanations companies give for price increases.**
@@ -10,9 +10,9 @@ explanations companies give for price increases.**
 
 ## What it is and who it is for
 
-MARKET COMMAND is a local, offline workstation for an analyst at a competition authority. When several companies
+SABAB is a local, offline workstation for an analyst at a competition authority. When several companies
 raise prices at about the same time, the analyst has to decide where to look and then check the explanations the
-companies send in. MARKET COMMAND helps with both steps and keeps a record of every number it shows. Every number on
+companies send in. SABAB helps with both steps and keeps a record of every number it shows. Every number on
 screen opens its provenance: the source file and cell, the calculation, its inputs and hashes.
 
 ## What it does

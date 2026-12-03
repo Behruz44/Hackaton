@@ -1,4 +1,4 @@
-# MARKET COMMAND: working MVP for AI-14 (since 2026-11-29)
+# SABAB: working MVP for AI-14 (since 2026-11-29)
 
 Goal: a workstation for a Committee analyst in which the analyst chooses the data, runs the checks and gets a case
 file with traceable numbers. The presentation is secondary. The final criterion is what the analyst can do and

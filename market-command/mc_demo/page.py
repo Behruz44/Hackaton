@@ -24,7 +24,8 @@ THEMES = ("auto", "light", "dark")   # accepted in addresses; the design has one
 # and page script are kept as files next to the fonts; fonts are served by this server only (font-src 'self').
 STATIC = Path(__file__).resolve().parent / "static"
 APP_CSS = (STATIC / "app.css").read_text(encoding="utf-8")
-FONTS = tuple(re.findall(r"url\(/static/fonts/([a-z0-9-]+)\.woff2\)", APP_CSS))   # one entry per @font-face
+SABAB_CSS = (STATIC / "sabab.css").read_text(encoding="utf-8")   # SABAB style over the design snapshot (owner, 03.12)
+FONTS = tuple(re.findall(r"url\(/static/fonts/([a-z0-9-]+)\.woff2\)", APP_CSS + SABAB_CSS))   # one per @font-face
 DISPLAY = '"Onest",system-ui,sans-serif'
 SANS = '"Onest","Noto Sans","DejaVu Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif'
 EASE = "cubic-bezier(.23,1,.32,1)"        # strong ease-out: entry and response
@@ -140,7 +141,7 @@ LAYOUT_CSS = ("@media (max-width:1180px){.inv{grid-template-columns:minmax(0,1fr
               ".picks.col{flex-wrap:nowrap}"
               # nested record trees: one column, so a value is never squeezed into a sliver (no page scroll)
               "dl.kv.tree dl.kv.tree{grid-template-columns:minmax(0,1fr);gap:0}")
-CSS = APP_CSS + LAYOUT_CSS + DEMO_TOKENS + DEMO_CSS
+CSS = APP_CSS + SABAB_CSS + LAYOUT_CSS + DEMO_TOKENS + DEMO_CSS
 
 SCRIPT = (STATIC / "app.js").read_text(encoding="utf-8")
 
@@ -258,7 +259,7 @@ def page(state: State, query: dict[str, str]) -> tuple[str, str]:
     ids_button = (f'<button type="button" id="ids" class="toggle" aria-pressed="false" aria-label="{ids}">'
                   f'<span class="knob" aria-hidden="true"><i></i></span><span class="lab">{ids}</span></button>')
     home = html.escape(urlencode({"screen": "home", "lang": lang}))
-    full_title = f"{title} · MARKET COMMAND"
+    full_title = f"{title} · SABAB"
     doc = f"""<!DOCTYPE html>
 <html lang="{lang}"{attr}>
 <head>
@@ -272,7 +273,7 @@ def page(state: State, query: dict[str, str]) -> tuple[str, str]:
 <body>
 <a class="skip" href="#view">{html.escape(t("skip"))}</a>
 <header class="top">
-<a class="brand" href="/?{home}" translate="no">{LOGO}<span class="mark">MARKET COMMAND</span></a>
+<a class="brand" href="/?{home}" translate="no">{LOGO}<span class="mark">SABAB</span></a>
 {crumbs}
 <div class="tools">{health}
 <span class="langs" aria-label="{html.escape(t("lang_label"))}">{langs}</span>

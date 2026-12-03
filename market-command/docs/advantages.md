@@ -1,4 +1,4 @@
-# MARKET COMMAND: design properties that can be checked
+# SABAB: design properties that can be checked
 
 This document lists properties that can be verified in the repository. Quality numbers are in `docs/benchmark.md`,
 which is assembled from the evaluation files and not edited by hand.

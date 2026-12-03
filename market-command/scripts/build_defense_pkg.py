@@ -48,7 +48,7 @@ PHONE = re.compile(rb"\+998[\s()-]*\d[\d\s()-]{7,}\d")
 EMAIL_OK = re.compile(rb"^(noreply@anthropic\.com|[\w.+-]+@(?:[\w-]+\.)*(?:example|test|invalid|localhost)(?:\.[a-z]+)?|[\w.+-]+@users\.noreply\.github\.com)$")
 
 RUN_SH = """#!/usr/bin/env bash
-# MARKET COMMAND — рабочее место специалиста, запуск без сети (Linux, macOS). Нужен Python 3.12 или 3.13.
+# SABAB — рабочее место специалиста, запуск без сети (Linux, macOS). Нужен Python 3.12 или 3.13.
 # Интернет не нужен: зависимость (jsonschema) ставится из папки wheels. Порт: PORT=8765 (по умолчанию).
 # CHECK=1 bash run_demo.sh — перед запуском ещё прогнать проверку чисел (mc_demo.check --sample 12, около минуты).
 set -euo pipefail
@@ -69,7 +69,7 @@ exec "$HERE/.venv/bin/python" -m mc_demo.serve --port "$PORT"
 """
 
 RUN_BAT = """@echo off
-rem MARKET COMMAND - rabochee mesto specialista, zapusk bez seti (Windows).
+rem SABAB - rabochee mesto specialista, zapusk bez seti (Windows).
 rem Nuzhen Python 3.12 ili 3.13 (python.org, galochka "Add python.exe to PATH"). Internet ne nuzhen.
 rem Port: set PORT=8765 (po umolchaniyu). Proverka chisel pered zapuskom: set CHECK=1
 chcp 65001 >nul
@@ -95,7 +95,7 @@ pause
 exit /b 1
 """
 
-README = """# MARKET COMMAND: offline package
+README = """# SABAB: offline package
 
 A competition analyst's workstation. Work in progress: a working prototype, not a finished product. No network
 access is needed.

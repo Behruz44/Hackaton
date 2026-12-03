@@ -9,7 +9,7 @@ LANGS = ("ru", "uz")
 
 S = {
     # оболочка
-    "app_title": ("MARKET COMMAND — рабочее место аналитика", "MARKET COMMAND — tahlilchi ish joyi"),
+    "app_title": ("SABAB — рабочее место аналитика", "SABAB — tahlilchi ish joyi"),
     "nav_home": ("Начало", "Bosh sahifa"),
     "nav_monitor": ("Мониторинг", "Monitoring"),
     "nav_signals": ("Сигналы передачи цен", "Narx uzatilishi signallari"),
@@ -1064,7 +1064,7 @@ S.update({
     "wb_fn_demo": ("Демонстрация для жюри", "Hakamlar uchun namoyish"),
     "wb_lead_demo": ("Шесть шагов на живых вычислениях: товар, сигнал, расследование, данные специалиста, утверждение, дело.",
                      "Jonli hisob-kitoblarda olti qadam: tovar, signal, tekshiruv, mutaxassis maʼlumotlari, daʼvo, ish hujjati."),
-    "dm_title": ("MARKET COMMAND · демонстрация", "MARKET COMMAND · namoyish"),
+    "dm_title": ("SABAB · демонстрация", "SABAB · namoyish"),
     "dm_step": ("шаг", "qadam"),
     "dm_of": ("из", "dan"),
     "dm_steps": ("Шаги демонстрации", "Namoyish qadamlari"),
