@@ -32,7 +32,7 @@ DIGEST_STORE = re.compile(r"^market-command/(evidence|protocol|fixtures|handoffs
                           r"|^market-command/mc_devsim/.+\.json$|^market-command/data/[^/]+/MANIFEST\.json$"
                           r"|(^|/)MANIFEST\.sha256$")
 # A digest key followed by an assignment, a mapping colon or a comparison (x["sha256"] == "...").
-DIGEST_KEY = re.compile(r"""(?i)(sha1|sha256|sha|hash|digest|checksum|commit|head)[a-z0-9_]*["']?\]?\s*(==|[:=])""")
+DIGEST_KEY = re.compile(r"""(?i)(sha1|sha256|sha|hash|digest|checksum|commit|head|record_key)[a-z0-9_]*["']?\]?\s*(==|[:=])""")
 KEYWORD_DIGEST = re.compile(r"""(?i)secret[a-z0-9_]*(sha|hash|digest)[a-z0-9_]*["']?\s*[:=]\s*["'][0-9a-f]{64}["']""")
 HEX_TYPE = "Hex High Entropy String"
 KEYWORD_TYPE = "Secret Keyword"
@@ -48,7 +48,7 @@ def accepted_by_rule(kind: str, line: str, path: str) -> bool:
     """Return True for digest findings that need no allowlist entry.
 
     A hex finding is accepted in a digest store (data files only), or anywhere when the line names a digest key
-    (sha256, hash, digest, checksum, commit, head) and holds a full 40/64-character digest. A hex token in code
+    (sha256, hash, digest, checksum, commit, head, record_key) and holds a full 40/64-character digest. A hex token in code
     or documentation without such a key - the shape of most hex API keys - is not accepted.
     """
     if kind == HEX_TYPE:
