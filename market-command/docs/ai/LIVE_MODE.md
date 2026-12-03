@@ -39,6 +39,9 @@ Time grows with the number of fields to extract (cost breakdowns with 30+ fields
 text length alone. About 1-1.5 s of each call is CLI start-up (wall time minus `duration_ms`). The two record runs
 of the same day (9 calls each, `data/ai_recorded/RUN_LOG.txt` and `board/logs/AG02_ai_record_v3.log`) fall in the
 same range: 5.2 - 20.0 s.
+The statement records in use now come from a later run with prompt `mc_ai-claims/4`
+(`data/ai_recorded/RUN_LOG_claims4.txt`, 3 calls, 0 failures); the bench above measured the earlier statement
+prompt, the document prompt `mc_ai-prompt/2` is unchanged.
 
 ## Timeout
 

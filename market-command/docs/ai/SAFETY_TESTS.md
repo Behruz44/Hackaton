@@ -9,8 +9,9 @@ Run from `market-command/`:
 <python venv> -m pytest -q -p no:cacheprovider mc_ai/tests/test_safety.py
 ```
 
-Result on 2026-12-02 (branch `ag02/ai`): **88 passed**. The whole `mc_ai/tests`: 131 passed, 1 skipped (the live
-isolation test runs only with `MC_AI_LIVE=1`).
+Result on 2026-12-03 (branch `ag02/m3` on `ag04/qa`): **88 passed**. The whole `mc_ai/tests`: 220 passed,
+1 skipped (the live isolation test runs only with `MC_AI_LIVE=1`). `mc_ai/tests/conftest.py` fails any test that
+starts an external process; tests that simulate the CLI install their own fake `subprocess.run`.
 
 Principle: the model only proposes; a field is accepted only if its quote occurs verbatim in the document and the
 number (date, month) in the quote equals the value. Rejections carry a machine `reason_code`; the interface shows
